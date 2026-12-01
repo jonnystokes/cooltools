@@ -399,6 +399,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9M4.5 15v2.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.5v11M7.5 11l4.5 4.5 4.5-4.5M4.5 15v2.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-newfolder" viewBox="0 0 24 24"><path d="M3.75 6.5A1.75 1.75 0 0 1 5.5 4.75h3.6c.4 0 .8.16 1.1.45l1.6 1.55h6.7a1.75 1.75 0 0 1 1.75 1.75v9a1.75 1.75 0 0 1-1.75 1.75h-13a1.75 1.75 0 0 1-1.75-1.75z M12 10.5v5M9.5 13h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-newfile" viewBox="0 0 24 24"><path d="M13.5 3.75H7.25A1.75 1.75 0 0 0 5.5 5.5v13a1.75 1.75 0 0 0 1.75 1.75h9.5a1.75 1.75 0 0 0 1.75-1.75V8.5z M13.5 3.75V8.5h4.75 M12 11.5v5M9.5 14h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -425,7 +426,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/><path d="M4.8 19.6c.5-3.9 3.4-6 7.2-6s6.7 2.1 7.2 6z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1"/></symbol>
 </svg>
-<div id="app" class="app" data-build="V2.0.82">
+<div id="app" class="app" data-build="V2.0.84">
   <header class="top">
     <div class="top-row">
       <!-- The Apps button (Projectspp-kit, WEB-APP-CONVENTIONS.md): top left, before everything, its separator built in;
@@ -458,7 +459,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 </div>
 <input type="file" id="pick-files" multiple hidden>
 <input type="file" id="pick-folder" webkitdirectory multiple hidden>
-<script>window.FM_BUILD = { version: "V2.0.82", built: "2026-11-26 9:01 PM", note: "Chooser: start \"/\" opens at the top (Your files)" };</script>
+<script>window.FM_BUILD = { version: "V2.0.84", built: "2026-12-01 1:50 PM", note: "Right-click Get download link (lasting for public files, 4 hours otherwise); ticket links last 4 hours (files 3.2.0)" };</script>
 <script>
 // ---- relay-client.js ----
 /* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
@@ -1804,7 +1805,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     uploadFinish: (uid, conflict) => json("POST", "upload/finish?" + new URLSearchParams({ uid, conflict })),
     // A link the browser's own downloads (or a new tab) can open without the pass. A file in the Shared Folder that
     // is not private has its own plain link. Everything else (a person's own files, private things, a zip of a
-    // folder or of several items) goes through a ticket: a link good for 10 minutes that gives what this person may
+    // folder or of several items) goes through a ticket: a link good for 4 hours (as often as asked) that gives what this person may
     // see. Anyone may ask for one, for what they can already see.
     async link(items, opts = {}) {
       const one = items.length === 1 ? items[0] : null;
@@ -3205,7 +3206,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   // in a new tab: ../<program>/#open=<file id>. Any other file: its own link in a new tab, where the browser shows
   // what it can (text, Markdown, pages, pictures, PDF, sound, video; the PC sends each with a type a tab shows) and
   // downloads the rest, closing the tab. A file of the Shared Folder that is not private has a plain link, known at
-  // once; any other gets a 10-minute ticket link first (a link cannot carry the pass). Never a blank tab filled in
+  // once; any other gets a 4-hour ticket link first (a link cannot carry the pass). Never a blank tab filled in
   // later: a download then left it stuck on "Opening…" (2026-11-07).
   function tab(url, name) {
     const w = window.open(url, "_blank");
@@ -3293,7 +3294,24 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     } catch (e) { fail(e, "The trash was not emptied", { action: "empty-trash" }); }
   }
 
-  FM.ops = { fail, account, newFolder, newFile, rename, del, pickUp, paste, moveTo, setPrivate, download, open, openWith, openMany, openTabs, restore, purge, emptyTrash, askConflicts, asking };
+  // "Get download link" (the right-click menu, one file): a link to paste into a download manager (several streams,
+  // Range) or anywhere else, copied to the clipboard. A file anyone can see (the Shared Folder, not private) has its
+  // lasting address, good as long as the file stays there and public; any other gets a ticket good for 4 hours from
+  // now, as often as asked (files 3.2.0, POST ticket {link: true}). The toast says which, and until when.
+  async function copyLink(it) {
+    let t;
+    try { t = await FM.api.json("POST", "ticket", { json: { ids: [it.id], link: true } }); }
+    catch (e) { return fail(e, `No download link for “${it.name}”`, { action: "link", items: [it] }); }
+    const url = FM.api.client.url("files", t.url);
+    const what = t.public
+      ? `The download link for “${it.name}” is copied. It is a lasting link: it works as long as the file stays in the Shared Folder and public.`
+      : `The download link for “${it.name}” is copied. It works until ${new Date(t.expires).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} (4 hours), for anyone who has it.`;
+    let copied = false;
+    try { await navigator.clipboard.writeText(url); copied = true; } catch (e) {}
+    if (copied) return toast(what, { ms: 12000 });
+    window.prompt(what.replace(" is copied.", " could not be copied by itself: copy it from here."), url);
+  }
+  FM.ops = { copyLink, fail, account, newFolder, newFile, rename, del, pickUp, paste, moveTo, setPrivate, download, open, openWith, openMany, openTabs, restore, purge, emptyTrash, askConflicts, asking };
 })();
 
 // ---- upload.js ----
@@ -4186,6 +4204,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     }
     if (n > 1 && a.open) items.push({ icon: "open", text: `Open ${n} in new tabs`, key: "Enter", act: () => FM.ops.openTabs(sel) });
     if (a.download) items.push({ icon: "download", text: n > 1 || (one && one.dir) ? "Download as a zip" : "Download", key: "D", act: () => FM.ops.download(sel) });
+    if (a.download && one && !one.dir) items.push({ icon: "link", text: "Get download link", act: () => FM.ops.copyLink(one) });
     if (S.view === "search" && one) items.push({ icon: "folder", text: "Show in its folder", act: () => reveal(one) });
     const ch = changeItems(sel, a);
     if (ch.length) items.push("-", ...ch);
@@ -4452,7 +4471,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   // ---- a file opened from its row's link (#open=<id>/<name>, view.js linkOf) ---------------------------------------------
   // A middle-click, Ctrl+click or the browser's own "Open link in new tab" on a file that has no plain link (a
   // person's own file, a private one) opens this page in the new tab: a link cannot carry the pass, but this tab
-  // shares the browser's account, so it asks the PC for the file's 10-minute ticket and goes there. A file a tab shows
+  // shares the browser's account, so it asks the PC for the file's 4-hour ticket and goes there. A file a tab shows
   // (FM.tabShows) is shown in this tab; any other comes down through the page as Download does, then the tab closes
   // (as a link's download closes its tab). What fails is said here with a way on: Sign in, Try again, or the Cloud
   // File Manager itself. The header (the Apps button, the account) stays reachable.
