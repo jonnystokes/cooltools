@@ -46,6 +46,13 @@
       "folder": "Plan Cutter", "extensions": [".plan-cutter"], "opens": []
     },
     {
+      "id": "home-link", "group": "now", "name": "Home Link", "path": "home-link/",
+      "short": "Jon's desktop and its AI, live",
+      "about": "Live graphs of Jon's desktop (processor, memory, graphics, disks, network) and the local AI: its models, sessions, memory saves and a live chat.",
+      "source": "Projects\\home-link-pc",
+      "extensions": [], "opens": []
+    },
+    {
       "id": "screen-peek", "group": "test", "name": "Screen Peek (test)", "path": "screen-peek/",
       "short": "A live look at Jon's desktop",
       "about": "Shows a live screenshot of Jon's desktop, single or continuous, for those allowed to use it. Works only while sharing is on at the PC.",
