@@ -4259,6 +4259,7 @@ S.every = (ms, fn, wanted) => {
     }
     if (!rows.length) rows.push(S.row("llama.cpp", "Not running."));
     rows.push(S.row("OpenCode", st && st.opencode && st.opencode.up ? "Running (version " + (st.opencode.version || "?") + ")" : "Not running."));
+    rows.push(S.row("Live token stream (tee.py, 8080 to 8079)", a.tee && a.tee.up ? `Connected: thinking, replies and tool input arrive as they are written (${(a.tee.events || 0).toLocaleString()} events so far).` : a.llama ? "Not connected: the chat updates from OpenCode only." : "Starts with llama.cpp."));
     const sess = Object.values((st && st.sessions) || {}).filter((x) => x.status && x.status !== "idle");
     rows.push(S.row("Sessions working", sess.length ? sess.map((x) => x.id + ": " + x.status).join("; ") : "None."));
     const s = (st && st.settings) || {};
@@ -4520,7 +4521,7 @@ S.every = (ms, fn, wanted) => {
 
 </script>
 <script>
-S.VERSION = "2.0.38"; S.BUILT = "2026-12-03 4:17 PM";
+S.VERSION = "2.0.39"; S.BUILT = "2026-12-03 4:55 PM";
 S.app.start();
 </script>
 </body>
