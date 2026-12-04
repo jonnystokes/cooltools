@@ -929,7 +929,7 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps.js ----
-/* apps.js 1.33 (built 2026-11-13 5:34 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.44 (built 2026-12-03 9:32 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -944,6 +944,8 @@ if (!window.WindowKit) {
    chooser starts in its folder and shows its recent files) and `keep` ({ label }: one checkbox beside Use selected);
    its answer carries `ids` (each file's id in the cloud), `folderId` and `keep`. Nothing about the window changed.
    Version 3 (2026-11-12): pick takes `start`, the folder the chooser opens in ("Shared Folder/Reader files").
+   Version 4 (2026-11-14): pick takes `save` ({ name, fixed }: Save as, a folder and a name instead of files); the
+   answer is then { kind: "save", folderId, folder, path, name, replace }. Without `save` nothing changed.
    The window: drag by its title bar, resize from every edge and corner, maximise (button or double-click the
    title), close (button or Escape); its size and place are remembered per name. On a phone it is a full-screen
    sheet, and the phone's Back button closes it. Every message is checked: it must come from the window's own
@@ -953,7 +955,7 @@ if (!window.WindowKit) {
    origin, local file pages), and refuses to run inside any other site (location.ancestorOrigins). */
 (function (root) {
   "use strict";
-  const VERSION = 3;
+  const VERSION = 4;
   const MIN_W = 320, MIN_H = 220, MARGIN = 8, HEAD = 40;
   const SHEET = "(max-width: 640px), (max-height: 480px) and (pointer: coarse)";
   const KEY = "wk-win:";
@@ -1154,13 +1156,18 @@ if (!window.WindowKit) {
   // comes before the program's own folder, and when it is not there the chooser says so and opens where it would
   // have without it), title, name, onProgress, signal. In the answer, ids[i] is the cloud id of files[i] for kind
   // "files"; for a folder ("folder", "zip") folderId is the folder's id and ids holds "" for each file.
+  // save ({ name, fixed }, version 4): Save as. The chooser asks for a folder and a name (`name` offered; `fixed`: the
+  // person typed it, so it is not made free in each folder) and the answer is { kind: "save", folderId, folder, path,
+  // name, replace } (replace: a file of that name is there and the person said Replace). Only the Cloud File Manager
+  // reads it; accept, multiple, files, folder and keep are ignored then.
   function pick(url, o) {
     o = o || {};
+    const save = o.save && typeof o.save.name === "string" ? { name: o.save.name.slice(0, 200), fixed: !!o.save.fixed } : null;
     return new Promise((resolve, reject) => {
       let done = false, port = null, win = null;
       const end = (fn, v) => { if (done) return; done = true; clearTimeout(timer); if (port) port.close(); if (win) win.close(); fn(v); };
       const timer = setTimeout(() => end(reject, new Error("The file manager did not open within 30 s (no network, or its page could not load).")), 30000);
-      win = open(url, { name: o.name || "file-manager-pick", title: o.title || heading(o), width: o.width, height: o.height, onClose: () => end(resolve, null) });
+      win = open(url, { name: o.name || "file-manager-pick", title: o.title || heading(o, save), width: o.width, height: o.height, onClose: () => end(resolve, null) });
       win.on("ready", () => {
         clearTimeout(timer);
         if (port) port.close();
@@ -1169,13 +1176,15 @@ if (!window.WindowKit) {
         port.onmessage = (e) => {
           const d = e.data || {};
           if (d.type === "progress") { if (o.onProgress) try { o.onProgress(d); } catch (x) {} }
-          else if (d.type === "picked") end(resolve, result(d));
+          else if (d.type === "picked") { if (!save || d.kind === "save") end(resolve, save ? saved(d) : result(d)); }
           else if (d.type === "cancel") end(resolve, null);
           else if (d.type === "error") end(reject, new Error(d.why || "The file manager could not give the files."));
         };
-        win.post({ wk: 1, type: "pick", version: VERSION, accept: accepts(o.accept), multiple: !!o.multiple, files: o.files !== false, folder: o.folder || false,
+        const req = { wk: 1, type: "pick", version: VERSION, accept: accepts(o.accept), multiple: !!o.multiple, files: o.files !== false, folder: o.folder || false,
           host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60),
-          keep: o.keep && o.keep.label ? { label: String(o.keep.label).slice(0, 80) } : null, start: String(o.start || "").slice(0, 400) }, [ch.port2]);
+          keep: o.keep && o.keep.label ? { label: String(o.keep.label).slice(0, 80) } : null, start: String(o.start || "").slice(0, 400) };
+        if (save) Object.assign(req, { accept: [], multiple: false, files: false, folder: false, keep: null, save });
+        win.post(req, [ch.port2]);
       });
       if (o.signal) o.signal.addEventListener("abort", () => end(resolve, null), { once: true });
     });
@@ -1183,10 +1192,15 @@ if (!window.WindowKit) {
   const accepts = (a) => [].concat(a || []).map((x) => String(x).trim().toLowerCase()).filter(Boolean).map((x) => (x === "*" || x.startsWith(".") ? x : "." + x));
   // The window's first title, one short heading: "Book reader: choose a file or folder" (the file manager sets the
   // same words again once it has the request, with the program's name from the one list).
-  function heading(o) {
+  function heading(o, save) {
     const w = o.files === false ? "a folder" : o.folder ? "a file or folder" : o.multiple ? "files" : "a file";
     const who = String(o.host || "").trim().slice(0, 80);
+    if (save) return who ? `${who}: save as` : "Save as";
     return who ? `${who}: choose ${w}` : `Choose ${w}`;
+  }
+  function saved(d) {
+    const s = (v) => (typeof v === "string" ? v : "");
+    return { kind: "save", folderId: s(d.folderId), folder: s(d.folder), path: s(d.path), name: s(d.name), replace: !!d.replace };
   }
   function result(d) {
     const files = Array.isArray(d.files) ? d.files : [];
@@ -1232,7 +1246,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.33, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.44, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1255,7 +1269,7 @@ if (!window.WindowKit) {
   function builtIn() {
     if (ran || root.AppsKit) return;
     ran = true;
-/* apps-button.js 1.33: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.44: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1287,7 +1301,7 @@ if (!window.WindowKit) {
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.33";
+  const VERSION = "1.44";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -1540,6 +1554,7 @@ const ICONS = {
   trash: "M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13",
   copy: "M8.5 8.5h11v11h-11zM5 15.5H4.5v-11h11V5",
   close: "M6 6l12 12M18 6 6 18",
+  ai: "M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 10h4v4h-4z",
 };
 S.icon = (name, size) => {
   const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
@@ -4189,6 +4204,132 @@ S.every = (ms, fn, wanted) => {
   });
 })();
 
+// ---- homelink.js ----
+// homelink.js: the section Home Link (the local AI): the AI session toggle and system monitoring, start buttons and
+// progress, what runs (llama.cpp, OpenCode, sessions, memory saves), recent alerts and crashes, the logs with type
+// filters, and the settings Jon wants at hand. Everything goes through the Home Link server's own API
+// (..\home-link\API.md), so this page, the Home Link page and the Android app always agree.
+"use strict";
+(function () {
+  const { h, $, clear } = S;
+  const HLC = (path, opts) => S.pc.R.call("home-link", path, Object.assign({ timeout: 20000 }, opts || {}));
+  const post = (path, json, timeout) => HLC(path, { method: "POST", json, timeout: timeout || 20000 });
+  let el = null, timer = null, busy = false;
+  const TYPES = ["start-stop", "crash", "engine", "session", "tool", "memory", "stream", "alert", "setting", "client", "error"];
+  const picked = new Set(JSON.parse(S.store.get("hl-logtypes") || '["start-stop","crash","session","memory","alert","error"]'));
+  const gb = (n) => S.bytes(n || 0);
+
+  function sel(id, opts, value, change) {
+    const s = h("select#" + id, { on: { change: (e) => change(e.target.value) } }, ...opts.map(([v, l]) => h("option", { value: String(v), text: l })));
+    s.value = String(value);
+    return s;
+  }
+
+  async function setting(k, v) {
+    const r = await post("api/settings", { [k]: v });
+    S.say($("#hlsetsay", el), r.ok ? "Saved." : S.sentence(r.why), r.ok ? "ok" : "bad");
+    refresh();
+  }
+
+  async function refresh() {
+    if (!el || busy) return;
+    busy = true;
+    try {
+      const [ai, st, sv] = await Promise.all([HLC("api/ai"), HLC("api/state"), HLC("api/saves")]);
+      if (!ai.ok) { clear($("#hlstate", el), S.state("off", ai.why || "Home Link does not answer")); return; }
+      draw(ai.data.ai, st.ok ? st.data : null, sv.ok ? sv.data : null);
+    } finally { busy = false; }
+  }
+
+  function draw(a, st, sv) {
+    const working = ["starting", "stopping", "restarting"].includes(a.state);
+    S.setToggle($("#hlai", el), a.on);
+    $("#hlai", el).disabled = working;
+    S.setToggle($("#hlmon", el), a.monitor);
+    const kind = a.state === "on" ? "ok" : a.state === "off" ? "off" : ["error", "gave-up"].includes(a.state) ? "bad" : "warn";
+    clear($("#hlstate", el), S.state(kind, a.text || a.state), a.title ? h("span.sub", { text: " · " + a.title }) : null);
+    clear($("#hlsteps", el), ...(working || a.error ? (a.steps || []).slice(-8).map((x) => h("li", { class: x.error ? "bad" : "", text: x.time.split(" ").slice(1).join(" ") + "  " + x.text })) : []));
+    $("#hlstartllama", el).hidden = a.llama || working;
+    $("#hlstartoc", el).hidden = a.opencode || working;
+    // what runs
+    const rows = [];
+    for (const e of (st && st.engines) || []) {
+      const slots = (e.slots || []).map((x) => `slot ${x.id}: ${x.activity}${x.tokens != null ? ", " + x.tokens.toLocaleString() + " tokens" : ""}`).join("; ");
+      rows.push(S.row("llama.cpp, port " + e.port, `${e.name} · pid ${e.pid} · ${e.health} · RAM ${gb(e.ram)} · ${slots}`));
+    }
+    if (!rows.length) rows.push(S.row("llama.cpp", "Not running."));
+    rows.push(S.row("OpenCode", st && st.opencode && st.opencode.up ? "Running (version " + (st.opencode.version || "?") + ")" : "Not running."));
+    const sess = Object.values((st && st.sessions) || {}).filter((x) => x.status && x.status !== "idle");
+    rows.push(S.row("Sessions working", sess.length ? sess.map((x) => x.id + ": " + x.status).join("; ") : "None."));
+    const s = (st && st.settings) || {};
+    rows.push(S.row("Automatic memory saves", s.autosave ? `When idle for ${s.idle_save_seconds} s` + (s.autosave_minutes ? `, and every ${s.autosave_minutes} minutes while it works` : "") + `; the last ${s.saves_keep} kept per session; ${s.keep_free_gb} GB disk kept free` : "Off."));
+    clear($("#hlrun", el), ...rows);
+    // memory saves
+    const list = ((sv && sv.saves) || []).filter((x) => x.file.startsWith("hl-"));
+    clear($("#hlsaves", el), ...list.slice(0, 12).map((x) => S.row((sv.titles[x.session] || x.title || x.session).slice(0, 60), `${x.saved_at} · ${(x.tokens || 0).toLocaleString()} tokens · ${gb(x.bytes)}${x.auto ? " · automatic" : ""}`)),
+      h("p.sub", { text: `Total ${gb(list.reduce((n, x) => n + x.bytes, 0))} in ${(sv && sv.folder) || ""}; ${gb(sv && sv.free)} free on that drive.` }));
+    // settings (filled once, then kept in step)
+    if (st) {
+      $("#hltick", el).value = String(s.tick || 1); $("#hlauto", el).value = String(s.autosave_minutes ?? 10);
+      $("#hlkeep", el).value = String(s.saves_keep); $("#hlfree", el).value = String(s.keep_free_gb); $("#hlcontrol", el).value = s.control;
+    }
+  }
+
+  async function loadAlerts() {
+    const [al, lg] = await Promise.all([HLC("api/alerts?since=0"), HLC(`api/logs?types=${[...picked].join(",")}&limit=150`)]);
+    if (al.ok) clear($("#hlalerts", el), ...al.data.alerts.slice(-10).reverse().map((x) => S.row(x.title, x.time + (x.text ? " · " + x.text : ""))));
+    if (lg.ok) {
+      const crashes = lg.data.crashes.filter((c) => !c.expected).slice(-5).reverse();
+      clear($("#hlcrash", el), ...(crashes.length ? crashes.map((c) => S.row(`${c.what === "llama" ? "llama.cpp" : "OpenCode"} crashed`, `${c.time} · exit ${c.exit}${c.reason ? " · " + c.reason : ""}`)) : [h("p.sub", { text: "No crashes recorded." })]));
+      clear($("#hllog", el), ...lg.data.records.slice().reverse().map((x) => h("div.logline", { class: "lv-" + x.level }, h("span.t", { text: x.time.split(" ").slice(1).join(" ") }), h("span.ty", { text: " " + x.type + " " }), h("span", { text: x.msg }))));
+      clear($("#hlfolders", el), h("p.sub", { text: "Home Link's logs: " + lg.data.folders.home_link }), h("p.sub", { text: "llama.cpp and OpenCode logs: " + lg.data.folders.ai }),
+        h("p.sub", { text: "Read them with: python C:\\Users\\jon\\AI\\tools\\hl-logs.py --help (a README.md in each folder explains the fields)." }));
+    }
+  }
+
+  S.section({
+    id: "homelink", name: "Home Link", icon: "ai", needs: "pc.control",
+    make(root) {
+      el = root;
+      const aiT = S.toggle("AI session", false, async (on) => {
+        if (!on && !confirm("Turn the AI off? Working sessions are asked to stop, the memory is saved, then llama.cpp (and OpenCode, if Home Link started it) stop to free the RAM and VRAM.")) { refresh(); return; }
+        const r = await post("api/ai", { on });
+        S.say($("#hlsay", el), r.ok ? "" : S.sentence(r.why), "bad");
+        refresh();
+      });
+      aiT.id = "hlai";
+      const monT = S.toggle("System monitoring", false, async (on) => { const r = await post("api/monitor", { on }); S.say($("#hlsay", el), r.ok ? "" : S.sentence(r.why), "bad"); refresh(); });
+      monT.id = "hlmon";
+      const startL = h("button.small#hlstartllama", { type: "button", text: "Start llama.cpp", on: { click: async () => { const r = await post("api/engine/start", {}); S.say($("#hlsay", el), r.ok ? "Starting llama.cpp…" : S.sentence(r.why), r.ok ? "ok" : "bad"); } } });
+      const startO = h("button.small#hlstartoc", { type: "button", text: "Start OpenCode", on: { click: async () => { S.say($("#hlsay", el), "Starting OpenCode…", "ok"); const r = await post("api/opencode/start", {}, 60000); S.say($("#hlsay", el), r.ok ? "OpenCode is running." : S.sentence(r.why), r.ok ? "ok" : "bad"); refresh(); } } });
+      const boxes = h("div.rows", ...TYPES.map((t) => h("label", { style: "margin-right:10px" }, h("input", { type: "checkbox", checked: picked.has(t), on: { change: (e) => { e.target.checked ? picked.add(t) : picked.delete(t); S.store.set("hl-logtypes", JSON.stringify([...picked])); loadAlerts(); } } }), " " + t)));
+      clear(el,
+        h("h2", { text: "Home Link: the local AI" }),
+        h("div.card",
+          h("p#hlstate"),
+          S.row("AI session", "On: llama.cpp and OpenCode run (started, or attached to), the session's memory is loaded, and a crash brings them back. Off: stops gently, saves the memory, frees the RAM and VRAM. Kept across restarts: on means it starts after Windows starts.", aiT),
+          S.row("System monitoring", "Records the resources every tick from Windows start-up, so Home Link can show the last hours.", monT),
+          h("ol.steps#hlsteps"), h("div.rows", startL, " ", startO), h("p.say#hlsay")),
+        h("h3", { text: "Running" }), h("div.card#hlrun"),
+        h("h3", { text: "Memory saves" }), h("div.card#hlsaves"),
+        h("h3", { text: "Recent alerts" }), h("div.card#hlalerts"),
+        h("h3", { text: "Crashes" }), h("div.card#hlcrash"),
+        h("h3", { text: "Settings" }),
+        h("div.card",
+          S.row("Live update (one tick for everything)", "Also the pace of the monitoring record.", sel("hltick", [[0.25, "4 a second"], [0.5, "2 a second"], [1, "every second"], [2, "every 2 seconds"], [5, "every 5 seconds"]], 1, (v) => setting("tick", +v))),
+          S.row("Save the memory every", "Also while it works; and always when idle and when the AI is turned off.", sel("hlauto", [[0, "only when idle"], [5, "5 minutes"], [10, "10 minutes"], [20, "20 minutes"], [30, "30 minutes"], [60, "1 hour"]], 10, (v) => setting("autosave_minutes", +v))),
+          S.row("Memory saves kept per session", "", sel("hlkeep", [[1, "1"], [2, "2"], [3, "3"], [5, "5"], [10, "10"]], 3, (v) => setting("saves_keep", +v))),
+          S.row("Keep this much disk free", "When the drive gets fuller, the oldest memory saves are deleted first.", sel("hlfree", [[10, "10 GB"], [20, "20 GB"], [40, "40 GB"], [80, "80 GB"], [150, "150 GB"]], 40, (v) => setting("keep_free_gb", +v))),
+          S.row("Who may control the AI", "Who may open Home Link at all: Programs.", sel("hlcontrol", [["access", "everyone who may open Home Link"], ["admins", "admins only"]], "access", (v) => setting("control", v))),
+          S.row("Start after Windows starts", "Leave the AI session on: PC Relay starts Home Link with Windows (Start with Windows, section Relay), and Home Link starts the AI and resumes the work.", h("span")),
+          h("p.say#hlsetsay")),
+        h("h3", { text: "Logs" }), h("div.card", boxes, h("div#hllog", { style: "max-height:360px;overflow:auto;font:12px ui-monospace,Consolas,monospace" }), h("div#hlfolders")));
+    },
+    show() { refresh(); loadAlerts(); clearInterval(timer); timer = setInterval(() => { if (S.app.is("homelink") && !document.hidden) refresh(); }, 2000); },
+    hide() { clearInterval(timer); timer = null; },
+  });
+})();
+
 // ---- app.js ----
 // app.js: the page around the six sections (PLAN 8): the sections down the left side, always in the same order; only
 // the ones the person has the right to are drawn (the page asks me()); someone with no admin right at all is sent to
@@ -4197,7 +4338,7 @@ S.every = (ms, fn, wanted) => {
 "use strict";
 (function () {
   const { h, $, clear } = S;
-  const ORDER = ["home", "people", "programs", "files", "activity", "relay"];
+  const ORDER = ["home", "people", "programs", "files", "activity", "relay", "homelink"];
   // (the section Relay was "This PC", #pc, until 2026-11-12: an old link or a remembered place still opens it)
   const OLD = { pc: "relay" };
   const named = (id) => OLD[id] || id;
@@ -4379,7 +4520,7 @@ S.every = (ms, fn, wanted) => {
 
 </script>
 <script>
-S.VERSION = "2.0.36"; S.BUILT = "2026-11-13 5:35 AM";
+S.VERSION = "2.0.38"; S.BUILT = "2026-12-03 4:17 PM";
 S.app.start();
 </script>
 </body>
