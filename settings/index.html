@@ -4235,16 +4235,27 @@ S.every = (ms, fn, wanted) => {
     if (!el || busy) return;
     busy = true;
     try {
-      const [ai, st, sv] = await Promise.all([HLC("api/ai"), HLC("api/state"), HLC("api/saves")]);
+      const [ai, st, sv, sel] = await Promise.all([HLC("api/ai"), HLC("api/state"), HLC("api/saves"), HLC("api/selector")]);
       if (!ai.ok) { clear($("#hlstate", el), S.state("off", ai.why || "Home Link does not answer")); return; }
       draw(ai.data.ai, st.ok ? st.data : null, sv.ok ? sv.data : null);
+      if (sel.ok) drawSel(sel.data);
     } finally { busy = false; }
+  }
+
+  // the AI Selector: one switch per session (the same list as Home Link's AI Selector tab)
+  function drawSel(d) {
+    const busy = d.busy;
+    clear($("#hlsel", el), ...d.sessions.slice(0, 20).map((s) => {
+      const t = S.toggle(s.title, s.on, async (on) => { const r = await post("api/selector", { session: s.id, on }); S.say($("#hlsay", el), r.ok ? (on ? "Turning on…" : "Turning off…") : S.sentence(r.why), r.ok ? "ok" : "bad"); setTimeout(refresh, 600); });
+      t.disabled = busy;
+      const state = { off: "Off", ready: "Ready", working: "Working", starting: "Starting", stopped: "Stopped (coming back)", problem: "Problem" }[s.state] || s.state;
+      const ctx = s.ctx_size ? ` · ${(s.ctx_used || 0).toLocaleString()} of ${s.ctx_size.toLocaleString()} tokens` : "";
+      return S.row(s.title, `${s.model === "local" ? "Qwen on this PC" : s.model_name || "online"} · ${state}${s.last_run ? " · last run " + S.when(s.last_run * 1000) : ""}${ctx}${s.save ? " · saved " + S.when(s.save.at * 1000) : ""}`, t);
+    }));
   }
 
   function draw(a, st, sv) {
     const working = ["starting", "stopping", "restarting"].includes(a.state);
-    S.setToggle($("#hlai", el), a.on);
-    $("#hlai", el).disabled = working;
     S.setToggle($("#hlmon", el), a.monitor);
     const kind = a.state === "on" ? "ok" : a.state === "off" ? "off" : ["error", "gave-up"].includes(a.state) ? "bad" : "warn";
     clear($("#hlstate", el), S.state(kind, a.text || a.state), a.title ? h("span.sub", { text: " · " + a.title }) : null);
@@ -4292,13 +4303,6 @@ S.every = (ms, fn, wanted) => {
     id: "homelink", name: "Home Link", icon: "ai", needs: "pc.control",
     make(root) {
       el = root;
-      const aiT = S.toggle("AI session", false, async (on) => {
-        if (!on && !confirm("Turn the AI off? Working sessions are asked to stop, the memory is saved, then llama.cpp (and OpenCode, if Home Link started it) stop to free the RAM and VRAM.")) { refresh(); return; }
-        const r = await post("api/ai", { on });
-        S.say($("#hlsay", el), r.ok ? "" : S.sentence(r.why), "bad");
-        refresh();
-      });
-      aiT.id = "hlai";
       const monT = S.toggle("System monitoring", false, async (on) => { const r = await post("api/monitor", { on }); S.say($("#hlsay", el), r.ok ? "" : S.sentence(r.why), "bad"); refresh(); });
       monT.id = "hlmon";
       const startL = h("button.small#hlstartllama", { type: "button", text: "Start llama.cpp", on: { click: async () => { const r = await post("api/engine/start", {}); S.say($("#hlsay", el), r.ok ? "Starting llama.cpp…" : S.sentence(r.why), r.ok ? "ok" : "bad"); } } });
@@ -4308,9 +4312,10 @@ S.every = (ms, fn, wanted) => {
         h("h2", { text: "Home Link: the local AI" }),
         h("div.card",
           h("p#hlstate"),
-          S.row("AI session", "On: llama.cpp and OpenCode run (started, or attached to), the session's memory is loaded, and a crash brings them back. Off: stops gently, saves the memory, frees the RAM and VRAM. Kept across restarts: on means it starts after Windows starts.", aiT),
+
           S.row("System monitoring", "Records the resources every tick from Windows start-up, so Home Link can show the last hours.", monT),
           h("ol.steps#hlsteps"), h("div.rows", startL, " ", startO), h("p.say#hlsay")),
+        h("h3", { text: "AI Selector" }), h("p.sub", { text: "Turn a session on: Home Link starts only what it needs (online: OpenCode; local: llama.cpp with its memory, then OpenCode) and keeps it running across restarts until you turn it off. Off: its memory is saved and each part stops when nothing else needs it." }), h("div.card#hlsel"),
         h("h3", { text: "Running" }), h("div.card#hlrun"),
         h("h3", { text: "Memory saves" }), h("div.card#hlsaves"),
         h("h3", { text: "Recent alerts" }), h("div.card#hlalerts"),
@@ -4521,7 +4526,7 @@ S.every = (ms, fn, wanted) => {
 
 </script>
 <script>
-S.VERSION = "2.0.39"; S.BUILT = "2026-12-03 4:55 PM";
+S.VERSION = "2.0.40"; S.BUILT = "2026-12-03 9:59 PM";
 S.app.start();
 </script>
 </body>
