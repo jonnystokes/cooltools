@@ -4250,7 +4250,7 @@ S.every = (ms, fn, wanted) => {
       t.disabled = busy;
       const state = { off: "Off", ready: "Ready", working: "Working", starting: "Starting", stopped: "Stopped (coming back)", problem: "Problem", "app-open": "Open in the OpenCode app", "app-working": "Working in the OpenCode app" }[s.state] || s.state;
       const note = s.outside ? " (switch it on to keep it running when the app closes)" : "";
-      const ctx = s.ctx_size ? ` · ${(s.ctx_used || 0).toLocaleString()} of ${s.ctx_size.toLocaleString()} tokens` : "";
+      const ctx = (s.ctx_size ? ` · ${(s.ctx_used || 0).toLocaleString()} of ${s.ctx_size.toLocaleString()} tokens` : "") + (s.setup ? ` · ${s.setup.name || ""}, ${(s.setup.ctx_per_slot || 0).toLocaleString()} × ${s.setup.slots || 1} slot(s)${s.setup.yarn ? ", YaRN" : ""}` : "");
       return S.row(s.title, `${s.model === "local" ? "Qwen on this PC" : s.model_name || "online"} · ${state}${note}${s.last_run ? " · last run " + S.when(s.last_run * 1000) : ""}${ctx}${s.save ? " · saved " + S.when(s.save.at * 1000) : ""}`, t);
     }));
   }
@@ -4316,7 +4316,7 @@ S.every = (ms, fn, wanted) => {
 
           S.row("System monitoring", "Records the resources every tick from Windows start-up, so Home Link can show the last hours.", monT),
           h("ol.steps#hlsteps"), h("div.rows", startL, " ", startO), h("p.say#hlsay")),
-        h("h3", { text: "AI Selector" }), h("p.sub", { text: "Turn a session on: Home Link starts only what it needs (online: OpenCode; local: llama.cpp with its memory, then OpenCode) and keeps it running across restarts until you turn it off. Off: its memory is saved and each part stops when nothing else needs it." }), h("div.card#hlsel"),
+        h("h3", { text: "AI Selector" }), h("p.sub", { text: "Turn a session on: Home Link starts only what it needs (online: OpenCode; local: llama.cpp with its memory, then OpenCode) and keeps it running across restarts until you turn it off. Off: its memory is saved and each part stops when nothing else needs it. New sessions (model, context, slots, vision, name) and each session's ⋯ menu are in Home Link's AI Selector tab." }), h("div.card#hlsel"),
         h("h3", { text: "Running" }), h("div.card#hlrun"),
         h("h3", { text: "Memory saves" }), h("div.card#hlsaves"),
         h("h3", { text: "Recent alerts" }), h("div.card#hlalerts"),
@@ -4527,7 +4527,7 @@ S.every = (ms, fn, wanted) => {
 
 </script>
 <script>
-S.VERSION = "2.0.42"; S.BUILT = "2026-12-04 8:39 PM";
+S.VERSION = "2.0.43"; S.BUILT = "2026-12-05 12:35 AM";
 S.app.start();
 </script>
 </body>
