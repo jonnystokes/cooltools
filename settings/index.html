@@ -4285,12 +4285,21 @@ S.every = (ms, fn, wanted) => {
     if (st) {
       $("#hltick", el).value = String(s.tick || 1); $("#hlauto", el).value = String(s.autosave_minutes ?? 10);
       $("#hlkeep", el).value = String(s.saves_keep); $("#hlfree", el).value = String(s.keep_free_gb); $("#hlcontrol", el).value = s.control;
+      $("#hldesk", el).value = s.desktop_notify === false ? "0" : "1"; $("#hlakeep", el).value = String(s.alerts_keep_days || 30); $("#hlamax", el).value = String(s.alerts_keep_max || 1000);
     }
   }
 
+  let ALERTS = [], KINDS = {};
+  // every kept notification, newest first, filterable by kind and text
+  function drawAlerts() {
+    const box = $("#hlalerts", el); if (!box) return;
+    const kind = ($("#hlakind", el) || {}).value || "", q = (($("#hlaq", el) || {}).value || "").toLowerCase();
+    const list = ALERTS.filter((x) => (!kind || x.kind === kind) && (!q || (x.title + " " + (x.text || "")).toLowerCase().includes(q)));
+    clear(box, h("p.sub", { text: `${list.length} of ${ALERTS.length} kept` }), ...list.slice(0, 300).map((x) => S.row(x.title, x.time + " · " + (KINDS[x.kind] || x.kind) + (x.text ? " · " + x.text : ""))));
+  }
   async function loadAlerts() {
     const [al, lg] = await Promise.all([HLC("api/alerts?since=0"), HLC(`api/logs?types=${[...picked].join(",")}&limit=150`)]);
-    if (al.ok) clear($("#hlalerts", el), ...al.data.alerts.slice(-10).reverse().map((x) => S.row(x.title, x.time + (x.text ? " · " + x.text : ""))));
+    if (al.ok) { ALERTS = al.data.alerts.slice().reverse(); KINDS = al.data.kinds || {}; drawAlerts(); }
     if (lg.ok) {
       const crashes = lg.data.crashes.filter((c) => !c.expected).slice(-5).reverse();
       clear($("#hlcrash", el), ...(crashes.length ? crashes.map((c) => S.row(`${c.what === "llama" ? "llama.cpp" : "OpenCode"} crashed`, `${c.time} · exit ${c.exit}${c.reason ? " · " + c.reason : ""}`)) : [h("p.sub", { text: "No crashes recorded." })]));
@@ -4319,7 +4328,12 @@ S.every = (ms, fn, wanted) => {
         h("h3", { text: "AI Selector" }), h("p.sub", { text: "Turn a session on: Home Link starts only what it needs (online: OpenCode; local: llama.cpp with its memory, then OpenCode) and keeps it running across restarts until you turn it off. Off: its memory is saved and each part stops when nothing else needs it. New sessions (model, context, slots, vision, name) and each session's ⋯ menu are in Home Link's AI Selector tab." }), h("div.card#hlsel"),
         h("h3", { text: "Running" }), h("div.card#hlrun"),
         h("h3", { text: "Memory saves" }), h("div.card#hlsaves"),
-        h("h3", { text: "Recent alerts" }), h("div.card#hlalerts"),
+        h("h3", { text: "Notifications" }),
+        h("div.rows", sel("hlakind", [["", "All kinds"], ["session.finished", "Sessions finished"], ["session.failed", "Sessions failed"], ["session.needs-you", "Needs you"], ["session.new", "New sessions"],
+          ["model.ready", "Model ready"], ["model.failed", "Model failed"], ["ai.crashed", "Crashes"], ["ai.restarted", "Restarted"], ["save.done", "Memory saved"], ["save.failed", "Save failed"],
+          ["memory.low", "Low memory"], ["disk.low", "Low disk"], ["models.fighting", "Models fighting"]], "", () => drawAlerts()), " ",
+          h("input#hlaq", { type: "search", placeholder: "Find text", on: { input: () => drawAlerts() } })),
+        h("div.card#hlalerts", { style: "max-height:420px;overflow:auto" }),
         h("h3", { text: "Crashes" }), h("div.card#hlcrash"),
         h("h3", { text: "Settings" }),
         h("div.card",
@@ -4327,6 +4341,9 @@ S.every = (ms, fn, wanted) => {
           S.row("Save the memory every", "Also while it works; and always when idle and when the AI is turned off.", sel("hlauto", [[0, "only when idle"], [5, "5 minutes"], [10, "10 minutes"], [20, "20 minutes"], [30, "30 minutes"], [60, "1 hour"]], 10, (v) => setting("autosave_minutes", +v))),
           S.row("Memory saves kept per session", "", sel("hlkeep", [[1, "1"], [2, "2"], [3, "3"], [5, "5"], [10, "10"]], 3, (v) => setting("saves_keep", +v))),
           S.row("Keep this much disk free", "When the drive gets fuller, the oldest memory saves are deleted first.", sel("hlfree", [[10, "10 GB"], [20, "20 GB"], [40, "40 GB"], [80, "80 GB"], [150, "150 GB"]], 40, (v) => setting("keep_free_gb", +v))),
+          S.row("Windows notifications on this PC", "Home Link shows each alert you chose in Tell me when as a Windows notification, with its sound, even with no page open.", sel("hldesk", [["1", "on"], ["0", "off"]], "1", (v) => setting("desktop_notify", v === "1"))),
+          S.row("Keep notifications for", "The oldest go first.", sel("hlakeep", [[7, "7 days"], [30, "30 days"], [90, "90 days"], [365, "1 year"]], 30, (v) => setting("alerts_keep_days", +v))),
+          S.row("and at most", "", sel("hlamax", [[200, "200"], [1000, "1,000"], [5000, "5,000"], [20000, "20,000"]], 1000, (v) => setting("alerts_keep_max", +v))),
           S.row("Who may control the AI", "Who may open Home Link at all: Programs.", sel("hlcontrol", [["access", "everyone who may open Home Link"], ["admins", "admins only"]], "access", (v) => setting("control", v))),
           S.row("Start after Windows starts", "Leave the AI session on: PC Relay starts Home Link with Windows (Start with Windows, section Relay), and Home Link starts the AI and resumes the work.", h("span")),
           h("p.say#hlsetsay")),
@@ -4527,7 +4544,7 @@ S.every = (ms, fn, wanted) => {
 
 </script>
 <script>
-S.VERSION = "2.0.43"; S.BUILT = "2026-12-05 12:35 AM";
+S.VERSION = "2.0.44"; S.BUILT = "2026-12-05 12:37 PM";
 S.app.start();
 </script>
 </body>
