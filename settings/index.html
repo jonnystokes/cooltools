@@ -4246,11 +4246,12 @@ S.every = (ms, fn, wanted) => {
   function drawSel(d) {
     const busy = d.busy;
     clear($("#hlsel", el), ...d.sessions.slice(0, 20).map((s) => {
-      const t = S.toggle(s.title, s.on, async (on) => { const r = await post("api/selector", { session: s.id, on }); S.say($("#hlsay", el), r.ok ? (on ? "Turning on…" : "Turning off…") : S.sentence(r.why), r.ok ? "ok" : "bad"); setTimeout(refresh, 600); });
+      const t = S.toggle(s.title, s.on, async (on) => { if (s.outside) on = true; const r = await post("api/selector", { session: s.id, on }); S.say($("#hlsay", el), r.ok ? (on ? "Turning on…" : "Turning off…") : S.sentence(r.why), r.ok ? "ok" : "bad"); setTimeout(refresh, 600); });
       t.disabled = busy;
       const state = { off: "Off", ready: "Ready", working: "Working", starting: "Starting", stopped: "Stopped (coming back)", problem: "Problem" }[s.state] || s.state;
+      const note = s.outside ? " (started outside Home Link: touch to keep it on here)" : "";
       const ctx = s.ctx_size ? ` · ${(s.ctx_used || 0).toLocaleString()} of ${s.ctx_size.toLocaleString()} tokens` : "";
-      return S.row(s.title, `${s.model === "local" ? "Qwen on this PC" : s.model_name || "online"} · ${state}${s.last_run ? " · last run " + S.when(s.last_run * 1000) : ""}${ctx}${s.save ? " · saved " + S.when(s.save.at * 1000) : ""}`, t);
+      return S.row(s.title, `${s.model === "local" ? "Qwen on this PC" : s.model_name || "online"} · ${state}${note}${s.last_run ? " · last run " + S.when(s.last_run * 1000) : ""}${ctx}${s.save ? " · saved " + S.when(s.save.at * 1000) : ""}`, t);
     }));
   }
 
@@ -4526,7 +4527,7 @@ S.every = (ms, fn, wanted) => {
 
 </script>
 <script>
-S.VERSION = "2.0.40"; S.BUILT = "2026-12-03 9:59 PM";
+S.VERSION = "2.0.41"; S.BUILT = "2026-12-04 7:57 PM";
 S.app.start();
 </script>
 </body>
