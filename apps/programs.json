@@ -39,6 +39,14 @@
       "opens": [".json", ".xml", ".html", ".htm", ".css", ".js", ".mjs", ".ts", ".py", ".ps1", ".bat", ".cmd", ".sh", ".svg", ".sql", ".env", ".gitignore"]
     },
     {
+      "id": "table-reader", "group": "now", "name": "Table reader", "path": "table-reader/",
+      "short": "View, sort, filter and edit tables",
+      "about": "Opens CSV and spreadsheet files, shows them as tables you can sort, filter, tidy and calculate on, with formulas that find themselves as you type. Saves back as CSV, Excel or JSON.",
+      "source": "Projects\\table-reader",
+      "extensions": [],
+      "opens": [".csv", ".tsv", ".xlsx", ".xls", ".ods", ".json", ".md", ".txt", ".tablestate"]
+    },
+    {
       "id": "plan-cutter", "group": "fun", "name": "Plan Cutter", "path": "plan-cutter/",
       "short": "Lay and cut sheets in a crooked room",
       "about": "Draw a crooked room, lay sheet material on a ceiling or wall, cut it along the walls and get the numbers to mark on the real board.",
