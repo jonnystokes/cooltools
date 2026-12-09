@@ -14,6 +14,7 @@ the other programs and to the account.
 | Cloud File Manager | https://jonnystokes.github.io/cooltools/file-manager/ | Your files and the Shared Folder, from anywhere: open, download, upload, move, rename and delete (into a trash). A file of one of these programs opens in that program. |
 | Settings | https://jonnystokes.github.io/cooltools/settings/ | Your name, picture and password (`settings/account.html`, the account page every program opens). For admins: the people, programs, files and activity of the PC. |
 | Text editor | https://jonnystokes.github.io/cooltools/text-editor/ | Opens, changes and saves any plain text file in the Cloud File Manager or on this device, with search and replace. No file kind of its own. |
+| Table reader | https://jonnystokes.github.io/cooltools/table-reader/ | Opens CSV and spreadsheet files as tables you can sort, filter, tidy and calculate on, with formulas that find themselves as you type; saves back as CSV, Excel or JSON, with a state file for sorts, filters and looks. |
 | Home Link | https://jonnystokes.github.io/cooltools/home-link/ | Live graphs of Jon's desktop and its local AI: models, sessions, memory saves and a live chat. |
 | Plan Cutter | https://jonnystokes.github.io/cooltools/plan-cutter/ | Draw a crooked room, lay sheet material on a ceiling or wall, cut it along the walls and get the numbers to mark on the real board. Saves `.plan-cutter` files. |
 | Thaw | https://jonnystokes.github.io/cooltools/thaw/ | A game with a real climate model. Wake a planet that is frozen solid or far too hot, then switch your machines off and see whether it stays alive on its own. |
@@ -47,6 +48,7 @@ the other programs and to the account.
 | `file-manager/` | `Projects\file-manager` (also `window-kit.js` and `cloud-kit.js`, the shared kits) |
 | `settings/` | `Projects\settings` |
 | `text-editor/` | `Projects\text-editor` |
+| `table-reader/` | `Projects	able-reader` |
 | `home-link/` | `Projects\home-link-pc` |
 | `plan-cutter/` | `Projects\plan-cutter` |
 | `screen-peek/` | `Projects\screen-peek` |
