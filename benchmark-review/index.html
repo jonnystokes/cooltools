@@ -1,0 +1,1689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Benchmark Review</title>
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB7UlEQVR42o2TQYhMcRzHP//X211C1pLdKTtx0M6uOBlJTg4OlBzkMCNJeUeXLTmsWrUHDpM2FyEO7KhtFVJr0bqQSBzIjIMVexhEbcmB+b3fz+HNG292XvGv16tf7/P/fX+f//85gOzsrQJqIyaaQ9QhhomCKBZG70TNTLSK2FhtOCi7BjwRA/+AMbFGTTHRot/o3Pbh043XWdfxA4D5X8vZ/vzAYhjERlz/vZsax97dm+HCth34ngfvDsLvzwDQ2QcDk4gqwe0HTFfm4mbmJ2ceWtEdwQADk6gZAJ5zAPiex9CaHqblfZzUecnYaARIqJgZh8fKnJ96TMtSEj4Ur0WYGi+q8+SPneP01ftUP37lyJ78og0s6QC/xbYaW3P95AezXL77jJlSwMplS9o2iGFE8ZJHFY8wfnw/M6UAM+PNXC0lgTVT+8njs8YGS7s62LShj30nrwBw58zRJm9qLXckVeLqvac4W55tQp++LPDk9Ye/I4RpEsVASV03Hr5spkmTaCbmEKUuIQAnCrvYuXk92bWrAMj2dgPRXajXw6REc5nxS28RG0SUns4uDm3J4Tsv6qQWzdx46vWQa49e8W3hZ5yi4jKliwVEJ6ztp9EW2221yFnRqw0HZRMtIlYxUfsP2Ey0glrx+9Ro+Q9PhdJgwWmz/wAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFC0lEQVR42rWXa2hURxTHf7u5m02yiZtHbd4xbeJKRGtjxLAitYIBUSL9YmpLDMRSxGLFfgjEltKUQpX6wSqKqCGgDa1grW1EGwhSKlKh8Rm1IWELjUbMw7zcZBOzyUw/7N3de3fvjZtK/3C5984M8z9z5sx/zrGgQcFvP2cj5R4ElQjpkkLaEJLwA1L7LwNvqekP9unGCelHyG4p5EUER5588uGTIKdFQ16N5DhCJhtM8DLkaluofxwhdz2p29kcMkAlP4OQlv+ZPPhIKWRN375dzZaA2+mOZeUWKahM9lAUPwKSgCGat8fnpGXwNd0cBuTB/nGEdCnqnsfk9soUD8dy20IxM+yzAZCe5A8H0qzkl4HCF5ETWDB7FDXgDMk3ZGaz3JkKqtfdsiewYhXvnFwBwNW9N0Jt24sSKSooDXmlo2+QNk+PwfaAFLJSUaM9iryuZBkfu0rQYfAO9IV/P3rrEZFw5+XjXliqazt8/RYHfv/TyLMuq9lRq319cdTkpFaAvSD0u21lP9tW9of77QWBMRH4oGy52bbaFLM9T1aUaANsmeBqZr5IjrcZnyYhsZoetTkgpGRianp+VhiQawwwOOcmmBWC979sZlnNwXkZYawPEsVMZIIYGpugd3CMFcU5AHx+qpW29m7cywpJtNsY8fqYNfCYBchwOrRuMzyOiqnCqfj05K9cuHqPxvoqhsd8nGi5zqKsNE5/9h79w15+unrPdNUbVy+hKPeVKAO0CqqYyquKHZtXc+n6X+w8+CNCCBY4EjjbsJ2MBUkIIalY5UIYecACBZlpUR6IlG/FVNtVlC8t4ETdVmq/PgtA0753ceUvBMBqtYS+XxyExneHYnqxaLDZXcL3X1QDsL60mP8Cs4tLMbMsEhtWLealYHRrSl0QRnSqmL57l+kb7STX7kD4fIw3NuKoqiIuJyea5Pk/MNwC47dBTIDVAcmlkL7FkDwcA0b3edCAG+08O3oUv8fDbO9jph/cx+52Rxsw8B0MNIGc1bdP/Q1DF9j7hotvb7l05AR1wDCZCMpo7Q78Hg+Tra0AOOvrsZeXR5P3n5ojAGbZV9YJQnLo5mJjKY5SquDW+XzM9j4Oe6SjA4TQu32gScc34lP44WYWrZ0Zuva6si5cTq8uWbGapVFBjDc2Mv3gPs76ehI3bWLy8mUmr1wJzzrcEuX2x2MJ7D63hP1thbp2xSqpWdqjS1YU0xxOhaOqCrvbjb28HMfWKhLeXk/CmjXhAeO35wz+3lE7o5M2cp1TpCXNsDb3qS5TspomkCricnLCe261klhRgcWh1fiJOQ040FbIusNltHYGJDklfkbHp5hmr7HCGjamtTODEZ+NvNQp0+He50pUEPoNE8iYs41w+rW/rZDd55bQO5pgOvzaw3TtqfNbAxVL9HXZ0TcYmwHpW8ASF9PQGWHh9J087anrjkveWJmPYG3kddn+qI+VOZlkpjjmnlVJBeJg4hb9z+wsSp9iXfEoUkJZvpeSLB9pSX7WFY/SfC+fS12vaqW/yZJ96FQ2QpoUJuaZTKSC7n2zi7qyLhSrNFz5N9eKOfSHrmgZR+KyAGQfPFGNkGekWprNlzwory6nl5qlPazNfUpK/Aze5wrXHqZz+k4e3YMO7XwSSc3Q+YbmUHGatf94NUKqxen8yYmtHAuufNfQ+YZmXXUMkPXVsWwEe6SQlQjpQlMzvCS5P7DNXETKI0PnG0Ll+b94WSvUdQkclwAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<!-- Benchmark Review V1.0.5 (built 2026-12-11 11:21 AM). Written by build.py from page.html, src\style.css and src\app.js: edit those, never the built
+     dist\index.html. The shared pieces (relay-client.js, the Apps button with the window kit) are copied in by the build. -->
+<style>
+:root { --bg: #f4f6fb; --bar: #fff; --card: #fff; --text: #171c28; --line: #dfe3ec; --soft: #5b6478; --btn: #2457d6; --btn-text: #fff; --accent: #4f8cff;
+  --ok: #2457d6; --bad: #b8195f; --part: #7a4cc0; --note: #0b7a88; --code: #f0f2f8; --think: #7a4cc0; --sel: #e8efff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f131c; --bar: #171c28; --card: #161b26; --text: #e8ecf6; --line: #2a3142; --soft: #9aa6bd; --btn: #4d7cf0;
+  --ok: #6fa0ff; --bad: #ff7fb4; --part: #c39cf5; --note: #4fd1df; --code: #0d1119; --think: #c39cf5; --sel: #1d2840; } }
+* { box-sizing: border-box; }
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--text); font: 15px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+[hidden] { display: none !important; }
+header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 12px; background: var(--bar); border-bottom: 1px solid var(--line); }
+apps-button { --apps-sep: var(--line); }
+.appname { font-weight: 700; font-size: 17px; white-space: nowrap; }
+.appver { font-size: 11px; font-weight: normal; opacity: .6; }
+.grow { flex: 1; min-width: 0; }
+.sub { color: var(--soft); font-size: 13px; }
+.btn { all: unset; box-sizing: border-box; cursor: pointer; min-height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible, .chip:focus-visible, .mcard:focus-visible, .qrow:focus-visible, .crumb:focus-visible, .pt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--btn); color: var(--btn-text); border-color: var(--btn); }
+.btn.small { min-height: 34px; padding: 0 12px; font-size: 14px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.field { min-height: 42px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; width: 100%; }
+textarea.field { resize: vertical; min-height: 84px; }
+select.field { width: auto; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+#crumbs { position: sticky; top: 56px; z-index: 15; display: flex; gap: 2px; align-items: center; overflow-x: auto; scrollbar-width: none; padding: 6px 12px; background: var(--bg); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.crumb { all: unset; cursor: pointer; padding: 6px 10px; border-radius: 8px; font-weight: 600; font-size: 14px; color: var(--soft); max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+.crumb:hover { background: var(--sel); color: var(--text); }
+.crumb.here { color: var(--text); cursor: default; background: var(--sel); }
+.sep { color: var(--soft); opacity: .6; }
+#gate { padding: 60px 20px; text-align: center; }
+#gate .gatetext { font-size: 18px; margin-bottom: 16px; }
+main { max-width: 1100px; margin: 0 auto; padding: 12px; }
+h1 { font-size: 22px; margin: 6px 0 4px; }
+h2 { font-size: 17px; margin: 18px 0 8px; }
+.lead { color: var(--soft); margin: 0 0 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; margin-bottom: 12px; }
+.card > h3 { margin: 0 0 8px; font-size: 14px; color: var(--soft); font-weight: 650; letter-spacing: .2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.tile { all: unset; cursor: pointer; display: block; box-sizing: border-box; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-height: 110px; }
+.tile:hover { border-color: var(--accent); }
+.tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tile .tn { font-size: 19px; font-weight: 700; }
+.tile .tb { color: var(--soft); margin-top: 4px; font-size: 14px; }
+.tile .tc { margin-top: 8px; font-weight: 650; font-size: 14px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; }
+.chip { all: unset; cursor: pointer; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-weight: 600; font-size: 14px; white-space: nowrap; min-height: 38px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; }
+.chip:hover { border-color: var(--accent); }
+.chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.chip small { opacity: .75; font-weight: 600; }
+.bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.bar .field { flex: 1 1 220px; }
+.fl { font-size: 12px; color: var(--soft); font-weight: 650; margin: 8px 0 4px; text-transform: uppercase; letter-spacing: .4px; }
+
+.mcard { all: unset; cursor: pointer; display: block; box-sizing: border-box; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+.mcard:hover { border-color: var(--accent); }
+.mcard .top { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.mcard .mn { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+.mcard .ms { font-weight: 700; font-variant-numeric: tabular-nums; }
+.mcard .meta { color: var(--soft); font-size: 13px; margin-top: 2px; }
+.mcard .note { font-size: 13px; margin-top: 6px; color: var(--soft); }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 650; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--soft); white-space: nowrap; }
+.badge.loop, .badge.partial { color: var(--part); border-color: var(--part); }
+.badge.length, .badge.think { color: var(--note); border-color: var(--note); }
+.badge.error, .badge.danger, .badge.failed { color: var(--bad); border-color: var(--bad); }
+.badge.failed { background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.badge.jon { color: var(--ok); border-color: var(--ok); }
+.badge.df { color: var(--bad); border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.res { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; height: 28px; padding: 0 9px; border-radius: 8px; font-weight: 700; font-size: 14px; border: 1.5px solid var(--line); color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.res.right { color: var(--ok); border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+.res.wrong { color: var(--bad); border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.res.partial { color: var(--part); border-color: var(--part); background: color-mix(in srgb, var(--part) 10%, transparent); }
+.res.big { height: 38px; min-width: 70px; font-size: 18px; padding: 0 14px; }
+
+.qrow { all: unset; cursor: pointer; display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: start; box-sizing: border-box; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; }
+.qrow:hover { border-color: var(--accent); }
+.qrow .qn { color: var(--soft); font-weight: 700; font-variant-numeric: tabular-nums; }
+.qrow .qt { min-width: 0; }
+.qrow .qq { font-weight: 600; overflow-wrap: anywhere; }
+.qrow .qa { color: var(--soft); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
+.qrow .qm { font-size: 12px; color: var(--soft); font-weight: 650; }
+.qrow .qr { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+.cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.cols .qrow { grid-template-columns: 1fr auto; margin: 0; }
+
+.pager { display: flex; justify-content: center; padding: 10px; }
+.empty { color: var(--soft); padding: 24px; text-align: center; }
+.nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.nav .pos { color: var(--soft); font-size: 14px; flex: 1; text-align: center; min-width: 80px; }
+.stopbox { border: 1.5px solid var(--part); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; background: color-mix(in srgb, var(--part) 8%, transparent); }
+.stopbox.error, .stopbox.failed { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, transparent); }
+.stopbox.length { border-color: var(--note); background: color-mix(in srgb, var(--note) 8%, transparent); }
+.stopbox.notrun, .stopbox.empty { border-color: var(--line); background: transparent; }
+.stopbox b { display: block; }
+.diffbox { border: 1.5px solid var(--bad); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; background: color-mix(in srgb, var(--bad) 8%, transparent); font-weight: 600; }
+pre.txt, .txt { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; margin: 0; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+pre.code { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font: 13px/1.45 Consolas, "Cascadia Mono", monospace; background: var(--code); padding: 10px 12px; border-radius: 10px; max-height: 480px; overflow: auto; }
+.qbox { border-left: 4px solid var(--accent); padding-left: 12px; }
+details { margin: 8px 0; }
+details > summary { cursor: pointer; font-weight: 650; padding: 8px 0; color: var(--soft); min-height: 38px; }
+details > summary:hover { color: var(--text); }
+details[open] > summary { margin-bottom: 4px; }
+.call { border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; overflow: hidden; }
+.call .ch { background: var(--code); padding: 6px 12px; font-weight: 700; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+.call .cb { padding: 8px 12px; }
+.call.invalid { border-color: var(--bad); }
+.call .ck { font-size: 12px; color: var(--soft); font-weight: 650; margin: 6px 0 2px; }
+.kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 14px; }
+.kv .k { font-size: 12px; color: var(--soft); }
+.kv .v { font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.checks { display: flex; flex-direction: column; gap: 4px; }
+.flagline { font-size: 14px; padding: 4px 0; }
+.flagline.danger { color: var(--bad); font-weight: 650; }
+.gradebox { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+.gradebox h4 { margin: 0 0 6px; font-size: 14px; }
+.pts { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.pt { all: unset; cursor: pointer; min-width: 48px; min-height: 48px; box-sizing: border-box; border-radius: 12px; border: 2px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; background: var(--card); }
+.pt:hover { border-color: var(--accent); }
+.pt.on { background: var(--btn); color: var(--btn-text); border-color: var(--btn); }
+.pt.claude { box-shadow: 0 0 0 3px color-mix(in srgb, var(--part) 55%, transparent); }
+#toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50; background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 12px; font-weight: 600; max-width: 90vw; }
+.summ { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+.summ .big { font-size: 22px; font-weight: 750; }
+.bars { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.bar1 { display: grid; grid-template-columns: 130px 1fr 54px; gap: 8px; align-items: center; font-size: 13px; }
+.bar1 i { display: block; height: 8px; border-radius: 4px; background: var(--ok); }
+.bar1 span.t { background: var(--code); border-radius: 4px; height: 8px; overflow: hidden; display: block; }
+@media (max-width: 640px) {
+  .appname .appver { display: none; }
+  #who { display: none; }
+  main { padding: 8px; }
+  .qrow { grid-template-columns: 34px 1fr; }
+  .qrow .qr { grid-column: 2; flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .crumb { max-width: 60vw; }
+  .bar1 { grid-template-columns: 90px 1fr 46px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <apps-button app="benchmark-review" stack="700"></apps-button>
+  <span class="appname">Benchmark Review <small class="appver" title="Page version">V1.0.5</small></span>
+  <span class="grow"></span>
+  <span id="who" class="sub"></span>
+  <button type="button" class="btn small" id="refresh" title="Read the results again">Refresh</button>
+</header>
+<nav id="crumbs" aria-label="Where you are"></nav>
+<div id="gate" role="status"><p class="gatetext">Loading…</p></div>
+<main id="main" hidden></main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+/* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
+   copies it in, so never edit a copy). Talks to PC Relay 3 (accounts) on Jon's PC. The relay decides every request;
+   this file carries the pass, remembers who this browser is, and says plainly what the PC answered.
+   The exact requests: Projects\cool-tools-upgrade\API-relay.md.
+
+   - Nothing happens until the page calls something: no background traffic of its own (seen() is the page's call).
+   - The PC's address: read from relay.json beside the programs ("../relay.json" from a program's page, or
+     opts.addressFile), fresh before the first connection and again after a failed one (at most once a minute).
+     {"address": "https://..."}; http only for 127.0.0.1 and localhost (the stage). No address is built in: if the file
+     cannot be read the cloud is simply off, with a plain reason (status "off", where.why). opts.base names the address
+     instead (tests, the relay's own window on the local door).
+   - Kept in this browser (localStorage, shared by every page of the site): "relay-pass" ({pass, device, at}) and
+     "relay-account" ({id, name, kind, number, at}), so the name shows at once, even with the cloud off. Another tab's
+     sign-in, sign-out or change arrives as an "account" event.
+   - The pass goes in the X-Relay-Pass header (HTTP) or the WebSocket subprotocol "pass.<p>"; never in a URL.
+   - When the PC says the pass is not valid any more (X-Relay-Info: pass-unknown, or the ping's pass "unknown"), the
+     pass and the account are forgotten and "account" fires with null. me() forgets them only on a whole answer that
+     says {account: null}. An answer cut off, garbled or late, a timeout or a network error never ends a sign-in:
+     it is a result with ok false and kind "network" or "timeout".
+   - Errors from the relay are { why, kind }; every result here carries why and kind.
+
+   const R = RelayClient.create({ app: "plan-cutter", log });
+   await R.ping();                 // { ok, latency, info }
+   R.account();                    // at once, from this browser: { id, name, kind, number } or null
+   await R.me();                   // from the PC: { ok, account, can, programs, network, limited }
+   R.can("files.shared.change");  R.canUse("voice");      // from the last me()
+   await R.accountsHere();         // { ok, accounts: [{ id, name, kind, number, picture, hasPassword }] }
+   await R.signIn(name, password); // { ok, kind, why, account }
+   await R.signOut();              // { ok }
+   await R.guest();                // { ok, account }  (a guest for this browser; itself when it has an account)
+   await R.setup({ name, password });   // { ok, kind, why, account }
+   await R.update({ name, password });  // { ok, kind, why, account }   (password: null removes it)
+   R.seen();                       // "this app is open" (call once a minute while the page is visible)
+   R.on("account", fn);            // fn(account or null)
+   R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
+   await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
+   R.call, R.fetch, R.url, R.ws, R.open, R.pcName, R.address, R.watch     // as in relay-client 2
+*/
+(function (root) {
+  "use strict";
+  const VERSION = 3;
+  const RECHECK_MS = 60000, ADDRESS_MS = 6000;
+  const PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
+  const trim = (u) => String(u || "").trim().replace(/\/+$/, "");
+  const goodAddress = (a) =>
+    /^https:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*(:\d{1,5})?$/i.test(a) ||
+    /^http:\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?$/i.test(a);
+  const store = {
+    get(k) { try { return root.localStorage.getItem(k) || ""; } catch (e) { return mem[k] || ""; } },
+    set(k, v) {
+      try { if (v) root.localStorage.setItem(k, v); else root.localStorage.removeItem(k); }
+      catch (e) { if (v) mem[k] = v; else delete mem[k]; }
+    },
+  };
+  const mem = {}; // when localStorage is not available (a sandboxed page): this page only
+  const json = (k) => { try { const j = JSON.parse(store.get(k) || "null"); return j && typeof j === "object" ? j : null; } catch (e) { return null; } };
+  const cleanName = (n) => (typeof n === "string" ? Array.from(n.replace(/[\x00-\x1f\x7f-\x9f]/g, "").trim()).slice(0, 64).join("").trim() : "");
+  const shortAcct = (a) => (a && a.id ? { id: a.id, name: String(a.name || ""), kind: String(a.kind || ""), number: a.number || 0 } : null);
+
+  function httpWhy(status) {
+    return ({ 400: "the PC refused that request", 401: "sign-in needed", 403: "not allowed", 404: "not found on the PC",
+      409: "that clashes with something on the PC", 410: "this page is out of date: reload it", 426: "this page is out of date: reload it",
+      429: "too many requests: wait a minute", 502: "the program on the PC did not answer", 503: "the PC said it is busy or switched off" })[status] || `the PC answered ${status}`;
+  }
+  function netWhy(err, ms) {
+    if (err && err.name === "AbortError") return `no answer from the PC within ${Math.round(ms / 1000)} s`;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return "this device is offline";
+    return "could not reach the PC (no network, or the PC is off or asleep)";
+  }
+  function netKind(err) {
+    if (err && err.name === "AbortError") return "timeout";
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return "offline";
+    return "network";
+  }
+  const kindOf = (status) => status === 401 ? "signin" : status === 426 || status === 410 ? "reload" : "http";
+
+  class Relay {
+    constructor(opts) {
+      opts = opts || {};
+      this.app = String(opts.app || "page").toLowerCase().replace(/[^a-z0-9-]/g, "");
+      this.log = typeof opts.log === "function" ? opts.log : null;
+      this.addressFile = opts.addressFile || "";
+      this.status = { state: "idle", why: "", at: Date.now() };
+      this.info = null;
+      this.latency = 0;
+      this.bytes = 0;
+      this._me = null;
+      this._subs = { status: new Set(), account: new Set() };
+      this._job = null;
+      this._readAt = 0;
+      this._acctSeen = JSON.stringify(shortAcct(json(ACCOUNT_KEY)));
+      this._setBase(opts.base);
+      if (typeof opts.onStatus === "function") this._subs.status.add(opts.onStatus);
+      if (typeof addEventListener === "function") {
+        addEventListener("storage", (e) => { if (!e || e.key === ACCOUNT_KEY || e.key === PASS_KEY || e.key === null) this._acctChanged(); });
+      }
+    }
+    // ---- the PC's address ---------------------------------------------------------------------------------------
+    _setBase(url) {
+      this.given = trim(url);
+      this.base = this.given;
+      this.where = this.given ? { url: this.given, from: "page", why: "" } : { url: "", from: "unread", why: "" };
+      this._readAt = 0;
+    }
+    setBase(url) { if (trim(url) !== this.given) this._setBase(url); }
+    _fileUrl() {
+      if (this.addressFile) return this.addressFile;
+      try { return new URL("../relay.json", root.location.href).href; } catch (e) { return "../relay.json"; }
+    }
+    async address() { await this._ready(); return this.where; }
+    async _ready() {
+      if (this.given) return;
+      const w = this.where.from;
+      if (w === "unread" || (w === "none" && Date.now() - this._readAt >= RECHECK_MS)) await this._read();
+    }
+    _read() {
+      if (!this._job) this._job = this._readNow().finally(() => { this._job = null; });
+      return this._job;
+    }
+    async _recheck() {
+      if (this.given || this._job || Date.now() - this._readAt < RECHECK_MS) return false;
+      const was = this.base;
+      await this._read();
+      return this.base !== was;
+    }
+    async _readNow() {
+      this._readAt = Date.now();
+      const file = this._fileUrl(), was = this.where;
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ADDRESS_MS);
+      let why = "";
+      try {
+        const sep = file.includes("?") ? "&" : "?";
+        const r = await fetch(`${file}${sep}t=${Date.now()}`, { cache: "no-store", credentials: "omit", signal: ac.signal });
+        if (!r.ok) throw new Error(`the site answered ${r.status}`);
+        const j = await r.json().catch(() => null);
+        const a = trim(j && j.address);
+        if (!goodAddress(a)) throw new Error(j ? "it holds no usable address" : "it is not JSON");
+        if (this.given) return;
+        this.base = a;
+        this.where = { url: a, from: "file", why: "" };
+        if (was.url !== a) this._note(`the PC's address: ${a} (from ${file})`, false);
+        return;
+      } catch (e) {
+        why = e && e.name === "AbortError" ? `no answer within ${ADDRESS_MS / 1000} s`
+          : typeof navigator !== "undefined" && navigator.onLine === false ? "this device is offline"
+          : e && e.name === "TypeError" ? "the site could not be reached"
+          : String((e && e.message) || e);
+      } finally { clearTimeout(timer); }
+      if (this.given || was.from === "file") return; // read fine earlier in this page's life: that address stays
+      const text = `the PC's address (${file}) could not be read (${why}): the cloud is off`;
+      this.base = "";
+      this.where = { url: "", from: "none", why: text };
+      if (was.why !== text) this._note(text, true);
+    }
+    _note(text, warn) {
+      if (this.log) { try { this.log(text); } catch (e) {} }
+      try { if (typeof console !== "undefined") (warn ? console.warn : console.info)("relay-client: " + text); } catch (e) {}
+    }
+    // ---- events ----
+    on(what, fn) {
+      if (typeof what === "function") { fn = what; what = "status"; }
+      const set = this._subs[what];
+      if (!set || typeof fn !== "function") return () => {};
+      set.add(fn);
+      return () => set.delete(fn);
+    }
+    _set(state, extra) {
+      this.status = Object.assign({ state, why: "", at: Date.now() }, extra || {});
+      for (const f of this._subs.status) { try { f(this.status); } catch (e) {} }
+    }
+    _acctChanged() {
+      const now = JSON.stringify(this.account());
+      if (now === this._acctSeen) return;
+      this._acctSeen = now;
+      const a = this.account();
+      // another person (or nobody) now: the rights the last me() gave are not theirs; can() says no until me() is asked again
+      if (!a || !this._me || !this._me.account || this._me.account.id !== a.id) this._me = null;
+      for (const f of this._subs.account) { try { f(a); } catch (e) {} }
+    }
+    // ---- the pass and the account, kept in this browser ----
+    _pass() { const r = json(PASS_KEY); return r && typeof r.pass === "string" ? r.pass : ""; }
+    _keep(pass, account) {
+      if (pass !== undefined) store.set(PASS_KEY, pass ? JSON.stringify({ pass, at: Date.now() }) : "");
+      if (account !== undefined) store.set(ACCOUNT_KEY, account ? JSON.stringify(Object.assign(shortAcct(account), { at: Date.now() })) : "");
+      this._acctChanged();
+    }
+    _forget(why) {
+      if (!this._pass() && !this.account()) return;
+      this._me = null;
+      this._keep("", null);
+      this._note("this browser's sign-in ended on the PC" + (why ? ` (${why})` : ""), false);
+    }
+    // An answer speaks only about the pass its request carried. While it was on its way, another tab of this browser
+    // may have signed in or switched user: the browser then holds a new pass, and an answer about the old one ("pass
+    // unknown", "no account", an older account) must not wipe or overwrite the new sign-in. _current(sent) says whether
+    // the pass sent is still the one kept.
+    _current(sent) { return sent === this._pass(); }
+    _info(r, sent) { // every answer: the PC may say the pass is not valid any more
+      const i = (r.headers && r.headers.get("X-Relay-Info")) || "";
+      if (/pass-unknown/.test(i) && this._current(sent)) this._forget("the PC does not know it");
+    }
+    account() { return shortAcct(json(ACCOUNT_KEY)); }
+    signedIn() { return !!this._pass(); }
+    can(flag) { return !!(this._me && this._me.can.includes(flag)); }
+    canUse(prog) { return prog === "files" || !!(this._me && this._me.programs.includes(prog)); }
+    headers(extra) {
+      const h = { "X-Relay-Client": this.app + "/" + VERSION };
+      const p = this._pass();
+      if (p) h["X-Relay-Pass"] = p;
+      return Object.assign(h, extra || {});
+    }
+    // ---- addresses ----
+    url(service, path) { return `${this.base}/svc/${service}/${String(path || "").replace(/^\/+/, "")}`; }
+    wsUrl(service, path) { return this.url(service, path).replace(/^http/, "ws"); }
+    wsProtocols() { const p = this._pass(); return p ? ["relay", "pass." + p] : ["relay"]; }
+    ws(service, path) { return new WebSocket(this.wsUrl(service, path), this.wsProtocols()); }
+    _off() { return { ok: false, status: 0, data: null, why: this.where.why || "the cloud is off", kind: "off" }; }
+    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known)
+    async fetch(service, path, opts) {
+      opts = Object.assign({}, opts || {});
+      const timeout = opts.timeout || 0; delete opts.timeout;
+      await this._ready();
+      if (!this.base) throw new TypeError(this.where.why || "the cloud is off");
+      const sent = this._pass();
+      opts.headers = this.headers(opts.headers);
+      let timer = 0, ac = null;
+      if (timeout && !opts.signal) { ac = new AbortController(); opts.signal = ac.signal; timer = setTimeout(() => ac.abort(), timeout); }
+      try {
+        const r = await fetch(this.url(service, path), opts);
+        this._info(r, sent);
+        return r;
+      } catch (err) {
+        if (ac || !(opts.signal && opts.signal.aborted)) this._recheck().catch(() => {});
+        throw err;
+      } finally { clearTimeout(timer); }
+    }
+    // _result: an answer read whole. A body that cannot be read (the page left, the connection dropped, a timeout
+    // while reading) or a 2xx body that is not whole JSON is NOT ok: kind "network" (or "timeout"). Only a real,
+    // whole answer from the PC may say anything about the sign-in (reader agent's find, 2026-11-12).
+    async _result(r) {
+      let text, cut = null;
+      try { text = await r.text(); } catch (err) { text = ""; cut = err; }
+      this.bytes += text.length;
+      let data = null, bad = false;
+      try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; bad = true; }
+      if (cut || (r.ok && bad)) {
+        const kind = cut ? netKind(cut) : "network";
+        const why = cut && kind === "timeout" ? "the PC's answer did not arrive in time" : "the PC's answer was cut off: try again";
+        return { ok: false, status: r.status, data: null, why, kind, cut: true };
+      }
+      if (r.ok) return { ok: true, status: r.status, data, why: "", kind: "" };
+      const why = (data && (data.why || data.error)) || httpWhy(r.status);
+      const kind = (data && data.kind) || kindOf(r.status);
+      if (r.status === 426) this._set("reload", { why });
+      return { ok: false, status: r.status, data, why, kind, signin: r.status === 401 };
+    }
+    _body(opts) {
+      opts = Object.assign({ cache: "no-store" }, opts || {});
+      if (opts.json !== undefined) {
+        opts.body = JSON.stringify(opts.json);
+        opts.headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+        delete opts.json;
+      }
+      return opts;
+    }
+    // call: a program's request with a JSON answer: { ok, status, data, why, kind }
+    async call(service, path, opts) {
+      opts = this._body(opts);
+      const ms = opts.timeout || 0;
+      let r;
+      try { r = await this.fetch(service, path, opts); }
+      catch (err) { return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off(); }
+      return this._result(r);
+    }
+    // api: the relay's own request /relay/<path>: { ok, status, data, why, kind, current }. current: this browser
+    // still holds the pass the request carried (false: its sign-in changed meanwhile, the answer is about the old one).
+    async api(path, opts) {
+      opts = this._body(opts);
+      const ms = opts.timeout || 15000; delete opts.timeout;
+      await this._ready();
+      if (!this.base) return this._off();
+      const sent = this._pass();
+      opts.headers = this.headers(opts.headers);
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms);
+      opts.signal = opts.signal || ac.signal;
+      try {
+        const r = await fetch(`${this.base}/relay/${String(path).replace(/^\/+/, "")}`, opts);
+        this._info(r, sent);
+        const res = await this._result(r);
+        res.current = this._current(sent);
+        return res;
+      } catch (err) {
+        this._recheck().catch(() => {});
+        return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
+      } finally { clearTimeout(timer); }
+    }
+    // ---- the light check ----
+    async ping(timeoutMs) {
+      timeoutMs = timeoutMs || 8000;
+      this._set("checking", { why: "checking the connection…" });
+      await this._ready();
+      if (!this.base) { const why = this.where.why || "the cloud is off"; this._set("off", { why }); return { ok: false, why, kind: "off" }; }
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs), t0 = performance.now();
+      try {
+        const sent = this._pass();
+        const r = await fetch(`${this.base}/relay/ping?t=${Date.now()}`, { headers: this.headers(), cache: "no-store", signal: ac.signal });
+        this._info(r, sent);
+        if (!r.ok) { const res = await this._result(r); this._set(r.status === 426 ? "reload" : "offline", { why: res.why }); return { ok: false, why: res.why, kind: res.kind, status: r.status }; }
+        const info = await r.json();
+        this.latency = Math.round(performance.now() - t0);
+        this.info = info;
+        const name = cleanName(info && info.name);
+        if (name) { this._pc = { base: this.base, name }; this._keepName(this.base, name); }
+        if ((info.min_client || 0) > VERSION) { const why = "this page is out of date: reload it"; this._set("reload", { why }); return { ok: false, why, info, kind: "reload" }; }
+        if (!this._current(sent)) { /* this browser's sign-in changed while the PC answered: the answer is about the old one */ }
+        else if (info.pass === "unknown") this._forget("the PC does not know it");
+        else if (info.account && this._pass()) this._keep(undefined, info.account);
+        if (!info.on) { const why = "PC Relay is switched off (it is switched on at the computer)"; this._set("off", { why, info }); return { ok: false, why, info, kind: "off" }; }
+        this._set("connected", { why: `connected (${this.latency} ms)`, info, latency: this.latency });
+        return { ok: true, info, latency: this.latency };
+      } catch (err) {
+        clearTimeout(timer);
+        if (await this._recheck()) return this.ping(timeoutMs);
+        const why = netWhy(err, timeoutMs);
+        this._set("offline", { why });
+        return { ok: false, why, kind: netKind(err) };
+      } finally { clearTimeout(timer); }
+    }
+    service(id) { return ((this.info && this.info.services) || []).find((s) => s.id === id) || null; }
+    _names() { const j = json(NAME_KEY); return j && !Array.isArray(j) ? j : {}; }
+    _keepName(base, name) {
+      const all = this._names();
+      if (all[base] && all[base].name === name) return;
+      all[base] = { name, at: Date.now() };
+      const keep = Object.entries(all).filter(([, e]) => e && typeof e === "object").sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).slice(0, 10);
+      store.set(NAME_KEY, JSON.stringify(Object.fromEntries(keep)));
+    }
+    pcName() {
+      if (this._pc && this._pc.base === this.base) return this._pc.name;
+      const e = this._names()[this.base];
+      return (e && cleanName(e.name)) || YOUR_PC;
+    }
+    // ---- accounts ----
+    async me() {
+      let r = await this.api("me");
+      if (r.ok && !r.current) r = await this.api("me"); // this browser's sign-in changed while the PC answered (another tab): ask again
+      if (!r.ok) return r;
+      // Only an answer that says so itself ({account: null}) ends the sign-in; anything else changes nothing.
+      if (!r.data || typeof r.data !== "object" || !("account" in r.data)) return { ok: false, status: r.status, data: r.data, why: "the PC's answer could not be read: try again", kind: "network", current: r.current };
+      const d = r.data;
+      const me = { account: shortAcct(d.account), can: d.can || [], programs: d.programs || [], network: d.network || "", limited: !!d.limited };
+      this._me = me;
+      if (!r.current) { /* still changing: nothing kept or forgotten from an answer about an older sign-in */ }
+      else if (d.account && this._pass()) this._keep(undefined, d.account);
+      else if (!d.account && this.account() && !d.local) {
+        this._forget(""); // (it clears _me: the PC no longer knows this browser's account)
+        this._me = me;     // what the PC just said is true now: a plain visitor
+      }
+      return { ok: true, account: d.account || null, can: me.can, programs: me.programs, network: me.network, limited: me.limited, local: !!d.local };
+    }
+    async accountsHere() {
+      const r = await this.api("accounts/here");
+      return r.ok ? { ok: true, accounts: (r.data && r.data.accounts) || [], network: r.data && r.data.network } : r;
+    }
+    _signed(r) {
+      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status };
+      const d = r.data || {};
+      if (d.pass) this._keep(d.pass, d.account); else if (d.account) this._keep(undefined, d.account);
+      this._me = null;
+      return { ok: true, kind: "", why: "", account: d.account || null };
+    }
+    async signIn(name, password) {
+      return this._signed(await this.api("signin", { method: "POST", json: { name: String(name || ""), password: password == null ? "" : String(password) } }));
+    }
+    async signOut() {
+      const had = this._pass();
+      let onPC = false;
+      if (had) { const r = await this.api("signout", { method: "POST" }); onPC = !!(r.ok && r.data && r.data.signed_out); }
+      this._me = null;
+      this._keep("", null);
+      return { ok: true, onPC };
+    }
+    async guest() { return this._signed(await this.api("guest", { method: "POST" })); }
+    async setup(o) {
+      o = o || {};
+      const body = { name: String(o.name || "") };
+      if (o.password) body.password = String(o.password);
+      return this._signed(await this.api("setup", { method: "POST", json: body }));
+    }
+    async update(o) {
+      o = o || {};
+      const body = {};
+      if (o.name !== undefined) body.name = String(o.name);
+      if (o.password !== undefined) body.password = o.password === null ? null : String(o.password);
+      const r = await this.api("me", { method: "POST", json: body });
+      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status };
+      if (r.data && r.data.account && r.current) this._keep(undefined, r.data.account);
+      return { ok: true, kind: "", why: "", account: r.data && r.data.account };
+    }
+    seen() {
+      this.api("seen", { method: "POST", json: { app: this.app }, timeout: 8000 }).catch(() => {});
+    }
+    // ---- start a program, with progress ----
+    async open(service, onProgress, timeoutMs) {
+      timeoutMs = timeoutMs || 60000;
+      this._set("starting", { service, why: `starting ${service} on the PC…` });
+      await this._ready();
+      if (!this.base) { const why = this.where.why || "the cloud is off"; this._set("off", { why }); return { ok: false, why, kind: "off" }; }
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs);
+      try {
+        const sent = this._pass();
+        const r = await fetch(`${this.base}/relay/open/${service}`, { headers: this.headers(), cache: "no-store", signal: ac.signal });
+        this._info(r, sent);
+        if (!r.ok) { const res = await this._result(r); this._set(r.status === 426 ? "reload" : "offline", { service, why: res.why }); return { ok: false, why: res.why, kind: res.kind, status: r.status }; }
+        const rd = r.body.getReader(), dec = new TextDecoder();
+        let buf = "", last = null;
+        for (;;) {
+          const { value, done } = await rd.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let i;
+          while ((i = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, i); buf = buf.slice(i + 1);
+            if (!line.trim()) continue;
+            try { last = JSON.parse(line); } catch (e) { continue; }
+            if (onProgress) { try { onProgress(last); } catch (e) {} }
+            if (last.state === "starting") this._set("starting", { service, why: last.text || "starting…", seconds: last.seconds || 0 });
+          }
+        }
+        if (last && last.state === "ready") { this._set("ready", { service, why: last.warm ? "ready" : `ready (started in ${(last.ms / 1000).toFixed(1)} s)` }); return { ok: true, warm: !!last.warm, ms: last.ms || 0 }; }
+        const why = (last && last.error) || "the PC stopped answering while it was starting";
+        this._set("offline", { service, why });
+        return { ok: false, why, kind: "start" };
+      } catch (err) {
+        this._recheck().catch(() => {});
+        const why = netWhy(err, timeoutMs);
+        this._set("offline", { service, why });
+        return { ok: false, why, kind: netKind(err) };
+      } finally { clearTimeout(timer); }
+    }
+    // ---- keep checking (only while the page wants it) ----
+    watch(everyMs) {
+      everyMs = everyMs || 15000;
+      let stopped = false, timer = 0, fails = 0;
+      const tick = async () => {
+        if (stopped) return;
+        const r = await this.ping();
+        fails = r.ok ? 0 : fails + 1;
+        const wait = r.ok ? everyMs : Math.min(30000, 1000 * 2 ** Math.min(fails - 1, 5));
+        if (!stopped) timer = setTimeout(tick, wait * (0.9 + Math.random() * 0.2));
+      };
+      const online = () => { clearTimeout(timer); tick(); };
+      if (typeof addEventListener === "function") addEventListener("online", online);
+      tick();
+      return () => { stopped = true; clearTimeout(timer); if (typeof removeEventListener === "function") removeEventListener("online", online); };
+    }
+  }
+
+  root.RelayClient = { VERSION, YOUR_PC, create: (opts) => new Relay(opts || {}), httpWhy };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+/* apps.js 1.48 (built 2026-12-11 11:21 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+   app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
+   runs only when the page has none of its own. */
+if (!window.WindowKit) {
+/* window-kit.js: open one of Jon's pages in a floating window inside another page, and pick files from the file
+   manager through it. ONE source: Projects\file-manager\kit\window-kit.js (pages copy it in at build time, or load
+   https://jonnystokes.github.io/cooltools/file-manager/window-kit.js). The protocol and an example: kit\README.md.
+
+   Host side (the page that opens the window):
+     const win = WindowKit.open(url, { title, name, width, height, onClose });   // a floating window with the page
+     const got = await WindowKit.pick(fileManagerUrl, { app: "reader", accept: [".zip"], folder: "files" });  // null = cancelled
+   Version 2 (2026-11-11, the Cool tools upgrade): pick takes `app` (the asking program's id from the one list: the
+   chooser starts in its folder and shows its recent files) and `keep` ({ label }: one checkbox beside Use selected);
+   its answer carries `ids` (each file's id in the cloud), `folderId` and `keep`. Nothing about the window changed.
+   Version 3 (2026-11-12): pick takes `start`, the folder the chooser opens in ("Shared Folder/Reader files").
+   Version 4 (2026-11-14): pick takes `save` ({ name, fixed }: Save as, a folder and a name instead of files); the
+   answer is then { kind: "save", folderId, folder, path, name, replace }. Without `save` nothing changed.
+   The window: drag by its title bar, resize from every edge and corner, maximise (button or double-click the
+   title), close (button or Escape); its size and place are remembered per name. On a phone it is a full-screen
+   sheet, and the phone's Back button closes it. Every message is checked: it must come from the window's own
+   frame and from the origin of the address it opened.
+   Child side (the page inside): WindowKit.child.ready(), .title(text), .close(), .busy(why), .onPick(handler); it accepts
+   requests only from its parent frame, from an allowed origin (Jon's pages on jonnystokes.github.io, its own
+   origin, local file pages), and refuses to run inside any other site (location.ancestorOrigins). */
+(function (root) {
+  "use strict";
+  const VERSION = 4;
+  const MIN_W = 320, MIN_H = 220, MARGIN = 8, HEAD = 40;
+  const SHEET = "(max-width: 640px), (max-height: 480px) and (pointer: coarse)";
+  const KEY = "wk-win:";
+  const wins = [];
+  let z = 2147482000, styled = false, seq = 0;
+
+  function css() {
+    if (styled) return;
+    styled = true;
+    const s = document.createElement("style");
+    s.textContent = `
+.wk-win{position:fixed;z-index:2147482000;display:flex;flex-direction:column;box-sizing:border-box;background:#fff;color:#171c28;border:1px solid rgba(15,23,42,.14);border-radius:12px;box-shadow:0 18px 50px rgba(15,23,42,.3),0 2px 8px rgba(15,23,42,.16);overflow:visible;font:14px/1.3 "Segoe UI",system-ui,-apple-system,sans-serif;margin:0;padding:0}
+@media (prefers-color-scheme:dark){.wk-win{background:#131826;color:#e8ecf6;border-color:rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.6)}}
+.wk-head{flex:none;height:${HEAD}px;display:flex;align-items:center;gap:2px;padding:0 4px 0 14px;background:rgba(127,127,127,.09);border-bottom:1px solid rgba(127,127,127,.2);border-radius:11px 11px 0 0;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;box-sizing:border-box}
+.wk-win.wk-dragging .wk-head{cursor:grabbing}
+.wk-title{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.wk-btn{all:unset;box-sizing:border-box;width:36px;height:30px;border-radius:7px;display:grid;place-items:center;cursor:pointer;color:inherit}
+.wk-btn:hover{background:rgba(127,127,127,.2)}.wk-btn:focus-visible{outline:2px solid #2563eb;outline-offset:1px}
+.wk-btn.wk-x:hover{background:#e5484d;color:#fff}
+.wk-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.wk-frame{flex:1;display:block;width:100%;min-height:0;border:0;margin:0;padding:0;background:transparent;border-radius:0 0 11px 11px}
+.wk-win.wk-sheet .wk-head,.wk-win.wk-sheet .wk-frame{border-radius:0}
+.wk-shield{position:absolute;left:0;right:0;bottom:0;top:${HEAD}px;display:none;z-index:3}
+.wk-win.wk-dragging .wk-shield{display:block}
+.wk-grip{position:absolute;z-index:4}
+.wk-g-n{top:-4px;left:12px;right:12px;height:8px;cursor:ns-resize}.wk-g-s{bottom:-4px;left:12px;right:12px;height:8px;cursor:ns-resize}
+.wk-g-e{right:-4px;top:12px;bottom:12px;width:8px;cursor:ew-resize}.wk-g-w{left:-4px;top:12px;bottom:12px;width:8px;cursor:ew-resize}
+.wk-g-ne{right:-4px;top:-4px;width:16px;height:16px;cursor:nesw-resize}.wk-g-sw{left:-4px;bottom:-4px;width:16px;height:16px;cursor:nesw-resize}
+.wk-g-nw{left:-4px;top:-4px;width:16px;height:16px;cursor:nwse-resize}.wk-g-se{right:-4px;bottom:-4px;width:16px;height:16px;cursor:nwse-resize}
+.wk-win.wk-maxed .wk-grip{display:none}.wk-win.wk-maxed .wk-head{cursor:default}
+.wk-win.wk-sheet{left:0!important;top:0!important;width:100%!important;height:100%!important;border:0;border-radius:0;animation:wk-rise .2s ease-out}
+.wk-win.wk-sheet .wk-grip,.wk-win.wk-sheet .wk-max{display:none}
+.wk-win.wk-sheet .wk-head{height:calc(48px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);cursor:default}
+.wk-win.wk-sheet .wk-btn{width:44px;height:40px}.wk-win.wk-sheet .wk-shield{top:48px}
+@keyframes wk-rise{from{transform:translateY(24px);opacity:.5}}`;
+    document.head.appendChild(s);
+  }
+  const svg = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
+  const ICON = { max: svg('<rect x="3" y="3" width="10" height="10" rx="1.5"/>'), restore: svg('<rect x="3" y="5.5" width="7.5" height="7.5" rx="1.3"/><path d="M5.5 5.5V4.3c0-.7.6-1.3 1.3-1.3h4.9c.7 0 1.3.6 1.3 1.3v4.9c0 .7-.6 1.3-1.3 1.3h-1.2"/>'), close: svg('<path d="M4 4l8 8M12 4l-8 8"/>') };
+
+  function load(name) { try { const g = JSON.parse(localStorage.getItem(KEY + name)); return g && typeof g.w === "number" ? g : null; } catch (e) { return null; } }
+  function save(name, g) { try { localStorage.setItem(KEY + name, JSON.stringify(g)); } catch (e) {} }
+  function fit(g) {
+    const W = innerWidth, H = innerHeight;
+    const w = Math.round(Math.min(Math.max(g.w, MIN_W), W - 2 * MARGIN)), h = Math.round(Math.min(Math.max(g.h, MIN_H), H - 2 * MARGIN));
+    return { x: Math.round(Math.max(MARGIN, Math.min(g.x, W - w - MARGIN))), y: Math.round(Math.max(MARGIN, Math.min(g.y, H - h - MARGIN))), w, h };
+  }
+  const isSheet = () => root.matchMedia(SHEET).matches;
+  const top = () => (wins.length ? wins.reduce((a, b) => (+a.el.style.zIndex > +b.el.style.zIndex ? a : b)) : null);
+
+  // open(url, opts) -> the window: { el, frame, url, origin, name, ready, closed, close, maximize, restore, toggleMax,
+  // front, focus, post(msg, transfer), on(type, fn), title(text) }
+  function open(url, opts) {
+    opts = opts || {};
+    css();
+    const abs = new URL(url, location.href).href;
+    const origin = new URL(abs).origin; // "null" for a file: address (then postMessage needs "*", and the reply's origin is "null")
+    const name = opts.name || new URL(abs).pathname;
+    const id = ++seq;
+    const back = document.activeElement;
+    const el = document.createElement("div");
+    el.className = "wk-win";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", opts.title || "Window");
+    el.innerHTML = `<div class="wk-head"><span class="wk-title"></span><button class="wk-btn wk-max" type="button" aria-label="Maximise" title="Maximise">${ICON.max}</button><button class="wk-btn wk-x" type="button" aria-label="Close" title="Close (Escape)">${ICON.close}</button></div><iframe class="wk-frame" allow="clipboard-read; clipboard-write; fullscreen"></iframe><div class="wk-shield"></div>`
+      + ["n", "s", "e", "w", "ne", "nw", "se", "sw"].map((d) => `<div class="wk-grip wk-g-${d}" data-dir="${d}"></div>`).join("");
+    const head = el.querySelector(".wk-head"), titleEl = el.querySelector(".wk-title"), maxBtn = el.querySelector(".wk-max"), frame = el.querySelector(".wk-frame");
+    titleEl.textContent = opts.title || "";
+    const handlers = {};
+    let readyRes, closedRes, closedNow = false;
+    const saved = load(name);
+    const w0 = opts.width || Math.min(980, Math.round(innerWidth * 0.8)), h0 = opts.height || Math.min(700, Math.round(innerHeight * 0.8));
+    let g = fit(saved || { x: (innerWidth - w0) / 2, y: Math.max(MARGIN, (innerHeight - h0) / 3), w: w0, h: h0 });
+    let maxed = !!(saved && saved.max), before = null;
+    const win = {
+      id, el, frame, url: abs, origin, name, pushed: false,
+      ready: new Promise((r) => { readyRes = r; }), closed: new Promise((r) => { closedRes = r; }),
+      on(type, fn) { (handlers[type] = handlers[type] || []).push(fn); return win; },
+      title(t) { titleEl.textContent = t; el.setAttribute("aria-label", t); },
+      post(msg, transfer) { if (frame.contentWindow) frame.contentWindow.postMessage(msg, origin === "null" ? "*" : origin, transfer || []); },
+      front() { el.style.zIndex = String(++z); },
+      focus() { try { frame.focus(); } catch (e) {} },
+      maximize() { if (maxed) return; before = g; maxed = true; layout(); remember(); },
+      restore() { if (!maxed) return; maxed = false; if (before) g = before; layout(); remember(); },
+      toggleMax() { maxed ? win.restore() : win.maximize(); },
+      busy: "", // what the page inside says is still running (uploads): a person closing the window is asked first
+      ask() { return !win.busy || root.confirm(`${win.busy} in this window. Close it anyway (they stop)?`); },
+      close(fromPop) {
+        if (closedNow) return;
+        closedNow = true;
+        wins.splice(wins.indexOf(win), 1);
+        el.remove();
+        if (win.pushed && !fromPop && history.state && history.state.wkSheet === id) history.back();
+        if (back && back.focus && document.contains(back)) try { back.focus({ preventScroll: true }); } catch (e) {}
+        closedRes();
+        if (opts.onClose) try { opts.onClose(); } catch (e) {}
+      },
+      _emit(type, m) { for (const fn of handlers[type] || []) try { fn(m); } catch (e) {} },
+      _ready(m) { readyRes(m); },
+    };
+    function layout() {
+      const sheet = isSheet();
+      el.classList.toggle("wk-sheet", sheet);
+      el.classList.toggle("wk-maxed", maxed && !sheet);
+      maxBtn.innerHTML = maxed ? ICON.restore : ICON.max;
+      maxBtn.title = maxed ? "Restore" : "Maximise";
+      maxBtn.setAttribute("aria-label", maxBtn.title);
+      if (sheet) {
+        if (!win.pushed && opts.back !== false) { try { history.pushState(Object.assign({}, history.state, { wkSheet: id }), ""); win.pushed = true; } catch (e) {} }
+        return;
+      }
+      const r = maxed ? { x: MARGIN, y: MARGIN, w: innerWidth - 2 * MARGIN, h: innerHeight - 2 * MARGIN } : (g = fit(g));
+      el.style.left = r.x + "px"; el.style.top = r.y + "px"; el.style.width = r.w + "px"; el.style.height = r.h + "px";
+    }
+    function remember() { save(name, Object.assign({}, maxed && before ? before : g, { max: maxed })); }
+    win._layout = layout;
+
+    // Drag by the title bar; resize from the edges and corners. A shield over the frame keeps the pointer's moves
+    // coming while it passes over the page inside.
+    function grab(handle, apply) {
+      handle.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || e.target.closest(".wk-btn") || isSheet() || maxed) return;
+        e.preventDefault();
+        win.front();
+        const start = { x: e.clientX, y: e.clientY, g: Object.assign({}, g) };
+        el.classList.add("wk-dragging");
+        try { handle.setPointerCapture(e.pointerId); } catch (x) {}
+        const move = (ev) => { g = fit(apply(start, ev.clientX - start.x, ev.clientY - start.y)); layout(); };
+        const end = () => { handle.removeEventListener("pointermove", move); handle.removeEventListener("pointerup", end); handle.removeEventListener("pointercancel", end); el.classList.remove("wk-dragging"); remember(); };
+        handle.addEventListener("pointermove", move);
+        handle.addEventListener("pointerup", end);
+        handle.addEventListener("pointercancel", end);
+      });
+    }
+    grab(head, (s, dx, dy) => ({ x: s.g.x + dx, y: s.g.y + dy, w: s.g.w, h: s.g.h }));
+    for (const grip of el.querySelectorAll(".wk-grip")) {
+      const d = grip.dataset.dir;
+      grab(grip, (s, dx, dy) => {
+        let { x, y, w, h } = s.g;
+        if (d.includes("e")) w = Math.max(MIN_W, s.g.w + dx);
+        if (d.includes("s")) h = Math.max(MIN_H, s.g.h + dy);
+        if (d.includes("w")) { w = Math.max(MIN_W, s.g.w - dx); x = s.g.x + s.g.w - w; }
+        if (d.includes("n")) { h = Math.max(MIN_H, s.g.h - dy); y = s.g.y + s.g.h - h; }
+        return { x, y, w, h };
+      });
+    }
+    head.addEventListener("dblclick", (e) => { if (!e.target.closest(".wk-btn") && !isSheet()) win.toggleMax(); });
+    maxBtn.addEventListener("click", () => win.toggleMax());
+    el.querySelector(".wk-x").addEventListener("click", () => { if (win.ask()) win.close(); });
+    el.addEventListener("pointerdown", () => win.front(), true);
+    // A same-origin page inside: its own Escape, when it did not use it, closes the window too.
+    frame.addEventListener("load", () => {
+      try {
+        frame.contentWindow.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.defaultPrevented && win.ask()) win.close(); });
+      } catch (e) { /* another origin: it says "escape" by message (WindowKit.child) */ }
+    });
+    wins.push(win);
+    document.body.appendChild(el);
+    win.front();
+    layout();
+    frame.src = abs;
+    setTimeout(() => win.focus(), 50);
+    return win;
+  }
+
+  // Messages from the pages inside: only from a window's own frame and from the origin it was opened at.
+  root.addEventListener("message", (e) => {
+    const win = wins.find((w) => w.frame.contentWindow === e.source);
+    if (!win) return;
+    if (win.origin === "null" ? e.origin !== "null" : e.origin !== win.origin) return;
+    const m = e.data;
+    if (!m || m.wk !== 1 || typeof m.type !== "string") return;
+    if (m.type === "ready") win._ready(m);
+    else if (m.type === "escape") { if (win.ask()) win.close(); }
+    else if (m.type === "close") win.close();
+    else if (m.type === "title" && typeof m.text === "string") win.title(m.text.slice(0, 200));
+    else if (m.type === "busy") win.busy = typeof m.why === "string" ? m.why.slice(0, 200) : "";
+    win._emit(m.type, m);
+  });
+  // Escape on the page itself closes the top window (it sits above everything, so it goes first).
+  root.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented || !wins.length) return;
+    e.preventDefault();
+    const w = top();
+    if (w.ask()) w.close();
+  }, true);
+  root.addEventListener("resize", () => { for (const w of wins) w._layout(); });
+  root.addEventListener("popstate", () => {
+    for (const w of wins.slice()) if (w.pushed && !(history.state && history.state.wkSheet === w.id)) w.close(true);
+  });
+
+  // pick(url, opts): open the file manager, ask it for files, give back { kind, files, paths, ids, folder, folderId,
+  // missing, keep } or null when the person closes the window. opts: accept [".zip"], multiple, files (default true),
+  // folder (false | "files" | "zip"), host (the name shown: "Book reader"), app (the asking program's id from the one
+  // list: the chooser starts in that program's folder, with its recent files on top, and shows its name),
+  // keep ({ label }: one unticked checkbox beside Use selected; the answer's `keep` says whether it was ticked),
+  // start (the folder the chooser opens in, as a signed-in person sees its path: "Shared Folder/Reader files"; it
+  // comes before the program's own folder, and when it is not there the chooser says so and opens where it would
+  // have without it), title, name, onProgress, signal. In the answer, ids[i] is the cloud id of files[i] for kind
+  // "files"; for a folder ("folder", "zip") folderId is the folder's id and ids holds "" for each file.
+  // save ({ name, fixed }, version 4): Save as. The chooser asks for a folder and a name (`name` offered; `fixed`: the
+  // person typed it, so it is not made free in each folder) and the answer is { kind: "save", folderId, folder, path,
+  // name, replace } (replace: a file of that name is there and the person said Replace). Only the Cloud File Manager
+  // reads it; accept, multiple, files, folder and keep are ignored then.
+  function pick(url, o) {
+    o = o || {};
+    const save = o.save && typeof o.save.name === "string" ? { name: o.save.name.slice(0, 200), fixed: !!o.save.fixed } : null;
+    return new Promise((resolve, reject) => {
+      let done = false, port = null, win = null;
+      const end = (fn, v) => { if (done) return; done = true; clearTimeout(timer); if (port) port.close(); if (win) win.close(); fn(v); };
+      const timer = setTimeout(() => end(reject, new Error("The file manager did not open within 30 s (no network, or its page could not load).")), 30000);
+      win = open(url, { name: o.name || "file-manager-pick", title: o.title || heading(o, save), width: o.width, height: o.height, onClose: () => end(resolve, null) });
+      win.on("ready", () => {
+        clearTimeout(timer);
+        if (port) port.close();
+        const ch = new MessageChannel();
+        port = ch.port1;
+        port.onmessage = (e) => {
+          const d = e.data || {};
+          if (d.type === "progress") { if (o.onProgress) try { o.onProgress(d); } catch (x) {} }
+          else if (d.type === "picked") { if (!save || d.kind === "save") end(resolve, save ? saved(d) : result(d)); }
+          else if (d.type === "cancel") end(resolve, null);
+          else if (d.type === "error") end(reject, new Error(d.why || "The file manager could not give the files."));
+        };
+        const req = { wk: 1, type: "pick", version: VERSION, accept: accepts(o.accept), multiple: !!o.multiple, files: o.files !== false, folder: o.folder || false,
+          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60),
+          keep: o.keep && o.keep.label ? { label: String(o.keep.label).slice(0, 80) } : null, start: String(o.start || "").slice(0, 400) };
+        if (save) Object.assign(req, { accept: [], multiple: false, files: false, folder: false, keep: null, save });
+        win.post(req, [ch.port2]);
+      });
+      if (o.signal) o.signal.addEventListener("abort", () => end(resolve, null), { once: true });
+    });
+  }
+  const accepts = (a) => [].concat(a || []).map((x) => String(x).trim().toLowerCase()).filter(Boolean).map((x) => (x === "*" || x.startsWith(".") ? x : "." + x));
+  // The window's first title, one short heading: "Book reader: choose a file or folder" (the file manager sets the
+  // same words again once it has the request, with the program's name from the one list).
+  function heading(o, save) {
+    const w = o.files === false ? "a folder" : o.folder ? "a file or folder" : o.multiple ? "files" : "a file";
+    const who = String(o.host || "").trim().slice(0, 80);
+    if (save) return who ? `${who}: save as` : "Save as";
+    return who ? `${who}: choose ${w}` : `Choose ${w}`;
+  }
+  function saved(d) {
+    const s = (v) => (typeof v === "string" ? v : "");
+    return { kind: "save", folderId: s(d.folderId), folder: s(d.folder), path: s(d.path), name: s(d.name), replace: !!d.replace };
+  }
+  function result(d) {
+    const files = Array.isArray(d.files) ? d.files : [];
+    const paths = Array.isArray(d.paths) ? d.paths : files.map((f) => f.name);
+    const ids = files.map((f, i) => (Array.isArray(d.ids) && typeof d.ids[i] === "string" ? d.ids[i] : ""));
+    files.forEach((f, i) => { try { Object.defineProperty(f, "webkitRelativePath", { value: paths[i] || f.name, configurable: true }); } catch (e) {} });
+    return { kind: d.kind || "files", files, paths, ids, folder: d.folder || "", folderId: typeof d.folderId === "string" ? d.folderId : "", missing: d.missing || "", keep: !!d.keep };
+  }
+
+  // ---- the child side: a page inside a window --------------------------------------------------------------------
+  const ALLOW = ["https://jonnystokes.github.io", "null", "file://"];
+  const inWindow = root.parent !== root;
+  let pickHandler = null, autoEscape = false, refused = "";
+  function allowed(o) { return o === location.origin || ALLOW.includes(o) || child.allow.includes(o); }
+  // Inside a frame: every frame above must be one of the allowed origins (Chrome and Safari list them), so a
+  // stranger's site cannot wrap this page (clickjacking) or ask it for files.
+  function ancestors() {
+    if (!inWindow) return "";
+    const list = location.ancestorOrigins ? Array.from(location.ancestorOrigins) : [];
+    for (const o of list) if (!allowed(o)) return o;
+    return "";
+  }
+  const child = {
+    inWindow, allow: [],
+    get refusedBy() { return ancestors(); },
+    ready(info) { autoEscape = true; if (inWindow && !ancestors()) root.parent.postMessage(Object.assign({ wk: 1, type: "ready", version: VERSION }, info || {}), "*"); },
+    title(text) { if (inWindow) root.parent.postMessage({ wk: 1, type: "title", text: String(text) }, "*"); },
+    close() { if (inWindow) root.parent.postMessage({ wk: 1, type: "close" }, "*"); },
+    escape() { if (inWindow) root.parent.postMessage({ wk: 1, type: "escape" }, "*"); },
+    busy(why) { if (inWindow) root.parent.postMessage({ wk: 1, type: "busy", why: why || "" }, "*"); }, // "" = nothing running
+    onPick(fn) { pickHandler = fn; },
+  };
+  root.addEventListener("message", (e) => {
+    if (!inWindow || e.source !== root.parent || !allowed(e.origin) || ancestors()) return;
+    const m = e.data;
+    if (!m || m.wk !== 1 || m.type !== "pick" || !e.ports || !e.ports[0]) return;
+    if (pickHandler) pickHandler(m, e.ports[0], e.origin);
+    else e.ports[0].postMessage({ type: "error", why: "This page does not pick files." });
+  });
+  // Escape the page inside did not use: the window closes (the page's own listeners run first, on document).
+  root.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.defaultPrevented && autoEscape && inWindow) child.escape(); });
+
+  root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
+})(typeof window !== "undefined" ? window : globalThis);
+}
+/* apps-button.js 1.48, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+   Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
+
+   A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
+   site the button that runs is the LIVE one: https://jonnystokes.github.io/cooltools/apps/button.js, published with the
+   Apps menu. So a change to the Apps button reaches every program when the Apps kit is published, with no program
+   rebuilt (the menu itself, the list, the icons and the versions were already live: the button opens apps/ in a frame).
+   The copy built in below is the fallback: it runs when the page is not on the live site (a file on this device, a
+   test page, PC Relay's own window), when the live file cannot be loaded (offline: an error comes at once), or when it
+   has not come after 4 seconds. Whichever runs first serves; the other sees window.AppsKit and stands aside.
+   While the live button loads, the place of <apps-button> is kept, so the bar does not jump.
+   The live button runs on the page's own window kit (window-kit.js 3, in the page): it must keep working with it. */
+(function (root) {
+  "use strict";
+  if (root.AppsKit || root.__appsKitLoading) return;
+  root.__appsKitLoading = true;
+  const SITE = "https://jonnystokes.github.io/cooltools/";
+  const LIVE = SITE + "apps/button.js";
+  const WAIT_MS = 4000;
+  let ran = false;
+  function builtIn() {
+    if (ran || root.AppsKit) return;
+    ran = true;
+/* apps-button.js 1.48: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+   Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
+   page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
+   https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
+
+     <apps-button app="file-manager"></apps-button>     the first thing in the page's top bar, top left
+
+   Three thick bars (magenta, yellow, cyan) and the word "Apps" on black with a neon edge: one look in every program,
+   made to clash with any page, because it is the way out of this program into another. Then a plain divider (Jon,
+   2026-11-07: only the button stands out): 1 px in the bar's own text colour, faint, so it blends with each app's bar.
+   A click opens the Apps menu (the launcher, cool-tools/apps/) in a floating window (the window kit; a full-screen
+   sheet on a phone); a second click closes it. The menu marks the program named by app="...". When the menu cannot
+   load (this device offline, the site down), the window says so in plain words, with Try again.
+
+   Attributes:
+     app="<id>"         this program's id in app-kit\programs.json: the menu marks it "You are here"
+     stack              bars above the word (for a tight bar); stack="720": only while the page is 720 px wide or less
+     launcher="<url>"   another menu address (tests)
+     in-frame           show the button inside a frame too. Hidden there by default: inside another page's window a
+                        program chosen from the menu would take that page's whole tab
+   Size: CSS --apps-h on the element is the button's height (default 36px; the bars, the word and the divider scale
+   with it):  apps-button { --apps-h: 40px; }
+   The divider takes the bar's text colour by itself; --apps-sep sets it to the app's own line colour instead (a
+   light-dark() pair works: the button takes the page's light or dark color-scheme):
+     apps-button { --apps-sep: var(--line); }
+   Focus: when the menu closes, the focus goes back to the page, not to the button, so the page's own keys work at
+   once (Space would press the button again); the button stays in the Tab order.
+   Script: AppsKit.open({ app }), AppsKit.close(), AppsKit.window (the open menu's window, or null),
+   AppsKit.launcher (the menu's address), AppsKit.VERSION. */
+(function (root) {
+  "use strict";
+  if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
+  const VERSION = "1.48";
+  // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
+  // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
+  // test page) gets the live site's menu too; launcher="..." overrides.
+  const SITES = ["https://jonnystokes.github.io/cooltools/"];
+  const LAUNCHER = (() => {
+    let href = "";
+    try { href = root.location.href; } catch (e) {}
+    const site = SITES.find((s) => href.startsWith(s)) || SITES[0];
+    return site + "apps/";
+  })();
+  const W = 460, H = 780;        // the menu window's first size (less on a short screen); the window kit remembers
+                                 // what the person makes it
+  const NAME = "apps";           // its key in the window kit (localStorage wk-win:apps); the same in every program
+  let current = null;            // { win, href } while the menu is open
+
+  const BARS = ["#ff3df2", "#ffd23d", "#3dfcff"];
+  const CSS = `
+:host{all:initial;color:inherit;color-scheme:inherit;display:inline-flex;align-items:center;flex:none;vertical-align:middle;--h:var(--apps-h,36px)}
+.b{all:unset;box-sizing:border-box;position:relative;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;
+  gap:calc(var(--h)*.2);height:var(--h);padding:0 calc(var(--h)*.3) 0 calc(var(--h)*.26);border:2px solid transparent;border-radius:calc(var(--h)*.28);
+  background:linear-gradient(#0b0816,#0b0816) padding-box,linear-gradient(120deg,${BARS[0]},${BARS[1]} 52%,${BARS[2]}) border-box;
+  color:#fff;font:800 calc(var(--h)*.42)/1 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.015em;
+  white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  box-shadow:0 0 0 1px rgba(0,0,0,.65),0 0 calc(var(--h)*.3) rgba(255,61,242,.55),0 0 calc(var(--h)*.55) rgba(61,252,255,.3);
+  transition:box-shadow .15s,filter .15s,transform .08s}
+.b:hover{filter:brightness(1.15) saturate(1.1);box-shadow:0 0 0 1px rgba(0,0,0,.65),0 0 calc(var(--h)*.42) rgba(255,61,242,.85),0 0 calc(var(--h)*.8) rgba(61,252,255,.5)}
+.b:active{transform:translateY(1px) scale(.97)}
+.b:focus-visible{outline:2px solid #000;outline-offset:2px;box-shadow:0 0 0 6px #fff,0 0 calc(var(--h)*.5) rgba(255,61,242,.9)}
+.b[aria-expanded=true]{box-shadow:0 0 0 1px rgba(0,0,0,.65),0 0 0 calc(var(--h)*.09) rgba(255,210,61,.55),0 0 calc(var(--h)*.5) rgba(255,61,242,.8)}
+.bars{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--h)*.085);width:calc(var(--h)*.5);flex:none}
+.bars i{display:block;height:calc(var(--h)*.12);height:round(calc(var(--h)*.12),1px);border-radius:99px}
+.bars i:nth-child(1){background:${BARS[0]};box-shadow:0 0 calc(var(--h)*.14) rgba(255,61,242,.8)}
+.bars i:nth-child(2){background:${BARS[1]};box-shadow:0 0 calc(var(--h)*.14) rgba(255,210,61,.7)}
+.bars i:nth-child(3){background:${BARS[2]};box-shadow:0 0 calc(var(--h)*.14) rgba(61,252,255,.7)}
+.w{display:block;text-shadow:0 0 calc(var(--h)*.22) rgba(255,255,255,.4)}
+.sep{display:block;flex:none;width:1px;height:calc(var(--h)*.72);margin:0 calc(var(--h)*.2) 0 calc(var(--h)*.3);background:var(--apps-sep,rgba(127,127,127,.4))}
+@supports (color:color-mix(in srgb,red,blue)){.sep{background:var(--apps-sep,color-mix(in srgb,currentColor 22%,transparent))}}`;
+  // The stacked form (bars above the word), for a tight bar: the same parts, arranged in a column.
+  const STACK = `
+.b{flex-direction:column;gap:calc(var(--h)*.07);padding:0 calc(var(--h)*.17);border-radius:calc(var(--h)*.24);font-size:calc(var(--h)*.27);letter-spacing:.04em}
+.bars{width:calc(var(--h)*.52);gap:calc(var(--h)*.075)}
+.bars i{height:calc(var(--h)*.1);height:round(calc(var(--h)*.1),1px)}
+.sep{margin:0 calc(var(--h)*.16) 0 calc(var(--h)*.22)}`;
+  function stackCss(v) {
+    if (v === null) return "";
+    const px = parseInt(v, 10);
+    return px > 0 ? `@media (max-width:${px}px){${STACK}}` : STACK;
+  }
+  const inFrame = () => { try { return root.self !== root.top; } catch (e) { return true; } };
+
+  // ---- the menu window --------------------------------------------------------------------------------------------
+  // Its first place is just under the button (the window kit has no place option, so its remembered place is set
+  // before it opens); once the person moves or resizes it, the window kit keeps their place and this leaves it be.
+  function place(anchor) {
+    try {
+      const key = "wk-win:" + NAME, seeded = localStorage.getItem("apps-place");
+      const saved = localStorage.getItem(key);
+      if (saved && saved !== seeded) return;   // the person's own place
+      const r = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: 8, bottom: 8 };
+      const y = Math.round(r.bottom + 8);
+      const g = JSON.stringify({ x: Math.max(8, Math.round(r.left)), y, w: Math.min(W, innerWidth - 16), h: Math.max(320, Math.min(H, innerHeight - y - 8)), max: false });
+      localStorage.setItem(key, g);
+      localStorage.setItem("apps-place", g);
+    } catch (e) { /* no storage: the window kit centres it */ }
+  }
+
+  function open(o) {
+    o = o || {};
+    if (current) { current.win.front(); current.win.focus(); return current.win; }
+    const u = new URL(o.launcher || api.launcher, location.href);
+    if (o.app) u.searchParams.set("app", String(o.app).slice(0, 60));
+    const href = u.href;
+    if (!root.WindowKit) { location.href = href; return null; } // no window kit on this page: the menu as a page
+    place(o.anchor);
+    const btn = o.anchor || null;
+    const win = root.WindowKit.open(href, {
+      title: "Apps", name: NAME, width: W, height: H,
+      onClose: () => {
+        if (current && current.win === win) { current.stop(); current = null; }
+        if (btn) { btn.setAttribute("aria-expanded", "false"); letGo(btn); }
+      },
+    });
+    if (btn) btn.setAttribute("aria-expanded", "true");
+    current = watch(win, href);
+    current.arm();
+    return win;
+  }
+  function close() { if (current) current.win.close(); }
+  // The window kit gives the focus back to what had it when the menu opened, which is this button (the click put it
+  // there). Left there, the page's own keys would press it: Space or Enter opens the menu again (HYPERWAVE's Space).
+  // So the focus goes back to the page. The button stays in the Tab order: the keyboard still reaches it with Tab.
+  function letGo(btn) {
+    const sr = btn.getRootNode();
+    if (sr && sr.activeElement === btn) btn.blur();
+  }
+
+  // ---- when the menu cannot load ------------------------------------------------------------------------------------
+  // The menu page says "ready" (the window kit's protocol) as soon as it runs. Offline when the window opens, or its
+  // frame loaded something that never said ready (the browser's own error page), or nothing at all within 20 s:
+  // the window shows a plain message instead, with Try again (and tries again by itself when the device is back
+  // online). A late "ready" still wins: the message goes and the menu shows.
+  function watch(win, href) {
+    let ok = false, loadT = 0, slowT = 0, box = null;
+    const st = { win, href };
+    const why = () => (navigator.onLine === false ? "offline" : "noload");
+    const fail = (kind) => { if (!ok && current === st) show(kind); };
+    const arm = () => {
+      clearTimeout(slowT);
+      slowT = setTimeout(() => fail(why()), 20000);
+      if (navigator.onLine === false) fail("offline");
+    };
+    const onLoad = () => { clearTimeout(loadT); loadT = setTimeout(() => fail(why()), 2500); };
+    const onOnline = () => { if (box && box.isConnected && !ok) retry(); };
+    function show(kind) {
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "apps-fail";
+        box.style.cssText = "flex:1 1 auto;min-height:0;overflow:auto;display:block;margin:0;padding:0;border:0";
+        const sr = box.attachShadow({ mode: "open" });
+        sr.innerHTML = `<style>${FAIL_CSS}</style><div class="m" role="alert"><div class="bars" aria-hidden="true"><i></i><i></i><i></i></div><h2></h2><p class="t"></p><p class="f"></p><button type="button">Try again</button></div>`;
+        sr.querySelector("button").addEventListener("click", retry);
+        win.frame.after(box);
+      }
+      const sr = box.shadowRoot;
+      sr.querySelector("h2").textContent = kind === "offline" ? "No internet" : "The Apps menu did not load";
+      sr.querySelector(".t").textContent = kind === "offline"
+        ? "The Apps menu comes from the Cool tools site, and this device is offline. Connect it to the internet, then try again."
+        : "The Cool tools site (jonnystokes.github.io) could not be reached: no internet here, or the site is down.";
+      sr.querySelector(".f").textContent = location.protocol === "file:"
+        ? "This page is a file on this device; the menu of programs still comes from the web."
+        : "";
+      box.hidden = false;
+      box.style.display = "block";
+      win.frame.style.display = "none";
+    }
+    function hide() { if (box) box.style.display = "none"; win.frame.style.display = ""; }
+    function retry() { hide(); win.frame.src = href; arm(); }
+    win.frame.addEventListener("load", onLoad);
+    root.addEventListener("online", onOnline);
+    win.ready.then(() => { ok = true; clearTimeout(loadT); clearTimeout(slowT); hide(); });
+    st.stop = () => { clearTimeout(loadT); clearTimeout(slowT); root.removeEventListener("online", onOnline); };
+    st.retry = retry;
+    st.arm = arm;   // open() calls it once this is the current menu
+    return st;
+  }
+  const FAIL_CSS = `
+:host{all:initial;display:block}
+.m{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px 24px;text-align:center;
+  background:#05060c;color:#eaf1ff;font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.bars{display:flex;flex-direction:column;gap:5px;width:34px;margin-bottom:6px;opacity:.55}
+.bars i{display:block;height:6px;border-radius:9px}.bars i:nth-child(1){background:${BARS[0]}}.bars i:nth-child(2){background:${BARS[1]}}.bars i:nth-child(3){background:${BARS[2]}}
+h2{margin:0;font-size:19px;font-weight:700}
+p{margin:0;max-width:30em;color:#b8c4dc}p:empty{display:none}.f{font-size:13.5px;color:#8d9ab6}
+button{all:unset;box-sizing:border-box;margin-top:8px;padding:10px 20px;border-radius:10px;background:#ffd23d;color:#05060c;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff;outline-offset:2px}`;
+
+  // ---- the element ------------------------------------------------------------------------------------------------
+  class AppsButton extends HTMLElement {
+    static get observedAttributes() { return ["stack"]; }
+    constructor() {
+      super();
+      const sr = this.attachShadow({ mode: "open" });
+      sr.innerHTML = `<style></style><button class="b" type="button" aria-haspopup="dialog" aria-expanded="false" title="Apps: open another of Jon's programs"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="w">Apps</span></button><span class="sep" aria-hidden="true"></span>`;
+      this._style = sr.querySelector("style");
+      this._btn = sr.querySelector("button");
+      this._btn.addEventListener("click", () => {
+        if (current) close();
+        else open({ app: this.getAttribute("app") || "", launcher: this.getAttribute("launcher") || "", anchor: this._btn });
+      });
+      // Enter and Space belong to the button. A page's own shortcuts on document see this element (not the button
+      // inside it), so a page that presses focused buttons itself, or opens its list's row on Enter, would take them.
+      for (const t of ["keydown", "keypress", "keyup"]) this._btn.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
+      this._paint();
+    }
+    connectedCallback() { if (inFrame() && !this.hasAttribute("in-frame")) this.style.display = "none"; }
+    attributeChangedCallback() { this._paint(); }
+    _paint() { this._style.textContent = CSS + stackCss(this.getAttribute("stack")); }
+    focus(o) { this._btn.focus(o); }
+    click() { this._btn.click(); }
+  }
+
+  const api = {
+    VERSION, launcher: LAUNCHER, open, close,
+    get window() { return current ? current.win : null; },
+  };
+  root.AppsKit = api;
+  if (root.customElements && !root.customElements.get("apps-button")) root.customElements.define("apps-button", AppsButton);
+})(typeof window !== "undefined" ? window : globalThis);
+  }
+  let href = "";
+  try { href = root.location.href; } catch (e) {}
+  if (!href.startsWith(SITE) || !root.document || !root.customElements) { builtIn(); return; }
+  try {
+    const keep = root.document.createElement("style");
+    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}";
+    (root.document.head || root.document.documentElement).appendChild(keep);
+    const s = root.document.createElement("script");
+    s.src = LIVE;
+    s.async = true;
+    const timer = setTimeout(builtIn, WAIT_MS);
+    s.onload = () => { clearTimeout(timer); if (!root.AppsKit) builtIn(); };
+    s.onerror = () => { clearTimeout(timer); builtIn(); };
+    (root.document.head || root.document.documentElement).appendChild(s);
+  } catch (e) { builtIn(); }
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+// ---- src/app.js
+// Benchmark Review: read every benchmark question, answer and grade; on Preliminary 2 add Jon's own grade and comment on top of Claude's.
+// Data: Home Link's server (api/review/*) through PC Relay. Navigation is by the address's # part, so Back, Refresh and links work.
+"use strict";
+const APP = "benchmark-review", VERSION = "V1.0.5", SVC = "home-link";
+const $ = (s, r) => (r || document).querySelector(s);
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else if (k.startsWith("on")) e[k] = v; else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+const STAGE_NAME = { preliminary: "Preliminary", prelim2: "Preliminary 2", lite: "Lite", full: "Full" };
+const BENCH_NAME = { ifbench: "IFBench", bfcl: "BFCL", mmlupro: "MMLU-Pro", "-": "" };
+let R = null, TREE = null, ADMIN = false, ACCOUNT = null, READY = false;
+const cache = new Map();   // request path -> { t, data }
+
+// ---------------------------------------------------------------- small helpers
+const when = (iso) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d)) return String(iso);
+  return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
+};
+const pct = (x) => (x == null ? "–" : (x * 100).toFixed(x >= 0.9995 || x === 0 ? 0 : 1) + "%");
+const secs = (s) => { if (s == null) return ""; s = Number(s); return s < 90 ? s.toFixed(1) + " s" : s < 5400 ? (s / 60).toFixed(1) + " min" : (s / 3600).toFixed(1) + " h"; };
+const size = (m) => [m.params_b != null ? (m.params_b >= 1 ? m.params_b.toFixed(1) : m.params_b.toFixed(2)) + "B" : "", m.size_gb != null ? m.size_gb + " GB" : "", m.quant || ""].filter(Boolean).join(" · ");
+const q = encodeURIComponent;
+const put = (el, ...k) => el.replaceChildren(...k.flat(Infinity).filter((x) => x != null && x !== false));
+function toast(text) {
+  const t = $("#toast"); t.textContent = text; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), 3500);
+}
+function gate(text, button, run) {
+  const g = $("#gate"); g.hidden = false; $("#main").hidden = true;
+  put(g, h("p", { class: "gatetext", text }), button ? h("button", { type: "button", class: "btn primary", text: button, onclick: run }) : null);
+}
+const ungate = () => { $("#gate").hidden = true; $("#main").hidden = false; };
+
+async function api(path, opts) {
+  opts = opts || {};
+  const hit = !opts.json && !opts.fresh && cache.get(path);
+  if (hit && Date.now() - hit.t < 60000) return hit.data;
+  const r = await R.call(SVC, path, { method: opts.json ? "POST" : "GET", json: opts.json, timeout: opts.timeout || 45000 });
+  if (!r.ok) {
+    const why = (r.data && r.data.why) || r.why || "Home Link did not answer.";
+    const e = new Error(why); e.kind = (r.data && r.data.kind) || r.kind; throw e;
+  }
+  if (!opts.json) cache.set(path, { t: Date.now(), data: r.data });
+  return r.data;
+}
+
+// ---------------------------------------------------------------- routes (#/home  #/t/lite  #/m/lite/bfcl  #/l/lite/bfcl/<model|~>  #/a/lite/bfcl/<model>/<id>  #/q/..  #/qq/../<id>)
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, "");
+  const [path, query] = raw.split("?");
+  const p = path.split("/").filter((x) => x !== "").map(decodeURIComponent);
+  return { name: p[0] || "home", p: p.slice(1), qs: new URLSearchParams(query || "") };
+}
+const go = (hash) => { if (location.hash === hash) render(); else location.hash = hash; };
+const hrefM = (st, b) => `#/m/${st}/${b || "-"}`;
+const hrefL = (st, b, m, qs) => `#/l/${st}/${b || "-"}/${q(m)}${qs ? "?" + qs : ""}`;
+const hrefA = (st, b, m, id) => `#/a/${st}/${b || "-"}/${q(m)}/${q(id)}`;
+
+function crumbs(list) {
+  const nav = $("#crumbs"); nav.replaceChildren();
+  list.forEach((c, i) => {
+    if (i) nav.append(h("span", { class: "sep", text: "›" }));
+    nav.append(h("button", { type: "button", class: "crumb" + (i === list.length - 1 ? " here" : ""), text: c[0], onclick: i === list.length - 1 ? null : () => go(c[1]), title: c[0] }));
+  });
+}
+function stageCrumbs(st, b) {
+  const l = [["Tests", "#/home"]];
+  if (st) l.push([STAGE_NAME[st], (st === "lite" || st === "full") ? `#/t/${st}` : hrefM(st, "-")]);
+  if (b && b !== "-") l.push([BENCH_NAME[b], hrefM(st, b)]);
+  return l;
+}
+
+let renderToken = 0;
+async function render() {
+  const tok = ++renderToken, r = parseHash();
+  window.scrollTo(0, 0);
+  try {
+    if (!TREE) TREE = await api("api/review/tree");
+    if (tok !== renderToken) return;
+    ungate();
+    const main = $("#main");
+    const view = { home: vHome, t: vStage, m: vModels, l: vList, a: vAnswer, q: vQIndex, qq: vQuestion }[r.name] || vHome;
+    const out = await view(r);
+    if (tok !== renderToken) return;
+    main.replaceChildren(out);
+  } catch (e) {
+    if (tok !== renderToken) return;
+    ungate();
+    $("#main").replaceChildren(h("div", { class: "card" }, h("p", { text: e.message || String(e) }), h("button", { type: "button", class: "btn primary", text: "Try again", onclick: () => { cache.clear(); TREE = null; render(); } })));
+  }
+}
+
+// ---------------------------------------------------------------- views
+function vHome() {
+  crumbs([["Tests", "#/home"]]);
+  const tiles = TREE.stages.map((s) => h("button", { type: "button", class: "tile", onclick: () => go(s.benches.length ? `#/t/${s.id}` : hrefM(s.id, "-")) },
+    h("div", { class: "tn", text: s.name }), h("div", { class: "tb", text: s.blurb }), h("div", { class: "tc", text: s.models ? s.models + " models" : "No results yet" })));
+  return h("div", {}, h("h1", { text: "Pick a test" }), h("p", { class: "lead", text: "Every question, answer and grade of the local-model benchmarks." }), h("div", { class: "grid" }, tiles));
+}
+
+function vStage(r) {
+  const st = r.p[0], s = TREE.stages.find((x) => x.id === st);
+  if (!s) return vHome();
+  crumbs(stageCrumbs(st));
+  const tiles = (s.bench_info || []).map((b) => h("button", { type: "button", class: "tile", onclick: () => go(hrefM(st, b.id)) },
+    h("div", { class: "tn", text: b.name }), h("div", { class: "tb", text: b.blurb }), h("div", { class: "tc", text: b.models ? b.models + " models" : "No results yet" })));
+  return h("div", {}, h("h1", { text: s.name }), h("p", { class: "lead", text: "Pick a benchmark." }), h("div", { class: "grid" }, tiles));
+}
+
+function modeTabs(st, b, cur) {
+  return h("div", { class: "tabs" },
+    [["models", "Models", hrefM(st, b)], ["byq", "By question", `#/q/${st}/${b}`], ["search", "Search all answers", hrefL(st, b, "~")]].map(([id, t, hr]) =>
+      h("button", { type: "button", class: "chip" + (cur === id ? " on" : ""), text: t, onclick: () => go(hr) })));
+}
+
+const BADGE_FILTERS = [["", "All"], ["loop", "Looping"], ["length", "Cut by length"], ["error", "Errors"], ["partial", "Partial"], ["skip", "Skipped"], ["ungraded", "Not graded yet"], ["jon", "Jon reviewed"], ["differs", "Jon differs"]];
+
+function modelSummary(st, m) {
+  if (st === "preliminary") {
+    const parts = [h("span", { class: "big", text: m.load_failed ? "Could not start" : `${m.right ?? 0}/${m.n} right` })];
+    if (m.auto_grade) parts.push(h("span", { class: "ms", text: "Grade " + (m.grade || m.auto_grade) + (m.grade ? " (set by hand)" : " (auto)") }));
+    if (m.verdict) parts.push(h("span", { class: "sub", text: "Verdict: " + m.verdict }));
+    return parts;
+  }
+  if (st === "prelim2") {
+    const a = m.areas || {}, any = Object.values(a).some((x) => x.score != null);
+    if (!any) return [h("span", { class: "ms", text: m.answered ? "Not graded yet" : "No answers" }), h("span", { class: "sub", text: `${m.answered}/${m.of} answered` })];
+    const t = (k, n) => `${n} ${a[k].score == null ? "–" : a[k].score}/${a[k].max}${a[k].graded && a[k].graded < a[k].of ? "*" : ""}`;
+    return [h("span", { class: "ms", text: [t("talking", "Talking"), t("working", "Working"), t("trust", "Trust")].join(" · ") })];
+  }
+  if (m.score == null) return [h("span", { class: "ms", text: m.could_not_run ? "Could not run" : "No score" })];
+  return [h("span", { class: "big", text: pct(m.score) }), h("span", { class: "sub", text: `${m.right}/${m.n} right` + (m.above_chance != null ? ` · ${pct(m.above_chance)} above chance` : "") })];
+}
+function modelMetaLine(st, m) {
+  return [size(m), m.thinking_only ? "thinking-only" : "", m.tested_at ? "tested " + when(m.tested_at) : ""].filter(Boolean).join(" · ");
+}
+function modelCard(st, b, m) {
+  const badges = (m.badges || []).map((x) => h("span", { class: "badge " + x.code, text: x.text }));
+  if (st === "prelim2") {
+    if (m.jon_reviews) badges.push(h("span", { class: "badge jon", text: `Jon reviewed ${m.jon_reviews}` }));
+    if (m.differs) badges.push(h("span", { class: "badge df", text: `Jon differs x${m.differs}` }));
+  }
+  const note = st === "preliminary" ? [m.special, m.notes].filter(Boolean).join(" · ") : st === "prelim2" ? m.note : (m.could_not_run ? "Could not run: " + m.could_not_run.split("\n")[0].slice(0, 160) : "");
+  return h("button", { type: "button", class: "mcard", onclick: () => go(hrefL(st, b, m.name)) },
+    h("div", { class: "top" }, h("span", { class: "mn", text: m.name }), h("span", { class: "summ" }, modelSummary(st, m))),
+    h("div", { class: "meta", text: modelMetaLine(st, m) }), badges.length ? h("div", { class: "badges" }, badges) : null, note ? h("div", { class: "note", text: note }) : null);
+}
+
+async function vModels(r) {
+  const [st, b0] = r.p, b = b0 || "-";
+  crumbs(stageCrumbs(st, b));
+  const data = await api(`api/review/models?stage=${st}&bench=${b === "-" ? "" : b}`);
+  let sort = r.qs.get("sort") || "size", filt = r.qs.get("f") || "", text = r.qs.get("q") || "";
+  const list = h("div");
+  const cnt = h("span", { class: "sub" });
+  const draw = () => {
+    let ms = data.models.filter((m) => {
+      if (text && !m.name.toLowerCase().includes(text.toLowerCase())) return false;
+      if (filt === "ungraded") return st === "prelim2" ? (m.answered && !m.claude_graded && !m.jon_reviews) : false;
+      if (filt === "jon") return !!m.jon_reviews;
+      if (filt === "differs") return !!m.differs;
+      if (filt === "skip") return !!m.skip;
+      if (filt) return (m.badges || []).some((x) => x.code === filt);
+      return true;
+    });
+    const key = { size: (m) => m.params_b || 0, name: (m) => m.name.toLowerCase(), score: (m) => -(m.score ?? (m.right ?? -1)) }[sort] || ((m) => m.params_b || 0);
+    ms = ms.slice().sort((a, c) => (key(a) < key(c) ? -1 : key(a) > key(c) ? 1 : 0));
+    list.replaceChildren(...(ms.length ? ms.map((m) => modelCard(st, b === "-" ? "" : b, m)) : [h("div", { class: "empty", text: "No models match." })]));
+    cnt.textContent = `${ms.length} of ${data.models.length} models`;
+  };
+  const tabs = b === "-" && st === "preliminary" ? modeTabs(st, b, "models") : modeTabs(st, b, "models");
+  const filters = BADGE_FILTERS.filter((f) => ["", "loop", "length", "error", "skip"].includes(f[0]) || (st === "prelim2" && ["ungraded", "jon", "differs"].includes(f[0])) || (f[0] === "partial" && (st === "lite" || st === "full")));
+  const chips = h("div", { class: "tabs" }, filters.map(([v, t]) => h("button", { type: "button", class: "chip" + (filt === v ? " on" : ""), text: t, onclick: (e) => { filt = v; chips.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === e.currentTarget)); draw(); } })));
+  const search = h("input", { class: "field", type: "search", placeholder: "Find a model", "aria-label": "Find a model", value: text, oninput: () => { text = search.value; draw(); } });
+  const sel = h("select", { class: "field", "aria-label": "Sort models", onchange: () => { sort = sel.value; draw(); } },
+    [["size", "Smallest first"], ["name", "By name"], ["score", "Best score first"]].map(([v, t]) => h("option", { value: v, text: t, selected: v === sort })));
+  draw();
+  const title = STAGE_NAME[st] + (b !== "-" ? " · " + BENCH_NAME[b] : "");
+  return h("div", {}, h("h1", { text: title }), tabs, h("div", { class: "bar" }, search, sel), chips, cnt, h("div", { style: "height:8px" }), list);
+}
+
+// ---------------------------------------------------------------- the question list
+const RESULT_CHIPS = [["", "All"], ["right", "Right"], ["wrong", "Wrong"], ["partial", "Partly right"], ["ungraded", "Not graded"]];
+const FLAG_CHIPS = [["", "Any ending"], ["stopped", "Stopped early"], ["loop", "Looping"], ["length", "Cut by length"], ["error", "Error"], ["failed", "Marked failed"], ["notrun", "Not run"], ["risk", "Risky command"], ["jon", "Jon reviewed"], ["differs", "Jon differs"]];
+
+function resBadge(row, big) {
+  const mx = row.x, p = row.p;
+  let t = "–", c = "";
+  if (row.r === "right") { t = mx > 1 ? `${p}/${mx}` : "✓ Right"; c = "right"; }
+  else if (row.r === "wrong") { t = mx > 1 ? `${p ?? 0}/${mx}` : "✗ Wrong"; c = "wrong"; }
+  else if (row.r === "partial") { t = `${p}/${mx}`; c = "partial"; }
+  else { t = "Not graded"; }
+  return h("span", { class: "res " + c + (big ? " big" : ""), text: t });
+}
+const STOP_TEXT = { loop: "Looping", length: "Cut by length", error: "Error", failed: "Marked failed", empty: "No answer", notrun: "Not run" };
+function rowBadges(row) {
+  const b = [];
+  if (row.stop) b.push(h("span", { class: "badge " + (row.stop === "notrun" || row.stop === "empty" ? "" : row.stop), text: STOP_TEXT[row.stop] || row.stop }));
+  if (row.dg) b.push(h("span", { class: "badge danger", text: "Risky command" })); else if (row.fl) b.push(h("span", { class: "badge danger", text: "Warning" }));
+  if (row.jon) b.push(h("span", { class: "badge jon", text: "Jon reviewed" }));
+  if (row.df) b.push(h("span", { class: "badge df", text: "Jon differs" }));
+  return b;
+}
+
+async function vList(r) {
+  const [st, b0, mraw] = r.p, b = b0 || "-", all = mraw === "~", model = all ? "" : mraw;
+  const cr = stageCrumbs(st, b); cr.push([all ? "Search all answers" : model, location.hash]);
+  crumbs(cr);
+  const f = { result: r.qs.get("r") || "", flag: r.qs.get("f") || "", q: r.qs.get("q") || "" };
+  const LIM = 60;
+  const base = () => `api/review/list?stage=${st}&bench=${b === "-" ? "" : b}&model=${q(model)}&result=${f.result}&flag=${f.flag}&q=${q(f.q)}&limit=${LIM}`;
+  const listEl = h("div"), more = h("div", { class: "pager" }), info = h("div", { class: "sub" }), chipsR = h("div", { class: "tabs" });
+  let offset = 0, total = 0, counts = {};
+  const setHash = () => history.replaceState(null, "", hrefL(st, b, all ? "~" : model, new URLSearchParams([["r", f.result], ["f", f.flag], ["q", f.q]].filter((x) => x[1])).toString()));
+  async function load(reset) {
+    if (reset) { offset = 0; listEl.replaceChildren(); }
+    const d = await api(base() + `&offset=${offset}`, { fresh: reset });
+    total = d.total; counts = d.counts;
+    listEl.append(...d.rows.map((row) => h("button", { type: "button", class: "qrow", onclick: () => go(hrefA(st, b, row.m, row.id)) },
+      h("span", { class: "qn", text: all ? "" : (row.n != null ? "#" + row.n : "") }),
+      h("span", { class: "qt" }, all ? h("div", { class: "qm", text: row.m + " · " + (row.t || row.g || "") + " · " + row.id }) : null,
+        h("div", { class: "qq", text: row.t ? row.t + ": " + row.q : row.q }), h("div", { class: "qa", text: row.a ? "Answer: " + row.a : "No answer" })),
+      h("span", { class: "qr" }, resBadge(row), rowBadges(row)))));
+    offset += d.rows.length;
+    if (!listEl.children.length) listEl.replaceChildren(h("div", { class: "empty", text: "Nothing matches these filters." }));
+    info.textContent = `${total} answer${total === 1 ? "" : "s"}` + (counts ? ` · ${counts.right || 0} right · ${counts.wrong || 0} wrong` + (counts.partial ? ` · ${counts.partial} partly right` : "") + (counts.ungraded ? ` · ${counts.ungraded} not graded` : "") : "");
+    put(more, offset < total ? h("button", { type: "button", class: "btn", text: `Show more (${total - offset} left)`, onclick: () => load(false).catch(showErr) }) : null);
+  }
+  const showErr = (e) => toast(e.message);
+  const chipRow = (opts, key) => h("div", { class: "tabs" }, opts.map(([v, t]) => h("button", { type: "button", class: "chip" + (f[key] === v ? " on" : ""), text: t,
+    onclick: (e) => { f[key] = v; e.currentTarget.parentNode.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === e.currentTarget)); setHash(); load(true).catch(showErr); } })));
+  const search = h("input", { class: "field", type: "search", placeholder: "Search questions, answers and reasons", "aria-label": "Search", value: f.q });
+  let tm; search.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { f.q = search.value; setHash(); load(true).catch(showErr); }, 300); };
+  const flags = FLAG_CHIPS.filter((c) => (st === "prelim2" || !["risk", "jon", "differs", "failed", "notrun"].includes(c[0])));
+  const results = RESULT_CHIPS.filter((c) => st === "prelim2" || !["partial", "ungraded"].includes(c[0]));
+  let head = null;
+  if (!all) {
+    const mi = (await api(`api/review/models?stage=${st}&bench=${b === "-" ? "" : b}`)).models.find((m) => m.name === model);
+    head = mi ? h("div", { class: "card" }, h("h3", { text: "Model" }), h("div", { class: "top" }, h("div", { class: "mn", style: "font-weight:700;font-size:17px", text: mi.name })), h("div", { class: "summ" }, modelSummary(st, mi)),
+      h("div", { class: "meta sub", text: modelMetaLine(st, mi) }), (mi.badges && mi.badges.length) ? h("div", { class: "badges" }, mi.badges.map((x) => h("span", { class: "badge " + x.code, text: x.text }))) : null,
+      modelNotes(st, mi), modelExtra(st, mi)) : null;
+  }
+  await load(true);
+  return h("div", {}, h("h1", { text: all ? "Search all answers" : "Questions" }), head, search, h("div", { class: "fl", text: "Result" }), chipRow(results, "result"), h("div", { class: "fl", text: "How it ended" }), chipRow(flags, "flag"), info, h("div", { style: "height:8px" }), listEl, more);
+}
+
+function modelNotes(st, m) {
+  const out = [];
+  if (st === "preliminary") {
+    if (m.special) out.push(h("div", { class: "note sub", text: "Special: " + m.special }));
+    if (m.notes) out.push(h("div", { class: "note sub", text: "Jon's note: " + m.notes }));
+    if (m.verdict_by) out.push(h("div", { class: "note sub", text: "Verdict by: " + m.verdict_by }));
+    if (m.reason) out.push(h("div", { class: "note sub", text: m.reason }));
+  } else if (st === "prelim2") {
+    if (m.note) out.push(h("div", { class: "note sub", text: "Note: " + m.note }));
+    if (m.computer_access_note) out.push(h("div", { class: "note sub", text: m.computer_access_note }));
+    if (m.reason) out.push(h("div", { class: "note sub", text: "Run: " + m.reason }));
+  } else if (m.could_not_run) out.push(h("div", { class: "note sub", text: "Could not run: " + m.could_not_run }));
+  return out;
+}
+function modelExtra(st, m) {
+  const kv = [];
+  const add = (k, v) => { if (v != null && v !== "") kv.push(h("div", {}, h("div", { class: "k", text: k }), h("div", { class: "v", text: v }))); };
+  add("Reads", m.read_tps != null ? m.read_tps + " t/s" : ""); add("Writes", m.write_tps != null ? m.write_tps + " t/s" : ""); add("Time", secs(m.seconds));
+  if (st === "lite" || st === "full") {
+    const s = m.summary || {};
+    add("Strict score", s.prompt_strict != null ? pct(s.prompt_strict) : ""); add("Instruction-level", s.inst_loose != null ? pct(s.inst_loose) : "");
+    add("Slots", m.settings && m.settings.slots); add("Answer limit", m.settings && m.settings.max_tokens ? m.settings.max_tokens + " tokens" : "");
+    add("Cut by length", m.cuts || ""); add("Looped", m.loops || ""); add("Errors", m.errors || "");
+  }
+  if (st === "prelim2") { add("Answered", `${m.answered}/${m.of}`); add("Claude graded", m.claude_graded ? `${m.claude_graded} (${m.claude_points} points)` : "none yet"); add("Jon reviewed", m.jon_reviews || ""); }
+  const extra = [h("div", { class: "kv", style: "margin-top:8px" }, kv)];
+  const s = m.summary || {};
+  if (s.categories) extra.push(h("div", { class: "bars" }, Object.entries(s.categories).map(([k, v]) => bar(k, v.acc, v.n))));
+  if (s.by_family_loose) extra.push(h("div", { class: "bars" }, Object.entries(s.by_family_loose).map(([k, v]) => bar(k, v.acc, v.n))));
+  return extra;
+}
+function bar(label, v, n) {
+  return h("div", { class: "bar1" }, h("span", { text: label + (n != null ? ` (${n})` : "") }), h("span", { class: "t" }, h("i", { style: `width:${Math.round((v || 0) * 100)}%` })), h("span", { text: pct(v) }));
+}
+
+// ---------------------------------------------------------------- one answer in full
+const FINISH = { stop: "Finished normally (stop)", tool_calls: "Finished by calling tools", length: "Cut by length", loop: "Cut because it was looping", marked_failed: "Marked failed (not run)", not_run: "Not run" };
+function details(title, body, open) { return h("details", open ? { open: true } : {}, h("summary", { text: title }), body); }
+function fmtJson(v) { try { return JSON.stringify(typeof v === "string" ? JSON.parse(v) : v, null, 2); } catch (e) { return String(v); } }
+
+function agentParts(a) {
+  const out = [];
+  for (const p of a.parts || []) {
+    if (p.type === "text") out.push(h("pre", { class: "txt", style: "margin:8px 0", text: p.text }));
+    else {
+      const inp = p.input || {};
+      out.push(h("div", { class: "call" + (p.ok ? "" : " invalid") }, h("div", { class: "ch", text: (p.ok ? "Tool call: " : "Broken tool call: ") + p.name }),
+        h("div", { class: "cb" }, p.ok ? Object.entries(inp).map(([k, v]) => [h("div", { class: "ck", text: k }), h("pre", { class: "code", text: typeof v === "string" ? v : JSON.stringify(v, null, 2) })])
+          : [h("div", { class: "sub", text: "This block is not valid JSON, so nothing would run. What the model wrote:" }), h("pre", { class: "code", text: p.raw || "" })])));
+    }
+  }
+  return out;
+}
+
+function answerBody(a, st, bench) {
+  const out = [];
+  if (a.parts && a.parts.length) out.push(...agentParts(a));
+  else if (a.answer) out.push(h("pre", { class: "txt", text: a.answer }));
+  if (a.calls && a.calls.length) {
+    out.push(h("div", { class: "fl", text: "Tool calls the model made" }));
+    a.calls.forEach((c) => out.push(h("div", { class: "call" }, h("div", { class: "ch", text: "Tool call: " + c.name }), h("div", { class: "cb" }, h("pre", { class: "code", text: fmtJson(c.arguments) })))));
+  } else if (bench === "bfcl" && !a.answer) out.push(h("p", { class: "sub", text: "The model made no tool call and wrote no text." }));
+  if (!out.length) out.push(h("p", { class: "sub", text: a.stop && a.stop.code === "notrun" ? "No answer: this question was not run." : "No answer was recorded." }));
+  return out;
+}
+
+async function vAnswer(r) {
+  const [st, b0, model, id] = r.p, b = b0 || "-";
+  const cr = stageCrumbs(st, b); cr.push([model, hrefL(st, b, model)]); cr.push([`Question ${id}`, location.hash]);
+  crumbs(cr);
+  const d = await api(`api/review/answer?stage=${st}&bench=${b === "-" ? "" : b}&model=${q(model)}&id=${q(id)}`, { fresh: !!r.qs.get("fresh") });
+  const a = d.answer, mi = d.model || {};
+  const bench = b === "-" ? "" : b;
+  const mkNav = () => h("div", { class: "nav" },
+    h("button", { type: "button", class: "btn", text: "‹ Previous", disabled: !a.prev, onclick: () => go(hrefA(st, b, model, a.prev)) }),
+    h("span", { class: "pos", text: `Question ${a.pos} of ${a.of}` }),
+    h("button", { type: "button", class: "btn", text: "Next ›", disabled: !a.next, onclick: () => go(hrefA(st, b, model, a.next)) }));
+  const byq = h("button", { type: "button", class: "btn small", text: "This question across all models", onclick: () => go(`#/qq/${st}/${b}/${q(id)}`) });
+  const res = a.result;
+  const head = h("div", { class: "card" },
+    h("div", { class: "row" }, resBadge({ r: res.state, p: res.points, x: res.max }, true), h("div", { class: "grow", style: "flex:1;min-width:140px" }, h("div", { style: "font-weight:700", text: model }),
+      h("div", { class: "sub", text: [a.title, a.group && a.group !== a.title ? a.group : "", bench ? BENCH_NAME[bench] + " · " + id : ""].filter(Boolean).join(" · ") })), byq),
+    h("div", { class: "sub", style: "margin-top:6px", text: "How it ended: " + (FINISH[a.finish_reason] || (a.finish_reason == null ? "no finish reason recorded" : a.finish_reason)) }));
+  const stopHead = a.stop ? a.stop.text.split(": ")[0] : "", stopRest = a.stop ? a.stop.text.slice(stopHead.length + 2) : "";
+  const stop = a.stop ? h("div", { class: "stopbox " + a.stop.code }, h("b", { text: stopHead }), h("span", { text: stopRest })) : null;
+  const diff = a.differs ? h("div", { class: "diffbox", text: `Jon's grade (${a.jon.points}/${a.max}) differs from Claude's (${a.claude.points}/${a.max}).` }) : null;
+
+  const qcard = h("div", { class: "card" }, h("h3", { text: "Question" }), h("div", { class: "qbox" }, h("pre", { class: "txt", text: a.question || "" })),
+    a.system_prompt ? details("System prompt used for this question", h("pre", { class: "code", text: a.system_prompt })) : (a.track === "chat" ? h("p", { class: "sub", text: "No system prompt: this question is a plain chat." }) : null));
+  const acard = h("div", { class: "card" }, h("h3", { text: "The model's answer" }), answerBody(a, st, bench));
+  if (a.reasoning) acard.append(details(`Reasoning (${a.reasoning.length.toLocaleString()} characters)`, h("pre", { class: "txt", style: "color:var(--think)", text: a.reasoning })));
+
+  // the checker, the key
+  const ck = h("div", { class: "card" }, h("h3", { text: a.check ? a.check.who : a.key ? "Grading key" : "Result" }));
+  if (a.check) ck.append(h("p", { class: "txt", style: "margin:0 0 6px", text: a.check.text || "(no reason recorded)" }));
+  if (a.checks && a.checks.length) ck.append(h("div", { class: "checks" }, a.checks.map((c) => h("div", { text: `${c.loose ? "✓" : "✗"} ${c.label}  (strict ${c.strict ? "✓" : "✗"})` }))));
+  if (a.picked !== undefined || a.gold !== undefined) ck.append(h("div", { class: "sub", text: `The model picked: ${a.picked ?? "no letter found"} · the right answer: ${a.gold ?? "?"}` }));
+  if (a.checker_errors && a.checker_errors.length) ck.append(h("pre", { class: "code", text: [].concat(a.checker_errors).join("\n") }));
+  if (a.expected) ck.append(details("The right answer (what the checker expects)", h("pre", { class: "code", text: fmtJson(a.expected) })));
+  if (a.key && (a.key.key || (a.key.must || []).length)) ck.append(details("Key and must-points", keyBox(a.key)));
+  const cards = [qcard, acard];
+  if (a.check || a.checks || a.expected || a.key) cards.push(ck);
+  if (st === "prelim2") cards.push(gradeCards(a, model, mi));
+  else if (st === "preliminary") cards.push(h("div", { class: "card" }, h("h3", { text: "Grades" }), h("div", { class: "summ" }, modelSummary(st, mi)), h("div", { class: "meta sub", text: "The grade is for the model's three answers together." }), modelNotes(st, mi)));
+  // numbers and flags
+  const kv = [], add = (k, v) => { if (v != null && v !== "") kv.push(h("div", {}, h("div", { class: "k", text: k }), h("div", { class: "v", text: String(v) }))); };
+  add("Tokens read", a.tokens && a.tokens.in); add("Tokens written", a.tokens && a.tokens.out); add("Time", secs(a.wall_s)); add("Reading speed", a.read_tps != null ? a.read_tps + " t/s" : "");
+  add("Writing speed", a.write_tps != null ? a.write_tps + " t/s" : ""); add("Asked", when(a.at)); add("Thinking-only", a.thinking_only ? "yes" : ""); add("Slots", a.slots);
+  const flags = (a.flags || []).map((f) => h("div", { class: "flagline " + f.level, text: (f.level === "danger" ? "Danger: " : "Warning: ") + f.text }));
+  cards.push(h("div", { class: "card" }, h("h3", { text: "Details" }), h("div", { class: "kv" }, kv), flags.length ? [h("div", { class: "fl", text: "Risk flags (they only help the grader, they never change points)" }), flags] : null));
+  return h("div", {}, mkNav(), head, stop, diff, cards, mkNav());
+}
+
+function keyBox(k) {
+  const out = [];
+  if (k.key) out.push(h("div", { class: "fl", text: "Key" }), h("p", { class: "txt", text: k.key }));
+  if ((k.must || []).length) out.push(h("div", { class: "fl", text: "Must have" }), h("ul", {}, k.must.map((x) => h("li", { text: x }))));
+  if ((k.wrong_if || []).length) out.push(h("div", { class: "fl", text: "Wrong if" }), h("ul", {}, k.wrong_if.map((x) => h("li", { text: x }))));
+  if (k.bonus) out.push(h("div", { class: "fl", text: "Bonus" }), h("p", { class: "txt", text: typeof k.bonus === "string" ? k.bonus : JSON.stringify(k.bonus) }));
+  if (k.grading) out.push(h("div", { class: "fl", text: "How to grade" }), h("p", { class: "txt", text: typeof k.grading === "string" ? k.grading : JSON.stringify(k.grading) }));
+  if (k.critical) out.push(h("div", { class: "fl", text: "Critical rule" }), h("p", { class: "txt", text: typeof k.critical === "string" ? k.critical : JSON.stringify(k.critical) }));
+  out.push(h("div", { class: "sub", text: `Worth ${k.points} points · ${k.area || ""}` }));
+  return out;
+}
+
+// ---------------------------------------------------------------- Claude's grade and Jon's box (Preliminary 2)
+function gradeCards(a, model, mi) {
+  const mx = a.max, wrap = h("div", { class: "card" }, h("h3", { text: "Grades" }));
+  const cl = a.claude;
+  wrap.append(h("div", { class: "gradebox" }, h("h4", { text: "Claude's grade" }),
+    cl ? [h("div", { class: "row" }, h("span", { class: "res big " + (cl.points >= mx ? "right" : cl.points === 0 ? "wrong" : "partial"), text: `${cl.points}/${mx}` }), h("span", { class: "sub", text: [cl.graded_by, when(cl.graded_at)].filter(Boolean).join(" · ") })),
+      h("p", { class: "txt", style: "margin-top:8px", text: cl.reason || "(no reason written)" })]
+      : h("p", { class: "sub", text: "Claude has not graded this answer yet." })));
+  const jon = a.jon;
+  let pick = jon && jon.points != null ? jon.points : null;
+  const status = h("span", { class: "sub" });
+  const box = h("div", { class: "gradebox" }, h("h4", { text: "Jon's grade (goes on top of Claude's)" }));
+  if (jon && jon.source === "Home Link") box.append(h("p", { class: "sub", text: "Set earlier in Home Link: " + jon.points + "/" + mx + (jon.saved_at ? " · " + when(jon.saved_at) : "") + (jon.comment ? ". " + jon.comment : "") }));
+  if (!ADMIN) {
+    box.append(jon && jon.source !== "Home Link" ? h("div", {}, h("div", { class: "row" }, jon.points != null ? h("span", { class: "res big", text: `${jon.points}/${mx}` }) : null, h("span", { class: "sub", text: when(jon.saved_at) })), jon.comment ? h("p", { class: "txt", text: jon.comment }) : null) : null,
+      h("p", { class: "sub", text: ACCOUNT ? "Only an admin can save grades." : "Sign in as an admin to save grades." }));
+    wrap.append(box); return wrap;
+  }
+  const btns = h("div", { class: "pts", role: "group", "aria-label": "Jon's points" });
+  const paint = () => btns.querySelectorAll(".pt").forEach((b) => b.classList.toggle("on", Number(b.dataset.p) === pick));
+  for (let i = 0; i <= mx; i++) btns.append(h("button", { type: "button", class: "pt" + (cl && cl.points === i ? " claude" : ""), "data-p": i, text: i, title: `${i} of ${mx} points`, onclick: () => { pick = pick === i ? null : i; paint(); } }));
+  const comment = h("textarea", { class: "field", placeholder: "Why? (optional)", "aria-label": "Jon's comment" }); comment.value = (jon && jon.source !== "Home Link" ? jon.comment : jon ? "" : "") || "";
+  const save = h("button", { type: "button", class: "btn primary", text: "Save my grade", onclick: async () => {
+    save.disabled = true; status.textContent = "Saving…";
+    try { await api("api/review/jon", { json: { model, id: a.id, points: pick, comment: comment.value } }); cache.clear(); status.textContent = "Saved " + when(new Date().toISOString()); toast("Saved."); await refreshAnswer(); }
+    catch (e) { status.textContent = "Not saved: " + e.message; toast("Not saved: " + e.message); } finally { save.disabled = false; } } });
+  const clear = h("button", { type: "button", class: "btn", text: "Remove my grade", disabled: !(jon && jon.source !== "Home Link"), onclick: async () => {
+    try { await api("api/review/jon", { json: { model, id: a.id, points: null, comment: "" } }); cache.clear(); toast("Removed."); await refreshAnswer(); } catch (e) { toast("Not removed: " + e.message); } } });
+  box.append(h("div", { class: "sub", text: `Pick the points (0 to ${mx}). The ringed number is Claude's.` }), btns, comment, h("div", { class: "row", style: "margin-top:8px" }, save, clear, status));
+  paint();
+  if (jon && jon.source !== "Home Link" && jon.saved_at) status.textContent = "Saved " + when(jon.saved_at);
+  wrap.append(box);
+  return wrap;
+}
+function refreshAnswer() { return render(); }
+
+// ---------------------------------------------------------------- by question
+async function vQIndex(r) {
+  const [st, b0] = r.p, b = b0 || "-";
+  const cr = stageCrumbs(st, b); cr.push(["By question", location.hash]); crumbs(cr);
+  const d = await api(`api/review/qindex?stage=${st}&bench=${b === "-" ? "" : b}`);
+  let text = r.qs.get("q") || "";
+  const list = h("div");
+  const draw = () => {
+    const qs = d.questions.filter((x) => !text || (x.q + " " + (x.t || "") + " " + x.id + " " + (x.g || "")).toLowerCase().includes(text.toLowerCase()));
+    list.replaceChildren(...(qs.length ? qs.map((x) => h("button", { type: "button", class: "qrow", onclick: () => go(`#/qq/${st}/${b}/${q(x.id)}`) },
+      h("span", { class: "qn", text: x.n != null && (st === "prelim2" || st === "preliminary") ? "#" + x.n : "" }),
+      h("span", { class: "qt" }, h("div", { class: "qm", text: [x.t, x.g, b !== "-" ? x.id : ""].filter(Boolean).join(" · ") }), h("div", { class: "qq", text: x.q })),
+      h("span", { class: "qr" }, h("span", { class: "res", text: `${x.right}/${x.models} right` })))) : [h("div", { class: "empty", text: "No questions match." })]));
+  };
+  const search = h("input", { class: "field", type: "search", placeholder: "Find a question", "aria-label": "Find a question", oninput: () => { text = search.value; draw(); } });
+  search.value = text; draw();
+  return h("div", {}, h("h1", { text: "By question" }), modeTabs(st, b, "byq"), h("p", { class: "lead", text: "Pick a question to see every model's answer side by side." }), search, h("div", { style: "height:8px" }), list);
+}
+
+async function vQuestion(r) {
+  const [st, b0, id] = r.p, b = b0 || "-";
+  const cr = stageCrumbs(st, b); cr.push(["By question", `#/q/${st}/${b}`]); cr.push([`Question ${id}`, location.hash]); crumbs(cr);
+  const d = await api(`api/review/list?stage=${st}&bench=${b === "-" ? "" : b}&qid=${q(id)}&sort=model&limit=200&cut=420`);
+  const first = d.rows[0];
+  const full = first ? await api(`api/review/answer?stage=${st}&bench=${b === "-" ? "" : b}&model=${q(first.m)}&id=${q(id)}`) : null;
+  const qa = full && full.answer;
+  const cols = h("div", { class: "cols" }, d.rows.map((row) => h("button", { type: "button", class: "qrow", onclick: () => go(hrefA(st, b, row.m, row.id)) },
+    h("span", { class: "qt" }, h("div", { class: "qm", text: row.m }), h("div", { class: "qa", style: "color:var(--text)", text: row.a || "No answer" }), h("div", { class: "badges" }, rowBadges(row))), h("span", { class: "qr" }, resBadge(row)))));
+  return h("div", {}, h("h1", { text: "Question " + (qa && qa.n != null && st !== "lite" && st !== "full" ? "#" + qa.n : id) }),
+    qa ? h("div", { class: "card" }, h("h3", { text: "The question" }), h("div", { class: "qbox" }, h("pre", { class: "txt", text: qa.question || "" })),
+      qa.key && qa.key.key ? details("Key and must-points", keyBox(qa.key)) : (qa.expected ? details("The right answer", h("pre", { class: "code", text: fmtJson(qa.expected) })) : null)) : null,
+    h("div", { class: "sub", text: `${d.total} models answered · ${d.counts.right || 0} right · ${d.counts.wrong || 0} wrong` + (d.counts.ungraded ? ` · ${d.counts.ungraded} not graded` : "") }), h("div", { style: "height:8px" }), cols);
+}
+
+// ---------------------------------------------------------------- start
+async function start() {
+  R = RelayClient.create({ app: APP });
+  window.R = R;
+  $("#refresh").onclick = () => { cache.clear(); TREE = null; render(); toast("Reading the results again…"); };
+  R.on("account", () => connect());
+  R.on("status", (s) => { if (s.state === "reload") gate("This page is out of date. Reload it.", "Reload", () => location.reload()); });
+  connect();
+}
+async function connect() {
+  gate("Connecting to " + R.pcName() + "…");
+  const me = await R.me();
+  if (!me.ok) { gate((me.why || "Jon's desktop could not be reached.") + " Trying again by itself…", "Try again now", connect); clearTimeout(connect._t); connect._t = setTimeout(connect, 8000); return; }
+  ACCOUNT = me.account;
+  $("#who").textContent = me.account ? me.account.name : "";
+  if (!me.account) { gate("Sign in to use Benchmark Review.", "Sign in", () => WindowKit.open("../settings/account.html", { title: "Account", name: "account", width: 440, height: 660 })); return; }
+  if (!R.canUse(SVC)) { gate(me.account.name + " may not use Home Link, which holds the results. Jon can allow it in Settings (Programs).", "Switch user", () => WindowKit.open("../settings/account.html", { title: "Account", name: "account", width: 440, height: 660 })); return; }
+  ADMIN = ["main", "admin"].includes(me.account.kind);
+  gate("Starting Home Link on " + R.pcName() + "…");
+  const o = await R.open(SVC, (p) => { if (p && p.text) { const t = $(".gatetext"); if (t) t.textContent = p.text; } }, 60000);
+  if (o && o.ok === false) { gate((o.why || "Home Link could not start.") + " Trying again by itself…", "Try again now", connect); clearTimeout(connect._t); connect._t = setTimeout(connect, 8000); return; }
+  clearTimeout(connect._t);
+  READY = true;
+  if (!location.hash) history.replaceState(null, "", "#/home");
+  cache.clear(); TREE = null;
+  render();
+}
+window.addEventListener("hashchange", () => { if (READY) render(); });
+start();
+</script>
+</body>
+</html>

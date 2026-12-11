@@ -20,6 +20,7 @@ the other programs and to the account.
 | Thaw | https://jonnystokes.github.io/cooltools/thaw/ | A game with a real climate model. Wake a planet that is frozen solid or far too hot, then switch your machines off and see whether it stays alive on its own. |
 | Screen Peek (test) | https://jonnystokes.github.io/cooltools/screen-peek/ | A live screenshot of Jon's desktop, single or continuous, for those allowed to use it. Works only while sharing is on at the PC. |
 | Simple Bench | https://jonnystokes.github.io/cooltools/simple-bench/ | A 10-second device test: processor and graphics card scores, and which voice and settings the Book reader would suggest on this device. |
+| Benchmark Review | https://jonnystokes.github.io/cooltools/benchmark-review/ | Every local-model benchmark question, answer and grade, with reasons for stops (looping and so on); Jon adds his own grades on Preliminary 2. |
 | Browser app cache manager | https://jonnystokes.github.io/cooltools/browser-storage/ | See and delete what these tools have stored in your browser, each thing named for its program. Never shows a sign-in. |
 | Feel-o-Meter | https://jonnystokes.github.io/cooltools/feel-o-meter/ | One slider from bad to good, and a face that fills the screen: from a skull, through every kind of sick, up to star-struck. |
 | Gradient Banding Test | https://jonnystokes.github.io/cooltools/banding-test/ | A full-screen gradient from pitch black to deep shadow, to record and see how a video codec bands the dark. |
@@ -53,6 +54,7 @@ the other programs and to the account.
 | `plan-cutter/` | `Projects\plan-cutter` |
 | `screen-peek/` | `Projects\screen-peek` |
 | `simple-bench/` | `Projects\simple-bench` |
+| `benchmark-review/` | `Projects\benchmark-review` |
 | `browser-storage/` | `Projects\browser-storage` |
 | `hyperwave/` | `Projects\hyperwave` (archived; rebuilt only for site-wide changes, last 2.0.4 on 2026-11-08) |
 | `thaw/` | `Projects\thaw` |
