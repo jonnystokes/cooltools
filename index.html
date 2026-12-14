@@ -117,13 +117,23 @@
     a.classList.remove("newver"); void a.offsetWidth; a.classList.add("newver");
     bell();
   }
-  const src = "let u=" + JSON.stringify(urls) + ";async function run(){const r=await Promise.all(u.map(x=>fetch(x,{cache:'no-store'}).then(y=>y.ok?y.json():null).catch(()=>null)));postMessage(r.map(j=>j&&j.version?String(j.version)+'|'+(j.built||''):null));}run();setInterval(run,10000);";
+  // ?t= on every read: GitHub's servers and the browser may otherwise hand back a copy up to 10 minutes old
+  const src = "let u=" + JSON.stringify(urls) + ";async function run(){const t=Date.now();const r=await Promise.all(u.map(x=>fetch(x+'?t='+t,{cache:'no-store'}).then(y=>y.ok?y.json():null).catch(()=>null)));postMessage(r.map(j=>j&&j.version?String(j.version)+'|'+(j.built||''):null));}run();setInterval(run,10000);";
   const w = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
-  w.onmessage = (e) => e.data.forEach((v, i) => {
-    if (v == null) return;
-    if (seen[i] !== undefined && seen[i] !== v) changed(i);
-    seen[i] = v;
-  });
+  let last = 0;
+  function onData(list) {
+    last = Date.now();
+    list.forEach((v, i) => {
+      if (v == null) return;
+      if (seen[i] !== undefined && seen[i] !== v) changed(i);
+      seen[i] = v;
+    });
+  }
+  w.onmessage = (e) => onData(e.data);
+  // shows that the checking is alive: "checked 4 s ago" on the bell button's tooltip and a dot on the button
+  setInterval(() => { btn.dataset.checked = last ? Math.round((Date.now() - last) / 1000) + " s ago" : "not yet"; btn.title = "Checks every program's version every 10 s (last check " + btn.dataset.checked + "). Click to turn the bell for new versions on or off."; }, 1000);
+  // for testing: CTRefresh.simulate(0) pretends the first program got a new version
+  window.CTRefresh = { simulate: (i) => onData(links.map((_, k) => (k === i ? "test|" + Date.now() : seen[k]))), seen, lastCheck: () => last };
 })();
 </script>
 </body>
