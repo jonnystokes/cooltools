@@ -29,6 +29,11 @@
   a.tool b { font-size: 1.2rem; }
   a.tool .txt > span { display: block; margin-top: .3rem; color: #9aa8c4; line-height: 1.45; }
   a.tool .txt > .ver { min-height: 1.3em; margin-top: .35rem; color: #6f7c98; font-size: .85rem; letter-spacing: .02em; line-height: 1.3; }  /* kept even while empty: nothing moves when the version arrives */
+  /* Auto refresh (Jon, 2026-12-13): a program whose version changed is scrolled to and flashes. */
+  @keyframes newver { 0%, 100% { box-shadow: none; } 15%, 45%, 75% { box-shadow: 0 0 0 3px rgb(var(--accent)), 0 0 2.2rem rgba(var(--accent), .9); background: rgba(var(--accent), .22); } 30%, 60% { box-shadow: 0 0 0 1px rgba(var(--accent), .4); } }
+  a.tool.newver { animation: newver 3.2s ease-in-out 1; }
+  #bell { position: fixed; right: .8rem; bottom: .8rem; padding: .45rem .7rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,.2); background: rgba(22,26,46,.95); color: #9aa8c4; font: inherit; font-size: .85rem; cursor: pointer; }
+  #bell.on { color: #ffd23d; border-color: #ffd23d; }
   @media (max-width: 30rem) {
     .group { padding: .8rem; }
     a.tool { gap: .8rem; padding: .9rem 1rem; }
@@ -77,5 +82,49 @@
 <!-- Each program's version and the date it was last built, from its version.json ("Version 1.0.29 · updated Nov 7,
      2026, 5:03 PM"; no date: the version alone; no file: nothing): app-kit's versions.js fills the links marked data-ver. -->
 <script src="apps/versions.js"></script>
+<!-- Auto refresh (Jon, 2026-12-13): every 10 s each program's version.json is read again; when a version changes, its
+     line is updated, the page scrolls to it, it flashes and a small bell rings. The timer and the reading run in a
+     worker so a background tab keeps checking every 10 s (browsers slow a hidden page's own timers to once a minute).
+     A browser lets a page play sound only after one click on it: the 🔔 button (bottom right) turns the bell on. -->
+<button id="bell" type="button" title="Turn the bell for new versions on or off (a browser needs one click before a page may play sound)">🔕 bell off</button>
+<script>
+(function () {
+  "use strict";
+  const links = [...document.querySelectorAll("a.tool[data-ver]")];
+  const urls = links.map((a) => new URL("version.json", a.href).href);
+  const seen = {};
+  let ctx = null, bellOn = localStorage.getItem("ct_bell") !== "0";
+  const btn = document.getElementById("bell");
+  function show() { btn.textContent = bellOn && ctx && ctx.state === "running" ? "🔔 bell on" : bellOn ? "🔔 click to allow sound" : "🔕 bell off"; btn.classList.toggle("on", bellOn && !!ctx && ctx.state === "running"); }
+  function unlock() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume().then(show); }
+  btn.onclick = () => { if (bellOn && ctx && ctx.state === "running") bellOn = false; else { bellOn = true; unlock(); } localStorage.setItem("ct_bell", bellOn ? "1" : "0"); show(); };
+  document.addEventListener("pointerdown", () => { if (bellOn) unlock(); }, { once: true });
+  show();
+  // a small cute bell: two soft "ding"s, the second a little higher, each a bell-like chord that rings out
+  function ding(t, f, vol) {
+    for (const [mul, v, dec] of [[1, 1, 1.1], [2.76, .35, .5], [5.4, .12, .25]]) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = f * mul;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * v, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + dec);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dec + .05);
+    }
+  }
+  function bell() { if (!bellOn || !ctx || ctx.state !== "running") return; const t = ctx.currentTime + .02; ding(t, 1318.5, .18); ding(t + .16, 1760, .15); }
+  function changed(i) {
+    const a = links[i];
+    if (window.AppsVersions) AppsVersions.fill(a, a.getAttribute("data-ver"));
+    a.scrollIntoView({ behavior: document.hidden ? "auto" : "smooth", block: "center" });
+    a.classList.remove("newver"); void a.offsetWidth; a.classList.add("newver");
+    bell();
+  }
+  const src = "let u=" + JSON.stringify(urls) + ";async function run(){const r=await Promise.all(u.map(x=>fetch(x,{cache:'no-store'}).then(y=>y.ok?y.json():null).catch(()=>null)));postMessage(r.map(j=>j&&j.version?String(j.version)+'|'+(j.built||''):null));}run();setInterval(run,10000);";
+  const w = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+  w.onmessage = (e) => e.data.forEach((v, i) => {
+    if (v == null) return;
+    if (seen[i] !== undefined && seen[i] !== v) changed(i);
+    seen[i] = v;
+  });
+})();
+</script>
 </body>
 </html>
