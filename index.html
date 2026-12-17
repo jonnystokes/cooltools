@@ -94,12 +94,17 @@
   const links = [...document.querySelectorAll("a.tool[data-ver]")];
   const urls = links.map((a) => new URL("version.json", a.href).href);
   const seen = {};
-  let ctx = null, bellOn = localStorage.getItem("ct_bell") !== "0";
+  // Sound is ON every time the page opens (Jon 2026-12-17: "sound is always on by default"); the button only mutes
+  // until the page is reloaded. The old remembered "off" is cleared.
+  localStorage.removeItem("ct_bell");
+  let ctx = null, bellOn = true;
   const btn = document.getElementById("bell");
   function show() { btn.textContent = bellOn && ctx && ctx.state === "running" ? "🔔 bell on" : bellOn ? "🔔 click to allow sound" : "🔕 bell off"; btn.classList.toggle("on", bellOn && !!ctx && ctx.state === "running"); }
   function unlock() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume().then(show); }
-  btn.onclick = () => { if (bellOn && ctx && ctx.state === "running") bellOn = false; else { bellOn = true; unlock(); } localStorage.setItem("ct_bell", bellOn ? "1" : "0"); show(); };
-  document.addEventListener("pointerdown", () => { if (bellOn) unlock(); }, { once: true });
+  btn.onclick = () => { if (bellOn && ctx && ctx.state === "running") bellOn = false; else { bellOn = true; unlock(); } show(); };
+  // the browser allows sound only after the first touch, click or key on the page: any of them turns it on
+  for (const ev of ["pointerdown", "keydown", "touchstart"]) document.addEventListener(ev, () => { if (bellOn) unlock(); }, { once: true });
+  unlock();   // works at once where the browser already allows sound for this site
   show();
   // a small cute bell: two soft "ding"s, the second a little higher, each a bell-like chord that rings out
   function ding(t, f, vol) {
