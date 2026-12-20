@@ -527,7 +527,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1"/></symbol>
 </svg>
-<div id="app" class="app" data-build="V2.0.90">
+<div id="app" class="app" data-build="V2.0.92">
   <header class="top">
     <div class="top-row">
       <!-- The Apps button (Projectspp-kit, WEB-APP-CONVENTIONS.md): top left, before everything, its separator built in;
@@ -565,7 +565,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 </div>
 <input type="file" id="pick-files" multiple hidden>
 <input type="file" id="pick-folder" webkitdirectory multiple hidden>
-<script>window.FM_BUILD = { version: "V2.0.90", built: "2026-12-19 6:50 PM", note: "More: Show private pictures (xxx), remembered" };</script>
+<script>window.FM_BUILD = { version: "V2.0.92", built: "2026-12-19 7:07 PM", note: "Each folder remembers where it was scrolled to" };</script>
 <script>
 // ---- relay-client.js ----
 /* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
@@ -2900,7 +2900,23 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     return h("div.fail", null, card);
   }
 
+  // Where each folder was scrolled to (2026-12-19): back in a folder seen before in this tab, the list is where it was
+  // left; a folder not seen yet starts at the top. Kept by the tab (a reload keeps it, a new tab starts clean).
+  const SCROLLS = "fm-scroll";
+  let spots = {}, drawn = "";
+  try { spots = JSON.parse(sessionStorage.getItem(SCROLLS) || "{}") || {}; } catch (e) {}
+  const spotKey = () => (S.error ? "" : `${S.me.account ? S.me.account.id : ""}|${S.view === "folder" ? (S.folder ? S.folder.id : "") : S.view === "search" ? "search:" + S.q : S.view}|${gallery() ? "g" : "d"}`);
+  function keepSpot() {
+    if (!drawn) return;
+    spots[drawn] = $(".list").scrollTop;
+    try { sessionStorage.setItem(SCROLLS, JSON.stringify(spots)); } catch (e) {}
+  }
+  addEventListener("pagehide", keepSpot);
+
   function renderList() {
+    keepSpot(); // of the folder still drawn, before it goes
+    const spot = spotKey(), top = spots[spot] || 0;
+    drawn = spot;
     const list = $(".list");
     list.classList.toggle("trash-view", S.view === "trash");
     list.classList.toggle("search-view", S.view === "search");
@@ -2926,7 +2942,6 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     // a new person's own files: only the ways in are there yet
     if (items.length && items.every((i) => WAYS[i.kind]) && S.view === "folder" && S.writable && !S.pick && !S.loading)
       frag.append(h("div.list-hint", { text: "Nothing of yours is here yet. Press Upload to add files." }));
-    const top = list.scrollTop;
     list.replaceChildren(frag);
     list.scrollTop = top;
     FM.thumbs.attach(list);
