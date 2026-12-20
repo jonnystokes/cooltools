@@ -16,6 +16,7 @@ the other programs and to the account.
 | Text editor | https://jonnystokes.github.io/cooltools/text-editor/ | Opens, changes and saves any plain text file in the Cloud File Manager or on this device, with search and replace. No file kind of its own. |
 | Table reader | https://jonnystokes.github.io/cooltools/table-reader/ | Opens CSV and spreadsheet files as tables you can sort, filter, tidy and calculate on, with formulas that find themselves as you type; saves back as CSV, Excel or JSON, with a state file for sorts, filters and looks. |
 | Model Constellations | https://jonnystokes.github.io/cooltools/model-constellations/ | Bubble charts of Jon's local AI models: live speed against size, context, reading and writing, and the best picture model, to help pick one. Tap a bubble for everything measured about that model. |
+| Model Constellations 2 | https://jonnystokes.github.io/cooltools/model-constellations-2/ | Which local AI model for which job: perspective groups with a short list each, bubble charts that move and play music, and the tests still worth running. |
 | Home Link | https://jonnystokes.github.io/cooltools/home-link/ | Live graphs of Jon's desktop and its local AI: models, sessions, memory saves and a live chat. |
 | Plan Cutter | https://jonnystokes.github.io/cooltools/plan-cutter/ | Draw a crooked room, lay sheet material on a ceiling or wall, cut it along the walls and get the numbers to mark on the real board. Saves `.plan-cutter` files. |
 | Thaw | https://jonnystokes.github.io/cooltools/thaw/ | A game with a real climate model. Wake a planet that is frozen solid or far too hot, then switch your machines off and see whether it stays alive on its own. |
@@ -52,6 +53,7 @@ the other programs and to the account.
 | `text-editor/` | `Projects\text-editor` |
 | `table-reader/` | `Projects	able-reader` |
 | `model-constellations/` | `Projects\model-constellations` |
+| `model-constellations-2/` | `Projects\model-constellations-2` |
 | `home-link/` | `Projects\home-link-pc` |
 | `plan-cutter/` | `Projects\plan-cutter` |
 | `screen-peek/` | `Projects\screen-peek` |
