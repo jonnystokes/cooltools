@@ -399,10 +399,13 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 
 /* the small copy of a picture (thumbs.js): its plain sign until it is there */
 .thumb { position: relative; display: grid; place-items: center; overflow: hidden; min-width: 0; min-height: 0; }
-.thumb img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+/* always the whole picture, centred in its box, never cut: a tall one gets bars left and right, a wide one above and below (Jon, 2026-12-19).
+   Out of the flow (absolute), or a tall picture stretches the box and is cut off */
+.thumb.has { background: var(--line-2); border-radius: 4px; }
+.thumb img:not(.ico) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .thumb.has img { animation: thumb-in .16s ease-out; }
 @keyframes thumb-in { from { opacity: 0; } }
-.thumb .thumb-play { position: absolute; width: 34%; height: 34%; max-width: 56px; max-height: 56px; color: #fff; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .7)); }
+.thumb .thumb-play { position: absolute; z-index: 1; width: 34%; height: 34%; max-width: 56px; max-height: 56px; color: #fff; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .7)); }
 .thumb.private { background: var(--line); color: var(--muted); border-radius: 6px; }
 .thumb.private .ico { color: var(--muted); }
 
@@ -424,10 +427,9 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 .list.gallery .row.focus { box-shadow: 0 0 0 2px var(--accent); }
 .list.gallery .row.way { background: var(--shared-soft); border-color: transparent; }
 .list.gallery .row.way-users, .list.gallery .row.way-guests { background: var(--people-soft); }
-.list.gallery .pic { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; max-height: var(--tile-max, 100vh); background: var(--surface-2); overflow: hidden; }
+.list.gallery .pic { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; aspect-ratio: 1; max-height: var(--tile-max, 100vh); background: var(--surface-2); overflow: hidden; }
 .list.gallery .row.way .pic, .list.gallery .row.sel .pic { background: transparent; }
 .list.gallery .pic > .thumb { width: 100%; height: 100%; border-radius: 0; }
-.list.gallery .pic .thumb img { border-radius: 0; width: 100%; height: 100%; }
 .list.gallery .pic .ico { width: 42%; height: 42%; max-width: 160px; max-height: 160px; }
 .list.gallery .pic img.ico.app { width: 36%; height: auto; border-radius: 18%; }
 .list.gallery .row .check { position: absolute; left: 8px; top: 8px; margin: 0; width: 26px; height: 26px; grid-row: auto; opacity: 0; box-shadow: 0 1px 4px rgba(0, 0, 0, .28); z-index: 1; }
@@ -529,7 +531,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1"/></symbol>
 </svg>
-<div id="app" class="app" data-build="V2.0.94">
+<div id="app" class="app" data-build="V2.0.96">
   <header class="top">
     <div class="top-row">
       <!-- The Apps button (Projectspp-kit, WEB-APP-CONVENTIONS.md): top left, before everything, its separator built in;
@@ -568,7 +570,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 </div>
 <input type="file" id="pick-files" multiple hidden>
 <input type="file" id="pick-folder" webkitdirectory multiple hidden>
-<script>window.FM_BUILD = { version: "V2.0.94", built: "2026-12-19 7:11 PM", at: 1797736276517, note: "The version, date and time ago at the top" };</script>
+<script>window.FM_BUILD = { version: "V2.0.96", built: "2026-12-19 10:24 PM", at: 1797747850818, note: "Thumbnails show the whole picture, with bars" };</script>
 <script>
 // ---- relay-client.js ----
 /* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
