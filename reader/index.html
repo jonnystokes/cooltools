@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.956 and 2026-12-19 7:15 PM appear. -->
+     Book reader V1.0.961 and 2026-12-20 12:15 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.956</title>
+<title>Book reader V1.0.961</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.956";
-  window.APP_BUILT = "2026-12-19 7:15 PM";
-  window.APP_NOTE = "Version, date and time ago at the top";
+  window.APP_VERSION = "Book reader V1.0.961";
+  window.APP_BUILT = "2026-12-20 12:15 AM";
+  window.APP_NOTE = "Chinese books are read aloud: Chinese text is no longer taken for website watermarks, sentences end at Chinese marks, pieces short enough for Google's voices, word highlight in Chinese";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1126,7 +1126,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <!-- The cloud kit's indicator (file-manager\kit\cloud-kit.js): a dot and a few words, the same in every program. On a
        phone only the dot shows (base.css): its words are said once on the message line when they change (cloud.js). -->
   <cloud-status id="cloudstat"></cloud-status>
-  <div class="verbar" data-v="Book reader V1.0.956" data-at="1797736504173" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.961" data-at="1797754520362" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -3613,6 +3613,8 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   const cp = (n) => String.fromCodePoint(n);
   const ZERO_WIDTH = new RegExp("[" + cp(0x200B) + "-" + cp(0x200D) + cp(0x2060) + cp(0xFEFF) + "]", "g");   // zero-width spaces and joiners, the byte-order mark
   const LETTER = /[\p{L}\p{N}]/u;
+  const CJK = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]/u;
+  const isAsian = (t) => { const n = (t.match(/[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]/gu) || []).length; return n > 0 && n >= 0.3 * (t.match(/\p{L}/gu) || []).length; };
 
   // ---- Watermark rules: data, one pattern per line ------------------------------------------------
   // characters: a hex code point or range ("0370-03FF", a note may follow); a word holding one is junk.
@@ -3640,7 +3642,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       "2C60-2C7F more Latin letters (Ɽ Ⱦ)",
       "A720-A7FF more Latin letters (Ꝋ Ꞑ ꞓ)",
       "AB30-AB6F more Latin letters (ꭆ)",
-      "FF00-FFEF fullwidth letters (Ｎ Ｂ)",
+      "FF10-FF19 fullwidth digits", "FF21-FFEF fullwidth letters (Ｎ Ｂ)",   // not the wide marks ！，？：（）: Chinese and Japanese books use them
       "10300-1034F Old Italic and Gothic (𐌔 𐍂)",
       "1D400-1D7FF mathematical letters (𝐀 𝒆 𝟡)",
       "3001 the Chinese comma (、)",
@@ -3734,10 +3736,12 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const isKept = (part) => c.keep.has(part.toLowerCase()) || c.keepRe.some((r) => r.test(part));
     return isKept(w) || (w.includes("-") && w.split("-").every((part) => isKept(part) || !c.words.some((r) => r.test(part))));
   }
-  // Is this word (as written, between spaces) a watermark?
-  function junk(w, c) {
+  // Is this word (as written, between spaces) a watermark? In Chinese, Japanese or Korean text the odd characters are ordinary
+  // (，！？、 are its marks, and a whole paragraph has no space in it): there only the words rules apply, to words with none of its letters.
+  function junk(w, c, asian) {
     c = c && c.words ? c : compile(c);
-    if (c.chars && c.chars.test(w)) return true;
+    if (asian && CJK.test(w)) return false;
+    if (!asian && c.chars && c.chars.test(w)) return true;
     const bare = bareOf(w);
     return c.words.some((r) => r.test(w) || r.test(bare)) && !kept(bare, c);
   }
@@ -3745,16 +3749,16 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // The watermark stage: junk words go (a real word of three or more letters glued in front of one is
   // kept: "spoke.<site>"; two letters would also rescue the "eb." of "eb.n\ovel"), then the phrases
   // that led up to them. Every removal is pushed to `skipped` (once each).
-  function skipWatermarks(t, c, skipped) {
+  function skipWatermarks(t, c, skipped, asian) {
     const seen = new Set(skipped);
     const note = (w) => { if (!seen.has(w)) { seen.add(w); skipped.push(w); } };
     const kept = [];
     for (const w of t.split(/\s+/)) {
       if (!w) continue;
-      if (!junk(w, c)) { kept.push(w); continue; }
+      if (!junk(w, c, asian)) { kept.push(w); continue; }
       note(w);
       const glued = /^(~[^~]+~|[\p{L}'’-]{3,}[.?!…]+["'”’]?)(.+)$/u.exec(w);
-      if (glued && !junk(glued[1], c)) kept.push(glued[1]);
+      if (glued && !junk(glued[1], c, asian)) kept.push(glued[1]);
       kept.push(GONE);
     }
     // A mark with no letters between two removed words (", " in "ραпdα -n૦νe| , c૦m") was part of them.
@@ -3843,6 +3847,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   }
 
   const ENDS = /[.!?…]["'”’)\]]*$/;
+  const asianStop = (s) => (/[.!?…。！？]["'”’」』）】)\]]*$/.test(s) ? s : s.replace(/[\s,;:—–，；：、-]+$/, "") + "。");
   const endStop = (s) => (ENDS.test(s) ? s : s.replace(/[\s,;:—–-]+$/, "") + ".");
   const speakable = (t) => LETTER.test(String(t || ""));
 
@@ -3856,7 +3861,12 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const o = Object.assign({}, DEFAULTS, opts);
     const skipped = [];
     let t = String(raw == null ? "" : raw).replace(ZERO_WIDTH, "").replace(/&nbsp;/gi, " ");
-    if (o.skipWatermarks) t = skipWatermarks(t, compile(o.rules), skipped);
+    const asian = isAsian(t);
+    if (o.skipWatermarks) t = skipWatermarks(t, compile(o.rules), skipped, asian);
+    if (asian) {   // the steps below are about English: numbers as English words, capitals, speech verbs
+      t = replacements(t.replace(/[~_<>]/g, " ").replace(/\[\d{1,2}\]/g, ""), o.spelling).replace(/\s+/g, " ").trim();
+      return { text: speakable(t) ? asianStop(t) : t, skipped };
+    }
     t = t.replace(/_/g, " ").replace(/\[\d{1,2}\]/g, "")
       .replace(/([a-z0-9][!?])(?=[A-Z])/g, "$1 ")
       .replace(/(^|\s)<\s(?=\d)/g, "$1less than ").replace(/(^|\s)>\s(?=\d)/g, "$1more than ")
@@ -3902,12 +3912,18 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   const SHORT = 5;        // words; a piece of this many or fewer joins its neighbour
   const TAIL = 40;        // characters; a cut inside a sentence leaves no tail shorter than this
   const CHUNK = 120, CHUNK_MIN = 60;   // characters; the sentence chunks the voice gets
-  const END = /[.!?…]+["'”’)\]]*(?=\s|$)/g;
+  // Chinese, Japanese and Korean (2026-12-20): no spaces between words, 。！？ end a sentence without a space after them, and a
+  // character takes about 3.5 times as long to say as a letter, so every limit in characters is divided by that (asian, limit).
+  const END = /[.!?…]+["'”’)\]]*(?=\s|$)|[。！？]+[。！？!?…]*["'”’」』）】\]]*|…+["'”’」』）】]*(?=[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}“‘「『])/gu;
+  const CJK = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]/gu, LETTERS = /\p{L}/gu, ASIAN_PACE = 3.5;
+  const count = (t, re) => (String(t).match(re) || []).length;
+  const asian = (t) => { const n = count(t, CJK); return n > 0 && n >= 0.3 * count(t, LETTERS); };
+  const limit = (t, max) => (asian(t) ? Math.max(30, Math.round(max / ASIAN_PACE)) : max);
   const ABBREV = /(?:^|[^A-Za-z])(?:[A-Z]|Mr|Mrs|Ms|Dr|St|Sr|Jr|No|vs|etc|a\.m|p\.m)$/;
-  const CLAUSE = /[,;:]\s|\s?[—–]\s?/g;
+  const CLAUSE = /[,;:]\s|\s?[—–]\s?|[，；：、]["'”’」』）】]*/g;
   const WORD = /[\p{L}\p{N}]/u;
 
-  const words = (t) => String(t).split(/\s+/).filter((w) => WORD.test(w)).length;
+  const words = (t) => String(t).split(/\s+/).filter((w) => WORD.test(w)).reduce((n, w) => { const c = count(w, CJK); return n + (c ? Math.ceil(c / 2) : 1); }, 0);   // about two characters to a word
 
   // A span of t with the whitespace at its ends left out, or null when nothing is left.
   function trim(t, from, to) {
@@ -3964,11 +3980,12 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // An over-long sentence: cut at clause marks, then (a clause still too long) at spaces; a short last
   // piece takes words back from the one before it, which keeps at least four.
   function cutLong(t, span, max) {
-    const byWords = (s) => pack(t, splitAt(t, s, /\s+/g), max, null);
+    const plain = (s) => { const r = []; for (let a = s.from; a < s.to; a += max) r.push({ from: a, to: Math.min(s.to, a + max) }); return r; };   // no space to cut at: every max characters
+    const byWords = (s) => pack(t, splitAt(t, s, /\s+/g), max, asian(t.slice(s.from, s.to)) ? plain : null);
     const out = pack(t, splitAt(t, span, CLAUSE), max, byWords);
     while (out.length > 1) {
       const last = out[out.length - 1], prev = out[out.length - 2];
-      if (last.to - last.from >= TAIL || words(t.slice(prev.from, prev.to)) <= 4) break;
+      if (last.to - last.from >= limit(t, TAIL) || words(t.slice(prev.from, prev.to)) <= 4) break;
       const cut = t.lastIndexOf(" ", prev.to - 1);
       if (cut <= prev.from) break;
       out[out.length - 2] = trim(t, prev.from, cut);
@@ -3982,6 +3999,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     t = String(t);
     const whole = trim(t, 0, t.length);
     if (!whole) return [];
+    max = limit(t, max);
     if (whole.to - whole.from <= max) return [whole];
     return pack(t, sentences(t), max, (s) => cutLong(t, s, max));
   }
@@ -4012,7 +4030,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     };
     if (o.readTitle && ch.title && ch.heading !== false) {      // a file name or a part label is not read aloud (library)
       const title = String(ch.title);
-      const spoken = /^chapter\s+\d+\b/i.test(title) || ch.n == null ? title : `Chapter ${ch.n}. ${title}`;   // "Chapter N." only when the chapter has a number
+      const spoken = /^chapter\s+\d+\b/i.test(title) || ch.n == null || asian(title) ? title : `Chapter ${ch.n}. ${title}`;   // "Chapter N." only when the chapter has a number
       const p = make(-1, 0, title.length, spoken, true);
       if (p) items.push(p);
     }
@@ -4043,7 +4061,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 
   // The chunks of a speech text: [{ from, to, text }] in its characters (one chunk when it fits).
   function chunks(speech, max) {
-    const t = String(speech || ""), lim = max || CHUNK, min = Math.round(lim / 2);
+    const t = String(speech || ""), lim = limit(speech, max || CHUNK), min = Math.round(lim / 2);
     const whole = trim(t, 0, t.length);
     if (!whole) return [];
     const out = whole.to - whole.from <= lim ? [whole] : pack(t, sentences(t), lim, null);
@@ -4075,7 +4093,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return { readTitle: s.get("readTitle"), joinShort: s.get("joinShort"), maxChars: 600, text: globalThis.TEXT.options(s) };
   }
 
-  globalThis.PIECES = { build, split, cut, chunks, sentences, words, options, SHORT, TAIL, CHUNK, CHUNK_MIN };
+  globalThis.PIECES = { build, split, cut, chunks, sentences, words, asian, limit, options, SHORT, TAIL, CHUNK, CHUNK_MIN };
 })();
 </script>
 <script>
@@ -12378,7 +12396,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
       const j = this.job;
       if (!j) return null;
       if (j.bounded || this.hasBoundaries() === true) return { chars: j.chars, estimated: false };
-      const cps = this.cps || 15 * j.rate;
+      const cps = this.cps || (j.asian ? 4.5 : 15) * j.rate;
       const chars = j.firstStart ? Math.min(j.len, j.from + ((performance.now() - j.firstStart) / 1000) * cps) : j.from;
       return { chars, estimated: true };
     },
@@ -12391,9 +12409,9 @@ button:disabled{cursor:default;opacity:.55;background:none}
       const rate = Math.max(0.1, Math.min(10, (Number(opts && opts.speed) || 1) * (Number(opts && opts.pace) || 1)));
       const volume = opts && opts.volume != null ? Math.max(0, Math.min(1, Number(opts.volume))) : 1;
       const rest = text.slice(from);
-      const spans = online && rest.length > ONLINE_MAX ? PIECES.cut(rest, ONLINE_MAX) : [{ from: 0, to: rest.length }];
+      const spans = online && rest.length > PIECES.limit(rest, ONLINE_MAX) ? PIECES.cut(rest, ONLINE_MAX) : [{ from: 0, to: rest.length }];
       return new Promise((resolve, reject) => {
-        const job = this.job = { t0: performance.now(), from, base: from, chars: from, len: text.length, rate, n: 0, tries: 0, timer: 0, started: 0, firstStart: 0, settled: false, bounded: false, retrying: false, finish: null };
+        const job = this.job = { t0: performance.now(), from, base: from, chars: from, len: text.length, rate, n: 0, tries: 0, timer: 0, started: 0, firstStart: 0, settled: false, bounded: false, retrying: false, finish: null, asian: PIECES.asian(text) };
         job.finish = (ok, r) => {
           if (job.settled) return;
           job.settled = true;
@@ -14714,7 +14732,22 @@ button:disabled{cursor:default;opacity:.55;background:none}
 (function () {
   const g = globalThis;
   const norm = (w) => String(w).toLowerCase().replace(/[‘’]/g, "'").replace(/[^\p{L}\p{N}']/gu, "");
-  const wordsOf = (text) => { const out = [], re = /\S+/g; let m; while ((m = re.exec(text))) out.push({ text: m[0], from: m.index, to: m.index + m[0].length }); return out; };
+  // The words of a text with their places. Chinese and Japanese have no spaces: the browser's own word list (Intl.Segmenter) cuts
+  // them there, and marks stay with the word beside them.
+  const SEG = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("zh", { granularity: "word" }) : null;
+  const HAN = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/u, OPENS = /^[“‘「『（《【"'(]+$/;
+  const wordsOf = (text) => {
+    const out = [], re = /\S+/g; let m;
+    while ((m = re.exec(text))) {
+      if (!SEG || !HAN.test(m[0])) { out.push({ text: m[0], from: m.index, to: m.index + m[0].length }); continue; }
+      let w = null;
+      for (const s of SEG.segment(m[0])) {
+        const from = m.index + s.index, to = from + s.segment.length;
+        if (w && (OPENS.test(w.text) || (!s.isWordLike && !OPENS.test(s.segment)))) { w.text += s.segment; w.to = to; } else out.push(w = { text: s.segment, from, to });
+      }
+    }
+    return out;
+  };
 
   // The shown words' times from the spoken words' times ([[word, from, to], ...]): equal words pair up
   // in order (looking up to eight spoken words ahead); the unmatched take an even share of the gap.
@@ -17330,14 +17363,11 @@ button:disabled{cursor:default;opacity:.55;background:none}
   }
   // The start of the word `back` words before the one holding character `at` (0 = the start).
   function wordsBack(text, at, back) {
-    const starts = [];
-    const re = /\S+/g;
-    let m;
-    while ((m = re.exec(text))) starts.push(m.index);
+    const starts = HIGHLIGHT.wordsOf(text).map((w) => w.from);
     let k = starts.findIndex((s) => s > at);
     if (k < 0) k = starts.length;
     k = k - 1 - back;
-    if (k <= 1 || text.length - starts[k] < 24) return 0;    // nearly the start, or a few words left: the whole piece
+    if (k <= 1 || text.length - starts[k] < PIECES.limit(text, 84) / 3.5) return 0;    // nearly the start, or a few words left: the whole piece
     return starts[k];
   }
 
