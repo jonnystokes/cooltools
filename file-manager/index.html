@@ -58,6 +58,8 @@ kbd { font: 600 11px/1 var(--font); padding: 3px 6px; border-radius: 5px; border
 .top { background: var(--surface); border-bottom: 1px solid var(--line); padding: 0 16px; padding-top: env(safe-area-inset-top); flex: none; }
 .top-row { display: flex; align-items: center; gap: 12px; height: 60px; min-width: 0; }
 apps-button { --apps-sep: var(--line); --apps-h: 40px; }  /* the Apps button's plain divider: the same line as the header's own */
+/* the version, when it was made and how long ago: always in view (WEB-APP-CONVENTIONS.md section 4; view.js fills it) */
+.verbar { padding: 0 0 4px; margin-top: -5px; font-size: 11.5px; line-height: 1.3; color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 16.5px; white-space: nowrap; color: var(--text); }
 .brand-name { display: block; }
 @media (min-width: 721px) and (max-width: 900px) { .brand-name { display: none; } }  /* a narrow window: the room goes to the path */
@@ -527,7 +529,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1"/></symbol>
 </svg>
-<div id="app" class="app" data-build="V2.0.92">
+<div id="app" class="app" data-build="V2.0.94">
   <header class="top">
     <div class="top-row">
       <!-- The Apps button (Projectspp-kit, WEB-APP-CONVENTIONS.md): top left, before everything, its separator built in;
@@ -541,6 +543,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
       <!-- The account chip: who this browser is, or Sign in. It opens the shared account page (../settings/account.html). -->
       <button class="account" type="button" data-act="account" aria-haspopup="dialog"></button>
     </div>
+    <div class="verbar" title="This page's version, when it was made and how long ago"></div>
     <div class="crumbs-row"><nav class="crumbs crumbs-phone" aria-label="Folder path"></nav></div>
   </header>
   <div class="toolbar" role="toolbar" aria-label="Actions"></div>
@@ -565,7 +568,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 </div>
 <input type="file" id="pick-files" multiple hidden>
 <input type="file" id="pick-folder" webkitdirectory multiple hidden>
-<script>window.FM_BUILD = { version: "V2.0.92", built: "2026-12-19 7:07 PM", note: "Each folder remembers where it was scrolled to" };</script>
+<script>window.FM_BUILD = { version: "V2.0.94", built: "2026-12-19 7:11 PM", at: 1797736276517, note: "The version, date and time ago at the top" };</script>
 <script>
 // ---- relay-client.js ----
 /* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
@@ -3184,6 +3187,19 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     el.className = "notice" + (list.some((x) => x.bad) ? " bad" : "");
     el.replaceChildren(...list.map((x) => h("div", { text: x.text })));
   }
+
+  // The version line in the header: "V2.0.93 · updated Dec 19, 2026, 7:06 PM · 12 minutes ago", shorter on a phone; the
+  // "ago" part counts on by itself. The times are this device's own.
+  function version() {
+    const b = window.FM_BUILD, el = $(".verbar");
+    if (!b || !el) return;
+    const d = new Date(b.at), s = Math.max(0, Math.round((Date.now() - b.at) / 1000)), phone = FM.isPhone();
+    const [n, w, sh] = s < 60 ? [s, "second", "s"] : s < 3600 ? [Math.floor(s / 60), "minute", "min"] : s < 86400 ? [Math.floor(s / 3600), "hour", "h"] : [Math.floor(s / 86400), "day", "d"];
+    const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), day = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const text = phone ? `${b.version} · ${s < 86400 ? time : day} · ${n} ${sh} ago` : `${b.version} · updated ${day}, ${time} · ${FM.plural(n, w)} ago`;
+    if (el.textContent !== text) el.textContent = text;
+  }
+  version(); setInterval(version, 1000); addEventListener("resize", version);
 
   function render() {
     renderHeader(); renderNotes(); renderToolbar(); renderWhose(); renderList(); renderViewbar(); renderStatus();
