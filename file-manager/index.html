@@ -382,6 +382,102 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   .menu .mi .k { display: none; }
 }
 
+/* ---- gallery.css ---- */
+/* gallery.css: the line with the View button and + / -, the thumbnails, the gallery, the picture viewer. */
+.viewline { display: flex; align-items: stretch; flex: none; border-bottom: 1px solid var(--line); background: var(--surface-2); min-width: 0; }
+.viewline .whose { flex: 1; border-bottom: 0; }
+.viewbar { display: flex; align-items: center; gap: 4px; margin-left: auto; padding: 4px 12px 4px 8px; flex: none; }
+.vbtn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; min-width: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 13.5px; }
+.vbtn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.vbtn:disabled { opacity: .4; cursor: default; }
+.vbtn svg { width: 18px; height: 18px; }
+.vzoom { display: flex; }
+.vzoom .vbtn:first-child { border-radius: 9px 0 0 9px; }
+.vzoom .vbtn:last-child { border-radius: 0 9px 9px 0; margin-left: -1px; }
+
+/* the small copy of a picture (thumbs.js): its plain sign until it is there */
+.thumb { position: relative; display: grid; place-items: center; overflow: hidden; min-width: 0; min-height: 0; }
+.thumb img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+.thumb.has img { animation: thumb-in .16s ease-out; }
+@keyframes thumb-in { from { opacity: 0; } }
+.thumb .thumb-play { position: absolute; width: 34%; height: 34%; max-width: 56px; max-height: 56px; color: #fff; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .7)); }
+.thumb.private { background: var(--line); color: var(--muted); border-radius: 6px; }
+.thumb.private .ico { color: var(--muted); }
+
+/* the detailed view: + and - change --row (set on .list); the picture column grows with it */
+.list { --pic: max(30px, calc(var(--row) - 8px)); }
+.list:not(.gallery) .list-head, .list:not(.gallery) .row { grid-template-columns: 40px var(--pic) minmax(120px, 1fr) 150px 190px 40px; }
+.list.trash-view .list-head, .list.trash-view .row { grid-template-columns: 40px 30px minmax(120px, 1fr) minmax(90px, .6fr) 110px 250px 8px; }
+.list.search-view:not(.gallery) .list-head, .list.search-view:not(.gallery) .row { grid-template-columns: 40px var(--pic) minmax(120px, 1fr) minmax(90px, .7fr) 120px 170px 40px; }
+.list:not(.gallery) .row.recent { grid-template-columns: 40px var(--pic) minmax(120px, 1fr) minmax(90px, .7fr) 190px 40px; }
+.list:not(.gallery) .row > .thumb { width: 100%; height: calc(var(--row) - 8px); }
+.list:not(.gallery):not(.trash-view) .row > .ico { width: min(var(--pic), max(24px, calc(var(--row) * .5))); height: min(var(--pic), max(24px, calc(var(--row) * .5))); }
+
+/* the gallery: as many across as fit; --tile is how wide one wants to be (a size, not a number across, so it looks
+   right on a phone and on a computer) */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile)), 1fr)); gap: 12px; padding: 12px 16px 24px; }
+.list.gallery .row { display: flex; flex-direction: column; height: auto; min-width: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; box-shadow: none; transition: border-color .12s, box-shadow .12s; }
+.list.gallery .row:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); }
+.list.gallery .row.sel { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+.list.gallery .row.focus { box-shadow: 0 0 0 2px var(--accent); }
+.list.gallery .row.way { background: var(--shared-soft); border-color: transparent; }
+.list.gallery .row.way-users, .list.gallery .row.way-guests { background: var(--people-soft); }
+.list.gallery .pic { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; max-height: var(--tile-max, 100vh); background: var(--surface-2); overflow: hidden; }
+.list.gallery .row.way .pic, .list.gallery .row.sel .pic { background: transparent; }
+.list.gallery .pic > .thumb { width: 100%; height: 100%; border-radius: 0; }
+.list.gallery .pic .thumb img { border-radius: 0; width: 100%; height: 100%; }
+.list.gallery .pic .ico { width: 42%; height: 42%; max-width: 160px; max-height: 160px; }
+.list.gallery .pic img.ico.app { width: 36%; height: auto; border-radius: 18%; }
+.list.gallery .row .check { position: absolute; left: 8px; top: 8px; margin: 0; width: 26px; height: 26px; grid-row: auto; opacity: 0; box-shadow: 0 1px 4px rgba(0, 0, 0, .28); z-index: 1; }
+.list.gallery .row:hover .check, .list.gallery .row.sel .check, .list.gallery.ticking .check { opacity: 1; }
+.list.gallery .nocheck { display: none; }
+.list.gallery .cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 2px; padding: 8px 4px 8px 11px; border-top: 1px solid var(--line-2); }
+.list.gallery .cap .name { grid-column: 1; grid-row: 1; }
+.list.gallery .cap .name-text { font-weight: 600; font-size: 14px; flex: 0 1 auto; }
+.list.gallery .cap .sub { display: block; grid-column: 1; grid-row: 2; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.list.gallery .cap .more { grid-column: 2; grid-row: 1 / 3; opacity: .75; width: 36px; height: 36px; }
+.list.gallery .way-text { display: none; }
+
+/* the picture viewer */
+.viewer { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; background: rgba(8, 10, 16, .94); color: #f2f4fa; outline: none; user-select: none; -webkit-user-select: none; animation: thumb-in .14s ease-out; }
+.v-bar { display: flex; align-items: center; gap: 10px; flex: none; min-width: 0; padding: 8px 10px 8px 16px; padding-top: calc(8px + env(safe-area-inset-top)); }
+.v-count { flex: none; padding: 4px 11px; border-radius: 14px; background: rgba(255, 255, 255, .14); font-weight: 650; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.v-names { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
+.v-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.v-size { flex: none; color: #aab2c5; font-size: 13px; }
+.v-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 42px; height: 42px; padding: 0 11px; border: 0; border-radius: 11px; background: rgba(255, 255, 255, .12); color: inherit; font-weight: 600; flex: none; }
+.v-btn:hover, .v-arrow:hover:not(:disabled) { background: rgba(255, 255, 255, .26); }
+.v-stage { position: relative; flex: 1; min-height: 0; margin: 0 0 env(safe-area-inset-bottom); display: grid; place-items: center; touch-action: none; }
+.v-stage > img { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.v-under { filter: blur(6px); opacity: .55; }
+.v-stage.loading::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, transparent, #7cb0ff, transparent) 0 0 / 40% 100% no-repeat; animation: v-run 1.1s linear infinite; }
+@keyframes v-run { from { background-position: -60% 0; } to { background-position: 160% 0; } }
+.v-arrow { position: absolute; top: 50%; translate: 0 -50%; width: 54px; height: 76px; display: grid; place-items: center; border: 0; border-radius: 14px; background: rgba(20, 24, 36, .5); color: #fff; }
+.v-arrow svg { width: 32px; height: 32px; }
+.v-arrow:disabled { opacity: .2; cursor: default; }
+.v-prev { left: 12px; } .v-next { right: 12px; }
+.v-cover { display: grid; justify-items: center; gap: 10px; padding: 34px 46px; border: 0; border-radius: 18px; background: #3a4152; color: #dfe4f0; }
+.v-cover svg { width: 44px; height: 44px; } .v-cover b { padding: 7px 20px; border-radius: 10px; background: rgba(255, 255, 255, .18); }
+.v-fail { position: relative; display: grid; gap: 4px; text-align: center; padding: 18px 26px; border-radius: 14px; background: #2a3040; }
+
+@media (max-width: 720px) {
+  .viewbar { padding: 4px 8px 4px 4px; }
+  .vbtn { height: 40px; min-width: 42px; }
+  .viewline .whose-end { display: none; }
+  .list:not(.gallery) .row, .list.trash-view .row, .list.search-view:not(.gallery) .row, .list:not(.gallery) .row.recent { grid-template-columns: 38px max(34px, min(45vw, calc(var(--row) - 8px))) minmax(0, 1fr) 44px; }
+  .list.trash-view .row { grid-template-columns: 38px 30px minmax(0, 1fr) 44px; }
+  .list:not(.gallery) .row > .thumb { grid-row: 1 / 3; grid-column: 2; }
+  .grid { gap: 8px; padding: 8px 8px 20px; }
+  .list.gallery .row .check { width: 28px; height: 28px; opacity: 1; background: color-mix(in srgb, var(--surface) 72%, transparent); }
+  .list.gallery .row.sel .check { background: var(--accent); }
+  .list.gallery .cap { padding: 6px 0 6px 9px; }
+  .list.gallery .cap .more { width: 40px; height: 44px; opacity: 1; }
+  .v-bar { gap: 7px; padding-left: 10px; }
+  .v-names { flex-direction: column; gap: 0; } .v-name { max-width: 100%; font-size: 14px; } .v-size { font-size: 12px; }
+  .v-down span { display: none; }
+  .v-arrow { width: 44px; height: 64px; top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); translate: none; }
+}
+
 </style>
 </head>
 <body>
@@ -424,9 +520,14 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8.6" cy="8.4" r="3.1"/><path d="M2.6 19c.4-3.5 2.8-5.4 6-5.4s5.6 1.9 6 5.4z"/><circle cx="16.8" cy="9.2" r="2.5"/><path d="M16.2 19c-.1-1.9-.7-3.4-1.7-4.6.7-.3 1.5-.4 2.3-.4 2.6 0 4.3 1.7 4.6 5z"/></symbol>
   <symbol id="i-guests" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.4 19.4c.5-3.6 3-5.5 6.6-5.5s6.1 1.9 6.6 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="2.4 2.2"/></symbol>
   <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/><path d="M4.8 19.6c.5-3.9 3.4-6 7.2-6s6.7 2.1 7.2 6z"/></symbol>
+  <symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6.5h3M4 12h3M4 17.5h3M10 6.5h10M10 12h10M10 17.5h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.7" height="6.7" rx="1.7"/><rect x="13.3" y="4" width="6.7" height="6.7" rx="1.7"/><rect x="4" y="13.3" width="6.7" height="6.7" rx="1.7"/><rect x="13.3" y="13.3" width="6.7" height="6.7" rx="1.7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1"/></symbol>
 </svg>
-<div id="app" class="app" data-build="V2.0.84">
+<div id="app" class="app" data-build="V2.0.88">
   <header class="top">
     <div class="top-row">
       <!-- The Apps button (Projectspp-kit, WEB-APP-CONVENTIONS.md): top left, before everything, its separator built in;
@@ -444,7 +545,12 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   </header>
   <div class="toolbar" role="toolbar" aria-label="Actions"></div>
   <div class="notice" hidden></div>
-  <div class="whose" hidden></div>
+  <div class="viewline"><div class="whose" hidden></div>
+    <div class="viewbar" role="group" aria-label="View">
+      <button class="vbtn view-btn" type="button" data-act="viewmenu" aria-haspopup="menu" title="View: details or gallery, sorting"><svg><use href="#i-rows"/></svg><span>View</span></button>
+      <span class="vzoom"><button class="vbtn" type="button" data-act="zoomout" aria-label="Smaller" title="Smaller (-)"><svg><use href="#i-minus"/></svg></button><button class="vbtn" type="button" data-act="zoomin" aria-label="Bigger" title="Bigger (+)"><svg><use href="#i-plus"/></svg></button></span>
+    </div>
+  </div>
   <main class="main">
     <div class="loadbar" hidden></div>
     <div class="list" role="grid" aria-multiselectable="true" tabindex="0" aria-label="Files"></div>
@@ -459,7 +565,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 </div>
 <input type="file" id="pick-files" multiple hidden>
 <input type="file" id="pick-folder" webkitdirectory multiple hidden>
-<script>window.FM_BUILD = { version: "V2.0.84", built: "2026-12-01 1:50 PM", note: "Right-click Get download link (lasting for public files, 4 hours otherwise); ticket links last 4 hours (files 3.2.0)" };</script>
+<script>window.FM_BUILD = { version: "V2.0.88", built: "2026-12-19 6:45 PM", note: "Thumbnails, gallery, View button with + and -, picture viewer with arrows, full quality and fetching ahead" };</script>
 <script>
 // ---- relay-client.js ----
 /* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
@@ -1238,7 +1344,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps-button.js ----
-/* apps-button.js 1.42, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.52, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1261,7 +1367,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   function builtIn() {
     if (ran || root.AppsKit) return;
     ran = true;
-/* apps-button.js 1.42: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.52: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1293,7 +1399,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.42";
+  const VERSION = "1.52";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -2439,6 +2545,100 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   });
 })();
 
+// ---- thumbs.js ----
+// thumbs.js: the small copies of pictures (videos and PDFs where the PC can make one) shown in the list and the
+// gallery. Asked for only near what is on screen, a few at a time, in the size they are drawn at (a bigger one when
+// they are made bigger, up to the picture itself). The page keeps them, so scrolling back or a redraw is instant.
+// A picture whose name starts with "xxx" is never shown by itself: a grey box, and a click opens it (FM.thumbs.hidden).
+"use strict";
+(function () {
+  const { h, icon } = FM;
+  const SIZES = [128, 256, 512, 1024, 2048], FULL = 5, AT_ONCE = 6, KEEP = 800, FULL_MAX = 80e6;
+  const have = new Map();      // key -> { s, url }, the last used last
+  const none = new Set();      // the PC has no small copy of these
+  const near = new Map();      // the boxes near the screen: element -> its item
+  const busy = new Map();      // key -> AbortController
+  let seen = null, pumpSoon = 0;
+
+  const keyOf = (it) => `${it.id}|${it.mtime}|${it.size}`;
+  // a picture a browser draws by itself (else only the PC's copy of it is shown)
+  const shows = (it) => /^(jpe?g|jpe|jfif|png|apng|gif|webp|bmp|svg|avif|ico)$/.test(FM.ext(it.name));
+  const isPicture = (it) => !!it && !it.dir && !it.tid && !it.locked && !!it.id && (FM.kind(it) === "image" || shows(it));
+  const can = (it) => !!it && !it.dir && !it.tid && !it.locked && !!it.id && (isPicture(it) || ["video", "pdf"].includes(FM.kind(it)));
+  const hidden = (it) => /^xxx/i.test(it.name);
+  function sizeFor(it, px) {
+    if (FM.ext(it.name) === "svg") return FULL;
+    const want = px * Math.min(3, devicePixelRatio || 1);
+    const i = SIZES.findIndex((s) => s >= want * 0.9);
+    return i >= 0 ? i : shows(it) && it.size < FULL_MAX ? FULL : SIZES.length - 1;
+  }
+  async function fetchCopy(it, s, signal) {
+    const r = await FM.api.client.fetch("files", `thumb/${it.id}?s=${s === FULL ? "full" : SIZES[s]}`, { signal, cache: "default" });
+    if (r.status === 204 || r.status === 404) return null;
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.blob();
+  }
+  function keep(k, s, blob) {
+    const old = have.get(k);
+    have.delete(k);
+    have.set(k, { s, url: URL.createObjectURL(blob) });
+    if (old) setTimeout(() => URL.revokeObjectURL(old.url), 4000); // still drawn until the new one is in its place
+    if (have.size > KEEP) {
+      const inUse = new Set([...near.values()].map(keyOf));
+      for (const [x, v] of have) { if (have.size <= KEEP) break; if (!inUse.has(x)) { have.delete(x); URL.revokeObjectURL(v.url); } }
+    }
+  }
+  function draw(box, it) {
+    const got = have.get(keyOf(it));
+    if (!got || box.dataset.url === got.url) return;
+    const img = h("img", { alt: "", draggable: false, src: got.url, decoding: "async" });
+    const put = () => { if (have.get(keyOf(it)) !== got) return; box.dataset.url = got.url; box.classList.add("has"); box.replaceChildren(img); if (box.dataset.play) box.append(icon("play", "thumb-play")); };
+    if (img.complete) put(); else { img.addEventListener("load", put); img.addEventListener("error", () => { if (!box.classList.contains("has")) none.add(keyOf(it)); }); }
+  }
+  const pxOf = (box) => Math.max(box.clientWidth, box.clientHeight);
+  function pump() {
+    pumpSoon = 0;
+    for (const [box, it] of near) {
+      const k = keyOf(it), got = have.get(k);
+      if (got) draw(box, it);
+      if (busy.size >= AT_ONCE) return;
+      if (none.has(k) || busy.has(k)) continue;
+      const s = sizeFor(it, pxOf(box));
+      if (got && got.s >= s) continue;
+      const ac = new AbortController();
+      busy.set(k, ac);
+      fetchCopy(it, s, ac.signal)
+        .then((b) => { if (b) keep(k, s, b); else if (!got) none.add(k); else got.s = s; })
+        .catch(() => { if (!ac.signal.aborted) { none.add(k); setTimeout(() => { none.delete(k); soon(); }, 20000); } })
+        .finally(() => { busy.delete(k); soon(); });
+    }
+  }
+  function soon() { if (!pumpSoon) pumpSoon = setTimeout(pump, 30); }
+
+  // the box a file's small copy goes in: its plain sign until the copy is there
+  function box(it, sign) {
+    const priv = hidden(it);
+    const el = h("span.thumb" + (priv ? ".private" : ""), { title: priv ? "Private picture: click to see it" : null }, priv ? icon("lock", "ico lock") : sign);
+    if (FM.kind(it) === "video") el.dataset.play = "1";
+    if (!priv) { el.thumbOf = it; draw(el, it); }
+    return el;
+  }
+  // after the list is drawn again: watch its boxes
+  function attach(list) {
+    if (seen) seen.disconnect();
+    near.clear();
+    seen = new IntersectionObserver((es) => {
+      for (const e of es) {
+        if (e.isIntersecting) near.set(e.target, e.target.thumbOf);
+        else { near.delete(e.target); const ac = busy.get(keyOf(e.target.thumbOf)); if (ac) ac.abort(); } // scrolled past: the ones on screen first
+      }
+      soon();
+    }, { root: list, rootMargin: "350px 0px" });
+    for (const b of list.querySelectorAll(".thumb")) if (b.thumbOf) seen.observe(b);
+  }
+  FM.thumbs = { can, isPicture, shows, hidden, box, attach, resized: soon, fetchCopy, get: (it) => have.get(keyOf(it)), keyOf, BIGGEST: SIZES.length - 1 };
+})();
+
 // ---- view.js ----
 // view.js: the page's state (FM.S) and drawing it. render() redraws everything from the state; sel() only the parts
 // a tick changes (rows' classes, the buttons, the status line), so ticking through a long folder stays instant.
@@ -2452,6 +2652,9 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     view: "folder",          // folder | search | trash
     folder: null, crumbs: [], items: [], q: "",
     sort: FM.store.get("sort", { key: "name", dir: 1 }),
+    layout: FM.store.get("layout", "details"),   // details | gallery (this device's choice)
+    tile: FM.store.get("tile", 170),             // the gallery: how wide a picture wants to be, in pixels (2 across on a phone, more on a computer)
+    rowh: FM.store.get("rowh", null),            // the detailed view: a row's height in pixels (null: the page's own)
     sel: new Set(),          // the ticked rows (only a person ticks: the row's box, Space, Shift+arrows, Ctrl+A)
     focus: null,             // the keyboard's cursor (arrows move it; Enter opens it; Space ticks it)
     anchor: null,            // the last row ticked or unticked: Shift+click on a box ticks from there
@@ -2619,6 +2822,19 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     return icon(kind, "ico " + kind);
   }
 
+  const gallery = () => S.layout === "gallery" && S.view !== "trash";
+  FM.gallery = gallery;
+  // the sign in front of a name: a picture's small copy where the PC can make one (thumbs.js), else the plain icon
+  const signFor = (it) => (FM.thumbs.can(it) && !FM.apps.owner(it.name) ? FM.thumbs.box(it, iconFor(it)) : iconFor(it));
+  // In the gallery a row is a card: the picture, below it the name, below that the size, and "..." right of both.
+  function cardParts(it, o, check, name) {
+    const way = WAYS[it.kind];
+    const line = way || it.locked || o.recent || S.view === "search" ? subLine(it, o) : it.dir ? `${FM.plural(it.files || 0, "file")} · ${FM.size(it.size)}` : FM.size(it.size);
+    const cap = h("div.cap", null, name, h("span.sub", { text: line, title: it.locked || way ? null : FM.when(it.mtime) }));
+    if (!way && !it.locked) cap.append(h("button.more", { type: "button", "aria-label": `More for ${it.name}`, title: "More", tabindex: "-1", data: { act: "more" } }, icon("dots")));
+    return [check, h("div.pic", null, signFor(it)), cap];
+  }
+
   function rowEl(it, o = {}) {
     const id = key(it);
     const way = !!WAYS[it.kind];
@@ -2637,7 +2853,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       ? h("button.check", { type: "button", role: "checkbox", "aria-checked": String(S.sel.has(id)), "aria-label": `Select ${it.name}`, tabindex: "-1" }, icon("check"))
       : h("span.nocheck");
     const name = h("div.name", null, h("span.name-text", { text: it.name, title: it.path || it.name }), way ? h("span.way-text", { text: WAYS[it.kind] }) : privBadge(it));
-    el.append(check, iconFor(it), name, h("span.sub", { text: subLine(it, o) }));
+    if (gallery()) { el.append(...cardParts(it, o, check, name)); return el; }
+    el.append(check, signFor(it), name, h("span.sub", { text: subLine(it, o) }));
     if (S.view === "trash") {
       const who = S.rights.everyone && it.by_name ? ` · by ${it.by_name}` : "";
       el.append(h("span.from", { text: fromText(it), title: fromText(it) }), h("span.size", { text: it.dir ? `${FM.plural(it.files || 0, "file")} · ${FM.size(it.size)}` : FM.size(it.size) }), h("span.when", { text: FM.when(it.deleted) + who }), h("span"));
@@ -2687,24 +2904,76 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     list.classList.toggle("trash-view", S.view === "trash");
     list.classList.toggle("search-view", S.view === "search");
     list.classList.toggle("picking", !!S.pick);
+    list.classList.toggle("gallery", gallery());
+    list.classList.toggle("ticking", S.sel.size > 0);
+    sizes();
     if (S.error) { list.replaceChildren(failEl()); return; }
     const frag = document.createDocumentFragment();
     if (showRecent()) { // a program is choosing: its recent files first, in the folder the chooser opened in
       frag.append(h("div.list-label", { text: "Recent" }));
-      for (const r of S.recent) frag.append(rowEl(r, { recent: true }));
+      const rec = gallery() ? h("div.grid") : frag;
+      for (const r of S.recent) rec.append(rowEl(r, { recent: true }));
+      if (rec !== frag) frag.append(rec);
       frag.append(h("div.list-label", { text: S.crumbs.length > 1 ? S.folder.name : topName() }));
     }
-    frag.append(headEl());
+    if (!gallery()) frag.append(headEl());
     const items = sorted(S.items);
     if (!items.length && !S.loading) frag.append(emptyEl());
-    for (const it of items) frag.append(rowEl(it));
+    const rows = gallery() && items.length ? h("div.grid") : frag;
+    for (const it of items) rows.append(rowEl(it));
+    if (rows !== frag) frag.append(rows);
     // a new person's own files: only the ways in are there yet
     if (items.length && items.every((i) => WAYS[i.kind]) && S.view === "folder" && S.writable && !S.pick && !S.loading)
       frag.append(h("div.list-hint", { text: "Nothing of yours is here yet. Press Upload to add files." }));
     const top = list.scrollTop;
     list.replaceChildren(frag);
     list.scrollTop = top;
+    FM.thumbs.attach(list);
   }
+
+  // ---- how big (the + and - buttons) ---------------------------------------------------------------------------------
+  // The gallery: each press changes how many are across by at least one, up to one picture as big as the whole list.
+  // The detailed view: the rows' height. Both are kept on this device.
+  const GAP = () => (FM.isPhone() ? 8 : 12);
+  const room = () => { const l = $(".list"); return { w: l.clientWidth - (FM.isPhone() ? 16 : 32), h: l.clientHeight }; };
+  const across = () => { const { w } = room(), g = GAP(); return Math.max(1, Math.floor((w + g) / (Math.min(S.tile, w) + g))); };
+  const rowNow = () => S.rowh || (FM.isPhone() ? 60 : 46);
+  const rowMax = () => Math.max(80, Math.min(room().h, (FM.isPhone() ? 0.45 : 0.6) * room().w));
+  function sizes() {
+    const list = $(".list");
+    list.style.setProperty("--tile", S.tile + "px");
+    list.style.setProperty("--tile-max", Math.max(90, room().h - (FM.isPhone() ? 80 : 96)) + "px");
+    if (S.rowh && S.view !== "trash") list.style.setProperty("--row", Math.min(S.rowh, rowMax()) + "px"); else list.style.removeProperty("--row");
+  }
+  function zoom(d) {
+    const list = $(".list"), top = list.getBoundingClientRect().top;
+    const first = [...list.querySelectorAll(".row")].find((r) => r.getBoundingClientRect().bottom > top + 8);
+    if (gallery()) {
+      const { w } = room(), g = GAP(), n = across();
+      const m = d > 0 ? Math.max(1, Math.min(n - 1, Math.round(n / 1.25))) : Math.max(n + 1, Math.round(n * 1.25));
+      const t = Math.floor((w - g * (m - 1)) / m);
+      if (t < 56) return;
+      S.tile = t; FM.store.set("tile", t);
+    } else {
+      const max = Math.round(rowMax());
+      S.rowh = Math.round(Math.max(34, Math.min(max, Math.min(rowNow(), max) * (d > 0 ? 1.25 : 0.8)))); FM.store.set("rowh", S.rowh);
+    }
+    sizes(); renderViewbar();
+    if (first && list.scrollTop > 0) list.scrollTop += first.getBoundingClientRect().top - top - (gallery() ? 12 : 36); // what was at the top stays there
+    FM.thumbs.resized();
+  }
+  function resetSize() { S.tile = 170; S.rowh = null; FM.store.set("tile", 170); FM.store.set("rowh", null); sizes(); renderViewbar(); FM.thumbs.resized(); }
+  function setLayout(l) { S.layout = l; FM.store.set("layout", l); render(); if (S.focus) focusRow(S.focus); }
+  function renderViewbar() {
+    const bar = $(".viewbar");
+    bar.hidden = !!S.error || S.view === "trash";
+    if (bar.hidden) return;
+    $(".view-btn use").setAttribute("href", gallery() ? "#i-grid" : "#i-rows");
+    $('.vzoom [data-act="zoomin"]').disabled = gallery() ? across() <= 1 : rowNow() >= Math.round(rowMax());
+    $('.vzoom [data-act="zoomout"]').disabled = gallery() ? S.tile <= 64 : rowNow() <= 34;
+  }
+  // a window made bigger or smaller, a phone turned
+  addEventListener("resize", () => { if (!$(".list") || !S.folder) return; sizes(); renderViewbar(); FM.thumbs.resized(); });
 
   function crumbsEls() {
     const out = [];
@@ -2901,10 +3170,11 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
 
   function render() {
-    renderHeader(); renderNotes(); renderToolbar(); renderWhose(); renderList(); renderStatus();
+    renderHeader(); renderNotes(); renderToolbar(); renderWhose(); renderList(); renderViewbar(); renderStatus();
     $(".loadbar").hidden = !(S.loading || S.refreshing || S.picking);
   }
   function sel() {
+    $(".list").classList.toggle("ticking", S.sel.size > 0);
     for (const r of document.querySelectorAll(".list .row")) {
       const id = r.dataset.id, on = S.sel.has(id);
       r.classList.toggle("sel", on);
@@ -2926,7 +3196,159 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   function flash(ids) {
     for (const id of ids) { const r = document.querySelector(`.list .row:not(.recent)[data-id="${CSS.escape(id)}"]`); if (r) { r.classList.add("flash"); setTimeout(() => r.classList.remove("flash"), 1500); } }
   }
-  FM.view = { render, sel, focusRow, flash, renderStatus, renderToolbar, renderNotes, rowEl };
+  FM.view = { zoom, resetSize, setLayout, across, render, sel, focusRow, flash, renderStatus, renderToolbar, renderNotes, rowEl };
+})();
+
+// ---- viewer.js ----
+// viewer.js: a click on a picture shows it here, as big as the screen allows, over the page. Left and right (the
+// arrows, the keys, a swipe) go through the folder's pictures in the order of the list; "3 of 24" says where.
+// The picture is the file itself, full quality, given to the browser as an address, so it is seen coming in on a slow
+// connection (over the small copy the page already has). When it is all there the next picture is fetched, then the one
+// before. Everything fetched is kept until the page closes: no limit (Jon, 2026-12-19: none until it proves needed).
+"use strict";
+(function () {
+  const { h, icon } = FM;
+  const full = new Map();   // key -> { img, done, failed, start }: the <img> keeps the file; the browser unpacks it when drawn
+  let el = null, pics = [], at = 0, uncovered = new Set(), pushed = false, swallow = 0, drag = null;
+  const $ = (s) => el.querySelector(s);
+  const T = () => FM.thumbs;
+  const now = () => pics[at];
+
+  function entry(it, ahead) {
+    const k = T().keyOf(it);
+    let e = full.get(k);
+    if (e && !e.failed) return e;
+    e = { img: h("img.v-full", { alt: it.name, draggable: false, decoding: "async" }), done: false, failed: false, key: k };
+    full.set(k, e);
+    const finish = (bad) => { if (e.done || e.failed || full.get(k) !== e) return; if (bad) e.failed = true; else e.done = true; if (el) { if (now() && T().keyOf(now()) === k) showState(e); fetchNext(); } };
+    e.img.addEventListener("load", () => finish(false));
+    e.img.addEventListener("error", () => finish(true));
+    (async () => {
+      try {
+        let url;
+        if (T().shows(it)) {
+          url = await FM.api.link([it], { inline: true });
+          if (ahead) url += (url.includes("?") ? "&" : "?") + "ahead=1"; // fetched before it is looked at: not an "open" in Activity
+        } else { // a kind no browser draws (HEIC, TIFF, camera raw): the PC's biggest copy
+          const b = await T().fetchCopy(it, T().BIGGEST);
+          if (!b) throw new Error("no copy");
+          url = URL.createObjectURL(b);
+        }
+        if (full.get(k) === e) e.img.src = url;
+      } catch (err) { finish(true); }
+    })();
+    return e;
+  }
+  // a picture still coming in that is not the one looked at: stopped, so the one looked at gets the whole connection
+  function stopOthers() {
+    const k = T().keyOf(now());
+    for (const [x, e] of full) if (x !== k && !e.done) { full.delete(x); e.img.removeAttribute("src"); }
+  }
+  function fetchNext() {
+    const cur = full.get(T().keyOf(now()));
+    if (!cur || !(cur.done || cur.failed)) return;
+    for (const i of [at + 1, at - 1]) {
+      const it = pics[i];
+      if (!it || T().hidden(it)) continue;
+      const e = full.get(T().keyOf(it));
+      if (e && (e.done || e.failed)) continue;
+      if (!e) entry(it, true);
+      return; // one at a time: the next, then the one before
+    }
+  }
+  function showState(e) {
+    const stage = $(".v-stage");
+    stage.classList.toggle("loading", !e.done && !e.failed);
+    if (e.done) { const u = $(".v-under"); if (u) u.remove(); }
+    const why = $(".v-fail"); if (why) why.remove();
+    if (e.failed) stage.append(h("div.v-fail", null, h("b", { text: "This picture could not be shown." }), h("span", { text: "Try Download, or open it in a new tab." })));
+  }
+  function show(i) {
+    at = Math.max(0, Math.min(pics.length - 1, i));
+    const it = now(), stage = $(".v-stage"), k = T().keyOf(it);
+    $(".v-name").textContent = it.name; $(".v-name").title = it.name;
+    $(".v-count").textContent = `${at + 1} of ${pics.length}`;
+    $(".v-size").textContent = FM.size(it.size);
+    $(".v-prev").disabled = at === 0; $(".v-next").disabled = at === pics.length - 1;
+    stage.classList.remove("loading");
+    stopOthers();
+    if (T().hidden(it) && !uncovered.has(k)) {
+      stage.replaceChildren(h("button.v-cover", { type: "button", on: { click: (e) => { e.stopPropagation(); uncovered.add(k); show(at); } } }, icon("lock"), h("span", { text: "Private picture" }), h("b", { text: "Show" })));
+      return;
+    }
+    const e = entry(it, false), small = T().get(it);
+    stage.replaceChildren(...[!e.done && small ? h("img.v-under", { src: small.url, alt: "", draggable: false }) : null, e.img].filter(Boolean));
+    showState(e);
+    fetchNext();
+  }
+  const step = (d) => { if (pics[at + d]) show(at + d); };
+  const openTab = () => FM.ops.open(now());
+  const save = () => FM.ops.download([now()]);
+
+  function open(it) {
+    if (el) return;
+    pics = FM.sorted().filter(T().isPicture);
+    let i = pics.findIndex((p) => p.id === it.id);
+    if (i < 0) { pics = [it]; i = 0; } // one of a program's recent files
+    uncovered.add(T().keyOf(it));      // clicked on purpose: shown, whatever its name
+    const btn = (cls, ic, label, act) => h("button." + cls, { type: "button", title: label, "aria-label": label, on: { click: (e) => { e.stopPropagation(); act(); } } }, icon(ic));
+    el = h("div.viewer", { role: "dialog", "aria-modal": "true", "aria-label": "Picture", tabindex: "-1" },
+      h("div.v-bar", null, h("span.v-count"), h("span.v-names", null, h("span.v-name"), h("span.v-size")),
+        btn("v-btn.v-tab", "open", "Open in a new tab", openTab), h("button.v-btn.v-down", { type: "button", title: "Download, full quality (D)", on: { click: save } }, icon("download"), h("span", { text: "Download" })), btn("v-btn.v-close", "close", "Close (Escape)", close)),
+      h("div.v-stage"), btn("v-arrow.v-prev", "back", "Previous (left arrow)", () => step(-1)), btn("v-arrow.v-next", "chev", "Next (right arrow)", () => step(1)));
+    const stage = $(".v-stage");
+    // a click beside the picture closes it, as beside a dialog; on the picture it does nothing
+    stage.addEventListener("click", (e) => { if (e.target === stage && !drag) close(); });
+    el.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      FM.ui.menu([{ icon: "open", text: "Open in a new tab", act: openTab }, { icon: "download", text: "Download, full quality", act: save }, { icon: "link", text: "Get download link", act: () => FM.ops.copyLink(now()) }], { x: e.clientX, y: e.clientY });
+    });
+    stage.addEventListener("pointerdown", (e) => { drag = e.pointerType === "touch" && e.isPrimary ? { x: e.clientX, y: e.clientY } : null; });
+    stage.addEventListener("pointerup", (e) => {
+      const d = drag; drag = null;
+      if (!d) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      else if (dy > 90 && dy > 1.5 * Math.abs(dx)) close();
+    });
+    document.body.append(el);
+    if (!FM.embedded) { history.pushState(Object.assign({}, history.state, { viewer: 1 }), ""); pushed = true; } // a phone's Back closes it
+    el.focus();
+    show(i);
+  }
+  function hide() {
+    if (!el) return;
+    const it = now();
+    stopOthers();
+    el.remove(); el = null; pushed = false;
+    FM.S.focus = it.id; FM.view.sel(); FM.view.focusRow(it.id); // the list is where the viewer was left
+    document.querySelector(".list").focus({ preventScroll: true });
+  }
+  function close() {
+    if (!el) return;
+    const back = pushed;
+    hide();
+    if (back) { swallow++; history.back(); }
+  }
+  // before the page's own listener (app.js): these steps are the viewer's
+  addEventListener("popstate", (e) => { if (swallow) { swallow--; e.stopImmediatePropagation(); } else if (el) { e.stopImmediatePropagation(); hide(); } });
+  addEventListener("keydown", (e) => {
+    if (!el || FM.ui.busy) return;
+    const k = e.key;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (k === "Tab") return;
+    if ((k === "Enter" || k === " ") && e.target.closest && e.target.closest("button")) { e.stopPropagation(); return; }
+    e.stopPropagation();
+    if (k === "Escape") close();
+    else if (k === "ArrowLeft") step(-1);
+    else if (k === "ArrowRight" || k === " ") step(1);
+    else if (k === "Home") show(0);
+    else if (k === "End") show(pics.length - 1);
+    else if (k === "d" || k === "D") save();
+    else return;
+    e.preventDefault();
+  }, true);
+  FM.viewer = { open, close, get isOpen() { return !!el; }, get state() { return { at, count: pics.length, kept: [...full].map(([k, e]) => [k, e.done]) }; } };
 })();
 
 // ---- ops.js ----
@@ -3535,7 +3957,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     ["Ctrl+C, Ctrl+X, Ctrl+V", "Copy, move, paste here"], ["Delete", "Move to the trash"], ["F2", "Rename"], ["N", "New folder"],
     ["U, Shift+U", "Upload files, upload a folder"], ["D", "Download"], ["/", "Search"],
     ["Drag rows onto a folder", "Move them there (hold Ctrl to copy)"], ["Drop files from the computer", "Upload them"],
-    ["Escape", "Close, or untick everything"], ["?", "This list"],
+    ["+ and -", "Bigger and smaller (or Ctrl and the wheel)"], ["Escape", "Close, or untick everything"], ["?", "This list"],
   ];
   function help() {
     const t = FM.h("table.keys");
@@ -3587,13 +4009,15 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     }
     const here = FM.byId(S.focus), ticked = FM.selected();
     const sel = ticked.length ? ticked : here ? [here] : [], one = sel.length === 1 ? sel[0] : null; // the ticked rows, or the cursor's
-    const pageRows = Math.max(1, Math.floor(document.querySelector(".list").clientHeight / 46) - 1);
+    const grid = FM.gallery(), cols = grid ? FM.view.across() : 1, aRow = document.querySelector(".list .row"); // in the gallery up and down go a line of cards
+    const pageRows = cols * Math.max(1, Math.floor(document.querySelector(".list").clientHeight / ((aRow && aRow.offsetHeight) || 46)) - (grid ? 0 : 1));
     const folder = S.view === "folder" && !S.pick;
     let used = true;
-    if (k === "ArrowDown") move(1, e.shiftKey);
+    if (k === "ArrowDown") move(cols, e.shiftKey);
+    else if (grid && !e.altKey && !ctrl && (k === "ArrowLeft" || k === "ArrowRight")) move(k === "ArrowLeft" ? -1 : 1, e.shiftKey);
     else if (k === "ArrowUp" && e.altKey) FM.app.up();
     else if (k === "ArrowLeft" && e.altKey && !ctrl && FM.app.backTarget()) FM.app.back(); // with nowhere to go, the browser's own Back
-    else if (k === "ArrowUp") move(-1, e.shiftKey);
+    else if (k === "ArrowUp") move(-cols, e.shiftKey);
     else if (k === "PageDown") move(pageRows, e.shiftKey);
     else if (k === "PageUp") move(-pageRows, e.shiftKey);
     else if (k === "Home") move("home", e.shiftKey);
@@ -3615,6 +4039,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     else if (k === "u" && S.writable && folder) FM.upload.choose(false);
     else if (k === "U" && S.writable && folder) FM.upload.choose(true);
     else if ((k === "d" || k === "D") && S.view !== "trash") FM.ops.download(sel);
+    else if ((k === "+" || k === "=" || k === "-") && S.view !== "trash") FM.view.zoom(k === "-" ? -1 : 1);
     else if (k === "r" || k === "R") FM.app.refreshList();
     else if (k === "/") FM.app.openSearch();
     else if (k === "?" && !FM.isPhone()) help();
@@ -4157,6 +4582,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       if (FM.tickable(it)) return tick(it.id);
       return FM.ui.toast(`${S.pick.name} cannot open that kind of file.`, { ms: 4000 });
     }
+    if (FM.thumbs.isPicture(it) && !FM.apps.owner(it.name)) return FM.viewer.open(it); // a picture: big, over the page
     FM.ops.open(it);
   }
   // Enter. On several ticked rows: in the trash they are restored; else each opens in its own new tab. One row: what
@@ -4199,7 +4625,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (one && !one.dir) {
       // Open does what a click does. "Open with": the other programs of the one list that can open this kind of file.
       const own = FM.apps.owner(one.name);
-      items.push({ icon: "open", text: "Open", key: "Enter", act: () => FM.ops.open(one) });
+      items.push({ icon: "open", text: "Open", key: "Enter", act: () => activate(one) });
+      if (FM.thumbs.isPicture(one) && !own) items.push({ icon: "link", text: "Open in a new tab", act: () => FM.ops.open(one) });
       for (const p of FM.apps.openers(one.name)) if (p !== own) items.push({ img: FM.apps.icon(p.id, 48), icon: "open", text: `Open with ${p.name}`, act: () => FM.ops.openWith(one, p) });
     }
     if (n > 1 && a.open) items.push({ icon: "open", text: `Open ${n} in new tabs`, key: "Enter", act: () => FM.ops.openTabs(sel) });
@@ -4232,6 +4659,14 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (!phone) items.push({ icon: "keyboard", text: "Keyboard shortcuts", key: "?", act: FM.keys.help });
     items.push({ icon: "info", text: "Debug", act: debug });
     return items;
+  }
+  // The View button: how the files are shown, and in what order.
+  function viewMenu(anchor) {
+    const by = (k, dir) => ({ on: S.sort.key === k && S.sort.dir === dir, act: () => { S.sort = { key: k, dir }; FM.store.set("sort", S.sort); FM.view.render(); } });
+    const g = S.layout === "gallery";
+    FM.ui.menu([{ head: "Show as" }, { icon: "rows", text: "Details", on: !g, act: () => FM.view.setLayout("details") }, { icon: "grid", text: "Gallery", on: g, act: () => FM.view.setLayout("gallery") },
+      "-", { head: "Sort by" }, { icon: "text", text: "Name", ...by("name", 1) }, { icon: "restore", text: "Newest first", ...by("mtime", -1) }, { icon: "restore", text: "Oldest first", ...by("mtime", 1) }, { icon: "archive", text: "Biggest first", ...by("size", -1) },
+      "-", { icon: "refresh", text: "Normal size", act: FM.view.resetSize }], { anchor, alignRight: true });
   }
   const moreMenu = (anchor) => FM.ui.menu(moreItems(), { anchor });
   // a right-click on the list's empty space: what can be done in this folder
@@ -4270,10 +4705,10 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   const ACTS = {
     up, prev: back, refresh: refreshList, retry: () => (relaunch ? relaunch() : reload()), account: () => FM.ops.account(),
     newfolder: FM.ops.newFolder, newfile: FM.ops.newFile, upload: () => FM.upload.choose(false),
-    download: () => FM.ops.download(FM.selected()), open: () => FM.ops.openMany(FM.selected()), delete: () => FM.ops.del(FM.selected()),
+    download: () => FM.ops.download(FM.selected()), open: () => { const s = FM.selected(); if (s.length === 1 && FM.thumbs.isPicture(s[0])) activate(s[0]); else FM.ops.openMany(s); }, delete: () => FM.ops.del(FM.selected()),
     paste: FM.ops.paste, clipcancel: () => { S.clip = null; FM.view.render(); },
     restore: () => FM.ops.restore(FM.selected()), purge: () => FM.ops.purge(FM.selected()), empty: FM.ops.emptyTrash,
-    morebtn: (b) => moreMenu(b), search: openSearch, selectall: selectAll, unselect: () => { S.sel.clear(); FM.view.render(); },
+    morebtn: (b) => moreMenu(b), viewmenu: (b) => viewMenu(b), zoomin: () => FM.view.zoom(1), zoomout: () => FM.view.zoom(-1), search: openSearch, selectall: selectAll, unselect: () => { S.sel.clear(); FM.view.render(); },
     use: () => FM.pick.use(), pickstop: () => FM.pick.stop(), savehere: () => FM.pick.saveHere(),
   };
 
@@ -4345,6 +4780,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     list.addEventListener("pointermove", (e) => { if (pressAt && Math.hypot(e.clientX - pressAt.x, e.clientY - pressAt.y) > 10) endPress(); });
     for (const t of ["pointerup", "pointercancel", "pointerleave"]) list.addEventListener(t, endPress);
     list.addEventListener("scroll", endPress, { passive: true });
+    let wheel = 0; // Ctrl + the wheel: bigger and smaller, as in File Explorer
+    list.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); wheel += e.deltaY; if (Math.abs(wheel) >= 60) { FM.view.zoom(wheel < 0 ? 1 : -1); wheel = 0; } }, { passive: false });
     list.addEventListener("contextmenu", (e) => {
       const r = rowOf(e);
       if (linkRow(r) && e.shiftKey && !e.target.closest("button")) return; // Shift+right-click: the browser's own menu for the link
