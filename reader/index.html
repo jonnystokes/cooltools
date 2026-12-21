@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.984 and 2026-12-21 1:55 AM appear. -->
+     Book reader V1.0.999 and 2026-12-21 3:28 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.984</title>
+<title>Book reader V1.0.999</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.984";
-  window.APP_BUILT = "2026-12-21 1:55 AM";
-  window.APP_NOTE = "Chinese is read by Kokoro's Chinese voices (a man unless you pick a woman or another voice) and every other script by a voice for its language: no more 'Chinese letter' from an English voice; Other languages in Settings, Voice";
+  window.APP_VERSION = "Book reader V1.0.999";
+  window.APP_BUILT = "2026-12-21 3:28 AM";
+  window.APP_NOTE = "The reader plays through the one voice system (the Voice Kit) shared with Home Link and the Text editor; Pocket TTS voices (and your own made in Home Link) in Voice; Chinese Automatic matches a man's or a woman's voice";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1134,7 +1134,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <!-- The cloud kit's indicator (file-manager\kit\cloud-kit.js): a dot and a few words, the same in every program. On a
        phone only the dot shows (base.css): its words are said once on the message line when they change (cloud.js). -->
   <cloud-status id="cloudstat"></cloud-status>
-  <div class="verbar" data-v="Book reader V1.0.984" data-at="1797846957010" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.999" data-at="1797852490800" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -11060,8 +11060,34 @@ button:disabled{cursor:default;opacity:.55;background:none}
     return out;
   }
 
+  // ---- A voice's gender (2026-12-21, VOICE-SYSTEM.md; Jon: "that way you will know to use a male or female Chinese voice
+  // alongside it. you can add that flag to all the other voices in our list"): "male", "female" or "" (unknown). An engine
+  // with gender(voice) of its own says it (an app's engine: Home Link's conversation voice and its clones); else by the
+  // engine's naming: Kokoro's ids (af_ / am_, the same for the other languages), Supertonic's F1..F5 and M1..M5, Piper's
+  // speakers by name (the multi-speaker ones unknown), a browser voice by the words in its name, the PC's voice by the voice
+  // it makes. genderOf("engine:voice").
+  const PIPER_GENDER = { amy: "female", lessac: "female", kristin: "female", kathleen: "female", ljspeech: "female", hfc_female: "female", jenny_dioco: "female", alba: "female",
+    cori: "female", southern_english_female: "female", huayan: "female", ryan: "male", joe: "male", alan: "male", john: "male", kusal: "male", norman: "male", bryce: "male",
+    hfc_male: "male", danny: "male", northern_english_male: "male", carlfm: "male", sam: "male" };
+  const SAYS_FEMALE = /\b(female|woman|zira|hazel|susan|samantha|karen|moira|tessa|fiona|victoria|veena|catherine|libby|sonia|jenny|aria|michelle|emma|ava|allison|serena|nicky|kathy|flo|grandma|sandy|shelley|heera|huihui|yaoyao|xiaoxiao|xiaoyi|tingting|meijia|sinji|hanhan|kyoko|haruka|ayumi|nanami|sunhi|heami|irina|svetlana|elena|helena|paulina|monica|amelie|anna|alice|ellen|sara|zuzana|ioana|yelda|damayanti|lekha|kanya)\b/i;
+  const SAYS_MALE = /\b(male|man|david|mark|george|james|guy|ryan|daniel|alex|fred|thomas|oliver|arthur|aaron|reed|rocko|eddy|grandpa|ralph|bruce|junior|kangkang|yunxi|yunyang|ichiro|keita|otoya|injoon|pavel|dmitry|stefan|pablo|jorge|diego|luca|xander|maged|rishi|ravi)\b/i;
+  function genderOf(spec) {
+    const s = String(spec || ""), i = s.indexOf(":"), id = i < 0 ? s : s.slice(0, i), v = i < 0 ? "" : s.slice(i + 1), E = engines.get(id);
+    if (E && typeof E.gender === "function") { try { const g = E.gender(v); if (g === "male" || g === "female") return g; } catch (e) {} }
+    if (id === "kokoro" || id === "kokorozh") return /^[a-z]f_/.test(v) ? "female" : /^[a-z]m_/.test(v) ? "male" : "";
+    if (id === "supertonic") return /^F\d/i.test(v) ? "female" : /^M\d/i.test(v) ? "male" : "";
+    if (id === "piper" || id === "piperzh") { const m = /^[a-z]{2,3}_[A-Z]{2}-([a-z_]+?)-(?:x_low|low|medium|high)$/.exec(v); return (m && PIPER_GENDER[m[1]]) || ""; }
+    if (id === "webspeech") {
+      let name = v;
+      if (E) { const x = (E.list || []).find((y) => (y.voiceURI || y.name) === v || y.name === v) || (!v ? E.voice : null); if (x) name = x.name; }
+      return SAYS_FEMALE.test(name) ? "female" : SAYS_MALE.test(name) ? "male" : "";
+    }
+    if (id === "cloud") return v && v !== "pc" ? genderOf(v) : "";
+    return "";
+  }
+
   // The voice order (PLAN.md): best-sounding first; the voice list follows it.
-  const ORDER = ["kokoro", "piper", "supertonic", "webspeech"];
+  const ORDER = ["kokoro", "pocket", "piper", "supertonic", "webspeech"];   // (pocket: Home Link's voices on the PC, engines/pocket.js)
   const rank = (e) => { const i = ORDER.indexOf(e.id); return i < 0 ? ORDER.length : i; };
   const parse = (setting) => { const [engine, ...rest] = String(setting || "").split(":"); return { engine, voice: rest.join(":") || engine }; };
 
@@ -11069,10 +11095,12 @@ button:disabled{cursor:default;opacity:.55;background:none}
   // instead of the family names and the file names. An engine's `kind`: natural (Kokoro: sounds the most human), light
   // (Piper: small and quick), experimental (Supertonic: may slur), device (the browser's own voices). The family names,
   // fp32 and the rest stay in the More folds, Debug and the log.
-  const KIND_NAME = { natural: "Natural", light: "Light", experimental: "Experimental" };
+  const KIND_NAME = { natural: "Natural", light: "Light", experimental: "Experimental", pocket: "Pocket TTS" };
   const GRADE_WORD = { A: "best", "A-": "very good", "B-": "good" };            // Kokoro's makers' grades; C and lower: no word
   const QUALITY = { fp32: "Full quality", fp16: "Half size", q8: "Small (8-bit)", q4: "4-bit", q4f16: "4-bit, half size" };
-  const device = () => (globalThis.PLAYBAR && PLAYBAR.device) || "device";
+  // The device in a word: the host's (the reader's play bar says "tablet" too), else from the user agent.
+  const device = () => (globalThis.VKPLAY && VKPLAY.host && VKPLAY.host.device) || (globalThis.PLAYBAR && PLAYBAR.device) ||
+    (typeof navigator !== "undefined" && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "") ? "phone" : "computer");
   // "graphics chip" on a phone or tablet, "graphics card" on a computer.
   const chipWord = () => (device() === "computer" ? "graphics card" : "graphics chip");
   // A kind's group name: "Natural voices" ... "This phone's own voices".
@@ -11100,7 +11128,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
     get: (id) => engines.get(id) || null,
     list: () => Array.from(engines.values()).filter((e) => !e.hidden).sort((a, b) => rank(a) - rank(b)),
     ids: () => Array.from(engines.keys()),
-    spread, silence, resample, VOICED_RMS, MIN_VOICED_MS,
+    spread, silence, resample, genderOf, VOICED_RMS, MIN_VOICED_MS,
     KIND_NAME, GRADE_WORD, QUALITY, chipWord, kindName, voiceLabel,
     // The kind of the voice a setting names ("natural" ... "device"; "" for one not in this build).
     kindOf: (setting) => { const E = engines.get(parse(setting).engine); return (E && E.kind) || ""; },
@@ -11141,7 +11169,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
 // by itself (ONNX Runtime's wasmPaths.mjs).
 (function () {
   const g = globalThis;
-  const KEY = g.APP_KEY || "br1";
+  const KEY = "br1";                  // Voice Kit: the Book reader's cache name for every app on the site (an app's APP_KEY is not used), so a voice downloaded anywhere is found everywhere
   const CACHE = KEY + "-models";
   const CEILING_KEY = KEY + "-memory-ceiling";
   const owners = new Map();           // url -> the voice it belongs to
@@ -12480,7 +12508,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
 // the next utterance waits 300 ms (Android drops one given right after cancel()). The voice setting
 // "webspeech" (no voice named) means the device's default English voice; a named voice that is not
 // on this device fails at init with the reason (`cannot`; no fallbacks, PLAN.md).
-// Other languages (2026-12-20, OTHER-LANGUAGES.md; the Voice Kit's webspeech.js): a piece with a `lang` (pieces.js: the
+// Other languages (2026-12-20, the Book reader's OTHER-LANGUAGES.md; one file for both since VOICE-SYSTEM.md): a piece with a `lang` (pieces.js: the
 // language of its script, "zh", "ja", "ru" ...) is said by the device's own voice for that language (opts.lang, and
 // opts.langVoice: the one chosen in Settings → Voice → Other languages, when it is here; else voiceFor: the device's
 // offline voices first, then online ones; for Chinese the Mandarin of the mainland, then of Taiwan, then Cantonese).
@@ -12715,9 +12743,8 @@ button:disabled{cursor:default;opacity:.55;background:none}
     nudgeOff() { if (this.nudge) { clearInterval(this.nudge); this.nudge = 0; } },
   };
 
-  const R = ENGINE.register(E);
-  const ss = synth();
-  if (ss) { R.refresh(); try { ss.addEventListener("voiceschanged", () => R.refresh()); } catch (e) {} }
+  // Voice Kit: nothing is asked of the device's speech engine until a voice is needed (init, or Settings listing the voices).
+  ENGINE.register(E);
 })();
 </script>
 <script>
@@ -14178,7 +14205,145 @@ function zhG2PLib() {
 })();
 </script>
 <script>
-// mp3.js: pieces to MP3 for the stream, in a worker so the page stays fluid. The encoder (lamejs, an
+// engines/pocket.js: Pocket TTS, Home Link's voice (VOICE-SYSTEM.md phase 3, 2026-12-21: Jon, "HomeLink has Pocket TTS ...
+// I would like all the amazing stuff we have in HomeLink to also be in the book reader and in the text editor"; "when I
+// create a voice using the voice creation pocket TTS system it needs to be now available across all devices"). Made on
+// Jon's PC by Home Link's live worker, reached through PC Relay (the service "home-link"): GET api/live/preview?engine=
+// &voice=&text= gives a 24 kHz WAV of one piece (the worker takes 300 characters at most; the PC makes one at a time, so
+// the player asks three at once and the network's round trip is hidden). Any app with a relay can use it: Home Link (its
+// Read buttons, as the chat's own voice out), the Text editor, the Book reader.
+//
+// The voices come live from the PC, from Home Link's own list (GET api/live/voices: the built-in Pocket voices, the PC's
+// Kokoro voices, and the clips: the voices Jon made with Home Link's voice creation and his recordings), read when a
+// settings panel shows them (list()), never kept on the device: a voice made on any device shows at once everywhere. The
+// voice ids are Home Link's own: "pocket:alba", "kokoro:af_heart", "clip:up:<file>" (a clone). Man or woman: the built-in
+// voices by name (Home Link's table), Kokoro's by id, a clone as Home Link's prefs say (api/prefs voice_gender, set when it
+// is made); the player picks the Chinese voice beside it by that (gender()).
+(function () {
+  const SVC = "home-link";
+  // Home Link's Conv.POCKET_GENDER (src\conv.js): the built-in Pocket voices by name.
+  const GENDER = { alba: "female", marius: "male", javert: "male", jean: "male", fantine: "female", cosette: "female", eponine: "female", azelma: "female", anna: "female", vera: "female", charles: "male",
+    paul: "male", george: "male", mary: "female", jane: "female", michael: "male", eve: "female", bill_boerst: "male", peter_yearsley: "male", stuart_bell: "male", caro_davy: "female" };
+  const BUILT_IN = Object.keys(GENDER);
+  const cap = (s) => String(s).replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const cannot = (msg) => Object.assign(new Error(msg), { cannot: true });
+  let relay = null, listed = null, listing = null, genders = {}, self = null, hook = null;   // hook: an app's own word on a voice's gender (Home Link's Conv.genderOfVoice)   // self: the engine as registered (ENGINE.register makes its own object)
+  const acs = new Set();          // the requests being made (stop cancels them all)
+  // The relay: the one an app gave (VoiceKit.create's relay), else the player's host's, else the reader's PC Relay client.
+  const R = () => relay || (globalThis.VKPLAY && VKPLAY.host && VKPLAY.host.relay) || (globalThis.PCRELAY && PCRELAY.client ? PCRELAY.client() : null);
+  const builtIn = () => BUILT_IN.map((n) => ({ id: "pocket:" + n, name: cap(n), group: "pocket", gender: GENDER[n] }));
+
+  // One voice id -> what the live worker is asked for.
+  function ask(v) {
+    v = String(v || "pocket:alba");
+    if (v.startsWith("kokoro:")) return { engine: "kokoro", voice: v.slice(7) };
+    if (v.startsWith("clip:")) return { engine: "pocket", voice: v };
+    return { engine: "pocket", voice: v.startsWith("pocket:") ? v.slice(7) || "alba" : v };
+  }
+  // PCM16 WAV (the live worker's) -> Float32 samples and the rate.
+  function wav(buf) {
+    const dv = new DataView(buf);
+    let o = 12, rate = 24000;
+    while (o + 8 <= dv.byteLength) {
+      const id = String.fromCharCode(dv.getUint8(o), dv.getUint8(o + 1), dv.getUint8(o + 2), dv.getUint8(o + 3)), n = dv.getUint32(o + 4, true);
+      if (id === "fmt ") rate = dv.getUint32(o + 12, true) || rate;
+      if (id === "data") { o += 8; const len = Math.min(n, dv.byteLength - o) >> 1, out = new Float32Array(len); for (let i = 0; i < len; i++) out[i] = dv.getInt16(o + 2 * i, true) / 32768; return { audio: out, sampleRate: rate }; }
+      o += 8 + n + (n & 1);
+    }
+    throw new Error("the PC sent no sound");
+  }
+  // Home Link on the PC, started when it is not running (PC Relay starts programs on demand), then the call.
+  async function call(path, timeout) {
+    const r = R();
+    if (!r) throw cannot("Pocket TTS is made on Jon's PC by Home Link, and this page has no connection to the PC.");
+    let res = await r.call(SVC, path, { timeout: timeout || 90000 });
+    if (!res.ok && (res.status === 502 || res.status === 503 || res.kind === "start" || res.kind === "down" || res.kind === "network") && typeof r.open === "function") {
+      self.status = "Starting Home Link on the PC…";
+      const o = await r.open(SVC, (p) => { if (p && p.text) self.status = p.text; }, 90000);
+      if (!o.ok) throw new Error(`Home Link could not start on the PC (${o.why})`);
+      res = await r.call(SVC, path, { timeout: timeout || 90000 });
+    }
+    if (!res.ok) {
+      const why = res.why || `the PC answered ${res.status}`;
+      throw res.status === 401 || res.status === 403 || res.signin ? cannot(`Pocket TTS is Home Link's voice on Jon's PC: only for people allowed to use Home Link (${why}).`) : new Error(why);
+    }
+    return res.data;
+  }
+
+  const E = {
+    id: "pocket", name: "Pocket TTS", kind: "pocket", pc: true,
+    voices: builtIn(),
+    can: { timing: false, reroll: false, copies: false },
+    sampleRate: 24000, maxChars: 280,
+    status: "",
+    setRelay(r) { relay = r || null; },
+    setGender(fn) { hook = typeof fn === "function" ? fn : null; },
+    // The voices, live from the PC: { voices: [{ id, name, group: "pocket" | "clip" | "kokoro", gender, kind }], cloning,
+    // why } (why: the PC could not be asked; the built-in ones are given then). Asked once at a time; again when asked.
+    list() {
+      if (listing) return listing;
+      listing = (async () => {
+        try {
+          const d = await call("api/live/voices", 90000);
+          try { const p = await call("api/prefs", 15000); genders = (p && p.prefs && p.prefs.voice_gender) || {}; } catch (e) {}
+          const out = (d.pocket || BUILT_IN).map((n) => ({ id: "pocket:" + n, name: cap(n), group: "pocket", gender: GENDER[n] || "" }));
+          for (const c of d.clips || []) {
+            const g = (hook && hook("clip:" + c.id)) || genders[c.id];
+            out.push({ id: "clip:" + c.id, name: c.name, group: "clip", kind: c.kind, gender: g === "male" || g === "female" ? g : "" });
+          }
+          for (const k of d.kokoro || []) out.push({ id: "kokoro:" + k, name: (ENGINE.voiceLabel ? ENGINE.voiceLabel("kokoro:" + k) : k).replace(/^kokoro:/, ""), group: "kokoro", gender: /^.f_/.test(k) ? "female" : /^.m_/.test(k) ? "male" : "" });
+          self.voices = out;
+          listed = { at: Date.now(), cloning: d.cloning };
+          return { voices: out, cloning: d.cloning, why: "" };
+        } catch (e) {
+          return { voices: self.voices, cloning: null, why: String((e && e.message) || e).split("\n")[0] };
+        } finally { listing = null; }
+      })();
+      return listing;
+    },
+    get listed() { return listed; },
+    gender(v) {
+      v = String(v || "");
+      if (hook) { try { const g = hook(v); if (g === "male" || g === "female") return g; } catch (e) {} }
+      if (v.startsWith("clip:")) { const g = genders[v.slice(5)]; return g === "male" || g === "female" ? g : ""; }
+      if (v.startsWith("kokoro:")) return /^.f_/.test(v.slice(7)) ? "female" : /^.m_/.test(v.slice(7)) ? "male" : "";
+      return GENDER[v.startsWith("pocket:") ? v.slice(7) : v] || "";
+    },
+    // Loading is the PC's: Home Link is started when it is not running, and the live worker wakes (asking for the voices
+    // does both), so the first piece does not wait for it. A clone's man or woman comes with the list.
+    async init(opts) {
+      this.voice = String((opts && opts.voice) || "pocket:alba");
+      this.status = "Connecting to Home Link on the PC…";
+      try { await this.list().then((l) => { if (l.why) throw new Error(l.why); }); }
+      catch (e) { this.status = ""; throw e.cannot ? e : new Error(`Pocket TTS could not start on the PC: ${String((e && e.message) || e).split("\n")[0]}`); }
+      if (this.voice.startsWith("clip:") && !self.voices.some((v) => v.id === this.voice)) { this.status = ""; throw cannot(`The voice "${this.voice.slice(5)}" is not on the PC any more. Choose another.`); }
+      this.status = "";
+      this.ready = true;
+    },
+    async synth(piece, opts) {
+      const v = (opts && opts.voice) || this.voice, a = ask(v), ac = new AbortController(), r = R();
+      if (!r) throw cannot("Pocket TTS is made on Jon's PC by Home Link, and this page has no connection to the PC.");
+      acs.add(ac);
+      try {
+        const q = new URLSearchParams({ engine: a.engine, voice: a.voice, text: piece.speech || piece.text || "" });
+        const res = await r.fetch(SVC, "api/live/preview?" + q, { signal: ac.signal, timeout: 120000 });
+        if (res.status === 404 && v.startsWith("clip:")) throw cannot(`The voice "${v.slice(5)}" is not on the PC any more. Choose another.`);
+        if (!res.ok) throw new Error(`the PC could not make this piece (${res.status})`);
+        return wav(await res.arrayBuffer());
+      } catch (e) {
+        if (ac.signal.aborted) throw Object.assign(new Error("stopped"), { stopped: true });
+        throw e;
+      } finally { acs.delete(ac); }
+    },
+    stop() { for (const a of acs) { try { a.abort(); } catch (e) {} } acs.clear(); },
+    describe() { return { runOn: [], precisions: [], pace: false, steps: false, copies: false, speaker: 0 }; },
+    files() { return []; },
+  };
+  self = ENGINE.register(E);
+})();
+</script>
+<script>
+// mp3.js (the Voice Kit's, from the Book reader's: VOICE-SYSTEM.md): pieces to MP3 for the stream, in a worker so the page stays fluid. The encoder (lamejs, an
 // exact pinned version) is a library like the voices' (models.js): got on the first Play, never
 // before, through MODELS.ensure (the store, else the web, else Voice_data.zip when offline: a file
 // neither can give fails `cannot` with its name, and the player stops with it), then imported from the
@@ -14980,7 +15145,8 @@ function zhG2PLib() {
 })();
 </script>
 <script>
-// stream.js: the sound path. ONE <audio> element (#audio) and, while a reading lasts, ONE MediaSource
+// stream.js (the Voice Kit's, from the Book reader's: VOICE-SYSTEM.md): the sound path. ONE <audio> element (the page's
+// own, given with STREAM.use(element), or one the kit makes at the first Play: #vk-audio, hidden) and, while a reading lasts, ONE MediaSource
 // ("audio/mpeg") that pieces are encoded to MP3 (mp3.js) and appended to: that is what keeps Android
 // playing with the screen off. The source is never swapped while reading; a jump seeks inside the
 // stream when the piece is buffered, else parks at the end of the buffer and waits for the piece to
@@ -15003,8 +15169,23 @@ function zhG2PLib() {
   // moves a word, and the sum of the PCM lengths (which drifts by it: -1.7 s after 30 pieces) is used nowhere.
   // Never trim the audio to "fix" that drift: it would cut real sound (pc-relay\external-input.md §3.3).
   const LEAD = 1105;
-  const audio = document.getElementById("audio");
-  try { audio.preservesPitch = true; } catch (e) {}
+  // The element: made (or taken) at the first Play, never at page load (the kit's rule: nothing before Play). Its events are
+  // wired once (wire, below).
+  let audio = null;
+  function el() {
+    if (audio) return audio;
+    let a = document.getElementById("vk-audio");
+    if (!a) { a = document.createElement("audio"); a.id = "vk-audio"; a.preload = "auto"; a.setAttribute("playsinline", ""); a.hidden = true; document.body.appendChild(a); }
+    use(a);
+    return audio;
+  }
+  function use(a) {
+    if (!a || a === audio) return;
+    audio = a;
+    try { audio.preservesPitch = true; } catch (e) {}
+    wire(audio);
+  }
+  const setting = (k) => (globalThis.VKPLAY && VKPLAY.get ? VKPLAY.get(k) : undefined);
   const S = { mode: "", open: false, ms: null, sb: null, url: null, entries: [], run: 0, parked: false, parkAt: null, cur: null, last: null,
     playing: false, started: false, finished: false, appended: 0, busy: "", opens: 0, openTimer: 0 };
   const hooks = { openMs: 0, keepBehind: 0 };       // the tests: a shorter open timeout, a shorter clips keep-behind
@@ -15024,10 +15205,12 @@ function zhG2PLib() {
 
   // Speed and volume from the settings; pitch preserved.
   function apply() {
-    const speed = Math.max(0.25, Math.min(4, Number(SETTINGS.get("speed")) || 1));
+    if (!audio) return;
+    const speed = Math.max(0.25, Math.min(4, Number(setting("speed")) || 1));
     audio.defaultPlaybackRate = speed;
     audio.playbackRate = speed;
-    audio.volume = Math.max(0, Math.min(1, Number(SETTINGS.get("volume"))));
+    const vol = Number(setting("volume"));
+    audio.volume = Math.max(0, Math.min(1, Number.isFinite(vol) ? vol : 1));
   }
 
   // Open for a new reading. wantStream: the Background playback setting. Gives the mode. No fallbacks
@@ -15036,6 +15219,7 @@ function zhG2PLib() {
   // still waiting for "sourceopen" when a newer one began gives up quietly and touches nothing.
   const noStream = (why) => `Background playback could not start: ${why}. Turn off Keep reading with the screen off (Settings → Reading) to play piece by piece.`;
   async function open(wantStream) {
+    el();
     close();
     const my = ++S.opens;
     S.open = true;
@@ -15183,12 +15367,13 @@ function zhG2PLib() {
   }
 
   function play() {
+    if (!audio) return;
     S.playing = true;
     timer(true);
     if (S.mode === "clips" && !S.cur) { S.parked = true; return; }   // the next entry (or the one asked for) starts it
     audio.play().then(() => { S.started = true; }, blocked);
   }
-  function pause() { S.playing = false; timer(false); audio.pause(); }
+  function pause() { S.playing = false; timer(false); if (audio) audio.pause(); }
 
   // The player let a piece's sound go (its blob URL revoked): its entries can no longer be played (P3).
   function forget(id) { S.entries = S.entries.filter((x) => x.id !== id || x === S.cur); }
@@ -15238,11 +15423,11 @@ function zhG2PLib() {
     S.playing = false;
     timer(false);
     if (T.raf) { cancelAnimationFrame(T.raf); T.raf = 0; }
-    audio.pause();
+    if (audio) audio.pause();
     if (S.ms && S.ms.readyState === "open") { try { S.ms.endOfStream(); } catch (e) {} }
     S.ms = null; S.sb = null;
     if (S.url) { URL.revokeObjectURL(S.url); S.url = null; }
-    if (audio.getAttribute("src")) { audio.removeAttribute("src"); audio.load(); }
+    if (audio && audio.getAttribute("src")) { audio.removeAttribute("src"); audio.load(); }
     S.entries = []; S.cur = null; S.last = null; S.parkAt = null;
     S.open = false; S.parked = false; S.started = false; S.finished = false; S.appended = 0; S.mode = "";
   }
@@ -15254,6 +15439,7 @@ function zhG2PLib() {
   // is logged (type timing), and the jump when it moves again.
   const clock = { ct: -1, at: 0, gap: 0, gaps: [], stalled: false, stallAt: 0 };
   function readClock() {
+    if (!audio) return 0;
     const now = performance.now(), ct = audio.currentTime;
     if (ct !== clock.ct) {
       if (clock.ct >= 0 && ct > clock.ct && ct - clock.ct < 1 && clock.at) {
@@ -15268,7 +15454,7 @@ function zhG2PLib() {
     }
     if (!(S.playing && S.started && !audio.paused && !audio.ended && !S.parked)) return ct;
     const since = now - clock.at;
-    if (since > 400 && !clock.stalled) { clock.stalled = true; clock.stallAt = clock.at; log("timing", `the audio clock has not moved for ${Math.round(since)} ms at ${ct.toFixed(2)} s (${audio.readyState < 3 ? "the sound is not ready: buffering" : "the sound should be playing"}; ${globalThis.PLAYER && PLAYER.activity ? PLAYER.activity() : ""})`); }
+    if (since > 400 && !clock.stalled) { clock.stalled = true; clock.stallAt = clock.at; log("timing", `the audio clock has not moved for ${Math.round(since)} ms at ${ct.toFixed(2)} s (${audio.readyState < 3 ? "the sound is not ready: buffering" : "the sound should be playing"}; ${globalThis.VKPLAY && VKPLAY.activity ? VKPLAY.activity() : ""})`); }
     return clock.gap > 50 ? ct + Math.min(since, clock.gap) / 1000 * (audio.playbackRate || 1) : ct;
   }
   const time = () => (S.mode === "stream" ? readClock() : S.cur ? S.cur.start + audio.currentTime : S.last ? S.last.end : 0);
@@ -15309,7 +15495,7 @@ function zhG2PLib() {
       const gap = now - T.last;
       if (gap > 100) {
         T.n++; T.max = Math.max(T.max, gap);
-        const doing = globalThis.PLAYER && PLAYER.activity ? PLAYER.activity() : "?";
+        const doing = globalThis.VKPLAY && VKPLAY.activity ? VKPLAY.activity() : "?";
         if (!T.since) { T.since = now; log("timing", `tint tick gap ${Math.round(gap)} ms (${T.why} → ${why}) while ${doing}`); }
         else if (now - T.since > 10000) { log("timing", `${T.n} tint tick gaps over 100 ms in the last ${Math.round((now - T.since) / 1000)} s, the longest ${Math.round(T.max)} ms; now ${doing}`); T.since = now; T.n = 0; T.max = 0; }
       }
@@ -15332,8 +15518,6 @@ function zhG2PLib() {
     if (!T.want && T.raf) { cancelAnimationFrame(T.raf); T.raf = 0; }
     if (T.want) frames();
   }
-  audio.addEventListener("timeupdate", () => tick("timeupdate"));
-  audio.addEventListener("playing", () => { frames(); timer(true); });
   function onTimer() {
     if (!S.open || !S.playing) { timer(false); return; }
     if (!audio.paused && document.visibilityState !== "hidden") { tick("timer"); frames(); }
@@ -15343,23 +15527,28 @@ function zhG2PLib() {
     else if (!on && T.timer) { clearInterval(T.timer); T.timer = 0; }
   }
   const tickGap = () => (T.last ? performance.now() - T.last : 0);
-  audio.addEventListener("ended", () => {
-    if (!S.open) return;
-    if (S.mode === "stream") { if (S.finished && !S.parked) emit("ended"); return; }   // parked at the end of a finished stream: waiting, not over
-    const n = S.entries[S.entries.indexOf(S.cur) + 1];
-    S.cur = null;
-    if (n && n.run === S.run) load(n);
-    else if (S.finished) emit("ended");
-    else { S.parked = true; emit("waiting"); }
-  });
-  audio.addEventListener("waiting", () => { if (S.open && S.playing && S.started && !S.parked && audio.currentTime > 0.5) emit("waiting"); });
-  audio.addEventListener("playing", () => { S.started = true; emit("playing"); });
-  // An emptied element (close, a failed open) is not an error of the reading.
-  audio.addEventListener("error", () => { if (S.open && audio.getAttribute("src")) { const e = audio.error; log("error", `audio error${e ? ` (code ${e.code}): ${e.message}` : ""} at ${audio.currentTime.toFixed(1)} s`); emit("error", e); } });
-  // Paused or started from outside the page (a call, another app, a headset button): the player
-  // follows after a moment, so its own pauses (which clear S.playing first) are told apart.
-  audio.addEventListener("pause", () => { if (S.open && S.playing && !audio.ended) setTimeout(() => { if (S.open && S.playing && audio.paused && !audio.ended && !(S.parked && S.mode === "clips")) { S.playing = false; emit("outside", "pause"); } }, 300); });   // parked in a stream is not paused by us: a pause then is from outside
-  audio.addEventListener("play", () => { if (S.open && !S.playing) setTimeout(() => { if (S.open && !S.playing && !audio.paused) { S.playing = true; timer(true); frames(); emit("outside", "play"); } }, 300); });
+  // The element's events (wired once, when it is made or given).
+  function wire(audio) {
+    audio.addEventListener("timeupdate", () => tick("timeupdate"));
+    audio.addEventListener("playing", () => { frames(); timer(true); });
+    audio.addEventListener("ended", () => {
+      if (!S.open) return;
+      if (S.mode === "stream") { if (S.finished && !S.parked) emit("ended"); return; }   // parked at the end of a finished stream: waiting, not over
+      const n = S.entries[S.entries.indexOf(S.cur) + 1];
+      S.cur = null;
+      if (n && n.run === S.run) load(n);
+      else if (S.finished) emit("ended");
+      else { S.parked = true; emit("waiting"); }
+    });
+    audio.addEventListener("waiting", () => { if (S.open && S.playing && S.started && !S.parked && audio.currentTime > 0.5) emit("waiting"); });
+    audio.addEventListener("playing", () => { S.started = true; emit("playing"); });
+    // An emptied element (close, a failed open) is not an error of the reading.
+    audio.addEventListener("error", () => { if (S.open && audio.getAttribute("src")) { const e = audio.error; log("error", `audio error${e ? ` (code ${e.code}): ${e.message}` : ""} at ${audio.currentTime.toFixed(1)} s`); emit("error", e); } });
+    // Paused or started from outside the page (a call, another app, a headset button): the player
+    // follows after a moment, so its own pauses (which clear S.playing first) are told apart.
+    audio.addEventListener("pause", () => { if (S.open && S.playing && !audio.ended) setTimeout(() => { if (S.open && S.playing && audio.paused && !audio.ended && !(S.parked && S.mode === "clips")) { S.playing = false; emit("outside", "pause"); } }, 300); });   // parked in a stream is not paused by us: a pause then is from outside
+    audio.addEventListener("play", () => { if (S.open && !S.playing) setTimeout(() => { if (S.open && !S.playing && !audio.paused) { S.playing = true; timer(true); frames(); emit("outside", "play"); } }, 300); });
+  }
 
   // A 16-bit mono WAV of the samples (soft-limited the same way as the MP3).
   function wav(a, rate) {
@@ -15378,17 +15567,18 @@ function zhG2PLib() {
   }
 
   globalThis.STREAM = {
-    KEEP_BEHIND_SEC, LEAD, hooks, noStream, supported, open, append, play, pause, seek, forget, park, finish, close, apply, on, time, entryAt, ahead, wav, tickGap, wantFrames,
+    KEEP_BEHIND_SEC, LEAD, hooks, noStream, supported, use, open, append, play, pause, seek, forget, park, finish, close, apply, on, time, entryAt, ahead, wav, tickGap, wantFrames,
     get clock() { return clock; }, get busy() { return S.busy || ""; },
     get frames() { return T.frames; }, get framesOn() { return T.want; }, get looping() { return !!T.raf; }, get timerOn() { return !!T.timer; },   // job 3: frame callbacks this reading, the C1 switch, the loop running now, the 100 ms timer
     get mode() { return S.mode; }, get isOpen() { return S.open; }, get parked() { return S.parked; }, get playing() { return S.playing; },
     get started() { return S.started; }, get entries() { return S.entries; }, get run() { return S.run; }, get appended() { return S.appended; },
-    get element() { return audio; },
+    get element() { return el(); },
   };
 })();
 </script>
 <script>
-// soundstore.js: the sound already made, kept while it can still be used (Jon, 2026-11-17: "this kind of thing needs
+// soundstore.js (the Voice Kit's, from the Book reader's: VOICE-SYSTEM.md; each app its own IndexedDB, "<app key>-sound",
+// the reader's "br1-sound"): the sound already made, kept while it can still be used (Jon, 2026-11-17: "this kind of thing needs
 // to be processed locally and not be internet dependent"). Every piece whose sound was made (on the PC or on this
 // device) and went into the stream is kept here as its MP3 chunks (or, in clips mode, its WAV blob URL), keyed by
 // what makes the sound: the voice key (player.js soundKey(): the engine, the voice, its place, Talking speed / pace,
@@ -15406,7 +15596,7 @@ function zhG2PLib() {
   const CAP = (PHONE ? 48 : 192) * 1024 * 1024;          // bytes in memory (64 kbps MP3: 48 MB is about 100 minutes)
   const DB_CAP = (PHONE ? 40 : 160) * 1024 * 1024;       // bytes in IndexedDB
   const WARM_MS = 1500;
-  const DB = (globalThis.APP_KEY || "br1") + "-sound";
+  const DB = () => (globalThis.VKPLAY && VKPLAY.appKey ? VKPLAY.appKey : globalThis.APP_KEY || "br1") + "-sound";   // looked up at the first use (the host is known by then)
   const hooks = { cap: 0, noDb: false };                // the tests: a smaller cap, no IndexedDB
   const mem = new Map();                                  // key -> rec
   let bytes = 0, near = null, inUse = () => false;        // near(rec) -> distance from the reading place (player.js)
@@ -15480,7 +15670,7 @@ function zhG2PLib() {
     if (noDb() || typeof indexedDB === "undefined") return Promise.reject(new Error("no IndexedDB"));
     if (dbp) return dbp;
     dbp = new Promise((res, rej) => {
-      const q = indexedDB.open(DB, 1);
+      const q = indexedDB.open(DB(), 1);
       q.onupgradeneeded = () => { const s = q.result.createObjectStore("pieces", { keyPath: "k" }); s.createIndex("g", "g"); };
       q.onsuccess = () => res(q.result);
       q.onerror = () => rej(q.error);
@@ -15557,7 +15747,7 @@ function zhG2PLib() {
         mem.set(v.k, r); bytes += r.bytes; n++;
       }
       stats.dbLoaded += n;
-      if (n && globalThis.log) log("pieces", `${n} piece${n === 1 ? "" : "s"} of sound made earlier read back from this device's store (${BOOK && BOOK.label ? BOOK.label(ch) : "chapter " + ch})`);
+      if (n && globalThis.log) log("pieces", `${n} piece${n === 1 ? "" : "s"} of sound made earlier read back from this device's store (${globalThis.VKPLAY && VKPLAY.label ? VKPLAY.label(ch) : "part " + (ch + 1)})`);
       trim();
       return n;
     }, () => 0);
@@ -15579,8 +15769,8 @@ function zhG2PLib() {
 })();
 </script>
 <script>
-// queue.js: the reading order inside a chapter's piece list (pieces.js), as pure functions on the
-// list, for the player (Node runs them in the tests). QUEUE.indexOf(list, id); QUEUE.locate(list,
+// queue.js (the Voice Kit's, from the Book reader's: VOICE-SYSTEM.md): the reading order inside a section's piece list (a
+// chapter's in the reader, a text's in the kit), as pure functions on the list, for the player (Node runs them in the tests). QUEUE.indexOf(list, id); QUEUE.locate(list,
 // para) gives { k, part } for the piece and part holding paragraph para (or the next piece after it);
 // QUEUE.splitAt(list, k) puts a joined piece's parts in its place (the list changes; gives how many);
 // QUEUE.start(list, para) is where Play from stopped begins: paragraph 0 starts at the title piece,
@@ -15690,26 +15880,14 @@ function zhG2PLib() {
 })();
 </script>
 <script>
-// highlight.js: the marks on the reader page while reading. HIGHLIGHT.speak(piece, part) gives the
-// paragraph being spoken a bright highlight and the other parts of the same joined piece a slight one
-// (null clears); HIGHLIGHT.word(piece, part, i) tints word i of that part (the CSS Custom Highlight
-// API, else a span; -1 clears); HIGHLIGHT.made(piece, flags, spans) draws the "sound made" line by its
-// paragraphs, one segment per chunk (flags: which chunks are made; spans: the chunks' character spans
-// as the player cut them, else PIECES.chunks' default); HIGHLIGHT.refresh(list, state) puts the marks
-// back after a chapter is drawn again (state(id) = { flags, spans }, or null for nothing made). The marks apply
-// only when the piece's chapter is the one on screen. The timing: HIGHLIGHT.timing(entry, source)
-// works out, once per stream entry, when each part and each shown word is spoken, from the source:
-// "voice" uses the engine's word times (aligned to the shown words, which can differ: numbers written
-// out, watermarks left out), "listener" the listener's heard words (step 8a, listener.js), "estimate"
-// spreads the time by character count, "off" times the parts only; HIGHLIGHT.at(timing, sec) gives
-// { part, word }. HIGHLIGHT.source(engine) picks it (2026-11-09, Jon's plan 14: the highlight is On / Off,
-// the setting wordHighlight, and its source picks itself). The left-edge marks
-// have two modes (UX-16, step 8b): simple, one short dash per paragraph (green = every chunk made,
-// .ready; blue = being read), or detailed (the "Detailed marks" setting: the chunk segments, the
-// Play-start line, the listener's issue marks), switched by html[data-marks] in play.css. The Key
-// button (?) on the main screen opens a small window listing exactly the marks the current settings
-// show (the listener's only while it is on), redrawn when a setting changes (settingsChanged). align /
-// estimate are pure (Node).
+// words.js: the word timing (from the Book reader's highlight.js, 2026-12-21: VOICE-SYSTEM.md). VKWORDS.timing(entry, source)
+// works out, once per stream entry, when each part and each shown word of a piece is spoken, from the source: "voice" uses
+// the engine's word times (aligned to the shown words, which can differ: numbers written out, watermarks left out),
+// "listener" the listener's heard words (the reader's listener.js, through VKPLAY.listener), "estimate" spreads the time by
+// character count, "off" times the parts only; VKWORDS.at(timing, sec) gives { part, word, from }. VKWORDS.source(engine)
+// picks it: off when the setting wordHighlight is off; else the voice's own word times where it gives them, else the
+// listener's, else an estimate. wordsOf(text) gives the words with their places (Chinese and Japanese cut by the
+// browser's own word list). align / estimate / at / wordsOf are pure (Node runs them).
 (function () {
   const g = globalThis;
   const norm = (w) => String(w).toLowerCase().replace(/[‘’]/g, "'").replace(/[^\p{L}\p{N}']/gu, "");
@@ -15771,20 +15949,16 @@ function zhG2PLib() {
   // Experimental voice, and a listener that gives times), else an estimate by the words' length. E: the engine that
   // will speak (the player's; none given: the one the settings name); v: settings (default: the saved ones).
   function source(E, v) {
-    const S = g.SETTINGS;
-    if (!(S && (v && "wordHighlight" in v ? v.wordHighlight : S.get("wordHighlight")))) return "off";
-    if (E === undefined && g.ENGINE && S) {
-      const pc = (v && "useMyPC" in v ? v.useMyPC : S.get("useMyPC")) && g.ENGINE.get("cloud");
-      E = pc ? g.ENGINE.get("cloud") : g.ENGINE.get(g.ENGINE.parse(v && v.voice ? v.voice : S.get("voice")).engine);
-    }
+    const P = g.VKPLAY, get = (k) => (v && k in v ? v[k] : P && P.get ? P.get(k) : undefined), L = P && P.listener;
+    if (!get("wordHighlight")) return "off";
     if (E && E.can && E.can.timing) return "voice";
-    if (g.LISTENER && g.LISTENER.enabled(v) && !g.LISTENER.cannot(v) && !g.LISTENER.timingOff(v)) return "listener";
+    if (L && L.enabled && L.enabled(v) && !L.cannot(v) && !L.timingOff(v)) return "listener";
     return "estimate";
   }
 
   // "listener": the listener's heard words (listener.js timedFor: each chunk's words shifted to where the
   // chunk starts in the entry), worked out again whenever a check lands (its version).
-  const listenV = () => (g.LISTENER ? g.LISTENER.version() : 0);
+  const lis = () => (g.VKPLAY && g.VKPLAY.listener) || g.LISTENER || null, listenV = () => (lis() && lis().version ? lis().version() : 0);
   function timing(entry, src) {
     if (entry.timing && entry.timing.source === src && (src !== "listener" || entry.timing.v === listenV())) return entry.timing;
     // A piece only partly in the stream (cover < 1: its first chunks): its words are spread over the
@@ -15798,7 +15972,7 @@ function zhG2PLib() {
     lens.forEach((len) => { const end = at + dur * len / total; t.parts.push({ from: at, to: end }); at = end; });
     if (src !== "off") {
       let times = null;
-      const spoken = src === "voice" ? entry.words : src === "listener" && g.LISTENER ? g.LISTENER.timedFor(entry) : null;
+      const spoken = src === "voice" ? entry.words : src === "listener" && lis() ? lis().timedFor(entry) : null;
       if (spoken && spoken.length) {
         times = align(shown.flat().map((w) => w.text), spoken, dur);
         // Partly in: the words after the last one heard or timed start after the sound in so far (P6).
@@ -15830,6 +16004,49 @@ function zhG2PLib() {
     let word = -1, from = t.parts[part] ? t.parts[part].from : 0;
     for (const w of t.words) { if (w.part > part) break; if (w.part === part && sec >= w.from) { word = w.i; from = w.from; } }
     return { part, word, from };
+  }
+
+  g.VKWORDS = { align, estimate, timing, at, wordsOf, source };
+})();
+</script>
+<script>
+// highlight.js: the marks on the reader page while reading. HIGHLIGHT.speak(piece, part) gives the
+// paragraph being spoken a bright highlight and the other parts of the same joined piece a slight one
+// (null clears); HIGHLIGHT.word(piece, part, i) tints word i of that part (the CSS Custom Highlight
+// API, else a span; -1 clears); HIGHLIGHT.made(piece, flags, spans) draws the "sound made" line by its
+// paragraphs, one segment per chunk (flags: which chunks are made; spans: the chunks' character spans
+// as the player cut them, else PIECES.chunks' default); HIGHLIGHT.refresh(list, state) puts the marks
+// back after a chapter is drawn again (state(id) = { flags, spans }, or null for nothing made). The marks apply
+// only when the piece's chapter is the one on screen. The timing: HIGHLIGHT.timing(entry, source)
+// works out, once per stream entry, when each part and each shown word is spoken, from the source:
+// "voice" uses the engine's word times (aligned to the shown words, which can differ: numbers written
+// out, watermarks left out), "listener" the listener's heard words (step 8a, listener.js), "estimate"
+// spreads the time by character count, "off" times the parts only; HIGHLIGHT.at(timing, sec) gives
+// { part, word }. HIGHLIGHT.source(engine) picks it (2026-11-09, Jon's plan 14: the highlight is On / Off,
+// the setting wordHighlight, and its source picks itself). The left-edge marks
+// have two modes (UX-16, step 8b): simple, one short dash per paragraph (green = every chunk made,
+// .ready; blue = being read), or detailed (the "Detailed marks" setting: the chunk segments, the
+// Play-start line, the listener's issue marks), switched by html[data-marks] in play.css. The Key
+// button (?) on the main screen opens a small window listing exactly the marks the current settings
+// show (the listener's only while it is on), redrawn when a setting changes (settingsChanged). align /
+// estimate are pure (Node: the Voice Kit's play\words.js first).
+(function () {
+  const g = globalThis;
+  // The timing itself is the Voice Kit's (src\play\words.js, VKWORDS: VOICE-SYSTEM.md, one system for the three apps):
+  // wordsOf, align, estimate, timing, at. source() stays the reader's: with no engine given it names the one the settings
+  // name (the Settings window asks before any voice is loaded), and it reads the reader's settings and listener.
+  const K = g.VKWORDS;
+  const { align, estimate, timing, at, wordsOf } = K;
+  function source(E, v) {
+    const S = g.SETTINGS;
+    if (!(S && (v && "wordHighlight" in v ? v.wordHighlight : S.get("wordHighlight")))) return "off";
+    if (E === undefined && g.ENGINE && S) {
+      const pc = (v && "useMyPC" in v ? v.useMyPC : S.get("useMyPC")) && g.ENGINE.get("cloud");
+      E = pc ? g.ENGINE.get("cloud") : g.ENGINE.get(g.ENGINE.parse(v && v.voice ? v.voice : S.get("voice")).engine);
+    }
+    if (E && E.can && E.can.timing) return "voice";
+    if (g.LISTENER && g.LISTENER.enabled(v) && !g.LISTENER.cannot(v) && !g.LISTENER.timingOff(v)) return "listener";
+    return "estimate";
   }
 
   const pure = { align, estimate, timing, at, wordsOf, source };
@@ -16498,7 +16715,8 @@ function zhG2PLib() {
 })();
 </script>
 <script>
-// present.js: when did a frame really reach the screen? Animation frames and the audio clock run on
+// present.js (the Voice Kit's, from the Book reader's: VOICE-SYSTEM.md; set up at the first mark, never at page load: a page
+// without the #present corner, the kit's apps, is simply not measured): when did a frame really reach the screen? Animation frames and the audio clock run on
 // while the graphics card is busy (measured 2026-10-17: the page ticked, the tint froze), so the only
 // honest measure is the presentation time. The Element Timing API gives it: the first paint of any
 // element carrying an elementtiming attribute is reported once, with renderTime = when that frame was
@@ -16514,10 +16732,14 @@ function zhG2PLib() {
 // reports them too).
 (function () {
   const g = globalThis;
-  const host = typeof document !== "undefined" ? document.getElementById("present") : null;
-  let supported = !!host && typeof PerformanceElementTiming !== "undefined" && typeof PerformanceObserver !== "undefined";
+  let host = null, supported = false, ready = false;
   const P = { last: 0, n: 0, reported: 0, pending: new Map(), waiters: [] };
-  if (supported) {
+  function init() {
+    if (ready) return;
+    ready = true;
+    host = typeof document !== "undefined" ? document.getElementById("present") : null;
+    supported = !!host && typeof PerformanceElementTiming !== "undefined" && typeof PerformanceObserver !== "undefined";
+    if (!supported) return;
     try {
       new PerformanceObserver((list) => {
         for (const e of list.getEntries()) {
@@ -16536,6 +16758,7 @@ function zhG2PLib() {
     } catch (e) { supported = false; }
   }
   function mark() {
+    init();
     const m = { id: "p" + (++P.n), created: performance.now(), render: 0 };
     if (!supported) return m;
     const s = document.createElement("div");
@@ -16548,6 +16771,7 @@ function zhG2PLib() {
     return m;
   }
   function wait(after, cap) {
+    init();
     if (!supported) return Promise.resolve(false);
     if (P.last >= after) return Promise.resolve(true);
     mark();
@@ -16557,7 +16781,7 @@ function zhG2PLib() {
       P.waiters.push(w);
     });
   }
-  g.PRESENT = { mark, wait, get last() { return P.last; }, get supported() { return supported; }, get reported() { return P.reported; } };
+  g.PRESENT = { mark, wait, get last() { return P.last; }, get supported() { init(); return supported; }, get reported() { return P.reported; } };
 })();
 </script>
 <script>
@@ -17297,7 +17521,8 @@ function zhG2PLib() {
 })();
 </script>
 <script>
-// keepalive.js: the keep-alive tone. A quiet tone (HZ at LEVEL: far below what an ear or an earphone
+// keepalive.js (the Voice Kit's, from the Book reader's: VOICE-SYSTEM.md; the player is VKPLAY, its settings VKPLAY.get;
+// the page's listeners are added by KEEPALIVE.arm(), which VKPLAY.use calls: nothing at page load): the keep-alive tone. A quiet tone (HZ at LEVEL: far below what an ear or an earphone
 // makes anything of; Jon is testing 10 Hz) looping on its own <audio> element, so that Android keeps
 // the tab playing and shows the lock-screen controls while reading, and so that a page whose voice is
 // the device's own (the browser voices make no sound of their own) still has a media session. On
@@ -17309,7 +17534,8 @@ function zhG2PLib() {
 // settings save; KEEPALIVE.on / playing / element for the Debug view and the tests.
 (function () {
   const HZ = 10, LEVEL = 0.003, RATE = 8000, LOOP_SEC = 12;   // 120 whole cycles: a seamless loop
-  let el = null, on = false, waitingForTap = false, held = false;
+  let el = null, on = false, waitingForTap = false, held = false, armed = false;
+  const P = () => globalThis.VKPLAY || null, get = (k) => (P() && P().get ? P().get(k) : undefined);
 
   function element() {
     if (el) return el;
@@ -17323,26 +17549,26 @@ function zhG2PLib() {
       if (!on) return;                                 // our own stop: on was cleared first
       on = false;
       held = true;
-      const reading = PLAYER.state === "playing";
+      const reading = !!P() && P().state === "playing";
       log("playback", `the keep-alive tone was paused from outside the page${reading ? "; it starts again in a moment if the reading goes on" : "; it stays quiet until the reader plays again or the page is tapped"}`);
       // Only the tone paused while the reading goes on: start it again. A call or another app pauses the
       // reading too (the player's outside pause): then it stays quiet (held), even with "Keep-alive also
       // while stopped or paused" on, so it never takes the sound back from the call (BUG-20).
-      if (reading) setTimeout(() => { if (held && PLAYER.state === "playing") { held = false; settle("after an outside pause"); } }, 1500);
-      MEDIA.update();
+      if (reading) setTimeout(() => { if (held && P() && P().state === "playing") { held = false; settle("after an outside pause"); } }, 1500);
+      if (globalThis.MEDIA) MEDIA.update();
     });
     el.addEventListener("error", () => log("error", "keep-alive tone error" + (el.error ? ` (code ${el.error.code})` : "")));
     return el;
   }
 
-  const wanted = () => !!SETTINGS.get("keepAlive") && (PLAYER.state === "playing" || !!SETTINGS.get("keepAliveIdle"));
+  const wanted = () => !!P() && !!get("keepAlive") && (P().state === "playing" || !!get("keepAliveIdle"));
 
   function start(why) {
     const a = element();
     if (on && !a.paused) return;
     a.play().then(() => {
       waitingForTap = false;
-      if (!on) { on = true; log("playback", `keep-alive tone on (${HZ} Hz${why ? ", " + why : ""})`); MEDIA.update(); }
+      if (!on) { on = true; log("playback", `keep-alive tone on (${HZ} Hz${why ? ", " + why : ""})`); if (globalThis.MEDIA) MEDIA.update(); }
     }, (e) => {
       on = false;
       if (e && e.name === "AbortError") return;        // our own stop came first
@@ -17359,8 +17585,9 @@ function zhG2PLib() {
   // Held after an outside pause: quiet until the reader itself plays again (Play, the lock screen or a
   // headset button) or the page is tapped.
   function settle(why) {
-    if (typeof PLAYER === "undefined") return;
-    if (held && PLAYER.state === "playing") release("the reader plays again");
+    if (!P()) return;
+    arm();
+    if (held && P().state === "playing") release("the reader plays again");
     if (held) { stop(); return; }
     if (wanted()) start(why); else stop();
   }
@@ -17373,17 +17600,22 @@ function zhG2PLib() {
   }
 
   // The browser counts an interaction only at the end of a touch, so each of these is tried.
-  for (const ev of ["pointerup", "touchend", "click", "keydown"]) document.addEventListener(ev, () => {
-    if (typeof PLAYER === "undefined") return;
-    if (held) release("a tap on the page");
-    if (!on && wanted()) start(waitingForTap ? "first tap" : "tap");
-  }, { capture: true, passive: true });
+  function arm() {
+    if (armed) return;
+    armed = true;
+    for (const ev of ["pointerup", "touchend", "click", "keydown"]) document.addEventListener(ev, () => {
+      if (!P()) return;
+      if (held) release("a tap on the page");
+      if (!on && wanted()) start(waitingForTap ? "first tap" : "tap");
+    }, { capture: true, passive: true });
+  }
 
-  globalThis.KEEPALIVE = { HZ, LEVEL, settle, wanted, outside, get held() { return held; }, get on() { return on; }, get playing() { return !!el && !el.paused; }, get element() { return el; } };
+  globalThis.KEEPALIVE = { HZ, LEVEL, arm, settle, wanted, outside, get held() { return held; }, get on() { return on; }, get playing() { return !!el && !el.paused; }, get element() { return el; } };
 })();
 </script>
 <script>
-// media.js: the lock-screen / notification controls and the headset buttons (the Media Session API).
+// media.js (the Voice Kit's, from the Book reader's: VOICE-SYSTEM.md; the player is VKPLAY and the place comes from its
+// host's document, VKPLAY.doc; the handlers are set by MEDIA.arm(), which VKPLAY.use calls): the lock-screen / notification controls and the headset buttons (the Media Session API).
 // MEDIA.update() puts the chapter being read in the notification (its title; the book as the artist;
 // "Chapter N · i of count" as the album); while reading, MEDIA.now(sentence) from the player makes
 // the title the sentence being read and the second line "Ch 3103 · ¶ 12" (job 2, E6: the system draws
@@ -17398,42 +17630,60 @@ function zhG2PLib() {
 // has a media session) go through the same handlers. MEDIA.press(action) runs one (the tests).
 (function () {
   const ms = navigator.mediaSession || null;
+  const P = () => globalThis.VKPLAY || null;
   const handlers = {
-    play: () => PLAYER.play(),
-    pause: () => { if (PLAYER.state === "playing") PLAYER.pause(); else { log("media", "pause taken as play: nothing was being read"); PLAYER.play(); } },
-    stop: () => PLAYER.stop(),
-    previoustrack: () => PLAYER.step(-1),
-    nexttrack: () => PLAYER.step(1),
-    seekbackward: () => PLAYER.step(-1),
-    seekforward: () => PLAYER.step(1),
+    play: () => P().play(),
+    pause: () => { if (P().state === "playing") P().pause(); else { log("media", "pause taken as play: nothing was being read"); P().play(); } },
+    stop: () => P().stop(),
+    previoustrack: () => P().step(-1),
+    nexttrack: () => P().step(1),
+    seekbackward: () => P().step(-1),
+    seekforward: () => P().step(1),
   };
   const set = [];
   function press(action, details) {
     const fn = handlers[action];
     if (!fn) return false;
-    log("media", `media button: ${action} (player ${PLAYER.state})`);
+    if (!P()) return false;
+    log("media", `media button: ${action} (player ${P().state})`);
     try { fn(details); } catch (e) { log("error", `the media button ${action} failed`, e); }
     return true;
   }
-  if (ms) for (const a of Object.keys(handlers)) { try { ms.setActionHandler(a, (d) => press(a, d)); set.push(a); } catch (e) {} }
+  let armed = false;
+  function arm() {
+    if (armed) return;
+    armed = true;
+    if (ms) for (const a of Object.keys(handlers)) { try { ms.setActionHandler(a, (d) => press(a, d)); set.push(a); } catch (e) {} }
+    document.addEventListener("keydown", (e) => {
+      const m = /^Media(PlayPause|Play|Pause|Stop|TrackNext|TrackPrevious)$/.exec(e.key || "");
+      if (!m || !P()) return;
+      e.preventDefault();
+      if (e.repeat) return;
+      const k = m[1];
+      log("media", `media key: ${e.key}`);
+      press(k === "PlayPause" ? (P().state === "playing" ? "pause" : "play") : k === "TrackNext" ? "nexttrack" : k === "TrackPrevious" ? "previoustrack" : k.toLowerCase());
+    }, true);
+  }
 
   let last = "", lastMeta = "", said = null, sentences = 0;
   function update() {
-    if (!ms || typeof PLAYER === "undefined") return;
-    const state = PLAYER.state;
-    const pb = state === "playing" ? "playing" : state === "paused" || KEEPALIVE.on ? "paused" : "none";
-    const ph = PLAYER.playhead, ch = ph ? ph.ch : READER.chapter, info = ch >= 0 ? BOOK.info(ch) : null;
-    const book = BOOK.title || "Book reader";
+    const X = P(), D = X && X.doc;
+    if (!ms || !X || !D) return;
+    arm();
+    const state = X.state;
+    const pb = state === "playing" ? "playing" : state === "paused" || (globalThis.KEEPALIVE && KEEPALIVE.on) ? "paused" : "none";
+    const ph = X.playhead, ch = ph ? ph.ch : X.shown(), info = ch >= 0 ? D.info(ch) : null;
+    const book = D.title || "Read aloud";
     // While reading: the sentence as the title, "Ch 3103 · ¶ 12" under it (E6); else the chapter.
     const meta = info ? (said && state !== "stopped" && said.ch === ch ? { title: said.title, artist: said.line, album: `${info.title} · ${book}` }
-      : { title: info.title, artist: book, album: `${BOOK.label(ch)} · ${ch + 1} of ${BOOK.count}` }) : null;
+      : { title: info.title, artist: book, album: D.album ? D.album(ch) : `${D.label(ch)} · ${ch + 1} of ${D.count}` }) : null;   // (a host's own line: the kit's apps)
     try {
       const key = meta ? JSON.stringify(meta) : "";
       if (meta && key !== lastMeta) { ms.metadata = new MediaMetadata(meta); lastMeta = key; }   // only a change (no flicker in the notification)
       ms.playbackState = pb;
     } catch (e) {}
     const now = `${pb} ${info ? info.c : "-"}`;
-    if (now !== last) { last = now; log("media", `media session: ${pb}${info ? `, ${BOOK.label(ch).toLowerCase()}` : ""}`); }
+    if (now !== last) { last = now; log("media", `media session: ${pb}${info ? `, ${D.label(ch).toLowerCase()}` : ""}`); }
   }
   // The sentence being read now (player.js, E6): { title, line, ch, para }, or null when the reading
   // stopped. One media line for the first of a reading; the rest only change the notification.
@@ -17444,21 +17694,12 @@ function zhG2PLib() {
     update();
   }
 
-  document.addEventListener("keydown", (e) => {
-    const m = /^Media(PlayPause|Play|Pause|Stop|TrackNext|TrackPrevious)$/.exec(e.key || "");
-    if (!m) return;
-    e.preventDefault();
-    if (e.repeat) return;
-    const k = m[1];
-    log("media", `media key: ${e.key}`);
-    press(k === "PlayPause" ? (PLAYER.state === "playing" ? "pause" : "play") : k === "TrackNext" ? "nexttrack" : k === "TrackPrevious" ? "previoustrack" : k.toLowerCase());
-  }, true);
-
-  globalThis.MEDIA = { update, press, now, get sentence() { return said; }, get metadata() { try { const m = ms && ms.metadata; return m ? { title: m.title, artist: m.artist, album: m.album } : null; } catch (e) { return null; } }, actions: () => set.slice(), supported: !!ms, get state() { return ms ? ms.playbackState : "none"; } };
+  globalThis.MEDIA = { arm, update, press, now, get sentence() { return said; }, get metadata() { try { const m = ms && ms.metadata; return m ? { title: m.title, artist: m.artist, album: m.album } : null; } catch (e) { return null; } }, actions: () => set.slice(), supported: !!ms, get state() { return ms ? ms.playbackState : "none"; } };
 })();
 </script>
 <script>
-// screen.js: keeping the screen on while reading, when "Keep the screen awake" is on. The wake lock
+// screen.js (the Voice Kit's, from the Book reader's: VOICE-SYSTEM.md; the player is VKPLAY, its settings VKPLAY.get; the
+// page's listeners are added at the first update): keeping the screen on while reading, when "Keep the screen awake" is on. The wake lock
 // (navigator.wakeLock) is asked for at every Play, again whenever the page comes back in front (the
 // browser lets it go when the page is hidden) and, after a refusal, at the next tap: a refusal is
 // never final. Where it is refused or missing (a page opened from a file manager, content:// on
@@ -17470,7 +17711,17 @@ function zhG2PLib() {
 (function () {
   let lock = null, busy = false, again = false, way = "";      // way: "lock", "video" or "" (none)
   const vid = { el: null, ctx: null, timer: 0, frame: 0, broken: "", failed: "" };
-  const wanted = () => typeof PLAYER !== "undefined" && !!SETTINGS.get("screenAwake") && PLAYER.state === "playing";
+  const P = () => globalThis.VKPLAY || null;
+  const wanted = () => !!P() && !!(P().get && P().get("screenAwake")) && P().state === "playing";
+  let armed = false;
+  function arm() {
+    if (armed) return;
+    armed = true;
+    // Hidden: the lock is let go and the video stops (job 3, C7: a hidden page has no screen to keep on; the video drew once
+    // a second and played on); visible again: asked for afresh.
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" ? wanted() : lock || vid.timer) update(); });
+    document.addEventListener("pointerdown", () => { if (way !== "lock" && wanted()) update(); }, { capture: true, passive: true });
+  }
   const why = (e) => `${(e && e.name) || "Error"}: ${String((e && e.message) || e).slice(0, 160)}`;
 
   function said(w, note) {
@@ -17513,6 +17764,7 @@ function zhG2PLib() {
 
   // One request at a time; a call made meanwhile looks again after.
   async function update() {
+    arm();
     if (busy) { again = true; return; }
     busy = true;
     try {
@@ -17541,15 +17793,19 @@ function zhG2PLib() {
     finally { busy = false; }
   }
 
-  // Hidden: the lock is let go and the video stops (job 3, C7: a hidden page has no screen to keep on;
-  // the video drew once a second and played on); visible again: asked for afresh.
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" ? wanted() : lock || vid.timer) update(); });
-  document.addEventListener("pointerdown", () => { if (way !== "lock" && wanted()) update(); }, { capture: true, passive: true });
 
   globalThis.SCREEN = { update, get state() { return { way, lock: !!lock, video: !!vid.el && !vid.el.paused, broken: vid.broken || vid.failed }; } };
 })();
 </script>
 <script>
+// play/player.js: VKPLAY, the Voice Kit's player core (VOICE-SYSTEM.md, 2026-12-21, Jon: "all this voice-out technology be
+// made into one system, and all three of these would share the same system"). It is the Book reader's player, moved here:
+// an app gives it a host (VKPLAY.use(host): its settings, its reading voice, its document of sections and pieces, its
+// marks, its status line and its listener) and reads through it. The kit's own API (src/player.js, VKPLAYER) is the host
+// for a text; the reader's player.js the host for a book. One per page (one <audio>). Nothing runs before use(): no
+// listener, no timer. The reader's description follows, its words kept ("the book", "a chapter": the host's document and
+// its sections; "Jon's PC": the PC voice service).
+//
 // player.js: the player. States stopped / playing / paused. Play from stopped starts at the paragraph
 // last read, in the chapter where the reading stopped (the view goes there, even when the page shows
 // another chapter because the lock was off), unless Jon moved to another chapter or tapped a paragraph
@@ -17586,7 +17842,7 @@ function zhG2PLib() {
 // session as the notification's title (nowReading() → MEDIA.now).
 // Step 8a: the listener (listener.js) hears every chunk made (listen()); in "check before reading" a
 // chunk waits in feed() until its check (and re-rolls) are done and a kept re-roll replaces its sound;
-// a card voice beside a card listener goes through LISTENER.gate (one card job at a time, taking turns).
+// a card voice beside a card listener goes through LIS().gate (one card job at a time, taking turns).
 // The status (2026-10-18, the bar 2026-11-08): status() gives the bar's one line (bar: the state and where the sound
 // is made, or a problem, playbar.js), the problem for the "Now reading" sheet, the ready seconds and the speed, and
 // the technical line (line1: the state and the parts at work, or the error); detail() the sheet's technical details.
@@ -17624,7 +17880,35 @@ function zhG2PLib() {
   const CHUNK_FLOOR = 30;            // characters: the smallest chunk the measured speed may ask for
   const TROUBLE = ["asking for the piece again", "restarting the voice, then asking again"];
   const ANDROID = /Android/i.test(navigator.userAgent);
-  const hooks = { pumpOff: false, watchdogMs: 0, chunk: 0, hold: "", holdMinAhead: null, holdAfter: 0, holdMomentum: 0, madeMax: 0 };   // chunk: a size pinned by the tests (0 = by speed); hold: Play waits, saying this (the full benchmark, bench.js); holdMinAhead: the scroll hold's buffer floor in s (null = 30); holdAfter / holdMomentum: its quiet window / momentum in ms (0 = 10000 / 1500)
+  const hooks = { pumpOff: false, watchdogMs: 0, chunk: 0, hold: "", holdMinAhead: null, holdAfter: 0, holdMomentum: 0, madeMax: 0 };
+  const PC_WAIT_MS = 30000;          // an app's voice made on the PC: the PC gets this long to load the Chinese voice, then this device makes it
+
+  // ---- The host (VOICE-SYSTEM.md "The host") ----------------------------------------------------------------------
+  // get(key): the settings, by the reader's names; pick(): the reading voice { engine, voice, opts? }; doc: { id (the sound
+  // store's), count, title, label(s, short), info(s) -> { c, title }, name?(s, k), pieces(s, { maxChars }) }; shown(): the
+  // section on screen; para() / setPara(p, byHand); startAt(last) -> { ch, para }; spot(ch, para) and follow(ch, piece,
+  // part, para, picked): where the reading is; showStopped(); edge(d); say(text); marks: { made, unmade, word, speak,
+  // refresh }; pieceState(piece, state, info); update(state); refresh(); tick(); ended({ finished, error, msg });
+  // rebuild(textToo); voiceLabel(); beforePlay(); listener (the reader's LISTENER); device ("phone" ...); appKey; relay.
+  let H = null;
+  const NOLISTENER = { active: false, state: { mode: "", why: "", on: false }, shared: false, gate: (k, fn) => Promise.resolve().then(fn), made: () => null, begin() {}, end() {}, reset() {}, why: () => "", note: () => "", brief: () => "",
+    jobs: () => [], results: () => null, settingsChanged() {}, version: () => 0, timedFor: () => null, enabled: () => false, cannot: () => true, timingOff: () => true };
+  const NOMARKS = { made() {}, unmade() {}, word() {}, speak() {}, refresh() {} };
+  const NODOC = { id: "", count: 0, title: "", label: (ch) => `part ${ch + 1}`, info: () => null, pieces: async () => [] };
+  const get = (k) => (H && H.get ? H.get(k) : undefined);
+  const D = () => (H && H.doc) || NODOC;
+  const LIS = () => (H && H.listener) || NOLISTENER;
+  const M = () => (H && H.marks) || NOMARKS;
+  const hostCall = (name, ...a) => { const f = H && H[name]; if (typeof f !== "function") return undefined; try { return f.apply(H, a); } catch (e) { log("error", `the host's ${name} failed`, e); return undefined; } };
+  const shownCh = () => { const v = hostCall("shown"); return typeof v === "number" ? v : 0; };
+  const devWord = () => (H && H.device) || (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "phone" : "computer");
+  const refresh = () => hostCall("refresh");
+  const appKey = () => (H && H.appKey) || globalThis.APP_KEY || "br1";
+  const durText = (s) => (H && H.dur ? H.dur(s) : `${Math.round(s)} s`);
+  const aheadText = () => (H && H.readAheadText ? H.readAheadText() : `${Math.round(readAheadSec())} s`);
+  const clockText = (d) => (globalThis.LOG && LOG.clock ? LOG.clock(d) : globalThis.VOICEKIT_LOG ? VOICEKIT_LOG.clock(d) : d.toLocaleTimeString());
+  // A piece's state for the host (the kit's colour bars): making sound, sound ready, playing, done, failed, skipped.
+  const pstate = (piece, st, info) => { if (piece && !piece.pause && H && H.pieceState) hostCall("pieceState", piece, st, info || {}); };   // chunk: a size pinned by the tests (0 = by speed); hold: Play waits, saying this (the full benchmark, bench.js); holdMinAhead: the scroll hold's buffer floor in s (null = 30); holdAfter / holdMomentum: its quiet window / momentum in ms (0 = 10000 / 1500)
 
   let state = "stopped";
   let gen = 0;                       // a Stop makes everything in flight stale
@@ -17643,11 +17927,10 @@ function zhG2PLib() {
   const trouble = new Map();         // "piece id#chunk" -> { n: failures in a row, at }
   let recovering = null;
   let feeding = false, refeed = false;
-  let moving = false;                // the reader's "para" event is our own
   let source = "estimate";           // the word timing source for this reading
   // The highlight's source for the engine loaded (HIGHLIGHT.source: off, the voice's own times, the listener's, an
   // estimate); the listener's only while it is checking.
-  const timingSource = () => { const s = HIGHLIGHT.source(engine); return s === "listener" && !LISTENER.active ? "estimate" : s; };
+  const timingSource = () => { const s = VKWORDS.source(engine); return s === "listener" && !LIS().active ? "estimate" : s; };
   let endMsg = "", lastStall = -1e9, appendFails = 0, playingSince = 0, mediaCh = -1, lastPiecesLog = 0;
   const stats = {};
   const fresh = () => Object.assign(stats, { pieces: 0, chunks: 0, chars: 0, synthMs: 0, sound: 0, failures: 0, timeouts: 0, stalls: 0, pumpRestarts: 0, playedMs: 0, holds: 0,
@@ -17663,28 +17946,26 @@ function zhG2PLib() {
   };
   fresh();
 
-  const nameOf = (ch, k) => `${(BOOK.info(ch) || { c: "?" }).c}:${k}`;
+  const nameOf = (ch, k) => (D().name ? D().name(ch, k) : `${(D().info(ch) || { c: "?" }).c}:${k}`);
   const firstLine = (s) => String(s || "").split("\n")[0];
   const sec = (ms) => (ms / 1000).toFixed(1);
 
   // ---- The voice ---------------------------------------------------------------------------------
   // The engine the voice setting names; one not in this build is a failure with the reason (no fallbacks).
   function pickEngine() {
-    // Make the voice on <the PC's name> (Settings → the PC's tab): the cloud engine (engines/cloud.js) makes the PC's
-    // OWN voice there (pcVoice, pcChip, pcSteps: Jon's plan 2026-11-08, 3.3); this device's voice settings stay as set.
-    if (SETTINGS.get("useMyPC") && ENGINE.get("cloud")) return { engine: ENGINE.get("cloud"), voice: "pc" };
-    const want = ENGINE.parse(SETTINGS.get("voice"));
-    const e = ENGINE.get(want.engine);
-    if (!e) throw Object.assign(new Error(`The voice "${SETTINGS.get("voice")}" is not in this build. Choose one in Settings → Voice.`), { cannot: true });
-    return { engine: e, voice: want.voice };
+    // The host's choice: { engine, voice, opts? } (the reader: the PC's own voice with Use my PC, else this device's; it
+    // throws, `cannot`, with the reason when the setting names a voice not in this build).
+    const p = H && H.pick ? H.pick() : null;
+    if (!p || !p.engine) throw Object.assign(new Error("No voice is chosen. Choose one in Settings."), { cannot: true });
+    return p;
   }
   // The reading voice as the settings name it (engine, its key and options, live, the sound store's key), not loaded:
   // nothing changes when it is the one in hand.
   function pickMain() {
     const pick = pickEngine();
-    const opts = pick.engine.id === "cloud"
-      ? { voice: pick.voice, pcVoice: SETTINGS.get("pcVoice"), pcChip: SETTINGS.get("pcChip"), pcSteps: SETTINGS.get("pcSteps"), pace: SETTINGS.get("pace") }   // the PC's own (Pace applies to whichever voice plays)
-      : { voice: pick.voice, runOn: SETTINGS.get("runOn"), precision: SETTINGS.get("precision"), pace: SETTINGS.get("pace"), steps: SETTINGS.get("steps") };   // copies: automatic (2026-11-09)
+    const opts = pick.opts ? Object.assign({}, pick.opts) : pick.engine.id === "cloud"
+      ? { voice: pick.voice, pcVoice: get("pcVoice"), pcChip: get("pcChip"), pcSteps: get("pcSteps"), pace: get("pace") }   // the PC's own (Pace applies to whichever voice plays)
+      : { voice: pick.voice, runOn: get("runOn"), precision: get("precision"), pace: get("pace"), steps: get("steps") };   // copies: automatic (2026-11-09)
     const key = pick.engine.id + " " + JSON.stringify(opts);
     if (engine === pick.engine && engineKey === key) return;
     if (engineKey && engineKey !== key) reset();             // another voice: its pieces and sound are not this one's
@@ -17719,8 +18000,8 @@ function zhG2PLib() {
   // steps); with the PC's voice also the voice the PC really makes for Automatic (CLOUDVOICE.choice: its speed check),
   // remembered in this browser per setting (resolved: true, once the PC said) so a page opened offline knows it.
   function soundKeyFor(key, opts, resolved) {
-    if (!(globalThis.CLOUDVOICE && String(key).startsWith("cloud "))) return key;
-    const mem = (globalThis.APP_KEY || "br1") + "-sound-pc-" + SOUNDSTORE.hash(key);
+    if (!(globalThis.CLOUDVOICE && CLOUDVOICE.choice && String(key).startsWith("cloud "))) return key;
+    const mem = appKey() + "-sound-pc-" + SOUNDSTORE.hash(key);
     let v = "";
     try {
       if (resolved) { const c = CLOUDVOICE.info.chosen || CLOUDVOICE.choice(opts); v = `${c.voice}${c.steps ? " " + c.steps : ""}`; localStorage.setItem(mem, v); }
@@ -17746,7 +18027,10 @@ function zhG2PLib() {
   // the Read ahead setting's seconds of sound), no copies, no scroll hold; each piece's times (queue, making, on the
   // way) are logged.
   const cloudOn = () => !!(engine && engine.id === "cloud");
-  const inFlightMax = () => (cloudOn() ? Math.max(1, Number(engine.depth) || 6) : copiesNow());
+  // An app's own voice made on the PC (engine.pc: Home Link's conversation voice): three asked at once (the PC's own lock
+  // makes them one after another with no idle gap there, and the network's round trip is hidden), whole pieces.
+  const pcMade = () => !!(engine && engine.pc && !cloudOn());
+  const inFlightMax = () => (cloudOn() ? Math.max(1, Number(engine.depth) || 6) : pcMade() ? 3 : copiesNow());
 
   // ---- The chunk size (BUGS 31) --------------------------------------------------------------------
   // A voice on the graphics card makes each chunk in one run that keeps frames from the screen, so a
@@ -17763,6 +18047,7 @@ function zhG2PLib() {
     const known = speeds.get(engineKey);
     let why;
     if (hooks.chunk) { chunkSize = hooks.chunk; why = "pinned by the tests"; }
+    else if (pcMade()) { chunkSize = Math.max(PIECES.CHUNK, (engine && engine.maxChars) || 300); log("pieces", `whole pieces of up to ${chunkSize} characters, up to ${inFlightMax()} asked at once (made on the PC)`); return; }
     else if (cloudOn()) { chunkSize = Math.max(PIECES.CHUNK, (engine && engine.maxChars) || 300); log("pieces", `whole pieces of up to ${chunkSize} characters, up to ${inFlightMax()} asked at once (${engine.depthKnown === false ? "until the PC answers: then the PC's read-ahead" : "the PC voice: its read-ahead"})`); return; }
     else if (!onCard()) { chunkSize = PIECES.CHUNK; why = "the voice runs on the processor"; }
     else if (known) { chunkSize = Math.max(CHUNK_FLOOR, Math.min((engine && engine.maxChars) || 300, Math.round(1000 / known.ms / 10) * 10)); why = `about 1 s of card time each: ${engine.name} measured at ${known.x.toFixed(1)}× real time on the card`; }
@@ -17775,18 +18060,12 @@ function zhG2PLib() {
     if (lists.has(ch)) return Promise.resolve(lists.get(ch));
     if (loading.has(ch)) return loading.get(ch);
     const build = async () => {
-      const opts = PIECES.options(SETTINGS);
-      if (engine && engine.maxChars) opts.maxChars = engine.maxChars;
-      let pieces;
-      if (ch === READER.chapter && READER.pieces.length && !(engine && engine.maxChars)) pieces = READER.pieces.slice();
-      else {
-        const rec = await BOOK.chapter(ch);
-        if (!rec) throw new Error(`${BOOK.label(ch)} of "${BOOK.title}" is missing from storage; add the book again to repair it`);
-        pieces = PIECES.build(rec, opts).pieces;
-        log("pieces", `${BOOK.label(ch)}: ${pieces.length} pieces prepared for reading ahead${opts.maxChars !== 600 ? ` (cut at ${opts.maxChars} characters for this voice)` : ""}`);
-      }
+      // The host's pieces of the section (the reader: the chapter as the page shows it, or cut again for a voice with a
+      // limit of its own; the kit: the text's pieces).
+      const pieces = await D().pieces(ch, { maxChars: (engine && engine.maxChars) || 0 });
+      if (!pieces) throw new Error(`${D().label(ch)} could not be read`);
       if (!lists.has(ch)) lists.set(ch, pieces);
-      if (soundKey && !live) await SOUNDSTORE.warm(soundKey, BOOK.current, ch);   // the sound made earlier, from this device's store (a reload)
+      if (soundKey && !live) await SOUNDSTORE.warm(soundKey, D().id, ch);   // the sound made earlier, from this device's store (a reload)
       return lists.get(ch);
     };
     const p = build().finally(() => loading.delete(ch));
@@ -17805,11 +18084,11 @@ function zhG2PLib() {
   function letGo(id, m) {
     if (m.url) { STREAM.forget(id); if (!SOUNDSTORE.holds(m.url)) URL.revokeObjectURL(m.url); }
     made.delete(id);
-    if (!(soundKey && SOUNDSTORE.has(soundKey, BOOK.current, m.piece))) HIGHLIGHT.unmade(m.piece);
+    if (!(soundKey && SOUNDSTORE.has(soundKey, D().id, m.piece))) M().unmade(m.piece);
   }
   function reset() {
     lists.clear(); loading.clear();
-    LISTENER.reset();
+    LIS().reset();
     for (const m of made.values()) if (m.url && !SOUNDSTORE.holds(m.url)) URL.revokeObjectURL(m.url);
     made.clear();
   }
@@ -17817,7 +18096,7 @@ function zhG2PLib() {
   // A piece's sound from the store, as a made record (complete, its MP3 chunks or its clip), or null.
   function restore(p) {
     if (!soundKey || live || !p || p.pause || !kept(p)) return null;
-    const r = SOUNDSTORE.get(soundKey, BOOK.current, sp(p));
+    const r = SOUNDSTORE.get(soundKey, D().id, sp(p));
     if (!r) return null;
     const clips = STREAM.mode && STREAM.mode !== "stream";
     if (clips ? !r.url : !r.chunks.every((c) => c.mp3)) return null;
@@ -17825,25 +18104,26 @@ function zhG2PLib() {
       complete: true, appended: 0, want: STREAM.run, stored: true, route: routeFor(p.lang) };
     if (clips) { m.url = r.url; m.offs = r.offs; }
     made.set(p.id, m);
-    HIGHLIGHT.made(p, m.chunks.map(() => true), m.spans);
+    M().made(p, m.chunks.map(() => true), m.spans);
+    pstate(p, "sound ready", { ms: 0, sec: m.dur, stored: true });
     return m;
   }
   const madeOrStored = (p) => made.get(p.id) || restore(p);
   // Its sound is on hand (made, or in the store): such a joined piece is never split (QUEUE.move, place, start2).
-  const keepWhole = (p) => { const m = made.get(p.id); return !!(m && m.complete && !m.hold) || (!!soundKey && !live && kept(p) && SOUNDSTORE.has(soundKey, BOOK.current, sp(p))); };
+  const keepWhole = (p) => { const m = made.get(p.id); return !!(m && m.complete && !m.hold) || (!!soundKey && !live && kept(p) && SOUNDSTORE.has(soundKey, D().id, sp(p))); };
   // A piece all in the stream (its MP3 chunks, or its clip) goes into the store (not a placeholder: the device's or skipped).
   function storeIt(m, ch) {
     if (m.stored || !soundKey || live || m.piece.pause || !m.complete || m.hold || !kept(m.piece)) return;
     const clips = STREAM.mode !== "stream";
     if (clips ? !m.url : !m.chunks.every((c) => c.mp3)) return;
-    SOUNDSTORE.put(soundKey, BOOK.current, { ch, piece: sp(m.piece), dur: m.dur, url: clips ? m.url : null, offs: clips ? m.offs : null, spans: m.spans,
+    SOUNDSTORE.put(soundKey, D().id, { ch, piece: sp(m.piece), dur: m.dur, url: clips ? m.url : null, offs: clips ? m.offs : null, spans: m.spans,
       chunks: m.chunks.map((c) => ({ text: c.text, chars: c.chars, mp3: c.mp3, dur: c.dur, words: c.words || null, sampleRate: c.sampleRate, peak: c.peak, seed: c.seed })) });
     m.stored = true;
   }
   // What the store lets go first: another voice or book, then the farthest from the reading place (the pieces just
   // ahead of it, up to 80, never).
   SOUNDSTORE.near = (r) => {
-    if (r.sk !== soundKey || r.book !== BOOK.current) return 1e9;
+    if (r.sk !== soundKey || r.book !== D().id) return 1e9;
     const at = playhead || head || last;
     if (!at) return 1e6;
     if (r.ch !== at.ch) return (r.ch > at.ch ? r.ch - at.ch : (at.ch - r.ch) * 2) * 1000;
@@ -17861,11 +18141,11 @@ function zhG2PLib() {
     if (!head || !STREAM.isOpen) return s;
     let { ch, k } = head, list = lists.get(ch), n = 0;
     while (list && n < 400) {
-      if (k >= list.length) { if (!SETTINGS.get("continueChapters") || ch + 1 >= BOOK.count) break; ch++; k = 0; list = lists.get(ch); continue; }
+      if (k >= list.length) { if (!get("continueChapters") || ch + 1 >= D().count) break; ch++; k = 0; list = lists.get(ch); continue; }
       const p = list[k], m = made.get(p.id);
       if (p.pause) s += PAUSE_SEC;
       else if (m && m.complete) s += m.run === STREAM.run ? m.chunks.slice(Math.min(m.appended, m.chunks.length)).reduce((a, c) => a + (c.dur || 0), 0) : m.dur;
-      else { const r = soundKey && kept(p) ? SOUNDSTORE.peek(soundKey, BOOK.current, sp(p)) : null; if (!r) break; s += r.dur; }
+      else { const r = soundKey && kept(p) ? SOUNDSTORE.peek(soundKey, D().id, sp(p)) : null; if (!r) break; s += r.dur; }
       k++; n++;
     }
     return s;
@@ -17876,14 +18156,31 @@ function zhG2PLib() {
   // | "device" | "skip", voice, set }. Chinese: Kokoro's man unless another is chosen; the others: the device's best.
   const MAIN = Object.freeze({ kind: "main", lang: null });
   function langChoice(l) {
-    const all = SETTINGS.get("langVoice") || {}, c = typeof all[l] === "string" ? all[l] : "", set = !!c;
+    const all = get("langVoice") || {}, c = typeof all[l] === "string" ? all[l] : "", set = !!c && c !== "auto";
     const k = c.indexOf(":"), kind = k < 0 ? c : c.slice(0, k), voice = k < 0 ? "" : c.slice(k + 1);
     if (kind === "skip") return { kind, voice: "", set };
     if (kind === "device") return { kind, voice, set };
     if (l === "zh" && kind === "piperzh" && ENGINE.get("piperzh")) return { kind, voice: "zh_CN-huayan-medium", set };
     const K = ENGINE.get("kokorozh");
-    if (l === "zh" && K) return { kind: "kokorozh", voice: K.valid(voice) ? voice : K.DEFAULT.man, set };
+    // Automatic (nothing chosen, or "auto"; 2026-12-21, Jon: "that way you will know to use a male or female Chinese voice
+    // alongside it"): Kokoro's Chinese woman beside a woman's reading voice, its man beside a man's or an unknown one.
+    if (l === "zh" && K) {
+      if (K.valid(voice)) return { kind: "kokorozh", voice, set };
+      const g = mainGender();
+      return { kind: "kokorozh", voice: g === "female" ? K.DEFAULT.woman : K.DEFAULT.man, set, auto: true, gender: g };
+    }
     return { kind: "device", voice: "", set };
+  }
+  // The reading voice's gender: "male", "female" or "" (the engine's own gender(voice), else ENGINE.genderOf by its naming;
+  // the PC's voice: the voice the PC makes).
+  function mainGender() {
+    if (!engine) return "";
+    const o = engineOpts || {};
+    try {
+      if (engine.id === "cloud") { const C = globalThis.CLOUDVOICE, v = o.pcVoice || (C && C.info && C.info.chosen ? C.info.chosen.voice : C && C.choice ? C.choice(o).voice : ""); return ENGINE.genderOf ? ENGINE.genderOf(v) : ""; }
+      if (typeof engine.gender === "function") return engine.gender(o.voice) || "";
+      return ENGINE.genderOf ? ENGINE.genderOf(`${engine.id}:${o.voice || ""}`) : "";
+    } catch (e) { return ""; }
   }
   // Chinese made by a model: the PC's request for it, this device's engine for it, and its name in plain words.
   const zhPC = (c) => (c.kind === "piperzh" ? { engine: "piper", voice: "zh_CN-huayan-medium", runOn: "cpu" } : { engine: "kokorozh", voice: c.voice, runOn: "cpu" });
@@ -17899,7 +18196,7 @@ function zhG2PLib() {
     return c && c.kind === "piperzh" ? "Light voice (Huayan)" : `Natural voice (${name})`;
   }
   const HOW_TO_ADD = "To add one: on Windows, Settings → Time & language → Speech → Add voices; on Android, Settings → Text-to-speech → the engine's settings → Install voice data.";
-  const noVoice = (lang) => `This ${PLAYBAR.device} has no voice for ${PIECES.langName(lang)}: those parts are skipped. ${HOW_TO_ADD}`;
+  const noVoice = (lang) => `This ${devWord()} has no voice for ${PIECES.langName(lang)}: those parts are skipped. ${HOW_TO_ADD}`;
   // The reading voice says this language itself: a browser voice chosen in that language (a Chinese book read with
   // Google's Mandarin, 2026-12-20 12:15 AM), or a model voice that lists it. Then it reads those pieces, unless another
   // voice was chosen for the language.
@@ -17933,10 +18230,13 @@ function zhG2PLib() {
     else if (lang === "zh" && c.kind !== "device") {
       const key = `${c.kind}:${c.voice}`;
       if (engine && engine.id === "cloud") r = { kind: "pc", lang, c, key, over: zhPC(c), name: `${zhName(c)} on ${pcName()}` };
+      // An app's own voice made on the PC (engine.pc: Home Link's conversation voice): the PC voice service makes the Chinese
+      // too (the PC engine with that voice), this device when the PC cannot (altFailed).
+      else if (engine && engine.pc && H && H.relay && ENGINE.get("cloud") && globalThis.CLOUDVOICE) { const o = zhPC(c); r = { kind: "alt", lang, c, key, alt: altFor({ id: "cloud", opts: { pcVoice: `${o.engine}:${o.voice}`, pcChip: o.runOn } }), name: `${zhName(c)} on ${pcName()}`, onPC: true }; }
       else { const h = zhHere(c); r = h ? { kind: "alt", lang, c, key, alt: altFor(h), name: zhName(c) } : deviceRoute(lang, ""); }
     } else r = deviceRoute(lang, c.voice);
     routes.set(lang, r);
-    log("voice", `${name}: ${r.kind === "main" ? `read by ${engine ? engine.name : "the reading voice"}${r.langVoice != null ? ` with ${r.name || "the device's voice for it"}` : ""}` : r.kind === "pc" ? `made on ${pcName()} with ${r.over.engine} ${r.over.voice}` : r.kind === "alt" ? `made on this ${PLAYBAR.device} with ${r.name}` : r.kind === "device" ? `said by this ${PLAYBAR.device}'s own voice${r.name ? ` (${r.name})` : ""}` : r.why}`);
+    log("voice", `${name}: ${r.kind === "main" ? `read by ${engine ? engine.name : "the reading voice"}${r.langVoice != null ? ` with ${r.name || "the device's voice for it"}` : ""}` : r.kind === "pc" ? `made on ${pcName()} with ${r.over.engine} ${r.over.voice}` : r.kind === "alt" ? `made on this ${devWord()} with ${r.name}` : r.kind === "device" ? `said by this ${devWord()}'s own voice${r.name ? ` (${r.name})` : ""}` : r.why}`);
     if (r.kind === "pc") warmPC();
     return r;
   }
@@ -17952,6 +18252,7 @@ function zhG2PLib() {
   function altFor(h) {
     let a = alts.get(h.id);
     if (!a) { a = { id: h.id, engine: ENGINE.get(h.id), opts: h.opts, key: "", ready: false, loading: null, failed: "" }; alts.set(h.id, a); }
+    if (a.engine !== ENGINE.get(h.id)) { a.engine = ENGINE.get(h.id); a.ready = false; a.loading = null; a.failed = ""; }   // registered again (an app's, a test's): the new one
     if (JSON.stringify(h.opts) !== JSON.stringify(a.opts)) { a.opts = h.opts; a.ready = false; a.loading = null; }
     return a;
   }
@@ -17962,11 +18263,16 @@ function zhG2PLib() {
     const t0 = performance.now(), myGen = gen, key = JSON.stringify(a.opts);
     a.key = key;
     log("voice", `${a.engine.name} (${a.opts.voice}) is started for the Chinese parts`);
-    const p = a.loading = Promise.resolve().then(() => a.engine.init(Object.assign({}, a.opts, { pace: SETTINGS.get("pace") }))).then(() => {
+    const init = () => {
+      const q = a.engine.init(Object.assign({}, a.opts, { pace: get("pace") }));
+      if (a.id !== "cloud") return q;                 // this device: as long as its first download takes (the status line shows it)
+      return Promise.race([q, new Promise((res, rej) => setTimeout(() => rej(new Error(`it did not answer in ${PC_WAIT_MS / 1000} s`)), PC_WAIT_MS))]);
+    };
+    const p = a.loading = Promise.resolve().then(init).then(() => {
       if (a.loading !== p) return a.ready;
       a.ready = true; a.loading = null;
       log("voice", `${a.engine.name} (${a.opts.voice}) ready for the Chinese parts in ${sec(performance.now() - t0)} s${a.engine.copies > 1 ? `, ${a.engine.copies} copies` : ""}`);
-      if (gen === myGen && state !== "stopped") { if (live) say(); else { pump(); feed(); } PLAYBAR.refresh(); }
+      if (gen === myGen && state !== "stopped") { if (live) say(); else { pump(); feed(); } refresh(); }
       return true;
     }, (e) => {
       if (a.loading !== p) return false;
@@ -17980,12 +18286,21 @@ function zhG2PLib() {
   function altFailed(a, why, myGen) {
     a.failed = why;
     log("error", `${a.engine.name} could not start for the Chinese parts: ${why}`);
+    if (a.id === "cloud") { try { a.engine.stop(); } catch (x) {} }
     for (const [l, r] of routes) {
       if (r.kind !== "alt" || r.alt !== a) continue;
+      const h = a.id === "cloud" ? zhHere(r.c) : null;   // the PC could not: this device makes the Chinese parts
+      if (h) {
+        routes.set(l, { kind: "alt", lang: l, c: r.c, key: r.key, alt: altFor(h), name: zhName(r.c) });
+        const note = `${Cap(pcName())} could not make the Chinese parts (${why}): this ${devWord()} makes them.`;
+        log("voice", note);
+        if (gen === myGen && state !== "stopped") status(note);
+        continue;
+      }
       const d = deviceRoute(l, "");
       const next = d.kind === "skip" ? { kind: "skip", lang: l, why: `The Chinese voice could not start (${why}): the Chinese parts are skipped.` } : d;
       routes.set(l, next);
-      const note = next.kind === "skip" ? next.why : `The Chinese voice could not start (${why}): ${next.name || `this ${PLAYBAR.device}'s own voice`} says the Chinese parts.`;
+      const note = next.kind === "skip" ? next.why : `The Chinese voice could not start (${why}): ${next.name || `this ${devWord()}'s own voice`} says the Chinese parts.`;
       log("voice", note);
       if (gen === myGen && state !== "stopped") status(note);
     }
@@ -18002,8 +18317,8 @@ function zhG2PLib() {
     if (routes.get(r.lang) === r) {
       const h = zhHere(r.c), next = h ? { kind: "alt", lang: r.lang, c: r.c, key: r.key, alt: altFor(h), name: zhName(r.c) } : deviceRoute(r.lang, "");
       routes.set(r.lang, next);
-      log("error", `${pcName()} could not make piece ${rec.name} (Chinese): ${why}; this ${PLAYBAR.device} makes the Chinese parts`);
-      status(`${Cap(pcName())} could not make the Chinese parts (${why}): this ${PLAYBAR.device} makes them.`);
+      log("error", `${pcName()} could not make piece ${rec.name} (Chinese): ${why}; this ${devWord()} makes the Chinese parts`);
+      status(`${Cap(pcName())} could not make the Chinese parts (${why}): this ${devWord()} makes them.`);
     }
     if (made.get(rec.piece.id) === rec.m && !rec.m.complete) made.delete(rec.piece.id);   // its chunks again, for this device's voice
     pump(true);
@@ -18015,7 +18330,7 @@ function zhG2PLib() {
     const myGen = gen;
     log("voice", `${engine.name} is loaded now: a piece for it comes up`);
     const p = loadEngine();
-    p.then(() => { if (gen !== myGen || state === "stopped") return; chooseChunk(); LISTENER.begin(); pump(); feed(); PLAYBAR.refresh(); },
+    p.then(() => { if (gen !== myGen || state === "stopped") return; chooseChunk(); LIS().begin(); pump(); feed(); refresh(); },
       (e) => { if (gen !== myGen || state === "stopped") return; stop(settingFailed(e) ? firstLine(e.message) : `The voice could not be loaded: ${firstLine(e.message)}`, true); });
     return p;
   }
@@ -18027,16 +18342,30 @@ function zhG2PLib() {
   }
   // The options a piece's chunks are made with.
   function optsOf(r) {
-    if (r.kind === "alt") return Object.assign({}, r.alt.opts, { pace: SETTINGS.get("pace") });
+    if (r.kind === "alt") return Object.assign({}, r.alt.opts, { pace: get("pace") });
     if (r.kind === "pc") return Object.assign({}, engineOpts, { over: r.over });
     return engineOpts;
+  }
+  // The voice that says a piece, in words, when it is not the reading voice ("" for the reading voice's own): the kit's bars.
+  let heardP = null, heardVoice = "";      // the piece whose sound is heard now (its words or its sound), and its voice
+  function heardNow(piece) {
+    if (!piece || piece === heardP) return;
+    if (heardP && heardP.id !== piece.id) pstate(heardP, "done", { voice: heardVoice });
+    heardP = piece; heardVoice = otherVoiceName(piece);
+    pstate(piece, "playing", { voice: heardVoice });
+  }
+  function otherVoiceName(p) {
+    if (!p || !p.lang) return "";
+    const r = routeFor(p.lang);
+    if (r.kind === "pc" || r.kind === "alt" || r.kind === "device" || (r.kind === "main" && r.name)) return r.name || `this ${devWord()}'s ${PIECES.langName(p.lang)} voice`;
+    return "";
   }
   // The voice that says the piece being heard, in words, when it is not the reading voice (the bar's technical line).
   function otherVoice(p) {
     if (!p || !p.lang) return "";
     const r = routeFor(p.lang), name = PIECES.langName(p.lang);
     if (r.kind === "pc" || r.kind === "alt") return `${name}: ${r.name}${r.kind === "alt" ? " (processor)" : ""}`;
-    if (r.kind === "device" || (r.kind === "main" && r.name)) return `${name}: ${r.name || `this ${PLAYBAR.device}'s voice`}`;
+    if (r.kind === "device" || (r.kind === "main" && r.name)) return `${name}: ${r.name || `this ${devWord()}'s voice`}`;
     if (r.kind === "skip") return `${name}: not read`;
     return "";
   }
@@ -18086,21 +18415,21 @@ function zhG2PLib() {
   const estimateSec = (p) => (stats.chars ? stats.sound / stats.chars : 0.06) * p.speech.length;
   // A chunk's mark: true = its sound is here; else false, or with the PC voice where it is on the PC ("queued",
   // "generating", "sending": engines/cloud.js), which highlight.js colours.
-  const flagsOf = (m) => m.chunks.map((c, i) => (c.dur != null ? true : (engine && engine.id === "cloud" && globalThis.CLOUDVOICE && CLOUDVOICE.stateOf(`${m.piece.id}#${i}`)) || false));
+  const flagsOf = (m) => m.chunks.map((c, i) => (c.dur != null ? true : (engine && engine.id === "cloud" && globalThis.CLOUDVOICE && CLOUDVOICE.stateOf && CLOUDVOICE.stateOf(`${m.piece.id}#${i}`)) || false));
   function madePause(p) {
     const rate = (engine && engine.sampleRate) || 24000;
     const m = { piece: p, chunks: [{ text: "", chars: 0, audio: new Float32Array(Math.round(rate * PAUSE_SEC)), sampleRate: rate, dur: PAUSE_SEC, words: null, ms: 0 }], done: 1, dur: PAUSE_SEC, chars: 0, ms: 0, t0: performance.now(), complete: true, appended: 0, want: STREAM.run };
     made.set(p.id, m);
-    HIGHLIGHT.made(p, [true]);
+    M().made(p, [true]);
   }
   // A piece no voice of ours makes (other languages): the device says it (a placeholder the stream waits at, sayDevice;
   // long enough for the 100 ms ticks to catch at any speed) or it is skipped (a short silence). Never kept in the store.
   const HOLD_SEC = 0.35, SKIP_SEC = 0.2;
   function madeHold(p, r) {
-    const rate = (engine && engine.sampleRate) || 24000, s = r.kind === "device" ? HOLD_SEC * Math.max(1, Math.min(3, Number(SETTINGS.get("speed")) || 1)) : SKIP_SEC;
+    const rate = (engine && engine.sampleRate) || 24000, s = r.kind === "device" ? HOLD_SEC * Math.max(1, Math.min(3, Number(get("speed")) || 1)) : SKIP_SEC;
     const m = { piece: p, chunks: [{ text: "", chars: 0, audio: new Float32Array(Math.round(rate * s)), sampleRate: rate, dur: s, words: null, ms: 0 }], done: 1, dur: s, chars: 0, ms: 0, t0: performance.now(), complete: true, appended: 0, want: STREAM.run, hold: r.kind, route: r };
     made.set(p.id, m);
-    HIGHLIGHT.made(p, [true]);
+    M().made(p, [true]);
     return m;
   }
   // ---- Read ahead (Jon, 2026-11-08: "don't limit me") ------------------------------------------------
@@ -18109,15 +18438,15 @@ function zhG2PLib() {
   // cycle (Make sound in bursts is gone). No upper limit of our own: when the browser has no room for more sound (the
   // stream's buffer full, QuotaExceededError; a clip it cannot keep), the reading goes on and the read-ahead is held
   // at what was ready then for the rest of the reading (room), said once in the log and in the "Now reading" sheet.
-  const readAheadSec = () => { const v = Number(SETTINGS.get("readAhead")); return v > 0 ? v : 300; };
+  const readAheadSec = () => { const v = Number(get("readAhead")); return v > 0 ? v : 300; };
   let room = null;                   // { ahead, why, at }: the browser refused more sound this reading
   const aheadMax = () => (room ? Math.min(readAheadSec(), room.ahead) : readAheadSec());
   const noRoom = (e) => !!(e && (e.room || e.name === "QuotaExceededError"));
   function full(e) {
     if (room) return;
     room = { ahead: STREAM.ahead(), why: firstLine((e && e.message) || e), at: Date.now() };
-    log("playback", `read ahead held at ${PLAYBAR.dur(room.ahead)}: this device has no room for more sound (${room.why}); Read ahead is ${PLAYBAR.readAheadText()}. The reading goes on, and more is made as the sound plays`);
-    PLAYBAR.refresh();
+    log("playback", `read ahead held at ${durText(room.ahead)}: this device has no room for more sound (${room.why}); Read ahead is ${aheadText()}. The reading goes on, and more is made as the sound plays`);
+    refresh();
   }
   // The next piece to make: from the stream head on, past what is made or being made (a piece with
   // chunks missing after a failure is made again: only those chunks), while less than the read-ahead
@@ -18134,7 +18463,7 @@ function zhG2PLib() {
     let { ch, k } = head, list = lists.get(ch), ahead = STREAM.ahead(), looked = 0, waiting = 0;
     while (list && looked < LOOK_AHEAD && ahead < max && waiting < BACKLOG_SEC) {
       if (k >= list.length) {
-        if (!SETTINGS.get("continueChapters") || ch + 1 >= BOOK.count) return null;
+        if (!get("continueChapters") || ch + 1 >= D().count) return null;
         ch++; k = 0; list = lists.get(ch);
         if (!list) { loadList(ch).then(() => { pump(); feed(); }, (e) => log("error", "the next chapter could not be prepared", e)); return null; }
         continue;
@@ -18156,7 +18485,7 @@ function zhG2PLib() {
   // Chunks in flight per voice, and how many each may have at once: the reading voice its copies (the PC: its
   // read-ahead), another voice its own copies running.
   const jobsOn = (E) => { let n = 0; for (const r of making.values()) if ((r.E || engine) === E) n += r.jobs.size; return n; };
-  const limitOf = (E) => (E === engine ? inFlightMax() : Math.max(1, Math.min(3, Number(E.copies) || 1, E.pool && typeof E.pool.ready === "number" ? Math.max(1, E.pool.ready) : 3)));
+  const limitOf = (E) => (E === engine ? inFlightMax() : E.id === "cloud" ? Math.max(1, Math.min(8, Number(E.depth) || 6)) : Math.max(1, Math.min(3, Number(E.copies) || 1, E.pool && typeof E.pool.ready === "number" ? Math.max(1, E.pool.ready) : 3)));
   const free = (E) => !!E && jobsOn(E) < limitOf(E);
   // The made pieces kept: at most MADE_MAX, the oldest let go first, but never one still ahead of the reading (in
   // the stream, a clip still to play, or made for this run and waiting to go in): with a long Read ahead there can
@@ -18247,15 +18576,12 @@ function zhG2PLib() {
     touch.last = now;
     if (t !== "scroll") touch.input = now;
   }
-  for (const t of ["wheel", "scroll", "touchstart", "touchmove", "touchend", "touchcancel", "pointerdown", "pointermove", "pointerup", "pointercancel", "keydown"]) {
-    window.addEventListener(t, onInput, { capture: true, passive: true });
-  }
   // Why the next chunk may not wait now ("" = it waits).
   // Use my PC (Jon, 2026-10-25): the PC makes the sound, nothing here busies the phone's card, so the
   // hold never applies; the setting itself is kept for the local voices.
-  const holdUsed = () => SETTINGS.get("holdOnScroll") && !(engine && engine.id === "cloud");
+  const holdUsed = () => get("holdOnScroll") && !(engine && engine.id === "cloud");
   function holdOff(now) {
-    if (!SETTINGS.get("holdOnScroll") || live) return "the setting is off";
+    if (!get("holdOnScroll") || live) return "the setting is off";
     if (!holdUsed()) return "not used with Use my PC";
     if (!interacting(now)) return `${+(holdAfter() / 1000).toFixed(1)} s with no touch`;
     const min = hooks.holdMinAhead != null ? hooks.holdMinAhead : HOLD.minAhead;
@@ -18305,6 +18631,7 @@ function zhG2PLib() {
     const limit = hooks.watchdogMs || QUEUE.watchdogLimit(stats, c.chars);
     const job = { t0: performance.now(), timer: 0 };
     rec.jobs.set(i, job);
+    if (!rec.told) { rec.told = true; pstate(rec.piece, "making sound", { route: route.kind, voice: route.kind === "main" ? "" : route.name || "" }); }
     const mine = () => gen === myGen && making.get(rec.piece.id) === rec && rec.jobs.get(i) === job;
     const part = { id: `${rec.piece.id}#${i}`, chapter: rec.piece.chapter, parts: rec.piece.parts, speech: route.kind === "main" ? forMain(c.text) : c.text, chunk: i, chunks: m.chunks.length, title: rec.piece.title };
     // Through the card gate (listener.js): with a card listener beside a card voice, one card job at a
@@ -18318,7 +18645,7 @@ function zhG2PLib() {
       arm();
       return E.synth(part, optsOf(route));
     };
-    const p = route.kind === "alt" ? Promise.resolve().then(run) : LISTENER.gate("voice", run);   // this device's Chinese voice runs on the processor: no card turns
+    const p = route.kind === "alt" ? Promise.resolve().then(run) : LIS().gate("voice", run);   // this device's Chinese voice runs on the processor: no card turns
     p.then((r) => { if (mine()) done(rec, i, job, r); else if (gen === myGen && made.get(rec.piece.id) === m && c.dur == null && r && r.audio && r.audio.length) late(m, i, job, r); },
       (e) => {
         if (!mine()) return;
@@ -18362,12 +18689,12 @@ function zhG2PLib() {
   // false: feed() holds it) until its check is done, and a re-roll the listener kept replaces its sound.
   function listen(m, i) {
     const c = m.chunks[i], piece = m.piece, myGen = gen;
-    if (!LISTENER.active || !c.audio || !c.text || (m.route && m.route.kind !== "main")) return;   // (another language's voice: the listener hears English)
+    if (!LIS().active || !c.audio || !c.text || (m.route && m.route.kind !== "main")) return;   // (another language's voice: the listener hears English)
     const ch = chapterOf(piece), list = lists.get(ch), k = list ? QUEUE.indexOf(list, piece.id) : -1;
     const spans = m.spans || [{ from: 0 }];
     // A re-roll is the voice's work: the same watchdog as a chunk; a failure of the setting itself stops
     // the reading with its reason (no fallbacks); any other failure only ends this chunk's re-rolls (P12).
-    const retake = () => LISTENER.gate("voice", () => {
+    const retake = () => LIS().gate("voice", () => {
       if (gen !== myGen) return Promise.reject(Object.assign(new Error("the reading stopped"), { stopped: true }));
       const limit = hooks.watchdogMs || QUEUE.watchdogLimit(stats, c.chars);
       let timer = 0;
@@ -18378,7 +18705,7 @@ function zhG2PLib() {
       if (gen === myGen && settingFailed(e)) stop(firstLine(e.message), true);
       throw e;
     });
-    const p = LISTENER.made({ piece, ch, name: k >= 0 ? nameOf(ch, k) : piece.id, i, chunks: m.chunks.length, text: c.text, offset: (spans[i] || spans[0]).from || 0,
+    const p = LIS().made({ piece, ch, name: k >= 0 ? nameOf(ch, k) : piece.id, i, chunks: m.chunks.length, text: c.text, offset: (spans[i] || spans[0]).from || 0,
       audio: c.audio.slice(), sampleRate: c.sampleRate, seed: c.seed, retake });
     if (!p) return;
     c.checked = false;
@@ -18422,12 +18749,13 @@ function zhG2PLib() {
       making.delete(m.piece.id);
       stats.pieces++;
       lastPiecesLog = now;
+      pstate(m.piece, "sound ready", { ms: m.ms, sec: m.dur, voice: m.route && m.route.kind !== "main" ? m.route.name || "" : "" });
       log("pieces", `made ${rec.name} — ${m.chars} chars → ${m.dur.toFixed(1)} s of sound in ${sec(m.ms)} s (${(m.dur / Math.max(0.001, m.ms / 1000)).toFixed(0)}× real time)${total > 1 ? ` in ${total} chunks` : ""} · buffer ${STREAM.ahead().toFixed(0)} s (+${m.dur.toFixed(1)})${m.peak != null ? ` · peak ${Number(m.peak).toFixed(2)}` : ""}${m.seed != null ? ` · seed ${m.seed}` : ""}`);
     } else if (!m.complete && now - lastPiecesLog > QUIET_MS) {
       lastPiecesLog = now;
       log("pieces", `chunk ${i + 1} of ${total} of ${rec.name} — ${c.chars} chars → ${c.dur.toFixed(1)} s of sound in ${sec(c.ms)} s (${m.done} of ${total} made)`);
     }
-    HIGHLIGHT.made(m.piece, flagsOf(m), m.spans);
+    M().made(m.piece, flagsOf(m), m.spans);
     feed();
     pump();
   }
@@ -18444,6 +18772,13 @@ function zhG2PLib() {
     stats.failures++;
     if (e && e.timeout) stats.timeouts++;
     if (rec.route && rec.route.kind === "pc") { pcFailed(rec, e); return; }      // the PC could not make a Chinese piece: this device makes them
+    if (rec.route && rec.route.kind === "alt" && rec.route.alt && rec.route.alt.id === "cloud" && !settingFailed(e)) {   // an app's voice on the PC: the same, through the PC engine
+      altFailed(rec.route.alt, firstLine((e && e.message) || e).slice(0, 200) || "unknown error", gen);
+      if (made.get(rec.piece.id) === rec.m && !rec.m.complete) made.delete(rec.piece.id);
+      pump(true);
+      return;
+    }
+    if (settingFailed(e)) pstate(rec.piece, "failed", { error: firstLine((e && e.message) || e) });
     if (settingFailed(e)) { stop(firstLine(e.message), true); return; }
     // The count is the chunk's own (P15): other chunks made meanwhile by other copies do not reset it.
     const t = trouble.get(`${rec.piece.id}#${i}`) || { n: 0, at: 0 };
@@ -18455,6 +18790,7 @@ function zhG2PLib() {
     log("error", `the voice failed on ${where}${e && e.timeout ? " (no answer in time)" : ""}: ${firstLine((e && e.message) || e)}`);
     lastErr = { text: `The voice failed on ${where}${e && e.timeout ? " (no answer in time)" : ""}: ${firstLine((e && e.message) || e)}`, when: Date.now() };
     if (step >= TROUBLE.length) {
+      pstate(rec.piece, "failed", { error: firstLine((e && e.message) || e) });
       stop(`The voice failed ${TROUBLE.length + 1} times on piece ${rec.name}: ${firstLine((e && e.message) || e)}. The reading has stopped; press Play to try again.`, true);
       return;
     }
@@ -18501,7 +18837,7 @@ function zhG2PLib() {
   // in so far divided by this, so the tint does not race through words still being made: P6).
   const coverOf = (m, i) => { if (i + 1 >= m.chunks.length) return 1; let a = 0, b = 0; m.chunks.forEach((x, j) => { b += x.chars; if (j <= i) a += x.chars; }); return b ? a / b : 1; };
   // A chunk held for its check, only while a listener checks before reading (else a stale mark: P13).
-  const waitsForCheck = (x) => x.checked === false && LISTENER.active && LISTENER.state.mode === "before";
+  const waitsForCheck = (x) => x.checked === false && LIS().active && LIS().state.mode === "before";
   async function feed() {
     if (feeding) { refeed = true; return; }
     feeding = true;
@@ -18511,8 +18847,8 @@ function zhG2PLib() {
         const h = head, list = lists.get(h.ch);
         if (!list) { loadList(h.ch).then(feed, (e) => stop(`The chapter could not be read: ${e.message}`, true)); break; }
         if (h.k >= list.length) {
-          if (SETTINGS.get("continueChapters") && h.ch + 1 < BOOK.count) { head = { ch: h.ch + 1, k: 0 }; continue; }
-          endMsg = h.ch + 1 >= BOOK.count ? "The end of the book." : `The end of ${BOOK.label(h.ch).toLowerCase()} (Continue into the next chapter is off).`;
+          if (get("continueChapters") && h.ch + 1 < D().count) { head = { ch: h.ch + 1, k: 0 }; continue; }
+          endMsg = h.ch + 1 >= D().count ? (D().count > 1 ? "The end of the book." : "") : `The end of ${D().label(h.ch).toLowerCase()} (Continue into the next chapter is off).`;
           log("playback", `all the sound is in: ${endMsg}`);
           STREAM.finish();
           head = null;
@@ -18574,8 +18910,8 @@ function zhG2PLib() {
     const h = head, list = lists.get(h.ch);
     if (!list) { loadList(h.ch).then(say, (e) => stop(`The chapter could not be read: ${e.message}`, true)); return; }
     if (h.k >= list.length) {
-      if (SETTINGS.get("continueChapters") && h.ch + 1 < BOOK.count) { head = { ch: h.ch + 1, k: 0 }; say(); return; }
-      stop(h.ch + 1 >= BOOK.count ? "The end of the book." : `The end of ${BOOK.label(h.ch).toLowerCase()} (Continue into the next chapter is off).`);
+      if (get("continueChapters") && h.ch + 1 < D().count) { head = { ch: h.ch + 1, k: 0 }; say(); return; }
+      stop(h.ch + 1 >= D().count ? (D().count > 1 ? "The end of the book." : "") : `The end of ${D().label(h.ch).toLowerCase()} (Continue into the next chapter is off).`, false, true);
       return;
     }
     const piece = list[h.k], myGen = gen, route = piece.pause ? MAIN : routeFor(piece.lang);
@@ -18584,14 +18920,14 @@ function zhG2PLib() {
     making.set(piece.id, rec);
     const from = cut && cut.id === piece.id && route.kind === "main" ? wordsBack(piece.speech, cut.chars, 2) : 0;
     cut = null;
-    const entry = { id: piece.id, piece, ch: h.ch, dur: piece.speech.length || 1, words: HIGHLIGHT.wordsOf(piece.speech).map((w) => [w.text, w.from, w.to]) };
+    const entry = { id: piece.id, piece, ch: h.ch, dur: piece.speech.length || 1, words: VKWORDS.wordsOf(piece.speech).map((w) => [w.text, w.from, w.to]) };
     liveEntry = entry;
     follow(entry, from);
     const settle = (r) => {
       if (gen !== myGen || saying !== rec) return;
       saying = null; making.delete(piece.id);
       if (r && r.cancelled) return;
-      if (r && r.skipped && route.lang) { skipNote({ lang: route.lang, why: noVoice(route.lang) }); stats.skipped++; }   // no voice of its language here (webspeech.js said nothing)
+      if (r && r.skipped && route.lang) { skipNote({ lang: route.lang, why: noVoice(route.lang) }); stats.skipped++; pstate(piece, "skipped", { why: noVoice(route.lang) }); }   // no voice of its language here (webspeech.js said nothing)
       const ms = performance.now() - rec.t0;
       stats.pieces++; stats.chars += piece.speech.length; stats.synthMs += ms; stats.sound += ms / 1000;
       trouble.delete(`${piece.id}#0`);
@@ -18601,12 +18937,12 @@ function zhG2PLib() {
     };
     let p;
     if (piece.pause) p = new Promise((r) => setTimeout(() => r({}), PAUSE_SEC * 1000));
-    else if (route.kind === "skip") { skipNote(route); stats.skipped++; p = new Promise((r) => setTimeout(() => r({}), SKIP_SEC * 1000)); }
+    else if (route.kind === "skip") { skipNote(route); stats.skipped++; pstate(piece, "skipped", { why: route.why }); p = new Promise((r) => setTimeout(() => r({}), SKIP_SEC * 1000)); }
     else if (route.kind === "alt") p = sayAlt(rec, route, entry);
     else {
       const on = { boundary: (chars) => { if (gen === myGen && saying === rec) follow(entry, chars); } };
       const other = !!(route.lang && !route.own), lang = other ? { lang: route.lang, langVoice: route.langVoice || "" } : {};   // another language: the device's voice for it (only a voice of that language: webspeech.js)
-      try { p = Promise.resolve(engine.speak(other ? piece : Object.assign({}, piece, { speech: forMain(piece.speech) }), Object.assign({}, engineOpts, { from, speed: SETTINGS.get("speed"), volume: SETTINGS.get("volume") }, lang), on)); }
+      try { p = Promise.resolve(engine.speak(other ? piece : Object.assign({}, piece, { speech: forMain(piece.speech) }), Object.assign({}, engineOpts, { from, speed: get("speed"), volume: get("volume") }, lang), on)); }
       catch (e) { p = Promise.reject(e); }
       prefetchLive(h);                              // the next Chinese pieces are made while this one is said
     }
@@ -18622,7 +18958,7 @@ function zhG2PLib() {
     return actx;
   }
   function makeLive(p, route) {
-    const pace = (Number(SETTINGS.get("pace")) || 1) * (Number(SETTINGS.get("speed")) || 1), key = `${route.key} ${pace}`, had = liveBufs.get(p.id);
+    const pace = (Number(get("pace")) || 1) * (Number(get("speed")) || 1), key = `${route.key} ${pace}`, had = liveBufs.get(p.id);
     if (had && had.key === key) return had.p;
     const a = route.alt;
     const pr = (async () => {
@@ -18659,7 +18995,7 @@ function zhG2PLib() {
     if (!mine()) return { cancelled: true };
     const buf = c.createBuffer(1, r.audio.length, r.sampleRate || route.alt.engine.sampleRate || 24000);
     buf.copyToChannel(r.audio instanceof Float32Array ? r.audio : Float32Array.from(r.audio), 0);
-    again.gain.value = Math.max(0, Math.min(1, Number(SETTINGS.get("volume"))));
+    again.gain.value = Math.max(0, Math.min(1, Number(get("volume"))));
     Object.assign(entry, { dur: buf.duration, words: null, timing: null });   // the marks follow its sound's clock (the 250 ms tick)
     return new Promise((res) => {
       const src = c.createBufferSource();
@@ -18698,7 +19034,7 @@ function zhG2PLib() {
   }
   // The start of the word `back` words before the one holding character `at` (0 = the start).
   function wordsBack(text, at, back) {
-    const starts = HIGHLIGHT.wordsOf(text).map((w) => w.from);
+    const starts = VKWORDS.wordsOf(text).map((w) => w.from);
     let k = starts.findIndex((s) => s > at);
     if (k < 0) k = starts.length;
     k = k - 1 - back;
@@ -18728,13 +19064,13 @@ function zhG2PLib() {
     lag = live ? null : { name, marks: [] };
   }
   function follow(entry, at) {
-    const t = HIGHLIGHT.timing(entry, live ? liveSrc() : source);
-    const { part, word, from } = HIGHLIGHT.at(t, Math.max(0, at - (entry.lead || 0)));
+    const t = VKWORDS.timing(entry, live ? liveSrc() : source);
+    const { part, word, from } = VKWORDS.at(t, Math.max(0, at - (entry.lead || 0)));
     // The sound runs on into the next chapter while "Keep reading into the next chapter" is off: it was switched off
     // after that chapter was already made ahead (a live setting; external-input-bug-find 2). The reading ends here,
     // at the end of the chapter being heard, as it would have with the setting off from the start.
-    if (playhead && entry.ch > playhead.ch && !SETTINGS.get("continueChapters")) {
-      stop(`The end of ${BOOK.label(playhead.ch).toLowerCase()} (Continue into the next chapter is off).`);
+    if (playhead && entry.ch > playhead.ch && !get("continueChapters")) {
+      stop(`The end of ${D().label(playhead.ch).toLowerCase()} (Continue into the next chapter is off).`, false, true);
       return;
     }
     if (!playhead || playhead.id !== entry.id) {
@@ -18746,13 +19082,14 @@ function zhG2PLib() {
       // like a fault (pc-relay\external-input.md §3.3), so it is gone; test/timing.mjs still measures the drift.)
       if (!live && entry.start != null) log("timing", `piece ${name} starts at ${entry.start.toFixed(3)} s in the stream; clock ${(entry.start + at).toFixed(3)} s (+${Math.round(at * 1000)} ms in), tick gap ${Math.round(STREAM.tickGap())} ms, clock step ${Math.round(STREAM.clock.gap)} ms${STREAM.framesOn ? "" : " (word timing off: no frame loop, the clock read every 100 ms)"}${entry.chunks > 1 ? `; ${entry.chunks} chunks` : ""}`);
     }
+    if (entry.hold !== "skip") heardNow(entry.piece);   // the kit's bars: this piece playing, the one before done
     if (!playhead || playhead.id !== entry.id || playhead.part !== part) { playhead = { ch: entry.ch, id: entry.id, part, word: -1 }; moved(entry.piece, part); }
     if (word !== playhead.word) {
       playhead.word = word;
-      HIGHLIGHT.word(entry.piece, part, word);
+      M().word(entry.piece, part, word);
       if (lag && word >= 0 && lag.marks.length < 400 && document.visibilityState === "visible") {
         const now = performance.now();
-        lag.marks.push({ due: now - Math.max(0, at - (entry.lead || 0) - from) * 1000 / (Number(SETTINGS.get("speed")) || 1), moved: now, m: PRESENT.mark() });
+        lag.marks.push({ due: now - Math.max(0, at - (entry.lead || 0) - from) * 1000 / (Number(get("speed")) || 1), moved: now, m: PRESENT.mark() });
       }
     }
     nowReading(entry, part, word, t, Math.max(0, at - (entry.lead || 0)));
@@ -18779,12 +19116,12 @@ function zhG2PLib() {
     nowKey = key;
     const text = String(x.text || "");
     let pos = 0;
-    if (word >= 0) { const w = HIGHLIGHT.wordsOf(text)[word]; pos = w ? w.from : 0; }
+    if (word >= 0) { const w = VKWORDS.wordsOf(text)[word]; pos = w ? w.from : 0; }
     else { const p = t.parts[part]; if (p && p.to > p.from) pos = Math.max(0, Math.min(1, (sec - p.from) / (p.to - p.from))) * text.length; }
     const ss = PIECES.sentences(text), s = ss.find((y) => pos < y.to) || ss[ss.length - 1];
     const title = clip(s ? text.slice(s.from, s.to) : text);
     if (!title) return;
-    const n = BOOK.label(entry.ch, true), line = x.para < 0 ? `${n} · the title` : `${n} · ¶ ${x.para + 1}`;
+    const n = D().label(entry.ch, true), line = D().line ? D().line(entry.ch, x.para) : x.para < 0 ? `${n} · the title` : `${n} · ¶ ${x.para + 1}`;   // (the kit's apps: their own line)
     if (nowSaid && nowSaid.title === title && nowSaid.line === line) return;
     nowSaid = { title, line, ch: entry.ch, para: x.para };
     MEDIA.now(nowSaid);
@@ -18795,7 +19132,7 @@ function zhG2PLib() {
     const w = [];
     if (making.size) w.push(`${live ? "saying" : "making"} ${Array.from(making.values()).map((r) => `${r.name}${progress(r)} (${sec(performance.now() - r.t0)} s so far)`).join(", ")}${engine && engine.runsOn ? " on " + engine.runsOn : ""}`);
     if (STREAM.busy) w.push(STREAM.busy);
-    if (loading.size) w.push(`preparing ${Array.from(loading.keys()).map((ch) => BOOK.label(ch, true)).join(", ")}`);
+    if (loading.size) w.push(`preparing ${Array.from(loading.keys()).map((ch) => D().label(ch, true)).join(", ")}`);
     if (recovering) w.push("restarting the voice");
     else if (engine && engineReady && !engineLoaded) w.push("loading the voice");
     for (const a of alts.values()) if (a.loading) w.push(`loading ${a.engine.name}`);
@@ -18809,7 +19146,7 @@ function zhG2PLib() {
     if (entry.hold === "device") { if (!entry.said && state === "playing") sayDevice(entry, ""); return; }
     const missed = state === "playing" ? passedHold(entry) : null;
     if (missed) { sayDevice(missed, entry.id); return; }     // a placeholder slipped past between two ticks: said now, then this piece from its start
-    if (entry.hold === "skip" && !entry.told) { entry.told = true; skipNote(routeFor(entry.piece.lang)); stats.skipped++; }
+    if (entry.hold === "skip" && !entry.told) { entry.told = true; skipNote(routeFor(entry.piece.lang)); stats.skipped++; pstate(entry.piece, "skipped", { why: routeFor(entry.piece.lang).why }); }
     follow(entry, at);
   });
   // ---- Another script said by the device's own voice between a model voice's pieces (synth mode) ------------------
@@ -18828,14 +19165,14 @@ function zhG2PLib() {
     const piece = e.piece, route = routeFor(piece.lang), W = ENGINE.get("webspeech"), myGen = gen;
     e.said = true;
     STREAM.pause();
-    const d = dev = { e, back, piece, W, entry: { id: piece.id, piece, ch: e.ch, dur: piece.speech.length || 1, words: HIGHLIGHT.wordsOf(piece.speech).map((w) => [w.text, w.from, w.to]) } };
+    const d = dev = { e, back, piece, W, entry: { id: piece.id, piece, ch: e.ch, dur: piece.speech.length || 1, words: VKWORDS.wordsOf(piece.speech).map((w) => [w.text, w.from, w.to]) } };
     const from = devCut && devCut.id === piece.id ? devCut.from : 0;
     devCut = null;
     follow(d.entry, from);
     const name = PIECES.langName(piece.lang);
     let why = "";
     if (ANDROID && document.visibilityState === "hidden") why = `${name} is said only while the screen is on (Chrome speaks only for a page in view)`;
-    else if (!W || !(await W.listReady())) why = `this ${PLAYBAR.device} lists no voices`;
+    else if (!W || !(await W.listReady())) why = `this ${devWord()} lists no voices`;
     if (gen !== myGen || dev !== d) return;
     const v = why ? null : W.pickFor(piece.lang, route.langVoice || "");
     if (!why && !v) why = noVoice(piece.lang);
@@ -18849,11 +19186,11 @@ function zhG2PLib() {
     stats.device++;
     let res = null;
     try {
-      res = await W.speak({ id: piece.id, speech: piece.speech }, { from, lang: piece.lang, langVoice: route.langVoice || "", speed: SETTINGS.get("speed"), pace: SETTINGS.get("pace"), volume: SETTINGS.get("volume") }, { boundary: (chars) => { if (dev === d) follow(d.entry, chars); } });
+      res = await W.speak({ id: piece.id, speech: piece.speech }, { from, lang: piece.lang, langVoice: route.langVoice || "", speed: get("speed"), pace: get("pace"), volume: get("volume") }, { boundary: (chars) => { if (dev === d) follow(d.entry, chars); } });
     } catch (x) {
       if (gen !== myGen || dev !== d) return;
       log("error", `${v.name} could not say piece ${piece.id} (${name}): ${firstLine((x && x.message) || x)}; the reading goes on`);
-      status(`This ${PLAYBAR.device}'s ${name} voice could not say a part (${firstLine((x && x.message) || x)}): the reading goes on.`);
+      status(`This ${devWord()}'s ${name} voice could not say a part (${firstLine((x && x.message) || x)}): the reading goes on.`);
     }
     if (gen !== myGen || dev !== d || (res && res.cancelled)) return;   // a pause, a jump or a stop took over
     log("pieces", `said ${piece.id} (${name}) with ${v.name}${from ? ` (from character ${from})` : ""}`);
@@ -18874,45 +19211,19 @@ function zhG2PLib() {
     if (keep) { const pos = d.W.position && d.W.position(); devCut = { e: d.e, id: d.piece.id, back: d.back, from: pos ? wordsBack(d.piece.speech, Math.round(pos.chars), 2) : 0 }; d.e.said = false; }
     try { d.W.stop(); } catch (x) {}
   }
-  // The reading's own spot (P10), saved on every paragraph change even while the screen shows another
-  // chapter: { n: chapter number, p: paragraph, screen: the chapter number shown when saved }. After a
-  // reload (a tab Android discarded) Play goes back there, like `last`, while the screen still shows
-  // the chapter it showed then; Jon moving by hand while stopped clears it.
-  const READ_KEY = () => BOOK.readKey(BOOK.current || "none");       // per book: br1-reading-<id>
-  let readSaved = "";
-  function saveReading(ch, para) {
-    const info = BOOK.info(ch), shown = BOOK.info(READER.chapter);
-    if (!info) return;
-    const s = JSON.stringify({ c: info.c, p: Math.max(0, para), screen: shown ? shown.c : null });
-    if (s === readSaved) return;
-    readSaved = s;
-    try { localStorage.setItem(READ_KEY(), s); } catch (e) {}
-  }
-  function savedReading() {
-    try {
-      const r = JSON.parse(localStorage.getItem(READ_KEY()) || "null"), shown = BOOK.info(READER.chapter);
-      const ch = r ? BOOK.indexOf(r.c) : -1;
-      return ch >= 0 && shown && r.screen === shown.c ? { ch, para: r.p } : null;
-    } catch (e) { return null; }
-  }
-  function forgetReading() { readSaved = ""; try { localStorage.removeItem(READ_KEY()); } catch (e) {} }
+  // Where the reading is: the host keeps the spot (the reader: saved per book, P10) and moves the screen (not while a
+  // chapter picked by hand is on its way); the kit gives its "piece" event.
   function moved(piece, part) {
     const para = piece.parts[part].para;
-    saveReading(playhead.ch, para);
-    if (soundKey && !live) SOUNDSTORE.at(soundKey, BOOK.current, playhead.ch);
-    HIGHLIGHT.speak(piece, part);
+    hostCall("spot", playhead.ch, para);
+    if (soundKey && !live) SOUNDSTORE.at(soundKey, D().id, playhead.ch);
+    M().speak(piece, part);
     if (playhead.ch !== mediaCh) { mediaCh = playhead.ch; MEDIA.update(); }
-    if (picked) return;                          // a chapter picked by hand is on its way: the screen stays there
-    if (playhead.ch !== READER.chapter) {
-      if (PLAYBAR.locked) READER.go(playhead.ch, { p: Math.max(0, para), top: Math.max(0, para) });
-      return;
-    }
-    if (READER.para !== para) { moving = true; try { READER.setPara(para); } finally { moving = false; } }
-    PLAYBAR.follow(para < 0 ? document.getElementById("ctitle") : document.querySelector(`#text p[data-i="${para}"]`));
+    hostCall("follow", playhead.ch, piece, part, para, !!picked);
   }
   // The screen back on the reading (the lock turned on, or the chapter drawn again).
   function show() {
-    if (state === "stopped") { READER.scrollToPara(READER.para); return; }   // nothing plays: the Play-start marker
+    if (state === "stopped") { hostCall("showStopped"); return; }   // nothing plays: the Play-start marker
     if (!playhead || picked) return;
     const list = lists.get(playhead.ch), k = list ? QUEUE.indexOf(list, playhead.id) : -1;
     if (k >= 0) moved(list[k], playhead.part);
@@ -18925,7 +19236,7 @@ function zhG2PLib() {
     const words = [];
     let t = 0;
     for (const c of m.chunks) { if (c.words) for (const w of c.words) words.push([w[0], t + w[1], t + w[2]]); t += c.dur || 0; }
-    const tm = HIGHLIGHT.timing({ piece: m.piece, dur: m.dur, words: words.length ? words : null, cover: 1 }, source === "voice" && words.length ? "voice" : "off");
+    const tm = VKWORDS.timing({ piece: m.piece, dur: m.dur, words: words.length ? words : null, cover: 1 }, source === "voice" && words.length ? "voice" : "off");
     const p = tm.parts[Math.min(part, tm.parts.length - 1)];
     return p ? Math.max(0, Math.min(m.dur - 0.05, p.from)) : 0;
   }
@@ -18943,7 +19254,7 @@ function zhG2PLib() {
     const where = piece.title ? "the title" : "paragraph " + (piece.parts[part].para + 1);
     log("playback", `${why}: piece ${nameOf(ch, k)} (${where}${part ? `, ${off.toFixed(1)} s into its sound` : ""})`);
     playhead = { ch, id: piece.id, part, word: -1 };
-    HIGHLIGHT.word(null, 0, -1);
+    M().word(null, 0, -1);
     moved(piece, part);
     startLag(nameOf(ch, k));
     if (live) { hush(false); head = { ch, k }; status(""); say(); return; }
@@ -18980,8 +19291,8 @@ function zhG2PLib() {
     jump(ch, to.k, why, to.part);
   }
   async function step(d) {
-    if (state === "stopped") { if (READER.chapter >= 0) READER.setPara(READER.para + d, true); return; }
-    if (setup === gen) { if (READER.chapter >= 0) { const base = wanted && wanted.ch === READER.chapter ? wanted.para : READER.para; READER.setPara(base + d, true); } return; }   // loading: the "para" event records where to start (P8)
+    if (state === "stopped") { if (shownCh() >= 0) hostCall("setPara", (hostCall("para") || 0) + d, true); return; }
+    if (setup === gen) { if (shownCh() >= 0) { const base = wanted && wanted.ch === shownCh() ? wanted.para : hostCall("para") || 0; hostCall("setPara", base + d, true); } return; }   // loading: the "para" event records where to start (P8)
     if (!playhead) return;
     let { ch } = playhead;
     const list = lists.get(ch), k = list ? QUEUE.indexOf(list, playhead.id) : -1;
@@ -18990,7 +19301,7 @@ function zhG2PLib() {
     let to = keepHead(ch, () => QUEUE.move(list, k, playhead.part, d, keepWhole));
     if (to.k < 0 || to.k >= list.length) {
       ch += d;
-      if (ch < 0 || ch >= BOOK.count) { READER.say(d < 0 ? "This is the start of the book." : "This is the end of the book."); return; }
+      if (ch < 0 || ch >= D().count) { hostCall("edge", d); return; }
       let other;
       try { other = await loadList(ch); } catch (e) { log("error", "the chapter could not be read", e); return; }
       if (state === "stopped") return;
@@ -19010,7 +19321,7 @@ function zhG2PLib() {
     if (state === "playing") stats.playedMs += Date.now() - playingSince;
     if (s === "playing") playingSince = Date.now();
     state = s;
-    PLAYBAR.update(s);
+    hostCall("update", s);
     log("playback", s);
     KEEPALIVE.settle();
     MEDIA.update();
@@ -19028,16 +19339,17 @@ function zhG2PLib() {
   function status(text, isError) {
     lastStatus = text || ""; lastError = !!isError && !!lastStatus; statusAt = performance.now(); statusState = state;
     if (lastError) lastErr = { text: lastStatus, when: Date.now() };
-    PLAYBAR.refresh();
+    refresh();
   }
   // On Android the device's own voices stop when the screen is off (nothing of ours plays, so nothing
   // resumes from the background: BUGS 24): said on the status line whenever a browser voice is chosen.
   const BROWSER_NOTE = "browser voices stop when the screen is off; a model voice keeps reading";
-  const browserNote = () => (ANDROID && !SETTINGS.get("useMyPC") && ENGINE.parse(SETTINGS.get("voice")).engine === "webspeech" ? BROWSER_NOTE : "");   // (the PC's voice is never a browser voice)
+  const voiceKind = () => { try { return pickEngine().engine.id; } catch (e) { return ""; } };
+  const browserNote = () => (ANDROID && !get("useMyPC") && voiceKind() === "webspeech" ? BROWSER_NOTE : "");   // (the PC's voice is never a browser voice)
   // The voice in short: "Kokoro fp32 (card)", "Piper (processor, 4 copies)", "Browser voices (the device speaks)".
   function voiceShort() {
     if (!engine) return "";
-    if (engine.id === "cloud" && globalThis.CLOUDVOICE) return CLOUDVOICE.short();
+    if (engine.id === "cloud" && globalThis.CLOUDVOICE && CLOUDVOICE.short) return CLOUDVOICE.short();
     if (live) return `${engine.name} (the device speaks)`;
     const o = engineOpts || {}, n = copiesNow(), asked = copiesAsked(), short = engine.pool && engine.pool.growFailed;
     const name = engine.name + (engine.id === "kokoro" && o.precision ? " " + o.precision : "");
@@ -19066,9 +19378,9 @@ function zhG2PLib() {
     const notice = noticeNow();
     if (state === "stopped") {
       if (lastError && notice) return { lead: "", text: notice, err: true };          // the error replaces the line
-      return { lead: "", text: ["Stopped", notice, browserNote(), globalThis.CLOUDVOICE ? CLOUDVOICE.using() : ""].filter(Boolean).join(" · "), err: false };
+      return { lead: "", text: ["Stopped", notice, browserNote(), globalThis.CLOUDVOICE && CLOUDVOICE.using ? CLOUDVOICE.using() : ""].filter(Boolean).join(" · "), err: false };
     }
-    const lead = LISTENER.state.why ? LISTENER.note() : lastError && notice ? notice : "";
+    const lead = LIS().state.why ? LIS().note() : lastError && notice ? notice : "";
     const parts = [], w = waitsFor();
     if (state === "paused") parts.push("Paused");
     if (w && !w.alt) parts.push(recovering ? "Restarting the voice…" : engine && engine.waiting && engine.status ? "" : "Loading voice…", engine && engine.status ? engine.status : "");   // Use my PC waiting: "Waiting for the PC · Can't reach the PC yet: …"
@@ -19078,7 +19390,7 @@ function zhG2PLib() {
       const other = otherVoice(dev ? dev.piece : heardPiece());
       if (other) parts.push(other);
       if (w) parts.push(`the Chinese voice: ${w.E.status || "starting…"}`);
-      const L = LISTENER.brief();
+      const L = LIS().brief();
       if (L) parts.push(L);
       if (held) parts.push("scroll pause");
     }
@@ -19087,15 +19399,15 @@ function zhG2PLib() {
     return { lead, text: parts.filter(Boolean).join(" · "), err: false };
   }
   // ---- The bar's line, the problem, where (Jon's plan 2026-11-08, 1.3 and 1.4) ------------------------
-  // Where the sound is made: "on this phone" / "on this computer" / "on this device" (PLAYBAR.device: a tablet, or
+  // Where the sound is made: "on this phone" / "on this computer" / "on this device" (devWord(): a tablet, or
   // unsure), or with Use my PC "on <the PC's name>" (CLOUDVOICE.pcName(): the name PC Relay keeps, "your PC" until
   // it is known). Stopped, the next Play's way (the setting); else the voice in use.
-  const pcWanted = () => (state === "stopped" ? !!SETTINGS.get("useMyPC") && !!globalThis.CLOUDVOICE : cloudOn());
+  const pcWanted = () => (state === "stopped" ? !!get("useMyPC") && !!globalThis.CLOUDVOICE : cloudOn());
   const pcName = () => (globalThis.CLOUDVOICE ? CLOUDVOICE.pcName() : "your PC");
   const Cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
   function whereNow() {
     if (pcWanted()) { const name = pcName(); return { pc: true, name, words: "on " + name }; }
-    const device = PLAYBAR.device;
+    const device = devWord();
     return { pc: false, device, name: "this " + device, words: "on this " + device };
   }
   // A problem, for the bar (one short coloured line, "· tap") and the sheet (the reason, and what to do: acts are
@@ -19108,14 +19420,14 @@ function zhG2PLib() {
       if (state === "stopped" && C && C.failed) { const t = `Can't use ${name}`; return { kind: "err", short: t, title: t, text: notice, acts: /nobody is signed in/i.test(notice) ? ["signIn", "useDevice"] : ["useDevice"] }; }   // (Sign in: the account page, when nobody is signed in at this browser; PC Relay 3's accounts, 2026-11-12)
       return { kind: "err", short: notice, title: state === "stopped" ? "The reading stopped" : "Something went wrong", text: notice, acts: [] };
     }
-    if (pcWanted() && C && C.retry.running && C.retry.why) {
+    if (pcWanted() && C && C.retry && C.retry.running && C.retry.why) {
       const r = C.retry, when = r.busy || !r.next ? "Trying again now" : `Trying again in ${Math.max(1, Math.ceil((r.next - Date.now()) / 1000))} s`;
       const keeps = state !== "stopped" && readyNow() > 0.5 ? " The sound already here keeps playing." : "";
       return { kind: "warn", short: `Can't reach ${name}`, title: `Can't reach ${name}`, text: `${Cap(r.why)}. ${when} (try ${r.attempt}).${keeps}`, acts: ["tryNow", "useDevice"] };
     }
     // The PC answered, but its voice is not this person's to use (nobody signed in, or no right to it): said before Play refuses.
     if (state === "stopped" && pcWanted() && C && C.signedOut) return { kind: "warn", short: `Can't use ${name}`, title: `Can't use ${name}`, text: `Its voice is only for people allowed to use it${C.nobody ? ", and nobody is signed in" : ""}.`, acts: C.nobody ? ["signIn", "useDevice"] : ["useDevice"] };
-    if (state !== "stopped" && engineLoaded && !recovering && LISTENER.state.why) return { kind: "warn", short: "Listener stopped", title: "Listener stopped", text: LISTENER.note(), acts: [] };   // (an earlier reading's failure is not this one's until the voice is in and the listener began)
+    if (state !== "stopped" && engineLoaded && !recovering && LIS().state.why) return { kind: "warn", short: "Listener stopped", title: "Listener stopped", text: LIS().note(), acts: [] };   // (an earlier reading's failure is not this one's until the voice is in and the listener began)
     return null;
   }
   // The voice's own progress as a percentage ("Loading Cardy 40%", "Downloading model.onnx: 120 MB of 326 MB"), or null.
@@ -19163,7 +19475,7 @@ function zhG2PLib() {
       if (live || !r.m) { mk.push(label(r.name, 0, 1)); continue; }
       for (const i of Array.from(r.jobs.keys()).sort((a, b) => a - b)) mk.push(label(r.name, i, r.m.chunks.length));
     }
-    const ck = LISTENER.jobs().map((j) => label(j.name, j.i, j.chunks));
+    const ck = LIS().jobs().map((j) => label(j.name, j.i, j.chunks));
     return {
       verb: live ? "saying" : "making", making: group(mk, 6), checking: group(ck, 6), counts: { making: mk.length, checking: ck.length },
       ready: state === "stopped" ? 0 : live ? null : readyNow(), idle: state === "stopped",
@@ -19179,11 +19491,11 @@ function zhG2PLib() {
     if (!at) return [];
     let ch = at.ch, list = lists.get(ch), k = playhead ? QUEUE.indexOf(list || [], playhead.id) : head.k, idle = 0;
     if (k < 0) k = 0;
-    const checks = new Map(LISTENER.jobs().map((j) => [`${j.id}#${j.i}`, j.busy ? "checking" : "to check"]));
+    const checks = new Map(LIS().jobs().map((j) => [`${j.id}#${j.i}`, j.busy ? "checking" : "to check"]));
     const rows = [];
     while (list && rows.length < max && idle < 3) {
       if (k >= list.length) { ch++; k = 0; list = lists.get(ch); continue; }
-      const p = list[k], m = made.get(p.id), rec = making.get(p.id), res = LISTENER.results(p.id), chunks = [];
+      const p = list[k], m = made.get(p.id), rec = making.get(p.id), res = LIS().results(p.id), chunks = [];
       if (m && !p.pause) {
         m.chunks.forEach((c, i) => {
           const r = res && res.chunks.get(i);
@@ -19200,19 +19512,19 @@ function zhG2PLib() {
     return rows;
   }
   function detail() {
-    const L = LISTENER.state, x = stats.synthMs ? stats.sound / (stats.synthMs / 1000) : 0;
+    const L = LIS().state, x = stats.synthMs ? stats.sound / (stats.synthMs / 1000) : 0;
     return Object.assign(statusNow(), {
-      error: lastErr ? { text: lastErr.text, when: LOG.clock(new Date(lastErr.when)) } : null,
+      error: lastErr ? { text: lastErr.text, when: clockText(new Date(lastErr.when)) } : null,
       voice: engine ? { short: voiceShort(), loaded: engineLoaded, status: engine.status || "", live, x, now: state === "stopped" || live ? null : speedNow(), window: SPEED_WINDOW_S, chunks: stats.chunks, pieces: stats.pieces, sound: stats.sound, chunkSize, copies: copiesNow(), copiesAsked: copiesAsked(), runsOn: engine.runsOn || "", failures: stats.failures, timeouts: stats.timeouts } : null,
       buffer: { ready: state === "stopped" ? 0 : live ? null : readyNow(), stream: state === "stopped" || live ? null : STREAM.ahead(), store: { pieces: SOUNDSTORE.count, bytes: SOUNDSTORE.bytes, cap: SOUNDSTORE.cap }, mode: STREAM.mode, high: aheadMax(), setting: readAheadSec(), room, stalls: stats.stalls, held: !!held },
-      listener: L.on || L.why ? { name: L.name, runOn: L.runOn, loaded: L.loaded, mode: L.mode, why: L.why, stats: L.stats, queue: L.queue + (L.busy ? 1 : 0), shared: LISTENER.shared, gate: L.gate } : null,
+      listener: L.on || L.why ? { name: L.name, runOn: L.runOn, loaded: L.loaded, mode: L.mode, why: L.why, stats: L.stats, queue: L.queue + (L.busy ? 1 : 0), shared: LIS().shared, gate: L.gate } : null,
       lag: lastLag,
       activity: state === "stopped" ? "" : activity(),
       pieces: pieceRows(40),
       // Other languages this reading: which voice says each, in plain words ("Chinese: Natural voice, Man 1", the "Now
       // reading" sheet: no family names there, plan 4.4).
       langs: state === "stopped" ? [] : Array.from(routes.values()).filter((r) => !(r.kind === "main" && !r.name)).map((r) => ({ lang: r.lang, kind: r.kind,
-        text: `${PIECES.langName(r.lang)}: ${r.kind === "skip" ? "not read" : r.kind === "device" ? `this ${PLAYBAR.device}'s ${r.name || "own voice"}` : r.kind === "alt" ? zhPlain(r.c) : r.kind === "pc" ? `${zhPlain(r.c)}, on ${pcName()}` : r.name || "the reading voice"}${r.kind === "alt" ? (r.alt.ready ? "" : r.alt.failed ? " (could not start)" : " (getting ready…)") : ""}` })),
+        text: `${PIECES.langName(r.lang)}: ${r.kind === "skip" ? "not read" : r.kind === "device" ? `this ${devWord()}'s ${r.name || "own voice"}` : r.kind === "alt" ? zhPlain(r.c) : r.kind === "pc" ? `${zhPlain(r.c)}, on ${pcName()}` : r.name || "the reading voice"}${r.kind === "alt" ? (r.alt.ready ? "" : r.alt.failed ? " (could not start)" : " (getting ready…)") : ""}` })),
     });
   }
 
@@ -19229,13 +19541,13 @@ function zhG2PLib() {
   const PICK_MS = 350;
   let picked = null, pickTimer = 0;
   function chapterPicked(ch, where) {
-    if (state === "stopped" || ch < 0 || ch >= BOOK.count) return;
+    if (state === "stopped" || ch < 0 || ch >= D().count) return;
     const p = picked = { ch, para: where && typeof where.p === "number" ? where.p : -1 };
     clearTimeout(pickTimer);
     pickTimer = setTimeout(async () => {
       if (picked !== p) return;
       if (state === "stopped") { picked = null; return; }
-      const why = `chapter picked (${BOOK.label(ch).toLowerCase()}, lock on, ${state})`;
+      const why = `chapter picked (${D().label(ch).toLowerCase()}, lock on, ${state})`;
       if (setup === gen) { picked = null; wanted = { ch, para: p.para }; log("playback", `${why} while the voice loads: the reading will start there`); return; }
       try { await loadList(ch); } catch (e) { if (picked === p) picked = null; log("error", "the chapter could not be read", e); return; }
       if (picked !== p) return;                    // a newer press
@@ -19247,48 +19559,13 @@ function zhG2PLib() {
   function play() {
     if (state === "playing") return;
     if (state === "paused") { resume(); return; }
-    if (READER.chapter < 0 || !BOOK.count) { READER.say("No book to read: import one first."); return; }
+    if (!H) return;
+    if (shownCh() < 0 || !D().count) { hostCall("say", "No book to read: import one first."); return; }
     if (hooks.hold) { status(hooks.hold); return; }
-    if (!voiceDecided()) { firstVoice(); return; }
+    if (H.beforePlay && H.beforePlay() === false) return;     // the host first (the reader: the first Play's voice choice)
     const myGen = ++gen;
     setup = myGen; wanted = null;
     return start(myGen).finally(() => { if (setup === myGen) setup = -1; });
-  }
-  // The first Play on this device decides what makes the voice (Jon's answer Q6, 2026-11-13): nothing of a voice is
-  // loaded or tested before it. With the PC's voice open to this person (signed in, allowed, the PC reachable): the PC
-  // makes it, at once, no test. Otherwise the one window allowed here opens (firstrun.js, "Best voice for this device")
-  // with the light check, and the reading starts when it is closed (Use it, or Not now). Decided once per device
-  // (br1-voice-decided); a device that already chose (a check done, or the PC's voice on) counts as decided.
-  const DECIDED = (globalThis.APP_KEY || "br1") + "-voice-decided";
-  function voiceDecided() {
-    try { if (localStorage.getItem(DECIDED)) return true; } catch (e) { return true; }
-    if (globalThis.BR1_TEST && BR1_TEST.firstRun === false) return true;      // the test pages: as before
-    const r = globalThis.BENCH ? BENCH.record() : null;
-    return !!(r && r.choice) || !!SETTINGS.get("useMyPC");
-  }
-  const decide = (how) => { try { localStorage.setItem(DECIDED, JSON.stringify({ how, at: Date.now() })); } catch (e) {} };
-  let deciding = false;
-  async function firstVoice() {
-    if (deciding) return;
-    deciding = true;
-    try {
-      status("Getting the voice ready…");
-      if (globalThis.CLOUD) await Promise.race([CLOUD.start(), new Promise((r) => setTimeout(r, 6000))]);
-      const pc = globalThis.CLOUD && CLOUD.on && CLOUD.canUse("voice") && ENGINE.get("cloud");
-      if (pc) {
-        try { SETTINGS.update({ useMyPC: true }); } catch (e) { log("voice", `the first Play: the PC's voice could not be switched on: ${e.message}`); }
-        settingsChanged(["useMyPC"]);
-        decide("pc");
-        log("voice", `the first Play on this device: ${globalThis.CLOUDVOICE ? CLOUDVOICE.pcName() : "the PC"} makes the voice (this person may use it; nothing tested)`);
-        deciding = false;
-        play();
-        return;
-      }
-      log("voice", `the first Play on this device: ${globalThis.CLOUD && CLOUD.on ? "this person may not use the PC's voice" : "the PC cannot be reached"}, so this device's voice is checked first (the light check)`);
-      status("");
-      if (!globalThis.FIRSTRUN) { decide("device"); deciding = false; play(); return; }
-      FIRSTRUN.open({ reason: globalThis.BENCH && BENCH.crashed ? "crashed" : globalThis.BENCH && BENCH.interrupted ? "interrupted" : "play", then: () => { decide("device"); deciding = false; play(); } });
-    } catch (e) { log("error", "deciding the voice at the first Play", e); decide("device"); deciding = false; }
   }
   async function start(myGen) {
     fresh();
@@ -19297,14 +19574,10 @@ function zhG2PLib() {
     status(switchNote);                  // line 1 says "Loading voice…" until the voice is in (or "Switching to …" after a change)
     if (switchNote) log("playback", switchNote);
     switchNote = "";
-    // The resume rule: back to the chapter where the reading stopped, unless Jon moved by hand since.
-    let ch = READER.chapter, para = READER.para;
-    const back = last || savedReading();          // after a reload: the spot saved while reading (P10)
-    if (back && back.ch !== ch && back.ch < BOOK.count) {
-      ch = back.ch; para = back.para;
-      log("playback", `back to ${BOOK.label(ch).toLowerCase()}, paragraph ${para + 1}, where the reading stopped (the page showed ${BOOK.label(READER.chapter).toLowerCase()})`);
-      READER.go(ch, { p: para, top: para });
-    }
+    // Where to start: the host's rule (the reader: back to the chapter where the reading stopped, unless Jon moved by hand
+    // since; the kit: the piece asked for).
+    const at0 = hostCall("startAt", last) || { ch: shownCh(), para: hostCall("para") || 0 };
+    let ch = at0.ch, para = at0.para;
     let voice = null, lazy = false;
     try { pickMain(); } catch (e) { stop(firstLine(e.message), true); return; }
     routes = new Map(); levels = []; skipSaid.clear(); dev = null; devCut = null; liveBufs.clear();   // other languages: this reading's routes
@@ -19322,7 +19595,7 @@ function zhG2PLib() {
     }
     if (lazy) log("voice", `${engine.name} is not loaded yet: the reading starts on a piece another voice makes (it loads when a piece needs it)`);
     else { try { voice = loadEngine(); } catch (e) { stop(firstLine(e.message), true); return; } }
-    const wantMp3 = () => SETTINGS.get("backgroundPlay") && STREAM.supported();
+    const wantMp3 = () => get("backgroundPlay") && STREAM.supported();
     const mp3 = !live && wantMp3() ? MP3.load().catch((e) => e) : null;
     const voiceFailed = (e) => stop(settingFailed(e) ? firstLine(e.message) : `The voice could not be loaded: ${firstLine(e.message)}`, true);
     // The sound store (2026-11-17): the voice not in yet (the PC to be reached, or out of reach) and the piece Play starts
@@ -19341,7 +19614,7 @@ function zhG2PLib() {
       catch (e) { if (gen !== myGen) return; voiceFailed(e); return; }
       if (gen !== myGen) return;
       if (!live) chooseChunk();
-      LISTENER.begin();
+      LIS().begin();
     }
     if (!live) {
       // Background playback on: the encoder must load, or the reading stops with the reason (no
@@ -19352,7 +19625,7 @@ function zhG2PLib() {
     }
     if (gen !== myGen) return;
     let mode = "speech", list;
-    try { if (!live) mode = await STREAM.open(SETTINGS.get("backgroundPlay")); list = await loadList(ch); }
+    try { if (!live) mode = await STREAM.open(get("backgroundPlay")); list = await loadList(ch); }
     catch (e) { if (gen === myGen) stop(e.noStream ? e.message : `Could not start: ${firstLine(e.message)}`, true); return; }
     if (gen !== myGen) return;
     if (wanted && lists.has(wanted.ch)) { ch = wanted.ch; para = wanted.para; list = lists.get(ch); }   // moved while loading (P8)
@@ -19363,7 +19636,7 @@ function zhG2PLib() {
     source = timingSource();
     if (!live) STREAM.wantFrames(source !== "off");        // job 3, C1: no frame loop when no word tint can show
     log("timing", `word times: ${source === "off" ? "off (the highlight is off)" : source === "voice" ? (live ? "the voice's word boundaries where it gives them, else estimated" : "from the voice") : source === "listener" ? "from the listener (each chunk's heard words; estimated until a chunk is heard)" : `estimated from the piece length (${engine.name} gives no word times)`}`);
-    log("playback", `play: ${BOOK.label(ch).toLowerCase()} from ${list[k].title ? "the title" : "paragraph " + (list[k].parts[off ? part : 0].para + 1)}, ${live ? "the device speaks" : mode === "stream" ? "one stream" : "clips"}, ${engine.name}${lazy ? " (when a piece needs it)" : ""}${live ? "" : `, ${copiesAsked() > 1 ? copiesAsked() + " chunks at a time" : "one chunk at a time"}${copiesNow() < copiesAsked() ? ` (${copiesNow()} running, the others loading)` : ""}`}${early ? " · from the sound already made, while the voice gets ready" : ""}`);
+    log("playback", `play: ${D().label(ch).toLowerCase()} from ${list[k].title ? "the title" : "paragraph " + (list[k].parts[off ? part : 0].para + 1)}, ${live ? "the device speaks" : mode === "stream" ? "one stream" : "clips"}, ${engine.name}${lazy ? " (when a piece needs it)" : ""}${live ? "" : `, ${copiesAsked() > 1 ? copiesAsked() + " chunks at a time" : "one chunk at a time"}${copiesNow() < copiesAsked() ? ` (${copiesNow()} running, the others loading)` : ""}`}${early ? " · from the sound already made, while the voice gets ready" : ""}`);
     head = { ch, k };
     playhead = { ch, id: list[k].id, part: off ? part : 0, word: -1 };
     moved(list[k], off ? part : 0);
@@ -19372,7 +19645,7 @@ function zhG2PLib() {
     setup = -1;
     if (early && voice) {
       // The voice behind the stored sound: once it is in, the pump makes what is missing; its failure stops as before.
-      voice.then(() => { if (gen !== myGen) return; early = false; chooseChunk(); LISTENER.begin(); log("playback", "the voice is in: the pieces not on hand are made from here"); pump(); feed(); PLAYBAR.refresh(); },
+      voice.then(() => { if (gen !== myGen) return; early = false; chooseChunk(); LIS().begin(); log("playback", "the voice is in: the pieces not on hand are made from here"); pump(); feed(); refresh(); },
         (e) => { if (gen !== myGen) return; early = false; voiceFailed(e); });
     }
     if (state === "paused") { if (!live) { pump(); feed(); } return; }   // paused while loading: set up, waiting for ▶ (P1)
@@ -19428,13 +19701,16 @@ function zhG2PLib() {
       : `${stats.chars} chars → ${stats.sound.toFixed(0)} s of sound in ${synth.toFixed(1)} s${synth ? `, ${(stats.sound / synth).toFixed(1)}× real time${copiesNow() > 1 ? " per copy" : ""}` : ""})`;
     return `summary: ${stats.pieces} pieces made${stats.chunks > stats.pieces ? ` in ${stats.chunks} chunks` : ""} (${body} · ${stats.failures} failed (${stats.timeouts} timed out) · ${stats.stalls} times the sound ran out · ${stats.pumpRestarts} pump restarts${stats.holds ? ` · ${stats.holds} holds while scrolling` : ""} · ${time} · frames ${STREAM.frames} (${played ? Math.round(STREAM.frames / (played / 60)) : 0}/min of playing)${engine && typeof engine.memory === "function" && engine.memory() ? " · " + engine.memory() : ""}`;
   }
-  function stop(msg, isError) {
+  function stop(msg, isError, done) {
     clearTimeout(pickTimer); picked = null;
+    const wasOn = state !== "stopped";
+    if (wasOn && done && !isError && heardP) pstate(heardP, "done", { voice: heardVoice });
+    heardP = null; heardVoice = "";
     if (state !== "stopped" && stats.pieces) log("playback", summary());   // summary() counts the playing span still open (playedNow)
     if (state !== "stopped" && stats.chunks >= 3 && stats.chars && engineKey && onCard()) speeds.set(engineKey, measured());   // the next reading on this voice starts with the right chunk size
     if (lag) { const L = lag; lag = null; setTimeout(() => lagLine(L), 600); }
     endHold("the reading stopped");
-    LISTENER.end();
+    LIS().end();
     if (playhead) {
       const list = lists.get(playhead.ch), k = list ? QUEUE.indexOf(list, playhead.id) : -1;
       const para = k >= 0 ? list[k].parts[Math.min(playhead.part, list[k].parts.length - 1)].para : 0;
@@ -19456,12 +19732,13 @@ function zhG2PLib() {
     STREAM.close();
     head = null; playhead = null;
     nowKey = ""; nowSaid = null; MEDIA.now(null);
-    HIGHLIGHT.speak(null, 0);
-    HIGHLIGHT.word(null, 0, -1);
+    M().speak(null, 0);
+    M().word(null, 0, -1);
     setState("stopped");
-    if (titleStale) { titleStale = false; reset(); READER.rebuildPieces(); HIGHLIGHT.refresh(READER.pieces, () => null); }
+    if (titleStale) { titleStale = false; reset(); hostCall("rebuild", true); }
     status(msg, isError);                        // line 1 adds the Android browser-voice note itself while it applies
     if (msg) log(isError ? "error" : "playback", msg);
+    if (wasOn) hostCall("ended", { finished: !!done && !isError, error: isError ? Object.assign(new Error(msg || "The reading stopped."), { plain: true }) : null, msg: msg || "", restart: restarting });
   }
 
   // ---- Events from the stream, the reader and the page -------------------------------------------
@@ -19474,10 +19751,10 @@ function zhG2PLib() {
     if (making.size) w.push(`${Array.from(making.values()).map((r) => `${r.name}${progress(r)} is being made${r.route && r.route.kind !== "main" ? ` by ${r.route.name || r.route.kind}` : ""} (${sec(performance.now() - r.t0)} s so far, ${r.piece.speech.length} chars)`).join("; ")}`);
     else if (!recovering && nextJob(true)) { stats.pumpRestarts++; w.push("pieces were waiting with nothing being made: the pump was restarted"); pump(true); }
     else if (!head) w.push("nothing more is queued");
-    if (LISTENER.why()) w.push(LISTENER.why());
+    if (LIS().why()) w.push(LIS().why());
     const n = copiesNow(), speed = cloudOn() ? (busyMs() ? stats.sound / (busyMs() / 1000) : 0) : stats.synthMs ? stats.sound / (stats.synthMs / 1000) * n : 0;   // the copies run side by side: together (Use my PC: the pieces asked at once overlap; their span counts once)
     // The reading uses sound at the Playback speed setting (stream.js; Talking speed is already in the sound made), so "slower" is measured against it (BUGS 56).
-    const pace = Math.max(0.25, Math.min(4, Number(SETTINGS.get("speed")) || 1));
+    const pace = Math.max(0.25, Math.min(4, Number(get("speed")) || 1));
     if (speed && speed < 1.3 * pace) w.push(`the voice is slower than the reading (${speed.toFixed(1)}× real time${n > 1 ? ` with ${n} copies together` : ""} over ${stats.chunks} chunks${pace !== 1 ? `, played at ${pace}×` : ""})`);
     return w.join("; ") || "no reason found";
   }
@@ -19490,7 +19767,7 @@ function zhG2PLib() {
     log("playback", `the sound ran out at ${STREAM.time().toFixed(1)} s: ${why()}`);
   });
   STREAM.on("dropped", (e) => { const m = made.get(e.id); if (m && m.url && m.url === e.url && !making.has(e.id)) letGo(e.id, m); });
-  STREAM.on("ended", () => { if (state !== "stopped") stop(endMsg || "The end."); });
+  STREAM.on("ended", () => { if (state !== "stopped") stop(endMsg || (D().count > 1 ? "The end." : ""), false, true); });
   // The <audio> element failed (bad sound data, a dead clip address): it will not play on by itself,
   // so the reading stops with the reason instead of showing "Playing" over silence (P2).
   const MEDIA_ERR = { 1: "the sound was aborted", 2: "a network error", 3: "the browser could not decode the sound", 4: "the browser could not open the sound" };
@@ -19507,7 +19784,7 @@ function zhG2PLib() {
     }
     else if (what === "play" && state === "paused") { setState("playing"); log("playback", "the sound was started from outside the page"); pump(); feed(); }
   });
-  const madeState = (id) => { const m = made.get(id); return m && m.done ? { flags: flagsOf(m), spans: m.spans } : soundKey && SOUNDSTORE.hasId(soundKey, BOOK.current, id) ? { flags: [true], spans: null } : null; };
+  const madeState = (id) => { const m = made.get(id); return m && m.done ? { flags: flagsOf(m), spans: m.spans } : soundKey && SOUNDSTORE.hasId(soundKey, D().id, id) ? { flags: [true], spans: null } : null; };
   // The Settings window saved these settings (names): the voice or the text rules change what the
   // pieces are and sound like, so a reading in progress stops (saying so) and everything made goes;
   // the word timing source and the sound settings change in place; Background playback takes effect
@@ -19519,13 +19796,14 @@ function zhG2PLib() {
   const TEXT_KEYS = ["joinShort", "skipWatermarks", "watermarkRules", "spelling", "capsAsWords", "numbersToWords"];
   const LISTEN_KEYS = ["listenerOn", "listener", "listenMode", "reroll"];
   let switchNote = "";                       // said while the reading starts again with new settings
+  let restarting = false;                    // the stop of such a restart (the host's ended() hears restart: true)
   function settingsChanged(names) {
     const has = (keys) => keys.some((k) => names.includes(k));
-    const voiceChanged = has(["pace", "useMyPC"]) || has(SETTINGS.get("useMyPC") ? PC_VOICE : DEVICE_VOICE), textChanged = has(TEXT_KEYS), listenChanged = has(LISTEN_KEYS);
+    const voiceChanged = has(["pace", "useMyPC"]) || has(get("useMyPC") ? PC_VOICE : DEVICE_VOICE), textChanged = has(TEXT_KEYS), listenChanged = has(LISTEN_KEYS);
     const langChanged = names.includes("langVoice");    // Other languages (2026-12-20): a voice for a language changed
     if (listenChanged) {
       if (state !== "stopped" && !voiceChanged && !textChanged && !langChanged) stop("Stopped: the listener settings changed. Press Play to continue with the new settings.");
-      LISTENER.settingsChanged();
+      LIS().settingsChanged();
     }
     if (langChanged || voiceChanged) {
       routes = new Map();
@@ -19543,24 +19821,22 @@ function zhG2PLib() {
       // settings from the paragraph being heard; everything made the old way goes (the PC's queue is cancelled by the
       // engine's stop). Paused: stopped, its place kept for Play.
       const what = voiceChanged && textChanged ? "voice and text" : voiceChanged || langChanged ? "voice" : "text", wasPlaying = state === "playing";
-      if (state !== "stopped") stop(wasPlaying ? "" : `Stopped: the ${what} settings changed. Press Play to continue with the new settings.`);
+      if (state !== "stopped") { restarting = wasPlaying; try { stop(wasPlaying ? "" : `Stopped: the ${what} settings changed. Press Play to continue with the new settings.`); } finally { restarting = false; } }
       else if (lastError) status("");                        // an error about the old settings does not outlive them (2026-10-26)
       reset();
-      if (textChanged) READER.rebuildPieces();
-      HIGHLIGHT.refresh(READER.pieces, () => null);
+      hostCall("rebuild", !!textChanged);
       if (voiceChanged) { if (engine) { try { engine.stop(); } catch (e) {} } engineReady = null; engineLoaded = false; engineKey = ""; }
       if (wasPlaying) {
-        const pc = SETTINGS.get("useMyPC") && globalThis.CLOUDVOICE;
-        const label = pc ? `${CLOUDVOICE.voiceLabel(CLOUDVOICE.choice().voice)} on ${CLOUDVOICE.pcName()}` : ENGINE.voiceLabel ? ENGINE.voiceLabel(SETTINGS.get("voice")) : SETTINGS.get("voice");
+        const label = hostCall("voiceLabel") || "the new voice";
         switchNote = voiceChanged ? `Switching to ${label}…` : langChanged && !textChanged ? "Going on with the new voice for other languages…" : "Going on with the new text settings…";
-        log("playback", `the ${what} settings changed while reading: going on with them at once${last ? ` from ${BOOK.label(last.ch).toLowerCase()}, paragraph ${last.para + 1}` : ""}`);
+        log("playback", `the ${what} settings changed while reading: going on with them at once${last ? ` from ${D().label(last.ch).toLowerCase()}, paragraph ${last.para + 1}` : ""}`);
         play();
       }
     }
     if (names.includes("wordHighlight") && state !== "stopped") {
       source = timingSource();
       if (playhead) playhead.word = -1;
-      HIGHLIGHT.word(null, 0, -1);
+      M().word(null, 0, -1);
       if (!live) STREAM.wantFrames(source !== "off");      // job 3, C1
       log("timing", `word times now ${source === "off" ? "off" : source === "voice" ? "from the voice" : source === "listener" ? "from the listener" : "estimated"} (changed in Settings)`);
     }
@@ -19568,30 +19844,18 @@ function zhG2PLib() {
     // pieces are cut again now; while reading nothing stops: chapters not prepared yet follow it, and
     // the ones already prepared are cut again at the Stop.
     if (names.includes("readTitle") && !voiceChanged && !textChanged) {
-      if (state === "stopped") { reset(); READER.rebuildPieces(); HIGHLIGHT.refresh(READER.pieces, () => null); }
-      else { titleStale = true; status(`Read the chapter title first: ${SETTINGS.get("readTitle") ? "on" : "off"} from the next chapter not prepared yet (the rest from the next Play).`); }
+      if (state === "stopped") { reset(); hostCall("rebuild", true); }
+      else { titleStale = true; status(`Read the chapter title first: ${get("readTitle") ? "on" : "off"} from the next chapter not prepared yet (the rest from the next Play).`); }
     }
-    if (names.includes("backgroundPlay") && state !== "stopped") status(`Background playback ${SETTINGS.get("backgroundPlay") ? "on" : "off"} from the next Play.`);
+    if (names.includes("backgroundPlay") && state !== "stopped") status(`Background playback ${get("backgroundPlay") ? "on" : "off"} from the next Play.`);
     // Read ahead is used at once: more is asked for now when it went up; when it went down nothing more is made
     // until the reading has played down to it (the sound already made stays).
-    if ((names.includes("readAhead") || names.includes("readAheadUnit")) && state !== "stopped") { log("playback", `read ahead now ${PLAYBAR.readAheadText()}${room ? ` (held at ${PLAYBAR.dur(room.ahead)} this reading: no room for more)` : ""}`); pump(); feed(); PLAYBAR.refresh(); }
+    if ((names.includes("readAhead") || names.includes("readAheadUnit")) && state !== "stopped") { log("playback", `read ahead now ${aheadText()}${room ? ` (held at ${durText(room.ahead)} this reading: no room for more)` : ""}`); pump(); feed(); refresh(); }
   }
-  READER.onChange((what, v) => {
-    if (what === "para") { if (state === "stopped") { last = null; forgetReading(); } else if (!moving) jumpToPara(READER.chapter, v, "tap"); }
-    else if (what === "chapter") {
-      if (state === "stopped") {                                       // moved by hand: Play starts here
-        last = null; MEDIA.update();
-        try { const r = JSON.parse(localStorage.getItem(READ_KEY()) || "null"); if (r && BOOK.info(v) && r.screen !== BOOK.info(v).c) forgetReading(); } catch (e) {}
-      }
-      const list = lists.get(v);
-      if (list) HIGHLIGHT.refresh(list, madeState);
-      if (playhead && playhead.ch === v) show();
-    } else if (what === "book" || what === "order") { stop(); reset(); last = null; readSaved = ""; }     // another book (or the open one replaced; or its chapter order changed): its own saved reading spot stays, for its Play
-  });
   // Chrome on Android does not speak for a hidden page (the screen off, another app in front): the
   // reading pauses, says why, and goes on by itself when the page is back.
   const HIDDEN_NOTE = "Paused: Chrome stops the device's voice while the screen is off or another app is in front. It goes on when you come back.";
-  document.addEventListener("visibilitychange", () => {
+  function onVisibility() {
     if (!live || !ANDROID) return;
     if (document.visibilityState === "hidden" && state === "playing") {
       pause();
@@ -19602,7 +19866,7 @@ function zhG2PLib() {
       log("playback", "the page is back: the device's voice goes on from near where it was cut");
       resume();
     }
-  });
+  }
 
   // The tick: the pump (chunks become wanted as the sound plays down under the read-ahead), the feed,
   // the pump watchdog (fires only when the pump itself left chunks waiting; for a voice that speaks
@@ -19632,15 +19896,15 @@ function zhG2PLib() {
     pw.since = 0;
     pump(true);
   }
-  setInterval(() => {
+  function tick1() {
     if (state === "stopped") return;
     if (head && !feeding && STREAM.ahead() < aheadMax()) feed();
     pump();
     try { pumpWatchdog(); } catch (e) { log("error", "the pump watchdog failed", e); }
-    if (document.visibilityState !== "hidden") PLAYBAR.refresh();   // job 3, C3: nothing drawn while hidden (playbar.js draws on the way back)
-  }, 1000);
+    hostCall("tick");                                // (the reader draws its bar only while the page shows: job 3, C3)
+  }
   // The estimate between word boundaries, or without them (a plain timer: it runs with the page hidden).
-  setInterval(() => {
+  function tick250() {
     if (state !== "playing") return;
     if (dev && dev.W.position) { const p = dev.W.position(); if (p) follow(dev.entry, p.chars); return; }   // the device saying another language's piece (synth mode)
     if (!live || !saying || !liveEntry || saying.piece.pause) return;
@@ -19649,11 +19913,56 @@ function zhG2PLib() {
     if (!engine.position) return;
     const p = engine.position();
     if (p) follow(liveEntry, p.chars);
-  }, 250);
-  PLAYBAR.provide({ status: statusNow, detail });
-  PLAYBAR.update(state);
+  }
+  // The page's listeners and the two ticks: started by use(), never at page load.
+  let armed = false;
+  function armPage() {
+    if (armed) return;
+    armed = true;
+    for (const t of ["wheel", "scroll", "touchstart", "touchmove", "touchend", "touchcancel", "pointerdown", "pointermove", "pointerup", "pointercancel", "keydown"]) {
+      window.addEventListener(t, onInput, { capture: true, passive: true });
+    }
+    document.addEventListener("visibilitychange", onVisibility);
+    setInterval(tick1, 1000);
+    setInterval(tick250, 250);   // the estimate between word boundaries, or without them (a plain timer: it runs with the page hidden)
+    if (globalThis.KEEPALIVE && KEEPALIVE.arm) KEEPALIVE.arm();
+    if (globalThis.MEDIA && MEDIA.arm) MEDIA.arm();
+  }
+  // The host: set once by an app (the reader at load; the kit at its first Play). Another host stops a reading first.
+  function use(host) {
+    if (H === host) return api;
+    if (H && state !== "stopped") stop();
+    H = host;
+    armPage();
+    hostCall("update", state);
+    return api;
+  }
+  // Another document (the kit: each text read; the reader: another book): what was prepared for the old one goes (made
+  // sound stays: its pieces' ids carry their text).
+  function renew() {
+    if (state !== "stopped") stop();
+    lists.clear(); loading.clear();
+    last = null; head = null; playhead = null;
+  }
 
-  globalThis.PLAYER = {
+  const api = globalThis.VKPLAY = {
+    use, renew, reset, get, madeState, routeFor, mainGender,
+    // The voice's workers go (the kit: after 10 minutes without a reading, a phone's memory): loaded again at the next Play.
+    unload(why) {
+      if (state !== "stopped") return false;
+      const gone = [engine].concat(Array.from(alts.values()).map((a) => a.engine)).filter((E, i, all) => E && all.indexOf(E) === i && E.pool && typeof E.pool.close === "function");
+      for (const E of gone) { try { E.pool.close(); E.pool = null; } catch (e) {} log("voice", `${E.name} unloaded: ${why || "not needed now"}`); }
+      engineReady = null; engineLoaded = false; engineKey = ""; alts.clear();
+      return gone.length > 0;
+    },
+    // What the reading waits for now: { name, status, alt, restart } (the voice loading, the Chinese voice's first download) or null.
+    get waitingFor() { const w = state === "stopped" ? null : waitsFor(); return w ? { name: w.E ? w.E.name : "", status: (w.E && w.E.status) || "", alt: !!w.alt, restart: !!w.restart } : null; },
+    get notice() { return noticeNow(); },            // a short notice for the status line (15 s at most while playing), or ""
+    get host() { return H; }, get doc() { return D(); }, get listener() { return (H && H.listener) || null; }, get appKey() { return appKey(); },
+    shown: () => shownCh(), label: (ch) => D().label(ch),
+    clearLast() { last = null; },                    // the reader: Jon moved by hand while stopped (Play starts where he is)
+    get settingUp() { return setup === gen && state !== "stopped"; },
+    get heard() { return heardPiece(); },            // the piece being heard (or about to be), or null
     play, pause, resume, toggle, stop, step, jumpToPara, show, chapterPicked, hooks, stats, activity, settingsChanged,
     status: statusNow, detail,
     say: (text) => status(text, false),            // a notice on line 1 (the play bar's own buttons, cloudtab.js): kept until the state changes
@@ -19662,11 +19971,11 @@ function zhG2PLib() {
       const pid = String(partId).replace(/#\d+$/, "");
       const r = making.get(pid);
       const m = (r && r.m) || made.get(pid);
-      if (m && m.chunks) HIGHLIGHT.made(m.piece, flagsOf(m), m.spans);
+      if (m && m.chunks) M().made(m.piece, flagsOf(m), m.spans);
     },
     rebuild: () => { stop(); reset(); SOUNDSTORE.clear(); },
     // The tests: a chapter's sound as if never made (its made records and its sound store records go).
-    unmake(ch) { const l = lists.get(ch); if (!l) return 0; let n = 0; for (const p of l) { SOUNDSTORE.forget(soundKey, BOOK.current, p.id); const m = made.get(p.id); if (m && !making.has(p.id)) { letGo(p.id, m); n++; } } return n; },           // everything made goes (the tests; Settings goes through settingsChanged)
+    unmake(ch) { const l = lists.get(ch); if (!l) return 0; let n = 0; for (const p of l) { SOUNDSTORE.forget(soundKey, D().id, p.id); const m = made.get(p.id); if (m && !making.has(p.id)) { letGo(p.id, m); n++; } } return n; },           // everything made goes (the tests; Settings goes through settingsChanged)
     // The voice's workers were used by someone else (the full benchmark): load it afresh at the next Play.
     forget: () => { if (state !== "stopped") stop(); reset(); SOUNDSTORE.clear(); engineReady = null; engineLoaded = false; engineKey = ""; },
     get chunkSize() { return chunkSize; },
@@ -19697,6 +20006,178 @@ function zhG2PLib() {
     get held() { return !!held; },                  // the next chunk waiting while the page is scrolled (E3)
     get sentence() { return nowSaid; },             // what the notification title shows (E6)
   };
+})();
+</script>
+<script>
+// player.js: the reading, through the Voice Kit's player (Projects\voice-kit\VOICE-SYSTEM.md, 2026-12-21, Jon: "all this
+// voice-out technology be made into one system, and all three of these would share the same system"). The player itself
+// (the pump and its watchdogs, the one MP3 stream, the sound store, recovery, word timing, other languages, the keep-alive
+// tone, the lock screen, the wake lock) is the kit's src\play\player.js (VKPLAY), moved there from here; Home Link and the
+// Text editor read through the same one. This file is its host for a book: the chapters and their pieces, the resume rule
+// (back to where the reading stopped, P10), the screen that follows the reading (the lock, the play bar), the first Play's
+// voice choice, the listener (mistake check), the play bar's status. PLAYER is the kit's player (the same object, the
+// reader's API as before: play, pause, step, jumpToPara, chapterPicked, settingsChanged, status, detail ...).
+(function () {
+  // ---- The reading's own spot (P10) ------------------------------------------------------------------------------------
+  // Saved on every paragraph change even while the screen shows another chapter: { n: chapter number, p: paragraph, screen:
+  // the chapter number shown when saved }. After a reload (a tab Android discarded) Play goes back there, like the spot
+  // where the reading stopped, while the screen still shows the chapter it showed then; Jon moving by hand while stopped
+  // clears it.
+  const READ_KEY = () => BOOK.readKey(BOOK.current || "none");       // per book: br1-reading-<id>
+  let readSaved = "";
+  let moving = false;                // the reader's "para" event is our own
+  function saveReading(ch, para) {
+    const info = BOOK.info(ch), shown = BOOK.info(READER.chapter);
+    if (!info) return;
+    const s = JSON.stringify({ c: info.c, p: Math.max(0, para), screen: shown ? shown.c : null });
+    if (s === readSaved) return;
+    readSaved = s;
+    try { localStorage.setItem(READ_KEY(), s); } catch (e) {}
+  }
+  function savedReading() {
+    try {
+      const r = JSON.parse(localStorage.getItem(READ_KEY()) || "null"), shown = BOOK.info(READER.chapter);
+      const ch = r ? BOOK.indexOf(r.c) : -1;
+      return ch >= 0 && shown && r.screen === shown.c ? { ch, para: r.p } : null;
+    } catch (e) { return null; }
+  }
+  function forgetReading() { readSaved = ""; try { localStorage.removeItem(READ_KEY()); } catch (e) {} }
+
+  // ---- The first Play on this device decides what makes the voice (Jon's answer Q6, 2026-11-13) ----------------------
+  // Nothing of a voice is loaded or tested before it. With the PC's voice open to this person (signed in, allowed, the PC
+  // reachable): the PC makes it, at once, no test. Otherwise the one window allowed here opens (firstrun.js, "Best voice
+  // for this device") with the light check, and the reading starts when it is closed (Use it, or Not now). Decided once per
+  // device (br1-voice-decided); a device that already chose (a check done, or the PC's voice on) counts as decided.
+  const DECIDED = (globalThis.APP_KEY || "br1") + "-voice-decided";
+  function voiceDecided() {
+    try { if (localStorage.getItem(DECIDED)) return true; } catch (e) { return true; }
+    if (globalThis.BR1_TEST && BR1_TEST.firstRun === false) return true;      // the test pages: as before
+    const r = globalThis.BENCH ? BENCH.record() : null;
+    return !!(r && r.choice) || !!SETTINGS.get("useMyPC");
+  }
+  const decide = (how) => { try { localStorage.setItem(DECIDED, JSON.stringify({ how, at: Date.now() })); } catch (e) {} };
+  let deciding = false;
+  async function firstVoice() {
+    if (deciding) return;
+    deciding = true;
+    try {
+      PLAYER.say("Getting the voice ready…");
+      if (globalThis.CLOUD) await Promise.race([CLOUD.start(), new Promise((r) => setTimeout(r, 6000))]);
+      const pc = globalThis.CLOUD && CLOUD.on && CLOUD.canUse("voice") && ENGINE.get("cloud");
+      if (pc) {
+        try { SETTINGS.update({ useMyPC: true }); } catch (e) { log("voice", `the first Play: the PC's voice could not be switched on: ${e.message}`); }
+        PLAYER.settingsChanged(["useMyPC"]);
+        decide("pc");
+        log("voice", `the first Play on this device: ${globalThis.CLOUDVOICE ? CLOUDVOICE.pcName() : "the PC"} makes the voice (this person may use it; nothing tested)`);
+        deciding = false;
+        PLAYER.play();
+        return;
+      }
+      log("voice", `the first Play on this device: ${globalThis.CLOUD && CLOUD.on ? "this person may not use the PC's voice" : "the PC cannot be reached"}, so this device's voice is checked first (the light check)`);
+      PLAYER.say("");
+      if (!globalThis.FIRSTRUN) { decide("device"); deciding = false; PLAYER.play(); return; }
+      FIRSTRUN.open({ reason: globalThis.BENCH && BENCH.crashed ? "crashed" : globalThis.BENCH && BENCH.interrupted ? "interrupted" : "play", then: () => { decide("device"); deciding = false; PLAYER.play(); } });
+    } catch (e) { log("error", "deciding the voice at the first Play", e); decide("device"); deciding = false; }
+  }
+
+  // ---- The host -------------------------------------------------------------------------------------------------------
+  const book = {
+    get id() { return BOOK.current; },
+    get count() { return BOOK.count; },
+    get title() { return BOOK.title; },
+    label: (ch, short) => BOOK.label(ch, short),
+    info: (ch) => BOOK.info(ch),
+    // A chapter's pieces: as the page shows them, or cut again for a voice with a limit of its own (maxChars).
+    async pieces(ch, o) {
+      const opts = PIECES.options(SETTINGS), max = (o && o.maxChars) || 0;
+      if (max) opts.maxChars = max;
+      if (ch === READER.chapter && READER.pieces.length && !max) return READER.pieces.slice();
+      const rec = await BOOK.chapter(ch);
+      if (!rec) throw new Error(`${BOOK.label(ch)} of "${BOOK.title}" is missing from storage; add the book again to repair it`);
+      const pieces = PIECES.build(rec, opts).pieces;
+      log("pieces", `${BOOK.label(ch)}: ${pieces.length} pieces prepared for reading ahead${opts.maxChars !== 600 ? ` (cut at ${opts.maxChars} characters for this voice)` : ""}`);
+      return pieces;
+    },
+  };
+  const host = {
+    appKey: globalThis.APP_KEY || "br1",
+    get device() { return PLAYBAR.device; },
+    get: (k) => SETTINGS.get(k),
+    // Make the voice on <the PC's name> (Settings → the PC's tab): the cloud engine makes the PC's OWN voice there (pcVoice,
+    // pcChip, pcSteps: Jon's plan 2026-11-08, 3.3); this device's voice settings stay as set. One not in this build is a
+    // failure with the reason (no fallbacks).
+    pick() {
+      if (SETTINGS.get("useMyPC") && ENGINE.get("cloud")) return { engine: ENGINE.get("cloud"), voice: "pc" };
+      const want = ENGINE.parse(SETTINGS.get("voice"));
+      const e = ENGINE.get(want.engine);
+      if (!e) throw Object.assign(new Error(`The voice "${SETTINGS.get("voice")}" is not in this build. Choose one in Settings → Voice.`), { cannot: true });
+      return { engine: e, voice: want.voice };
+    },
+    doc: book,
+    shown: () => READER.chapter,
+    para: () => READER.para,
+    setPara: (p, byHand) => READER.setPara(p, byHand),
+    // The resume rule: back to the chapter where the reading stopped (or, after a reload, the spot saved while reading),
+    // unless Jon moved by hand since.
+    startAt(last) {
+      let ch = READER.chapter, para = READER.para;
+      const back = last || savedReading();
+      if (back && back.ch !== ch && back.ch < BOOK.count) {
+        ch = back.ch; para = back.para;
+        log("playback", `back to ${BOOK.label(ch).toLowerCase()}, paragraph ${para + 1}, where the reading stopped (the page showed ${BOOK.label(READER.chapter).toLowerCase()})`);
+        READER.go(ch, { p: para, top: para });
+      }
+      return { ch, para };
+    },
+    spot: (ch, para) => saveReading(ch, para),
+    // The screen follows the reading: another chapter only with the lock on; never while a chapter picked by hand is on its way.
+    follow(ch, piece, part, para, picked) {
+      if (picked) return;
+      if (ch !== READER.chapter) {
+        if (PLAYBAR.locked) READER.go(ch, { p: Math.max(0, para), top: Math.max(0, para) });
+        return;
+      }
+      if (READER.para !== para) { moving = true; try { READER.setPara(para); } finally { moving = false; } }
+      PLAYBAR.follow(para < 0 ? document.getElementById("ctitle") : document.querySelector(`#text p[data-i="${para}"]`));
+    },
+    showStopped: () => READER.scrollToPara(READER.para),     // nothing plays: the Play-start marker
+    edge: (d) => READER.say(d < 0 ? "This is the start of the book." : "This is the end of the book."),
+    say: (text) => READER.say(text),
+    marks: HIGHLIGHT,
+    update: (s) => PLAYBAR.update(s),
+    refresh: () => PLAYBAR.refresh(),
+    tick: () => { if (document.visibilityState !== "hidden") PLAYBAR.refresh(); },   // job 3, C3: nothing drawn while hidden (playbar.js draws on the way back)
+    rebuild(textToo) { if (textToo) READER.rebuildPieces(); HIGHLIGHT.refresh(READER.pieces, () => null); },
+    voiceLabel() {
+      const pc = SETTINGS.get("useMyPC") && globalThis.CLOUDVOICE;
+      return pc ? `${CLOUDVOICE.voiceLabel(CLOUDVOICE.choice().voice)} on ${CLOUDVOICE.pcName()}` : ENGINE.voiceLabel ? ENGINE.voiceLabel(SETTINGS.get("voice")) : SETTINGS.get("voice");
+    },
+    beforePlay() { if (voiceDecided()) return true; firstVoice(); return false; },
+    get listener() { return LISTENER; },
+    readAheadText: () => PLAYBAR.readAheadText(),
+    dur: (s) => PLAYBAR.dur(s),
+  };
+
+  // The page's own <audio> (#audio) is the stream's; the device's voices are listed at load (the reader's Settings shows them).
+  STREAM.use(document.getElementById("audio"));
+  const W = ENGINE.get("webspeech"), ss = globalThis.speechSynthesis;
+  if (W && ss) { W.refresh(); try { ss.addEventListener("voiceschanged", () => W.refresh()); } catch (e) {} }
+  const P = globalThis.PLAYER = VKPLAY.use(host);
+  PLAYBAR.provide({ status: P.status, detail: P.detail });
+
+  // ---- Events from the reader -------------------------------------------------------------------------------------------
+  READER.onChange((what, v) => {
+    if (what === "para") { if (P.state === "stopped") { P.clearLast(); forgetReading(); } else if (!moving) P.jumpToPara(READER.chapter, v, "tap"); }
+    else if (what === "chapter") {
+      if (P.state === "stopped") {                                     // moved by hand: Play starts here
+        P.clearLast(); MEDIA.update();
+        try { const r = JSON.parse(localStorage.getItem(READ_KEY()) || "null"); if (r && BOOK.info(v) && r.screen !== BOOK.info(v).c) forgetReading(); } catch (e) {}
+      }
+      const list = P.pieces(v);
+      if (list) HIGHLIGHT.refresh(list, P.madeState);
+      if (P.playhead && P.playhead.ch === v) P.show();
+    } else if (what === "book" || what === "order") { P.stop(); P.reset(); P.clearLast(); readSaved = ""; }     // another book (or the open one replaced; or its chapter order changed): its own saved reading spot stays, for its Play
+  });
 })();
 </script>
 <script>
@@ -20191,6 +20672,7 @@ function zhG2PLib() {
     sel.setAttribute("aria-label", "Voice");
     let found = false;
     for (const e of ENGINE.list()) {
+      if (e.id === "pocket") { pocketGroups(e, sel, cur) && (found = true); continue; }
       const og = h("optgroup");
       og.label = ENGINE.kindName ? ENGINE.kindName(e.kind || "") : e.name;
       let vs = e.voices || [];
@@ -20208,6 +20690,38 @@ function zhG2PLib() {
     if (m) r.querySelector(".slab").appendChild(h("div", "sdev " + m.cls, m.plain));
     else if (!(benchRec && benchRec.predictions) && globalThis.BENCH) r.querySelector(".slab").appendChild(h("div", "sdev", `Not checked on this ${device()} yet.`));
     return r;
+  }
+  // Pocket TTS (the Voice Kit's engines/pocket.js, 2026-12-21): Home Link's voices, made on the PC by its live worker. The
+  // list comes from the PC when this tab shows it (its built-in voices and the ones Jon makes in Home Link: a voice made on
+  // any device shows at once), never kept here; until it answers, the built-in voices. A man or a woman each (the Chinese
+  // beside it matches: Other languages, Automatic). Gives true when the saved voice is among them.
+  let pocketAsked = 0, pocketWhy = "";
+  function pocketGroups(e, sel, cur) {
+    // Only for a person allowed to use Home Link on the PC (signed in, allowed: PC Relay says so); nothing asked otherwise.
+    const R = globalThis.PCRELAY && PCRELAY.client ? PCRELAY.client() : null;
+    if (!R || !R.canUse || !R.canUse("home-link")) return false;
+    if (e.list && Date.now() - pocketAsked > 15000) {
+      pocketAsked = Date.now();
+      e.list().then((l) => { pocketWhy = l.why || ""; if (el && tab === "Voice") rerender(); }, () => {});
+    }
+    const groups = [["pocket", "Pocket TTS (Home Link, on your PC)"], ["clip", "Your voices (made in Home Link)"]];
+    let found = false;
+    for (const [g, label] of groups) {
+      const vs = (e.voices || []).filter((v) => (v.group || "pocket") === g);
+      if (!vs.length) continue;
+      const og = h("optgroup");
+      og.label = label;
+      for (const v of vs) {
+        const id = "pocket:" + v.id, gw = v.gender === "female" ? " · woman" : v.gender === "male" ? " · man" : "";
+        const o = h("option", null, v.name + gw);
+        o.value = id;
+        if (id === cur) { o.selected = true; found = true; }
+        og.appendChild(o);
+      }
+      sel.appendChild(og);
+    }
+    if (pocketWhy) { const og = h("optgroup"); og.label = `Pocket TTS: ${pocketWhy}`; sel.appendChild(og); }
+    return found;
   }
   // ---- Demo (Jon, 2026-11-15): a short sample of the voice as chosen in the tab, Apply or not ---------------------
   // Nothing is saved and nothing pending changes. With "Make the voice on <the PC>" on in the tab (saved or pending) and
@@ -20352,10 +20866,12 @@ function zhG2PLib() {
     const add = (parent, v, text) => { const o = h("option", null, text); o.value = v; parent.appendChild(o); };
     const group = (label) => { const g = h("optgroup"); g.label = label; vs.appendChild(g); return g; };
     const saved = (value("langVoice") || {})[l], own = readingSpeaks(l);
-    const fallback = l === "zh" ? (K ? "kokorozh:" + K.DEFAULT.man : Z ? "piperzh" : "device") : "device";
+    const fallback = l === "zh" ? (K ? "auto" : Z ? "piperzh" : "device") : "device";
     let cur = typeof saved === "string" && saved ? saved : own ? "" : fallback;
     if (own) add(vs, "", `The reading voice (${own})`);
     if (l === "zh") {   // in plain words (plan 4.4): Natural = Kokoro's Chinese voices, Light = Piper's Huayan
+      // Automatic (the default since 2026-12-21, the Voice Kit's rule): the woman beside a woman's reading voice, the man beside a man's.
+      if (K) add(vs, "auto", "Automatic: a man's or a woman's voice, like the reading voice");
       if (K) { const men = group("Natural voices · men"), women = group("Natural voices · women"); for (const v of K.VOICES) add(v.gender === "man" ? men : women, "kokorozh:" + v.id, v.name); }
       const other = group("Other");
       if (Z) add(other, "piperzh", "Light voice · Huayan (a woman, smaller download)");
@@ -20389,8 +20905,25 @@ function zhG2PLib() {
     return row("Other languages", "Text not in Latin letters gets a voice for its language.", box, { name: "langVoice", block: true });
   }
   // The note under the row: where the voice is made and what it downloads (the files not stored yet).
+  // The reading voice's gender as the tab has it now (pending or saved): "male", "female" or "" (ENGINE.genderOf).
+  function readingGender(a) {
+    if (!ENGINE.genderOf) return "";
+    if (a.useMyPC && pcVisible()) {
+      const C = globalThis.CLOUDVOICE, v = a.pcVoice || (C && C.choice ? (C.choice(a) || {}).voice : "");
+      return v ? ENGINE.genderOf(v) : "";
+    }
+    return ENGINE.genderOf(String(a.voice || ""));
+  }
+  // Automatic now: Kokoro's Chinese woman or man, by the reading voice.
+  function autoZh(a) { const K = ENGINE.get("kokorozh"), g = readingGender(a); return { g, id: K ? (g === "female" ? K.DEFAULT.woman : K.DEFAULT.man) : "zm_010" }; }
   function langNote(note, l, v, dev) {
-    const name = PIECES.langName(l), model = v.startsWith("kokorozh") || v === "piperzh";
+    const name = PIECES.langName(l), model = v.startsWith("kokorozh") || v === "piperzh" || v === "auto";
+    let auto = "";
+    if (v === "auto") {
+      const K = ENGINE.get("kokorozh"), z = autoZh(after()), x = K && K.VOICES ? K.VOICES.find((y) => y.id === z.id) : null, vn = x ? x.name.charAt(0).toLowerCase() + x.name.slice(1) : z.id;
+      auto = z.g ? `Now ${vn}, beside a ${z.g === "female" ? "woman's" : "man's"} reading voice. ` : `Now ${vn} (a woman's reading voice would get the woman). `;
+      v = "kokorozh:" + z.id;
+    }
     if (v === "") { note.textContent = `Your reading voice speaks ${name}, so it reads those parts.`; return; }
     if (v === "skip") { note.textContent = `${name} parts are skipped.`; return; }
     if (!model) {
@@ -20398,14 +20931,14 @@ function zhG2PLib() {
       note.textContent = chosen ? `Said by this ${device()}'s own voice${chosen.online ? ", which needs the internet" : ""}.` : `${name} parts are skipped until this ${device()} has a voice for ${name}. ${LANG_HOW}`;
       return;
     }
-    if (after().useMyPC && pcVisible()) { note.textContent = `Made on ${pcName()} with the rest of the reading; on this ${device()} when ${pcName()} can't make it.`; return; }
-    note.textContent = `Made on this ${device()}.`;
+    if (after().useMyPC && pcVisible()) { note.textContent = `${auto}Made on ${pcName()} with the rest of the reading; on this ${device()} when ${pcName()} can't make it.`; return; }
+    note.textContent = `${auto}Made on this ${device()}.`;
     (async () => {
       const E = ENGINE.get(v === "piperzh" ? "piperzh" : "kokorozh");
       if (!E) return;
       let need = 0;
       for (const f of E.files({ voice: v === "piperzh" ? "zh_CN-huayan-medium" : v.slice(9) })) if (!(await MODELS.has(f.url))) need += Number(f.size) || 0;
-      note.textContent = need ? `Made on this ${device()}: about ${MODELS.MB(need)} to download the first time, then it works without internet.` : `Made on this ${device()}; already downloaded, works without internet.`;   // (a row drawn again meanwhile: this one is off the page, no harm)
+      note.textContent = auto + (need ? `Made on this ${device()}: about ${MODELS.MB(need)} to download the first time, then it works without internet.` : `Made on this ${device()}; already downloaded, works without internet.`);   // (a row drawn again meanwhile: this one is off the page, no harm)
     })().catch(() => {});
   }
   function langSay(t) {
@@ -20429,6 +20962,7 @@ function zhG2PLib() {
     if (globalThis.PLAYER && PLAYER.state !== "stopped") { PLAYER.stop("Stopped for the voice demo. Press Play to go on from here."); lead = "The reading stopped for the demo (Play goes on from there). "; }
     langSay(lead + "Getting the voice ready…");
     const a = after(), C = globalThis.CLOUDVOICE, onPC = !!(a.useMyPC && pcVisible() && C && C.sample);
+    if (v === "auto") v = "kokorozh:" + autoZh(a).id;      // Automatic: the voice it is now
     const k = v.indexOf(":"), kind = v === "" ? "reading" : k < 0 ? v : v.slice(0, k), id = k < 0 ? "" : v.slice(k + 1);
     try {
       let audio = null, rate = 24000;
