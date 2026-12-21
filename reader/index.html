@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.961 and 2026-12-20 12:15 AM appear. -->
+     Book reader V1.0.984 and 2026-12-21 1:55 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.961</title>
+<title>Book reader V1.0.984</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.961";
-  window.APP_BUILT = "2026-12-20 12:15 AM";
-  window.APP_NOTE = "Chinese books are read aloud: Chinese text is no longer taken for website watermarks, sentences end at Chinese marks, pieces short enough for Google's voices, word highlight in Chinese";
+  window.APP_VERSION = "Book reader V1.0.984";
+  window.APP_BUILT = "2026-12-21 1:55 AM";
+  window.APP_NOTE = "Chinese is read by Kokoro's Chinese voices (a man unless you pick a woman or another voice) and every other script by a voice for its language: no more 'Chinese letter' from an English voice; Other languages in Settings, Voice";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1099,6 +1099,14 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 .srow.heavy.pending .sname::after { content: " ●"; color: var(--accent); }
 
 /* Voice → the voice list with its Demo button (2026-11-15) and the demo's line under them */
+/* Other languages (2026-12-20): the language, its voice and Demo on one line (wrapping on a narrow window), the note under */
+.slangs { display: flex; flex-direction: column; gap: 4px; }
+.slangline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.srow.block .sctl > .slangs .slangline > select { width: auto; min-width: 0; }
+.slangline .slang { flex: 0 1 9em; }
+.slangline .slangvoice { flex: 1 1 13em; }
+.slangline .slangdemo { flex: none; min-width: 5.5em; }
+.slangs .shelp { margin-top: 0; }
 .svoicepick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .srow.block .sctl > .svoicepick > select { flex: 1 1 12em; min-width: 0; width: auto; }
 .svoicepick .sdemobtn { flex: none; min-width: 5.5em; }
@@ -1126,7 +1134,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <!-- The cloud kit's indicator (file-manager\kit\cloud-kit.js): a dot and a few words, the same in every program. On a
        phone only the dot shows (base.css): its words are said once on the message line when they change (cloud.js). -->
   <cloud-status id="cloudstat"></cloud-status>
-  <div class="verbar" data-v="Book reader V1.0.961" data-at="1797754520362" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.984" data-at="1797846957010" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1468,6 +1476,11 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
     brokenPrecisions: [],          // "kokoro gpu fp16"...: precisions that gave broken sound (NaN, all zero) on this device: information for the Settings window only (greyed with the reason); the reading itself fails with the reason (BUGS 29)
     pace: 1,                       // Talking speed (Voice tab): the voice's own speaking speed (Kokoro, Piper, Supertonic, the PC's voice, a browser voice's rate)
     steps: null,                   // Supertonic only; null = from the benchmark
+    // Other languages (2026-12-20, OTHER-LANGUAGES.md): the voice for each language not written in Latin letters, by its
+    // code: "kokorozh:zm_010" (Kokoro's Chinese voices), "piperzh" (Piper's Huayan), "device" (this device's best voice for
+    // it), "device:<the browser voice's id>", "skip" (Don't read). A language not in it: Chinese = Kokoro's man (zm_010),
+    // the others = this device's best voice for them. Saved at once; made where the reading voice is made.
+    langVoice: {},
     // Read ahead (Jon, 2026-11-08: "don't limit me ... Default: 300 seconds. Have a number field and a unit field"): how much
     // sound is made ahead of the reading, on this device and with the PC alike, in seconds; no upper limit. The unit is only
     // how the number is shown (300 s, 5000 min). When the device has no room for more sound, the player holds there and
@@ -1580,6 +1593,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
     readAhead: (v) => v > 0,
     readAheadUnit: (v) => v === "s" || v === "min" || v === "h",
     theme: (v) => v === "auto" || v === "light" || v === "dark",
+    langVoice: (v) => !!v && typeof v === "object" && !Array.isArray(v) && Object.entries(v).every(([k, x]) => /^[a-z]{2,3}$/.test(k) && typeof x === "string" && x.length <= 200),
   };
   // A value this setting can hold: null only where the default is null (D7), numbers finite, else the
   // default's kind (an array for an array).
@@ -3857,15 +3871,19 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return { skipWatermarks: s.get("skipWatermarks"), rules: s.get("watermarkRules") || null, spelling: s.get("spelling"), capsAsWords: s.get("capsAsWords"), numbersToWords: s.get("numbersToWords") };
   }
 
+  // opts.lang (2026-12-20, OTHER-LANGUAGES.md): the piece is in another script's language ("zh", "ja", "ru" ...: pieces.js
+  // gives each piece the language of its script), said by a voice for that language: it takes the Chinese path below (the
+  // watermark words rules only, never the Characters list, which holds Greek and Cyrillic; no English number words,
+  // capitals or speech-verb commas), ending in "。" when it is Chinese, Japanese or Korean, else in ".".
   function clean(raw, opts) {
     const o = Object.assign({}, DEFAULTS, opts);
     const skipped = [];
     let t = String(raw == null ? "" : raw).replace(ZERO_WIDTH, "").replace(/&nbsp;/gi, " ");
-    const asian = isAsian(t);
+    const cjk = isAsian(t), asian = cjk || !!o.lang;
     if (o.skipWatermarks) t = skipWatermarks(t, compile(o.rules), skipped, asian);
     if (asian) {   // the steps below are about English: numbers as English words, capitals, speech verbs
       t = replacements(t.replace(/[~_<>]/g, " ").replace(/\[\d{1,2}\]/g, ""), o.spelling).replace(/\s+/g, " ").trim();
-      return { text: speakable(t) ? asianStop(t) : t, skipped };
+      return { text: speakable(t) ? (cjk ? asianStop(t) : endStop(t)) : t, skipped };
     }
     t = t.replace(/_/g, " ").replace(/\[\d{1,2}\]/g, "")
       .replace(/([a-z0-9][!?])(?=[A-Z])/g, "$1 ")
@@ -3908,6 +3926,13 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 // when that stays under CHUNK + CHUNK_MIN / 2; a chunk never breaks a sentence (an over-long one stays
 // whole). The piece stays one piece on the page and in the stream; the player makes the chunks in
 // parallel and appends each as it is ready.
+// Other languages (2026-12-20, OTHER-LANGUAGES.md; the Voice Kit's rule): each piece has a `lang`, the language of its
+// script (null for Latin letters: the reading voice's own; "zh", "ja", "ko", "ru" ...), and a paragraph span that mixes
+// scripts is cut where the script changes (scriptRuns), so the player can give each piece to a voice for its language.
+// Pieces join only with pieces of the same language. The watermark guard: in a span, a run of a script the watermark
+// rules call junk (TEXT's Characters list: Greek, Cyrillic ...) is a language of its own only when it is real text
+// (whole words of that script, two words or four letters at least); else it stays with the text around it, whose
+// rules remove it as before. opts.langs: false keeps the old pieces (no lang, no cut).
 (function () {
   const SHORT = 5;        // words; a piece of this many or fewer joins its neighbour
   const TAIL = 40;        // characters; a cut inside a sentence leaves no tail shorter than this
@@ -4013,43 +4038,143 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return p;
   }
 
+  // ---- The language of a piece (2026-12-20; the Voice Kit's pieces.js, with the reader's watermark guard) -------------
+  // A voice says one language, so each piece goes to a voice for its own. The language is told by the script of the
+  // letters: Chinese characters (Japanese when kana are among them), Hangul, Cyrillic, Greek, Arabic, Hebrew, Thai and
+  // the scripts of India and its neighbours. Latin letters, and scripts not listed, are the reading voice's own (null).
+  // The main script decides the small runs: in mostly Chinese (or other) text a short run of Latin letters (an "AI", a
+  // name: two words, 12 letters at most) stays with it; in mostly Latin text one lone letter of another script stays
+  // with the Latin. A Chinese character counts as 2.5 letters when the main script is weighed. Digits, spaces and
+  // punctuation go with the run before them.
+  const SCRIPTS = [["Latin", null], ["Han", "cjk", "Hiragana", "Katakana"], ["Hangul", "ko"], ["Cyrillic", "ru"], ["Greek", "el"], ["Arabic", "ar"], ["Hebrew", "he"], ["Thai", "th"],
+    ["Devanagari", "hi"], ["Bengali", "bn"], ["Tamil", "ta"], ["Telugu", "te"], ["Kannada", "kn"], ["Malayalam", "ml"], ["Gujarati", "gu"], ["Gurmukhi", "pa"], ["Sinhala", "si"],
+    ["Georgian", "ka"], ["Armenian", "hy"], ["Khmer", "km"], ["Lao", "lo"], ["Myanmar", "my"], ["Ethiopic", "am"]];
+  const classOf = (s) => [s[0]].concat(s.slice(2)).map((n) => `\\p{sc=${n}}`).join("");
+  const SCRIPT_RE = new RegExp(SCRIPTS.map((s) => `([${classOf(s)}]+)`).join("|"), "gu");
+  const SCRIPT_OF = SCRIPTS.map((s) => new RegExp(`[${classOf(s)}]`, "u"));     // a letter of script k
+  const LANG_NAME = { zh: "Chinese", ja: "Japanese", ko: "Korean", ru: "Russian", el: "Greek", ar: "Arabic", he: "Hebrew", th: "Thai", hi: "Hindi", bn: "Bengali", ta: "Tamil", te: "Telugu",
+    kn: "Kannada", ml: "Malayalam", gu: "Gujarati", pa: "Punjabi", si: "Sinhala", ka: "Georgian", hy: "Armenian", km: "Khmer", lo: "Lao", my: "Burmese", am: "Amharic" };
+  const KANA = /[\p{sc=Hiragana}\p{sc=Katakana}]/u, LETTER = /\p{L}/u;
+  const langName = (l) => LANG_NAME[l] || String(l || "");
+  // t -> [{ from, to, lang }] covering all of t, in order. junk: the watermark rules' Characters (TEXT.compile(rules).chars),
+  // or null when website junk is not skipped: a run of such a script stays only when it is real text (the guard above).
+  function scriptRuns(t, junk) {
+    t = String(t);
+    const runs = [];
+    SCRIPT_RE.lastIndex = 0;
+    for (let m; (m = SCRIPT_RE.exec(t)); ) {
+      let k = 1;
+      while (m[k] === undefined) k++;
+      const lang = SCRIPTS[k - 1][1], last = runs[runs.length - 1];
+      if (last && last.lang === lang) { last.to = m.index + m[0].length; last.letters += m[0].length; last.words++; }
+      else runs.push({ from: m.index, to: m.index + m[0].length, lang, k: k - 1, letters: m[0].length, words: 1 });
+    }
+    // The guard: a run the watermark rules would remove is no language of its own unless it is real text.
+    if (junk) {
+      const glued = (r) => {     // a word of the run holds a letter of another script ("ραпdα", "Йᴏνê1,сòМ")
+        const re = /\S+/g; let m;
+        while ((m = re.exec(t))) {
+          if (m.index >= r.to) break;
+          if (m.index + m[0].length <= r.from) continue;
+          for (const ch of m[0]) if (LETTER.test(ch) && !SCRIPT_OF[r.k].test(ch)) return true;
+        }
+        return false;
+      };
+      let changed = false;
+      for (const r of runs) {
+        if (r.lang === null || r.lang === "cjk" || !junk.test(t.slice(r.from, r.to))) continue;
+        if (!glued(r) && (r.words >= 2 || r.letters >= 4)) continue;
+        r.lang = null; r.k = 0; changed = true;
+      }
+      if (changed) for (let j = 1; j < runs.length; j++) if (runs[j].lang === runs[j - 1].lang) { const a = runs[j - 1], b = runs[j]; a.to = b.to; a.letters += b.letters; a.words += b.words; runs.splice(j, 1); j--; }
+    }
+    let latin = 0, other = 0;
+    for (const r of runs) { if (r.lang === null) latin += r.letters; else other += r.letters * (r.lang === "cjk" ? 2.5 : 1); }
+    const hostLatin = latin >= other;
+    const joinTo = (r, i) => {   // the neighbour a small run goes with, or null
+      const prev = runs[i - 1], next = runs[i + 1];
+      if (r.lang === null) return !hostLatin && r.letters <= 12 && r.words <= 2 ? (prev && prev.lang ? prev : next && next.lang ? next : null) : null;
+      if (r.lang !== "cjk" && r.letters <= 1) return hostLatin ? (prev && prev.lang === null ? prev : next && next.lang === null ? next : null) : null;
+      return null;
+    };
+    const fold = (a, b) => { a.from = Math.min(a.from, b.from); a.to = Math.max(a.to, b.to); a.letters += b.letters; a.words += b.words; };
+    for (let again = true; again && runs.length > 1; ) {
+      again = false;
+      for (let i = 0; i < runs.length; i++) {
+        const into = joinTo(runs[i], i);
+        if (!into) continue;
+        fold(into, runs[i]);
+        runs.splice(i, 1);
+        for (let j = 1; j < runs.length; j++) if (runs[j].lang === runs[j - 1].lang) { fold(runs[j - 1], runs[j]); runs.splice(j, 1); j--; }
+        again = true;
+        break;
+      }
+    }
+    if (!runs.length) return [{ from: 0, to: t.length, lang: null }];
+    return runs.map((r, i) => ({ from: i === 0 ? 0 : r.from, to: i + 1 < runs.length ? runs[i + 1].from : t.length, lang: r.lang === "cjk" ? (KANA.test(t.slice(r.from, r.to)) ? "ja" : "zh") : r.lang }));
+  }
+  // A paragraph's span as its parts by script, in the paragraph's characters: [{ from, to, lang }] (one when all one script).
+  function byScript(para, s, junk) {
+    const runs = scriptRuns(para.slice(s.from, s.to), junk);
+    if (runs.length === 1) return [{ from: s.from, to: s.to, lang: runs[0].lang }];
+    const out = [];
+    for (const r of runs) { const x = trim(para, s.from + r.from, s.from + r.to); if (x) out.push({ from: x.from, to: x.to, lang: r.lang }); }
+    return out.length ? out : [{ from: s.from, to: s.to, lang: null }];
+  }
+  // The watermark rules' Characters as one regex, when website junk is skipped (opts.text: TEXT.options()).
+  const junkOf = (text) => { const T = globalThis.TEXT; if (!T || (text && text.skipWatermarks === false)) return null; try { return T.compile(text && text.rules).chars || null; } catch (e) { return null; } };
+
   function build(ch, opts) {
-    const o = Object.assign({ readTitle: true, joinShort: true, maxChars: 600, text: undefined }, opts);
+    const o = Object.assign({ readTitle: true, joinShort: true, maxChars: 600, text: undefined, langs: true }, opts);
     const TEXT = globalThis.TEXT;
     const paras = ch.text || ch.paras || [];
     const skipped = [], seen = new Set();
     const items = [];
-    const make = (para, from, to, shown, title) => {
-      const c = TEXT.clean(shown, o.text);
+    const junk = o.langs ? junkOf(o.text) : null;
+    const make = (para, from, to, shown, title, lang) => {
+      const c = TEXT.clean(shown, lang ? Object.assign({}, o.text, { lang }) : o.text);
       for (const w of c.skipped) if (!seen.has(w)) { seen.add(w); skipped.push(w); }
       if (!c.text && c.skipped.length && TEXT.speakable(shown)) return null;      // only a watermark: nothing to read
       const spoken = c.skipped.reduce((s, w) => s.split(w).join(" "), shown);     // the words that count: not the watermarks
-      const p = { chapter: ch.c != null ? ch.c : ch.n, parts: [{ para, from, to, text: shown, speech: c.text, words: words(spoken) }] };
+      const p = { chapter: ch.c != null ? ch.c : ch.n, parts: [{ para, from, to, text: shown, speech: c.text, words: words(spoken) }], lang: lang || null };
       if (title) p.title = true;
       return finish(p);
     };
     if (o.readTitle && ch.title && ch.heading !== false) {      // a file name or a part label is not read aloud (library)
       const title = String(ch.title);
-      const spoken = /^chapter\s+\d+\b/i.test(title) || ch.n == null || asian(title) ? title : `Chapter ${ch.n}. ${title}`;   // "Chapter N." only when the chapter has a number
-      const p = make(-1, 0, title.length, spoken, true);
-      if (p) items.push(p);
+      const plain = /^chapter\s+\d+\b/i.test(title) || ch.n == null || asian(title);   // "Chapter N." only when the chapter has a number
+      const runs = o.langs ? byScript(title, { from: 0, to: title.length }, junk) : [{ from: 0, to: title.length, lang: null }];
+      if (runs.length === 1) {
+        const p = make(-1, 0, title.length, plain ? title : `Chapter ${ch.n}. ${title}`, true, runs[0].lang);
+        if (p) items.push(p);
+      } else {                                                  // a title in two scripts: a title piece for each
+        if (!plain && runs[0].lang !== null) { const p = make(-1, 0, 0, `Chapter ${ch.n}.`, true, null); if (p) items.push(p); }
+        runs.forEach((r, j) => {
+          const shown = title.slice(r.from, r.to);
+          const p = make(-1, r.from, r.to, !plain && j === 0 && r.lang === null ? `Chapter ${ch.n}. ${shown}` : shown, true, r.lang);
+          if (p) items.push(p);
+        });
+      }
     }
     paras.forEach((para, i) => {
+      const text = String(para);
       for (const s of cut(para, o.maxChars)) {
-        const p = make(i, s.from, s.to, String(para).slice(s.from, s.to));
-        if (p) items.push(p);
+        for (const x of o.langs ? byScript(text, s, junk) : [{ from: s.from, to: s.to, lang: null }]) {
+          const p = make(i, x.from, x.to, text.slice(x.from, x.to), false, x.lang);
+          if (p) items.push(p);
+        }
       }
     });
     const pieces = o.joinShort ? join(items) : items;
     return { pieces, before: items.length, skipped };
   }
 
-  // Jon's rule. The title and pause pieces stand alone and end a run.
+  // Jon's rule. The title and pause pieces stand alone and end a run; pieces in other languages join only their own.
   function join(items) {
     const out = [];
     for (const p of items) {
       const last = out[out.length - 1];
-      if (last && !last.title && !last.pause && !p.title && !p.pause && (p.words <= SHORT || last.words <= SHORT)) {
+      if (last && !last.title && !last.pause && !p.title && !p.pause && (last.lang || null) === (p.lang || null) && (p.words <= SHORT || last.words <= SHORT)) {
         last.parts.push(...p.parts);
         finish(last);
       } else out.push(p);
@@ -4057,7 +4182,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return out;
   }
 
-  const split = (piece) => piece.parts.map((part) => finish({ chapter: piece.chapter, parts: [part], ...(piece.title ? { title: true } : {}) }));
+  const split = (piece) => piece.parts.map((part) => finish({ chapter: piece.chapter, parts: [part], lang: piece.lang || null, ...(piece.title ? { title: true } : {}) }));
 
   // The chunks of a speech text: [{ from, to, text }] in its characters (one chunk when it fits).
   function chunks(speech, max) {
@@ -4093,7 +4218,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return { readTitle: s.get("readTitle"), joinShort: s.get("joinShort"), maxChars: 600, text: globalThis.TEXT.options(s) };
   }
 
-  globalThis.PIECES = { build, split, cut, chunks, sentences, words, asian, limit, options, SHORT, TAIL, CHUNK, CHUNK_MIN };
+  globalThis.PIECES = { build, split, cut, chunks, sentences, words, asian, limit, options, scriptRuns, byScript, langName, LANG_NAME, SHORT, TAIL, CHUNK, CHUNK_MIN };
 })();
 </script>
 <script>
@@ -7614,7 +7739,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* apps-button.js 1.52, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.54, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -7637,7 +7762,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   function builtIn() {
     if (ran || root.AppsKit) return;
     ran = true;
-/* apps-button.js 1.52: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.54: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -7669,7 +7794,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.52";
+  const VERSION = "1.54";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -10906,6 +11031,35 @@ button:disabled{cursor:default;opacity:.55;background:none}
     return null;
   }
 
+  // ---- Another sample rate (2026-12-20, OTHER-LANGUAGES.md): another voice's piece put into the reading's one MP3 stream at
+  // the reading voice's rate (Kokoro Chinese's 24 kHz beside Piper's 22.05 kHz). A windowed sinc (a Hann window over 12
+  // samples each side, low-passed below the lower rate's limit when going down), its weights in a table of 256 phases:
+  // about 24 multiplications a sample, a few ms for a second of sound. Gives a new Float32Array (the same one when the
+  // rates are the same).
+  function resample(a, from, to) {
+    if (!(from > 0 && to > 0) || from === to || !a || !a.length) return a;
+    const ratio = from / to, cut = Math.min(1, to / from), W = 12, P = 256, T = 2 * W;
+    const table = new Float32Array((P + 1) * T);
+    for (let p = 0; p <= P; p++) {
+      let sum = 0;
+      for (let j = 0; j < T; j++) {
+        const d = p / P + W - 1 - j, sd = d * cut;            // the distance from the output sample to input sample c - W + 1 + j
+        const w = (sd === 0 ? 1 : Math.sin(Math.PI * sd) / (Math.PI * sd)) * (Math.abs(d) >= W ? 0 : 0.5 + 0.5 * Math.cos(Math.PI * d / W));
+        table[p * T + j] = w; sum += w;
+      }
+      if (sum) for (let j = 0; j < T; j++) table[p * T + j] /= sum;
+    }
+    const n = Math.max(1, Math.round(a.length / ratio)), out = new Float32Array(n), last = a.length - 1;
+    for (let i = 0; i < n; i++) {
+      const x = i * ratio, c = Math.floor(x), row = Math.round((x - c) * P) * T, k0 = c - W + 1;
+      let s = 0;
+      if (k0 >= 0 && k0 + T - 1 <= last) for (let j = 0; j < T; j++) s += a[k0 + j] * table[row + j];
+      else for (let j = 0; j < T; j++) { const k = k0 + j; if (k >= 0 && k <= last) s += a[k] * table[row + j]; }
+      out[i] = s;
+    }
+    return out;
+  }
+
   // The voice order (PLAN.md): best-sounding first; the voice list follows it.
   const ORDER = ["kokoro", "piper", "supertonic", "webspeech"];
   const rank = (e) => { const i = ORDER.indexOf(e.id); return i < 0 ? ORDER.length : i; };
@@ -10946,7 +11100,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
     get: (id) => engines.get(id) || null,
     list: () => Array.from(engines.values()).filter((e) => !e.hidden).sort((a, b) => rank(a) - rank(b)),
     ids: () => Array.from(engines.keys()),
-    spread, silence, VOICED_RMS, MIN_VOICED_MS,
+    spread, silence, resample, VOICED_RMS, MIN_VOICED_MS,
     KIND_NAME, GRADE_WORD, QUALITY, chipWord, kindName, voiceLabel,
     // The kind of the voice a setting names ("natural" ... "device"; "" for one not in this build).
     kindOf: (setting) => { const E = engines.get(parse(setting).engine); return (E && E.kind) || ""; },
@@ -12326,12 +12480,25 @@ button:disabled{cursor:default;opacity:.55;background:none}
 // the next utterance waits 300 ms (Android drops one given right after cancel()). The voice setting
 // "webspeech" (no voice named) means the device's default English voice; a named voice that is not
 // on this device fails at init with the reason (`cannot`; no fallbacks, PLAN.md).
+// Other languages (2026-12-20, OTHER-LANGUAGES.md; the Voice Kit's webspeech.js): a piece with a `lang` (pieces.js: the
+// language of its script, "zh", "ja", "ru" ...) is said by the device's own voice for that language (opts.lang, and
+// opts.langVoice: the one chosen in Settings → Voice → Other languages, when it is here; else voiceFor: the device's
+// offline voices first, then online ones; for Chinese the Mandarin of the mainland, then of Taiwan, then Cantonese).
+// The player also uses it for those pieces between a model voice's pieces. listReady() gets the device's list (waking
+// Android's speech engine when it lists nothing) without choosing a voice.
 (function () {
   const ONLINE_MAX = 220;
   const ANDROID = /Android/i.test(navigator.userAgent);
   const synth = () => globalThis.speechSynthesis;
   const en = (v) => /^en([-_]|$)/i.test(v.lang || "");
   const idOf = (v) => v.voiceURI || v.name;
+  // The language tags a device may give its voices, best first (lower case, "-" between the parts).
+  const LANG_TAGS = {
+    zh: ["zh-cn", "cmn-cn", "cmn-hans-cn", "zh-hans-cn", "zh-hans", "zh-sg", "cmn", "zh-tw", "cmn-tw", "zh-hant-tw", "zh-hant", "zh-hk", "yue-hk", "yue", "zh"],
+    ja: ["ja"], ko: ["ko"], ru: ["ru", "uk", "be", "bg", "sr", "mk", "kk"], el: ["el"], ar: ["ar"], he: ["he", "iw"], th: ["th"], hi: ["hi", "mr", "ne"],
+    bn: ["bn"], ta: ["ta"], te: ["te"], kn: ["kn"], ml: ["ml"], gu: ["gu"], pa: ["pa"], si: ["si"], ka: ["ka"], hy: ["hy"], km: ["km"], lo: ["lo"], my: ["my"], am: ["am"],
+  };
+  const tagOf = (v) => String((v && v.lang) || "").toLowerCase().replace(/_/g, "-");
 
   const E = {
     id: "webspeech", name: "Browser voices", kind: "device",
@@ -12384,6 +12551,55 @@ button:disabled{cursor:default;opacity:.55;background:none}
       this.maxChars = v.localService ? 0 : ONLINE_MAX;
       log("voice", `browser voice: ${v.name} (${v.lang}, ${v.localService ? "local: whole pieces" : `online: pieces cut at ${ONLINE_MAX} characters`})${want ? "" : " (the device's default English voice)"}; no silent-piece check for a browser voice (the device speaks the text itself and the reader never gets its sound)`);
     },
+    // The device's list without choosing a voice (the player asks for the voices of other languages through it). True when there is one.
+    async listReady() {
+      const ss = synth();
+      if (!ss || typeof SpeechSynthesisUtterance === "undefined") return false;
+      if (this.refresh()) return true;
+      await this.wait(800);
+      if (!this.list.length && ANDROID) {   // Android lists nothing until its speech engine is awake
+        try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; ss.speak(u); } catch (e) {}
+        await this.wait(4000);
+      }
+      return this.list.length > 0;
+    },
+    // The device's voice for a language (pieces.js gives each piece the language of its script), or null.
+    voiceFor(lang) {
+      if (!lang || !this.list.length) return null;
+      const want = LANG_TAGS[lang] || [lang];
+      let best = null, score = -1;
+      for (const v of this.list) {
+        const t = tagOf(v), k = want.findIndex((w) => t === w || t.startsWith(w + "-"));
+        if (k < 0) continue;
+        const sc = (want.length - k) * 4 + (v.localService ? 2 : 0) + (v.default ? 1 : 0);
+        if (sc > score) { score = sc; best = v; }
+      }
+      return best;
+    },
+    // The device's voice for a language with the one chosen in Settings first (want: its id or name), when it is here AND
+    // speaks that language (2026-12-21: a voice of another language, an English one chosen for Chinese by a stale setting,
+    // is never used for it: it reads each Chinese character as "Chinese letter").
+    pickFor(lang, want) {
+      if (want && this.list.length) { const v = this.list.find((x) => idOf(x) === want || x.name === want); if (v && this.speaks(v, lang)) return v; }
+      return this.voiceFor(lang);
+    },
+    // Does this voice (a SpeechSynthesisVoice) speak that language?
+    speaks(v, lang) { const t = tagOf(v); return !!t && (LANG_TAGS[lang] || [lang]).some((w) => t === w || t.startsWith(w + "-")); },
+    // Every voice the device has for a language, for the Settings window: [{ id, name, online }], the best first.
+    voicesFor(lang) {
+      if (!lang) return [];
+      try { this.refresh(); } catch (e) {}
+      const want = LANG_TAGS[lang] || [lang], best = this.voiceFor(lang);
+      const out = this.list.filter((v) => { const t = tagOf(v); return want.some((w) => t === w || t.startsWith(w + "-")); });
+      out.sort((a, b) => (b === best) - (a === best));
+      return out.map((v) => ({ id: idOf(v), name: v.name, online: !v.localService }));
+    },
+    // The languages (of LANG_TAGS) the device has a voice for: [{ lang, name, online }].
+    languages() {
+      try { this.refresh(); } catch (e) {}
+      return Object.keys(LANG_TAGS).map((l) => ({ lang: l, v: this.voiceFor(l) })).filter((x) => x.v).map((x) => ({ lang: x.lang, name: x.v.name, online: !x.v.localService }));
+    },
+    LANG_TAGS,
     // For the Settings window: the device speaks; none of the model knobs apply but Talking speed (its rate, times Playback speed).
     describe() { return { runOn: [], precisions: [], pace: true, steps: false, copies: false, speaker: 0 }; },
     hasBoundaries() {
@@ -12405,7 +12621,11 @@ button:disabled{cursor:default;opacity:.55;background:none}
       const ss = synth();
       const text = String((piece && piece.speech) || "");
       const from = Math.max(0, Math.min(text.length, Number(opts && opts.from) || 0));
-      const v = this.voice, online = !!(v && !v.localService), vid = v ? idOf(v) : "", vname = v ? v.name : "the browser voice";
+      // A piece in another language: the device's voice for it, and never another one (no voice for it: nothing is said,
+      // { skipped: true }; the reading voice of another language would read Chinese as "Chinese letter" over and over).
+      const lv = opts && opts.lang ? this.pickFor(opts.lang, opts.langVoice) : null;
+      if (opts && opts.lang && !lv) { log("voice", `nothing said for a piece in ${opts.lang}: this device has no voice for it`); return Promise.resolve({ chars: text.length, ms: 0, skipped: true }); }
+      const v = lv || this.voice, online = !!(v && !v.localService), vid = v ? idOf(v) : "", vname = v ? v.name : "the browser voice";
       const rate = Math.max(0.1, Math.min(10, (Number(opts && opts.speed) || 1) * (Number(opts && opts.pace) || 1)));
       const volume = opts && opts.volume != null ? Math.max(0, Math.min(1, Number(opts.volume))) : 1;
       const rest = text.slice(from);
@@ -13082,11 +13302,13 @@ button:disabled{cursor:default;opacity:.55;background:none}
       log("voice", `Use my PC: ${globalThis.CLOUDVOICE.short()} is ready`);
     },
     // A piece: sent at once when connected, else kept until the connection is back (the loop runs meanwhile).
+    // opts.over (2026-12-20, OTHER-LANGUAGES.md): another voice for this piece, { engine, voice, runOn }: a Chinese piece
+    // made with Kokoro's Chinese voices ("kokorozh", "zm_010") while the PC makes the reading voice (player.js).
     synth(piece, opts) {
-      const o = st.opts || {};
+      const over = (opts && opts.over) || null, o = Object.assign({}, st.opts || {}, over || {});
       const id = piece.id || `p${++st.seq}`;
       const ahead = globalThis.STREAM && STREAM.ahead ? Number(STREAM.ahead()) || 0 : null;
-      const msg = JSON.stringify({ type: "synth", id, text: piece.speech, engine: o.engine || "kokoro", voice: o.voice, runOn: o.runOn, precision: o.precision, pace: (opts && opts.pace) || o.pace, steps: o.steps, speed: SETTINGS.get("speed"), ahead_s: ahead });
+      const msg = JSON.stringify({ type: "synth", id, text: piece.speech, engine: o.engine || "kokoro", voice: o.voice, runOn: o.runOn, precision: o.precision, pace: (opts && opts.pace) || o.pace, steps: over ? undefined : o.steps, speed: SETTINGS.get("speed"), ahead_s: ahead });
       return new Promise((resolve, reject) => {
         const w = { resolve, reject, msg, sent: false };
         st.waiters.set(id, w);
@@ -13094,6 +13316,11 @@ button:disabled{cursor:default;opacity:.55;background:none}
         if (connected()) { if (!waitingOnPC()) st.lastMsg = performance.now(); w.sent = true; mark(id, "queued"); st.ws.send(msg); }   // the stale clock starts with the first piece waiting
         else ensure();
       });
+    },
+    // Load another voice on the PC ahead of its pieces (a reading's Chinese parts: player.js), without waiting for it.
+    warm(o) {
+      if (!o || !connected()) return false;
+      try { st.ws.send(JSON.stringify({ type: "prepare", engine: o.engine, voice: o.voice, runOn: o.runOn, precision: "fp32" })); log("voice", `Use my PC: ${pcName()} is asked to load ${o.engine} ${o.voice} for the other language's parts`); return true; } catch (e) { return false; }
     },
     stop() {
       if (connected()) { try { st.ws.send(JSON.stringify({ type: "cancel" })); } catch (e) {} }
@@ -13199,6 +13426,755 @@ button:disabled{cursor:default;opacity:.55;background:none}
   // stays on and a book is open.
   // (The light check when a book opened went on 2026-11-14, Jon's answer Q6: opening a book to read contacts nothing of
   // the PC's voice; the first Play does, and the relay's own connection is the cloud kit's.)
+})();
+</script>
+<script>
+// engines/piperzh.js: Piper's Chinese voice (zh_CN-huayan-medium, rhasspy/piper-voices, Mandarin), made on this
+// device. The player gives it the pieces in Chinese characters whatever the reading voice is, when the voice is made on
+// this device (player.js routeLangs; with Jon's desktop the PC makes them, services\voice in pc-relay). It is not in the
+// voice list (hidden).
+// Piper reads Chinese with espeak-ng's Mandarin ("cmn"), which the phonemizer of engines/piper.js lacks (phonemizer 1.2.1
+// knows English only), so the words go to phonemes with piper-phonemize built for the web with the data of every
+// espeak-ng language (@diffusionstudio/piper-wasm 1.0.0: 0.8 MB of code and 18 MB of data); the phonemes go to the
+// voice's own phoneme ids as engines/piper.js does it (the PC does the same, so both make the same sound), and the voice
+// runs on onnxruntime-web 1.22.0 (the same files as Light), one thread per worker, on the processor. Everything comes
+// from the model store (models.js), so after the first download (about 93 MB with the runtime, 82 MB when Light is
+// already here) it works without internet. A piece is cut at 120 characters (about 34 Chinese characters).
+(function () {
+  const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
+  const PP = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize";
+  const VOICES_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/";
+  const VOICE = { id: "zh_CN-huayan-medium", path: "zh/zh_CN/huayan/medium/zh_CN-huayan-medium.onnx", size: 63201294, jsonSize: 4822 };
+  const LIBS = [{ url: ORT + "ort.wasm.min.mjs", size: 48259 }, { url: ORT + "ort-wasm-simd-threaded.mjs", size: 20856 }, { url: ORT + "ort-wasm-simd-threaded.wasm", size: 11210254 }];
+  const PP_FILES = [{ url: PP + ".js", size: 120714 }, { url: PP + ".wasm", size: 635212 }, { url: PP + ".data", size: 18077249 }];
+  const VOICE_FILES = [{ url: VOICES_URL + VOICE.path + ".json", size: VOICE.jsonSize }, { url: VOICES_URL + VOICE.path, size: VOICE.size }];
+  const files = () => LIBS.concat(PP_FILES, VOICE_FILES);
+  const catalog = () => [{ owner: "Piper shared files", files: LIBS.slice() }, { owner: "Chinese pronunciation (piper-phonemize)", files: PP_FILES.slice() }, { owner: `Piper ${VOICE.id}`, files: VOICE_FILES.slice() }];
+
+  const WORKER = `
+    const ORT = ${JSON.stringify(ORT)}, PP = ${JSON.stringify(PP)}, VOICE_URL = ${JSON.stringify(VOICES_URL + VOICE.path)};
+    // a stored file as a blob: address of the right type (the library loads its .wasm and .data itself, past the fetch shim)
+    const blobOf = async (url, type) => URL.createObjectURL(new Blob([await (await fetch(url)).arrayBuffer()], { type }));
+    self.ENGINE = {
+      ort: null, pp: null, out: [], err: [], session: null, config: null,
+      async init(opts, api) {
+        if (!this.ort) {
+          const m = await importLib(ORT + "ort.wasm.min.mjs");
+          this.ort = m.default || m;
+          this.ort.env.wasm.numThreads = 1;
+          this.ort.env.wasm.wasmPaths = { mjs: await libUrl(ORT + "ort-wasm-simd-threaded.mjs"), wasm: ORT + "ort-wasm-simd-threaded.wasm" };
+        }
+        if (!this.pp) {
+          importScripts(await libUrl(PP + ".js"));               // defines createPiperPhonemize (an Emscripten module)
+          const wasm = await blobOf(PP + ".wasm", "application/wasm"), data = await blobOf(PP + ".data", "application/octet-stream");
+          this.pp = await createPiperPhonemize({ print: (l) => this.out.push(l), printErr: (l) => this.err.push(l), locateFile: (f) => (f.endsWith(".wasm") ? wasm : f.endsWith(".data") ? data : f) });
+          URL.revokeObjectURL(data); URL.revokeObjectURL(wasm);
+        }
+        if (!this.session) {
+          this.config = await (await fetch(VOICE_URL + ".json")).json();
+          this.session = await this.ort.InferenceSession.create(await (await fetch(VOICE_URL)).arrayBuffer(), { executionProviders: ["wasm"] });
+        }
+        const c = this.config;
+        return { sampleRate: c.audio.sample_rate, espeak: c.espeak.voice, scales: [c.inference.noise_scale, c.inference.length_scale, c.inference.noise_w] };
+      },
+      // Words to phonemes with espeak-ng's own language for the voice (Mandarin: "cmn").
+      phonemes(text) {
+        this.out.length = 0; this.err.length = 0;
+        this.pp.callMain(["-l", this.config.espeak.voice, "--input", JSON.stringify([{ text }]), "--espeak_data", "/espeak-ng-data"]);
+        const line = this.out.find((l) => l.trim().startsWith("{"));
+        if (!line) throw new Error("the Chinese pronunciation gave nothing" + (this.err.length ? ": " + this.err.join(" ").slice(0, 200) : ""));
+        return (JSON.parse(line).phonemes || []).join("");
+      },
+      async synth(text, opts, api) {
+        const ort = this.ort, c = this.config, map = c.phoneme_id_map;
+        const ph = this.phonemes(text);
+        const ids = [...map["^"], ...map["_"]];
+        for (const ch of ph) { if (map[ch]) ids.push(...map[ch], ...map["_"]); }
+        ids.push(...map["$"]);
+        const pace = Number(opts.pace) > 0 ? Number(opts.pace) : 1;
+        const feeds = {
+          input: new ort.Tensor("int64", BigInt64Array.from(ids.map(BigInt)), [1, ids.length]),
+          input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(ids.length)]), [1]),
+          scales: new ort.Tensor("float32", Float32Array.from([c.inference.noise_scale, c.inference.length_scale / pace, c.inference.noise_w]), [3]),
+        };
+        const out = await this.session.run(feeds);
+        return { audio: new Float32Array(out.output.data), sampleRate: c.audio.sample_rate, phonemes: ph };
+      },
+      stop() {},
+    };
+  `;
+
+  const E = {
+    id: "piperzh", name: "Piper Chinese (Huayan)", kind: "light", hidden: true, langs: ["zh"],
+    voices: [{ id: VOICE.id, name: "Huayan · Mandarin", size: VOICE.size, jsonSize: VOICE.jsonSize }],
+    can: { timing: false, reroll: false, copies: true },
+    sampleRate: 22050, maxChars: 120,
+    status: "", copies: 1, pool: null, voice: "",
+    files, catalog, code: WORKER, VOICE,
+
+    async init(opts) {
+      const o = { voice: VOICE.id, pace: Number(opts && opts.pace) > 0 ? Number(opts.pace) : 1 };
+      const r = await VOICEWORK.load(this, { owner: "Piper Chinese (Huayan)", files: files(), code: WORKER, opts: o, copies: Math.min(2, VOICEWORK.copies(opts && opts.copies, { engine: "piper", runOn: "cpu" })) });
+      this.sampleRate = r.sampleRate || this.sampleRate;
+      if (this.voice !== VOICE.id) { this.voice = VOICE.id; log("voice", `Piper Chinese ${VOICE.id}: ${r.sampleRate} Hz, espeak ${r.espeak}, the voice's own scales ${(r.scales || []).join(" / ")}`); }
+    },
+    async synth(piece, opts) {
+      const r = await this.pool.synth(piece.speech, { voice: VOICE.id, pace: Number(opts && opts.pace) > 0 ? Number(opts.pace) : 1 });
+      return { audio: r.audio, sampleRate: r.sampleRate, peak: r.peak };
+    },
+    stop() { if (this.pool) this.pool.stop(); },
+    memory() { return this.pool ? this.pool.memory() : ""; },
+    describe() { return { runOn: [{ id: "cpu", label: "Processor", off: "" }], precisions: [], pace: true, steps: false }; },
+  };
+  ENGINE.register(E);
+})();
+</script>
+<script>
+// src/zh/g2p.js: Chinese text to phonemes for Kokoro-82M-v1.1-zh. A port of misaki 0.9.4 ZHG2P(version='1.1') (hexgrad/misaki
+// zh.py, zh_frontend.py, tone_sandhi.py, and cn2an 0.5.24's an2cn transform), rule for rule, checked against the Python
+// original by test\zhg2p.test.mjs. Words and tags come from jieba-wasm, syllables from the pinyin data src\zh\zh-pinyin.json
+// (pypinyin as misaki loads it, trimmed by tools\zh-pinyin.py), both passed in; pinyin-pro is the second choice.
+// One top-level declaration and nothing outside it: a Web Worker gets it as `(${zhG2PLib})()`, Node with new Function.
+//
+//   const ZH = zhG2PLib();
+//   const g2p = ZH.make({ tag: ZH.fromJieba(jb), pinyin: ZH.fromPinyinData(json), en });   // jb: jieba-wasm after init
+//   g2p("今天是2024年12月20日。")  // "ㄐ阴1ㄊ言1/ㄕ十4/ㄦ4ㄌ应2ㄦ4/ㄙㄭ4ㄋ言2/ㄕ十2ㄦ4月4/ㄦ4ㄕ十2ㄖ十4."
+//
+// make({ tag, pinyin, en, search, context }) returns g2p(text): the phonemes misaki gives for text.
+//   tag(text)     [{ word, tag }]: jieba posseg's words and tags (fromJieba(jb) makes it from jieba-wasm). Its tag.search,
+//                 or search(word), is jieba cut_for_search, which the tone rules use to split a word in two.
+//   pinyin(text)  one syllable per character ("ni3", "le5" or "le0", "lv4" or "lü4"; anything else = no reading).
+//                 fromPinyinData(json) or fromPinyinPro(pinyinPro) makes it.
+//   en(text)      optional: an English run to phonemes. Without it an English run is "❓", as in misaki. If it returns a
+//                 promise, g2p returns a promise too.
+//   context       "word": pinyin is asked once per jieba word, as misaki asks pypinyin (fromPinyinData's own choice);
+//                 "run": once per Chinese run, so its own word context picks polyphones (fromPinyinPro's). Default: the
+//                 pinyin function's .context, else "run".
+// Where Python would stop with an IndexError (a syllable without a final, such as 呣 m2 next to a third tone), this goes on.
+function zhG2PLib() {
+  "use strict";
+  const UNK = "\u{2753}", BU = "不", YI = "一";
+  const XENG = new Set(["x", "eng"]);
+  const set = (s) => new Set(s.split(" "));
+  const ZH_MAP = new Map(Object.entries({ b: "ㄅ", p: "ㄆ", m: "ㄇ", f: "ㄈ", d: "ㄉ", t: "ㄊ", n: "ㄋ", l: "ㄌ", g: "ㄍ", k: "ㄎ", h: "ㄏ", j: "ㄐ", q: "ㄑ", x: "ㄒ", zh: "ㄓ", ch: "ㄔ", sh: "ㄕ", r: "ㄖ", z: "ㄗ", c: "ㄘ", s: "ㄙ", a: "ㄚ", o: "ㄛ", e: "ㄜ", ie: "ㄝ", ai: "ㄞ", ei: "ㄟ", ao: "ㄠ", ou: "ㄡ", an: "ㄢ", en: "ㄣ", ang: "ㄤ", eng: "ㄥ", er: "ㄦ", i: "ㄧ", u: "ㄨ", v: "ㄩ", ii: "ㄭ", iii: "十", ve: "月", ia: "压", ian: "言", iang: "阳", iao: "要", in: "阴", ing: "应", iong: "用", iou: "又", ong: "中", ua: "穵", uai: "外", uan: "万", uang: "王", uei: "为", uen: "文", ueng: "瓮", uo: "我", van: "元", vn: "云" }));
+  for (const p of ";:,.!?/—…\"()“” 12345R") ZH_MAP.set(p, p);
+  const PUNC = new Set(";:,.!?—…\"()“”");       // ZHFrontend.punc
+  const SANDHI_PUNC = "、：，；。？！“”‘’':,;.?!";  // ToneSandhi.punc
+  // misaki's own pypinyin phrases (as TONE3), used for a word that is one of them (its 地 = "de" is in zh-pinyin.json)
+  const PHRASES = new Map(Object.entries({ 开户行: "kai1 hu4 hang2", 发卡行: "fa4 ka3 hang2", 放款行: "fang4 kuan3 hang2", 茧行: "jian3 hang2", 行号: "hang2 hao4", 各地: "ge4 di4", 借还款: "jie4 huan2 kuan3", 时间为: "shi2 jian1 wei2", 为准: "wei2 zhun3", 色差: "se4 cha1", 嗲: "dia3", 呗: "bei5", 不: "bu4", 咗: "zuo5", 嘞: "lei5", 掺和: "chan1 huo5" }).map(([k, v]) => [k, v.split(" ")]));
+  const MUST_ERHUA = set("小院儿 胡同儿 范儿 老汉儿 撒欢儿 寻老礼儿 妥妥儿 媳妇儿");
+  const NOT_ERHUA = set("虐儿 为儿 护儿 瞒儿 救儿 替儿 有儿 一儿 我儿 俺儿 妻儿 拐儿 聋儿 乞儿 患儿 幼儿 孤儿 婴儿 婴幼儿 连体儿 脑瘫儿 流浪儿 体弱儿 混血儿 蜜雪儿 舫儿 祖儿 美儿 应采儿 可儿 侄儿 孙儿 侄孙儿 女儿 男儿 红孩儿 花儿 虫儿 马儿 鸟儿 猪儿 猫儿 狗儿 少儿");
+  const MUST_NEURAL = set("麻烦 麻利 鸳鸯 高粱 骨头 骆驼 马虎 首饰 馒头 馄饨 风筝 难为 队伍 阔气 闺女 门道 锄头 铺盖 铃铛 铁匠 钥匙 里脊 里头 部分 那么 道士 造化 迷糊 连累 这么 这个 运气 过去 软和 转悠 踏实 跳蚤 跟头 趔趄 财主 豆腐 讲究 记性 记号 认识 规矩 见识 裁缝 补丁 衣裳 衣服 衙门 街坊 行李 行当 蛤蟆 蘑菇 薄荷 葫芦 葡萄 萝卜 荸荠 苗条 苗头 苍蝇 芝麻 舒服 舒坦 舌头 自在 膏药 脾气 脑袋 脊梁 能耐 胳膊 胭脂 胡萝 胡琴 胡同 聪明 耽误 耽搁 耷拉 耳朵 老爷 老实 老婆 戏弄 将军 翻腾 罗嗦 罐头 编辑 结实 红火 累赘 糨糊 糊涂 精神 粮食 簸箕 篱笆 算计 算盘 答应 笤帚 笑语 笑话 窟窿 窝囊 窗户 稳当 稀罕 称呼 秧歌 秀气 秀才 福气 祖宗 砚台 码头 石榴 石头 石匠 知识 眼睛 眯缝 眨巴 眉毛 相声 盘算 白净 痢疾 痛快 疟疾 疙瘩 疏忽 畜生 生意 甘蔗 琵琶 琢磨 琉璃 玻璃 玫瑰 玄乎 狐狸 状元 特务 牲口 牙碜 牌楼 爽快 爱人 热闹 烧饼 烟筒 烂糊 点心 炊帚 灯笼 火候 漂亮 滑溜 溜达 温和 清楚 消息 浪头 活泼 比方 正经 欺负 模糊 槟榔 棺材 棒槌 棉花 核桃 栅栏 柴火 架势 枕头 枇杷 机灵 本事 木头 木匠 朋友 月饼 月亮 暖和 明白 时候 新鲜 故事 收拾 收成 提防 挖苦 挑剔 指甲 指头 拾掇 拳头 拨弄 招牌 招呼 抬举 护士 折腾 扫帚 打量 打算 打扮 打听 打发 扎实 扁担 戒指 懒得 意识 意思 悟性 怪物 思量 怎么 念头 念叨 别人 快活 忙活 志气 心思 得罪 张罗 弟兄 开通 应酬 庄稼 干事 帮手 帐篷 希罕 师父 师傅 巴结 巴掌 差事 工夫 岁数 屁股 尾巴 少爷 小气 小伙 将就 对头 对付 寡妇 家伙 客气 实在 官司 学问 字号 嫁妆 媳妇 媒人 婆家 娘家 委屈 姑娘 姐夫 妯娌 妥当 妖精 奴才 女婿 头发 太阳 大爷 大方 大意 大夫 多少 多么 外甥 壮实 地道 地方 在乎 困难 嘴巴 嘱咐 嘟囔 嘀咕 喜欢 喇嘛 喇叭 商量 唾沫 哑巴 哈欠 哆嗦 咳嗽 和尚 告诉 告示 含糊 吓唬 后头 名字 名堂 合同 吆喝 叫唤 口袋 厚道 厉害 千斤 包袱 包涵 匀称 勤快 动静 动弹 功夫 力气 前头 刺猬 刺激 别扭 利落 利索 利害 分析 出息 凑合 凉快 冷战 冤枉 冒失 养活 关系 先生 兄弟 便宜 使唤 佩服 作坊 体面 位置 似的 伙计 休息 什么 人家 亲戚 亲家 交情 云彩 事情 买卖 主意 丫头 丧气 两口 东西 东家 世故 不由 下水 下巴 上头 上司 丈夫 丈人 一辈 那个 菩萨 父亲 母亲 咕噜 邋遢 费用 冤家 甜头 介绍 荒唐 大人 泥鳅 幸福 熟悉 计划 扑腾 蜡烛 姥爷 照顾 喉咙 吉他 弄堂 蚂蚱 凤凰 拖沓 寒碜 糟蹋 倒腾 报复 逻辑 盘缠 喽啰 牢骚 咖喱 扫把 惦记");
+  const MUST_NOT_NEURAL = set("男子 女子 分子 原子 量子 莲子 石子 瓜子 电子 人人 虎虎 幺幺 干嘛 学子 哈哈 数数 袅袅 局地 以下 娃哈哈 花花草草 留得 耕地 想想 熙熙 攘攘 卵子 死死 冉冉 恳恳 佼佼 吵吵 打打 考考 整整 莘莘 落地 算子 家家户户 青青");
+
+  // Python string semantics: characters are code points; isspace, strip, isnumeric as Python 3.14 (Unicode 16) has them
+  const SPACE = new Set("\u{9}\u{a}\u{b}\u{c}\u{d}\u{1c}\u{1d}\u{1e}\u{1f}\u{20}\u{85}\u{a0}\u{1680}\u{2000}\u{2001}\u{2002}\u{2003}\u{2004}\u{2005}\u{2006}\u{2007}\u{2008}\u{2009}\u{200a}\u{2028}\u{2029}\u{202f}\u{205f}\u{3000}");
+  const NUMX = new Set(Array.from("\u{3405}\u{3483}\u{382a}\u{3b4d}\u{4e00}\u{4e03}\u{4e07}\u{4e09}\u{4e24}\u{4e5d}\u{4e8c}\u{4e94}\u{4e96}\u{4eac}\u{4ebf}\u{4ec0}\u{4edf}\u{4ee8}\u{4f0d}\u{4f70}\u{4fe9}\u{5006}\u{5104}\u{5146}\u{5169}\u{516b}\u{516d}\u{5341}\u{5343}\u{5344}\u{5345}\u{534c}\u{53c1}\u{53c2}\u{53c3}\u{53c4}\u{56db}\u{58f1}\u{58f9}\u{5e7a}\u{5efe}\u{5eff}\u{5f0c}\u{5f0d}\u{5f0e}\u{5f10}\u{62d0}\u{62fe}\u{634c}\u{67d2}\u{6d1e}\u{6f06}\u{7396}\u{767e}\u{7695}\u{79ed}\u{8086}\u{842c}\u{8cae}\u{8cb3}\u{8d30}\u{920e}\u{94a9}\u{9621}\u{9646}\u{964c}\u{9678}\u{96f6}\u{f96b}\u{f973}\u{f978}\u{f9b2}\u{f9d1}\u{f9d3}\u{f9fd}\u{20001}\u{20064}\u{200e2}\u{20121}\u{2092a}\u{20983}\u{2098c}\u{2099c}\u{20aea}\u{20afd}\u{20b19}\u{22390}\u{22998}\u{23b1b}\u{2626d}\u{2f890}"));
+  const isNumeric = (c) => NUMX.has(c) || /^\p{N}$/u.test(c);
+  const isSpace = (s) => s.length > 0 && Array.from(s).every((c) => SPACE.has(c));
+  const strip = (s) => { let a = 0, b = s.length; while (a < b && SPACE.has(s[a])) a++; while (b > a && SPACE.has(s[b - 1])) b--; return s.slice(a, b); };
+  const cps = (s) => Array.from(s);
+  const len = (s) => Array.from(s).length;
+  const last = (s) => (typeof s === "string" ? s.slice(-1) : "");   // s[-1], "" where Python would raise
+  const retone = (f, d) => f.slice(0, -1) + d;                        // f[:-1] + d
+  const put = (a, i, d) => { if (i >= 0 && i < a.length) a[i] = retone(a[i], d); };
+  const allThree = (a) => a.every((x) => last(x) === "3");
+
+  // ---- cn2an.transform(text, "an2cn"): Arabic numbers to Chinese
+  const NUM = "零一二三四五六七八九";
+  const UNITS = ["", "十", "百", "千", "万", "十", "百", "千", "亿", "十", "百", "千", "万", "十", "百", "千"];
+  function an2cn(s, mode) {
+    let h = "";
+    for (const ch of s) { let c = ch.codePointAt(0); if (c === 12288) c = 32; else if (c >= 65281 && c <= 65374) c -= 65248; h += String.fromCodePoint(c); }
+    if (!/^[0-9.-]+$/.test(h)) throw new Error("an2cn: " + s);
+    let sign = "";
+    if (h[0] === "-") { sign = "负"; h = h.slice(1); }
+    if (mode === "direct") {
+      let o = "";
+      for (const d of h) { if (d === ".") o += "点"; else if (d >= "0" && d <= "9") o += NUM[+d]; else throw new Error("an2cn"); }
+      return sign + o;
+    }
+    const parts = h.split(".");
+    if (parts.length > 2) throw new Error("an2cn: " + s);
+    let o = intCn(parts[0]);
+    if (parts.length === 2) {
+      let dec = parts[1];
+      if (dec.length > 16) dec = dec.slice(0, 16);
+      let p = parts[1].length ? "点" : "";
+      for (const d of dec) { if (!(d >= "0" && d <= "9")) throw new Error("an2cn"); p += NUM[+d]; }
+      o += p;
+    }
+    return sign + o;
+  }
+  function intCn(s) {
+    if (!/^[0-9]+$/.test(s)) throw new Error("an2cn: " + s);
+    s = s.replace(/^0+/, "") || "0";
+    const n = s.length;
+    if (n > UNITS.length) throw new Error("an2cn: too long");
+    let o = "";
+    for (let i = 0; i < n; i++) {
+      const d = +s[i];
+      if (d) o += NUM[d] + UNITS[n - i - 1];
+      else {
+        if (!((n - i - 1) % 4)) o += NUM[d] + UNITS[n - i - 1];
+        if (i > 0 && o[o.length - 1] !== "零") o += NUM[d];
+      }
+    }
+    o = o.split("零零").join("零").split("零万").join("万").split("零亿").join("亿").split("亿万").join("亿").replace(/^零+|零+$/g, "");
+    o = o.replace(/([万亿])零([一二三四五六七八九壹贰叁肆伍陆柒捌玖][千仟])/g, "$1$2");
+    if (o.slice(0, 2) === "一十") o = o.slice(1);
+    return o || "零";
+  }
+  const sub = (f) => (m) => { if (!m) return ""; try { return f(m); } catch (e) { return m; } };
+  function transform(t) {
+    t = t.replace(/\p{Nd}+(\.\p{Nd}+)?-\p{Nd}+(\.\p{Nd}+)?(?=(斤|克|千克|公斤|吨|米|厘米|毫米|公里|升|毫升|元|角|分|个|只|条|张|块|瓶|杯|份|本|辆|台|匹|头|位|亩|小时|分钟|秒|天|半))/gu,
+      sub((m) => { const [a, b] = m.split("-"); return an2cn(a, "low") + "到" + an2cn(b, "low"); }));
+    t = t.replace(/(\p{Nd}{2,4}年)?(\p{Nd}{1,2}月)?(\p{Nd}{1,2}日)?/gu,
+      sub((m) => m.replace(/\p{Nd}+(?=年)/gu, (x) => an2cn(x, "direct")).replace(/\p{Nd}+/gu, (x) => an2cn(x, "low"))));
+    t = t.replace(/\p{Nd}+\/\p{Nd}+/gu, sub((m) => { const [a, b] = m.replace(/\p{Nd}+/gu, (x) => an2cn(x, "low")).split("/"); return b + "分之" + a; }));
+    t = t.replace(/-?(\p{Nd}+\.)?\p{Nd}+%/gu, sub((m) => "百分之" + an2cn(m.slice(0, -1), "low")));
+    t = t.replace(/\p{Nd}+℃/gu, sub((m) => an2cn(m.slice(0, -1), "low") + "摄氏度"));
+    return t.replace(/-?(\p{Nd}+\.)?\p{Nd}+/gu, sub((m) => an2cn(m, "low")));
+  }
+  const PUNCT_MAP = [["、", ", "], ["，", ", "], ["。", ". "], ["．", ". "], ["！", "! "], ["：", ": "], ["；", "; "], ["？", "? "], ["«", " “"], ["»", "” "],
+    ["《", " “"], ["》", "” "], ["「", " “"], ["」", "” "], ["【", " “"], ["】", "” "], ["（", " ("], ["）", ") "]];
+  function normalize(text) {   // cn2an, then ZHG2P.map_punctuation
+    let t = transform(text);
+    for (const [a, b] of PUNCT_MAP) t = t.split(a).join(b);
+    return strip(t);
+  }
+
+  // ---- pypinyin's strict INITIALS / FINALS_TONE3 of one TONE3 syllable
+  const INITIALS = ["zh", "ch", "sh", "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h", "j", "q", "x", "r", "z", "c", "s"];
+  const FINALS = set("i u ü a ia ua o uo e ie üe ai uai ei uei ao iao ou iou an ian uan üan en in uen ün ang iang uang eng ing ueng ong iong er ê");
+  const initialOf = (p, loose) => { for (const i of INITIALS) if (p.startsWith(i)) return i; return loose && (p[0] === "y" || p[0] === "w") ? p[0] : ""; };
+  function syllable(t3) {
+    const m = /^([a-zêü]+)([1-5])$/.exec(t3);
+    if (!m) return null;
+    const raw = m[1].replace(/v/g, "ü"), d = m[2];
+    let p = raw;                                                   // convert_zero_consonant
+    if (raw[0] === "y") { const r = raw.slice(1); p = r[0] === "u" ? "ü" + r.slice(1) : r[0] === "i" ? r : "i" + r; }
+    if (raw[0] === "w") { const r = raw.slice(1); p = r[0] === "u" ? r : "u" + r; }
+    if (!FINALS.has(p)) p = raw;
+    p = p.replace(/^([jqx])u/, "$1ü").replace(/^([a-z]+)iu$/, "$1iou").replace(/([a-z]+)ui$/, "$1uei").replace(/([a-z]+)un$/, "$1uen");
+    let f = p.slice(initialOf(p, false).length);
+    if (!FINALS.has(f)) { f = p.slice(initialOf(p, true).length); if (!FINALS.has(f)) f = ""; }
+    let ini = initialOf(raw, false);                                // the tone mark sits on ḿ ń ň ǹ: no initial then
+    if ((raw === "m" && d === "2") || ((raw === "n" || raw === "ng") && "234".includes(d))) ini = "";
+    return [ini, f ? f.replace(/ü/g, "v") + d : ""];
+  }
+  function norm(s) {           // one provider syllable to TONE3 with 5 for neutral, or null
+    if (typeof s !== "string" || !s) return null;
+    s = s.toLowerCase().replace(/u:/g, "v").replace(/ü/g, "v");
+    if (/^[a-zê]+$/.test(s)) s += "5";
+    s = s.replace(/0$/, "5");
+    return /^[a-zê]+[1-5]$/.test(s) ? s : null;
+  }
+  const RE_HANS = /^[\u{3007}\u{e815}-\u{e864}\u{fa18}\u{3400}-\u{4dbf}\u{4e00}-\u{9fff}\u{f900}-\u{faff}\u{20000}-\u{2a6df}\u{2a703}-\u{2b73f}\u{2b740}-\u{2b81d}\u{2b825}-\u{2bfd7}\u{2c025}\u{2c029}-\u{2ce9f}\u{2d016}\u{2d11b}-\u{2ebd9}\u{2ebf4}-\u{2ee5d}\u{2f80a}-\u{2fa1f}\u{30000}-\u{3134a}\u{31350}-\u{32389}]$/u;
+
+  function make(opts) {
+    opts = opts || {};
+    const tag = opts.tag, pinyin = opts.pinyin, en = opts.en || null;
+    if (typeof tag !== "function" || typeof pinyin !== "function") throw new Error("zh g2p: make() needs tag and pinyin");
+    const byWord = (opts.context || pinyin.context) === "word";
+    const search = opts.search || tag.search || ((w) => tag(w).map((t) => (Array.isArray(t) ? t[0] : t.word)));
+    const sylCache = new Map(), cutCache = new Map();
+    const cached = (map, k, f) => { let v = map.get(k); if (v === undefined) { if (map.size > 20000) map.clear(); v = f(k); map.set(k, v); } return v; };
+    const sylls = (text) => { const a = pinyin(text) || [], n = len(text), r = []; for (let i = 0; i < n; i++) r.push(norm(a[i])); return r; };
+    const cat = (a, b) => (a && b ? a.concat(b) : null);
+
+    // lazy_pinyin(word, style=INITIALS / FINALS_TONE3, neutral_tone_with_five=True): non-Han runs stay whole
+    function pyItems(s) {
+      const cs = cps(s.w);
+      const syl = PHRASES.get(s.w) || s.py || cached(sylCache, s.w, sylls);
+      const ini = [], fin = [];
+      let run = "";
+      for (let i = 0; i < cs.length; i++) {
+        if (!RE_HANS.test(cs[i])) { run += cs[i]; continue; }
+        if (run) { ini.push(run); fin.push(run); run = ""; }
+        const sp = (syl[i] && syllable(syl[i])) || ["", ""];
+        ini.push(sp[0]); fin.push(sp[1]);
+      }
+      if (run) { ini.push(run); fin.push(run); }
+      for (let i = 0; i < cs.length && i < fin.length; i++) if (cs[i] === "嗯") fin[i] = "n2";
+      return [ini, fin];
+    }
+    function splitWord(word) {   // ToneSandhi._split_word
+      const list = cached(cutCache, word, (w) => Array.from(search(w) || [])).slice().sort((a, b) => len(a) - len(b));
+      const first = list[0] || word, n = len(first), cs = cps(word);
+      if (word.indexOf(first) === 0) return [first, cs.slice(n).join("")];
+      return [n ? cs.slice(0, cs.length - n).join("") : "", first];
+    }
+
+    // ---- ToneSandhi.pre_merge_for_modify
+    function mergeBu(seg) {
+      const out = [];
+      for (let i = 0; i < seg.length; i++) {
+        let { w, t, py } = seg[i];
+        if (!XENG.has(t) && i > 0 && seg[i - 1].w === BU) { w = BU + w; py = cat(seg[i - 1].py, py); }
+        const next = i + 1 < seg.length ? seg[i + 1].t : null;
+        if (w !== BU || next === null || XENG.has(next)) out.push({ w, t, py });
+      }
+      return out;
+    }
+    function mergeYi(seg) {
+      let out = [];
+      for (let i = 0; i < seg.length; i++) {
+        const s = seg[i];
+        if (i - 1 >= 0 && s.w === YI && i + 1 < seg.length && seg[i - 1].w === seg[i + 1].w && seg[i - 1].t === "v" && !XENG.has(seg[i + 1].t)) {
+          const L = out[out.length - 1];
+          out[out.length - 1] = { w: L.w + YI + seg[i + 1].w, t: L.t, py: cat(cat(L.py, s.py), seg[i + 1].py) };
+          i++;
+        } else out.push(s);
+      }
+      seg = out; out = [];
+      for (const s of seg) {
+        const L = out[out.length - 1];
+        if (L && L.w === YI && !XENG.has(s.t)) out[out.length - 1] = { w: L.w + s.w, t: L.t, py: cat(L.py, s.py) };
+        else out.push(s);
+      }
+      return out;
+    }
+    function mergeRedup(seg) {
+      const out = [];
+      for (const s of seg) {
+        const L = out[out.length - 1];
+        if (L && s.w === L.w && !XENG.has(s.t)) { L.w += s.w; L.py = cat(L.py, s.py); } else out.push({ ...s });
+      }
+      return out;
+    }
+    function mergeThree(seg, second) {
+      const fins = seg.map((s) => (XENG.has(s.t) ? ["0"] : pyItems(s)[1]));
+      const out = [], merged = [];
+      for (let i = 0; i < seg.length; i++) {
+        const s = seg[i];
+        const three = i - 1 >= 0 && (second ? last(fins[i - 1][fins[i - 1].length - 1]) === "3" && last(fins[i][0]) === "3" : allThree(fins[i - 1]) && allThree(fins[i]));
+        if (!XENG.has(s.t) && three && !merged[i - 1]) {
+          const p = cps(seg[i - 1].w);
+          if (!(p.length === 2 && p[0] === p[1]) && p.length + len(s.w) <= 3) {
+            const L = out[out.length - 1]; L.w += s.w; L.py = cat(L.py, s.py); merged[i] = true;
+          } else out.push({ ...s });
+        } else out.push({ ...s });
+      }
+      return out;
+    }
+    function mergeEr(seg) {
+      const out = [];
+      for (let i = 0; i < seg.length; i++) {
+        const s = seg[i], L = out[out.length - 1];
+        if (i - 1 >= 0 && s.w === "儿" && !XENG.has(L.t)) { L.w += s.w; L.py = cat(L.py, s.py); } else out.push({ ...s });
+      }
+      return out;
+    }
+
+    // ---- ToneSandhi.modified_tone
+    function buSandhi(cs, f) {
+      if (cs.length === 3 && cs[1] === BU) put(f, 1, "5");
+      else for (let i = 0; i < cs.length; i++) if (cs[i] === BU && i + 1 < cs.length && last(f[i + 1]) === "4") put(f, i, "2");
+      return f;
+    }
+    function yiSandhi(cs, f) {
+      if (cs.includes(YI) && cs.every((c) => c === YI || isNumeric(c))) return f;
+      if (cs.length === 3 && cs[1] === YI && cs[0] === cs[2]) put(f, 1, "5");
+      else if (cs[0] === "第" && cs[1] === YI) put(f, 1, "1");
+      else for (let i = 0; i < cs.length; i++) {
+        if (cs[i] !== YI || i + 1 >= cs.length) continue;
+        const n = last(f[i + 1]);
+        if (n === "4" || n === "5") put(f, i, "2");
+        else if (!SANDHI_PUNC.includes(cs[i + 1])) put(f, i, "4");
+      }
+      return f;
+    }
+    function neuralSandhi(word, cs, pos, f) {
+      if (MUST_NOT_NEURAL.has(word)) return f;
+      const p0 = pos[0];
+      for (let j = 1; j < cs.length; j++) if (cs[j] === cs[j - 1] && (p0 === "n" || p0 === "v" || p0 === "a")) put(f, j, "5");
+      const ge = cs.indexOf("个"), z = cs[cs.length - 1], end = f.length - 1, two = cs.slice(-2).join("");
+      if ("吧呢啊呐噻嘛吖嗨呐哦哒滴哩哟喽啰耶喔诶".includes(z)) put(f, end, "5");
+      else if ("的地得".includes(z)) put(f, end, "5");
+      else if (cs.length === 1 && "了着过".includes(z) && (pos === "ul" || pos === "uz" || pos === "ug")) put(f, end, "5");
+      else if (cs.length > 1 && "们子".includes(z) && (pos === "r" || pos === "n")) put(f, end, "5");
+      else if (cs.length > 1 && "上下".includes(z) && (pos === "s" || pos === "l" || pos === "f")) put(f, end, "5");
+      else if (cs.length > 1 && "来去".includes(z) && "上下进出回过起开".includes(cs[cs.length - 2])) put(f, end, "5");
+      else if ((ge >= 1 && (isNumeric(cs[ge - 1]) || "几有两半多各整每做是".includes(cs[ge - 1]))) || word === "个") put(f, ge, "5");
+      else if (MUST_NEURAL.has(word) || MUST_NEURAL.has(two)) put(f, end, "5");
+      const wl = splitWord(word), n0 = len(wl[0]);
+      const fl = [f.slice(0, n0), f.slice(n0)];
+      wl.forEach((w, i) => { if (MUST_NEURAL.has(w) || MUST_NEURAL.has(cps(w).slice(-2).join(""))) put(fl[i], fl[i].length - 1, "5"); });
+      return fl[0].concat(fl[1]);
+    }
+    function threeSandhi(word, cs, f) {
+      if (cs.length === 2 && allThree(f)) put(f, 0, "2");
+      else if (cs.length === 3) {
+        const n0 = len(splitWord(word)[0]);
+        if (allThree(f)) {
+          if (n0 === 2) { put(f, 0, "2"); put(f, 1, "2"); } else if (n0 === 1) put(f, 1, "2");
+        } else {
+          const fl = [f.slice(0, n0), f.slice(n0)];
+          for (let i = 0; i < 2; i++) {
+            const s = fl[i], a = fl[0];
+            if (allThree(s) && s.length === 2) put(s, 0, "2");
+            else if (i === 1 && !allThree(s) && last(s[0]) === "3" && last(a[a.length - 1]) === "3") put(a, a.length - 1, "2");
+            f = fl[0].concat(fl[1]);
+          }
+        }
+      } else if (cs.length === 4) {
+        const fl = [f.slice(0, 2), f.slice(2)];
+        f = [];
+        for (const s of fl) { if (allThree(s)) put(s, 0, "2"); f = f.concat(s); }
+      }
+      return f;
+    }
+    function mergeErhua(ini, fin, word, cs, pos) {   // ZHFrontend._merge_erhua
+      const k = fin.length - 1;
+      if (k >= 0 && cs[k] === "儿" && fin[k] === "er1") fin[k] = "er2";
+      if (!MUST_ERHUA.has(word) && (NOT_ERHUA.has(word) || pos === "a" || pos === "j" || pos === "nr")) return [ini, fin];
+      if (fin.length !== cs.length) return [ini, fin];
+      const ni = [], nf = [];
+      for (let i = 0; i < fin.length; i++) {
+        if (i === k && cs[i] === "儿" && (fin[i] === "er2" || fin[i] === "er5") && !NOT_ERHUA.has(cs.slice(-2).join("")) && nf.length) {
+          const p = nf[nf.length - 1];
+          nf[nf.length - 1] = p.slice(0, -1) + "R" + p.slice(-1);
+        } else { ni.push(ini[i]); nf.push(fin[i]); }
+      }
+      return [ni, nf];
+    }
+
+    // ---- ZHFrontend.__call__ on one non-English run
+    function frontend(text) {
+      let seg = Array.from(tag(text) || []).map((t) => (Array.isArray(t) ? { w: String(t[0]), t: String(t[1]), py: null } : { w: String(t.word), t: String(t.tag), py: null }));
+      if (!byWord && seg.map((s) => s.w).join("") === text) {
+        const syl = sylls(text);
+        let k = 0;
+        for (const s of seg) { const n = len(s.w); s.py = syl.slice(k, k + n); k += n; }
+      }
+      seg = mergeEr(mergeThree(mergeThree(mergeRedup(mergeYi(mergeBu(seg))), false), true));
+      const toks = [];
+      for (const s of seg) {
+        const word = s.w, cs = cps(word);
+        let pos = s.t;
+        if (pos === "x" && cs.every((c) => c >= "\u{4e00}" && c <= "\u{9fff}")) pos = "X";
+        else if (pos !== "x" && PUNC.has(word)) pos = "x";
+        const tk = { tag: pos, ph: null, ws: "" }, prev = toks[toks.length - 1];
+        if (XENG.has(pos)) {
+          if (!isSpace(word)) { if (pos === "x" && PUNC.has(word)) tk.ph = word; toks.push(tk); }
+          else if (prev) prev.ws += word;
+          continue;
+        }
+        if (prev && !XENG.has(prev.tag) && !prev.ws) prev.ws = "/";
+        let [i0, f0] = pyItems(s);
+        let ini = [], fin = [];
+        for (let k = 0; k < Math.min(i0.length, f0.length); k++) {
+          const c = i0[k];
+          let v = f0[k];
+          if (/^i\p{Nd}/u.test(v)) {
+            if (c === "z" || c === "c" || c === "s") v = v.replace(/i/g, "ii");
+            else if (c === "zh" || c === "ch" || c === "sh" || c === "r") v = v.replace(/i/g, "iii");
+          }
+          ini.push(c); fin.push(v);
+        }
+        fin = threeSandhi(word, cs, neuralSandhi(word, cs, pos, yiSandhi(cs, buSandhi(cs, fin))));
+        [ini, fin] = mergeErhua(ini, fin, word, cs, pos);
+        const ph = [];
+        for (let k = 0; k < Math.min(ini.length, fin.length); k++) {
+          const c = ini[k], v = fin[k];
+          if (c) ph.push(c);
+          if (v && (!PUNC.has(v) || v !== c)) ph.push(v);
+        }
+        const parts = ph.join("_").split("_eR").join("_er").split("R").join("_R").replace(/(?=\p{Nd})/gu, "_").split("_");
+        tk.ph = parts.map((p) => (ZH_MAP.has(p) ? ZH_MAP.get(p) : UNK)).join("");
+        toks.push(tk);
+      }
+      return toks.map((t) => (t.ph === null ? UNK : t.ph) + t.ws).join("");
+    }
+
+    // ---- ZHG2P.__call__
+    return function g2p(text) {
+      text = String(text == null ? "" : text);
+      if (!strip(text)) return "";
+      text = normalize(text);
+      const segs = [];
+      for (const m of text.matchAll(/([A-Za-z '-]*[A-Za-z][A-Za-z '-]*)|([^A-Za-z]+)/gu)) {
+        const e = strip(m[1] || ""), z = strip(m[2] || "");
+        segs.push(z ? frontend(z) : en ? en(e) : UNK);
+      }
+      return segs.some((s) => s && typeof s.then === "function") ? Promise.all(segs).then((a) => a.join(" ")) : segs.join(" ");
+    };
+  }
+
+  // jieba-wasm (pkg/web after init, or pkg/nodejs): tag(text), with tag.search (cut_for_search, for the tone rules).
+  // jieba-rs has the same dictionary as Python's jieba, but where Python's posseg runs its own part-of-speech HMM on
+  // characters that make no dictionary word, jieba-rs runs the plain one, which glues them (开个, 他考, 喝点) and tags 'x'.
+  // So: such a word of 2-3 characters that starts or ends with a function character is cut into its characters (with their
+  // dictionary tags); any other is tagged 'nr', as posseg mostly tags them (names); and 不不不 stays one word (misaki would
+  // repeat a 不). Measured on 768 sentences: 93.1% identical to misaki, against 87.1% with jieba-rs as it is.
+  function fromJieba(jieba) {
+    const HAN = /^[\u{4e00}-\u{9fff}]+$/u, START = "我你他她它咱这那很太都也就还又再才不没别真最更挺只儿";
+    const END = "个点过了着的地得们下上里来去起把被给在和是有会要能就也都只些位条张本件次回遍";
+    const single = new Map();
+    const dictTag = (c) => { let t = single.get(c); if (t === undefined) { const r = jieba.tag(c, false); t = r.length === 1 ? String(r[0].tag) : "x"; single.set(c, t); } return t; };
+    const tag = (text) => {
+      const words = [];
+      for (const t of jieba.tag(text, true)) {
+        const word = String(t.word), cs = Array.from(word);
+        if (t.tag !== "x" || cs.length < 2 || !HAN.test(word)) words.push({ word, tag: String(t.tag) });
+        else if (cs.length <= 3 && (START.includes(cs[0]) || END.includes(cs[cs.length - 1]))) for (const c of cs) words.push({ word: c, tag: dictTag(c) });
+        else words.push({ word, tag: "nr" });
+      }
+      const out = [];
+      for (const w of words) {
+        const L = out[out.length - 1];
+        if (w.word === BU && L && /^不+$/.test(L.word)) { L.word += BU; L.tag = "d"; } else out.push(w);
+      }
+      return out;
+    };
+    tag.search = (word) => jieba.cut_for_search(word, true);
+    return tag;
+  }
+  // pypinyin as misaki sets it up (with pypinyin-dict's large_pinyin phrases), from src\zh\zh-pinyin.json (made by
+  // tools\zh-pinyin.py): each Han character's first reading; the phrases whose reading differs from those; and, with no
+  // reading of their own, the phrases that pypinyin's phrase cut needs to cut where it does. Asked once per jieba word,
+  // as misaki asks pypinyin. The same as pypinyin for every jieba dictionary word X and for 不X, 一X and X儿 (the words
+  // misaki joins), XX for X of one or two characters, and A一A.
+  function fromPinyinData(data) {
+    const syl = data.syl.split(" "), A = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_", D = new Int16Array(128).fill(-1);
+    for (let i = 0; i < 64; i++) D[A.charCodeAt(i)] = i;
+    const at = (s, i) => syl[D[s.charCodeAt(i)] * 64 + D[s.charCodeAt(i + 1)]];
+    const chars = new Map(), phrases = new Map(), prefix = new Set();
+    for (const [start, s] of data.chars) for (let i = 0; i < s.length; i += 2) if (s[i] !== "~") chars.set(String.fromCodePoint(start + i / 2), at(s, i));
+    for (const line of data.phrases.split("\n")) {
+      const t = line.indexOf("\t"), w = line.slice(0, t), r = line.slice(t + 1), rd = [];
+      for (let i = 0; i < r.length; i += 2) rd.push(at(r, i));
+      phrases.set(w, rd);
+      let p = "";
+      for (const c of w) prefix.add(p += c);
+    }
+    // pypinyin's own phrase cut (mmseg Seg.cut, no_non_phrases=True) over each run of Han characters: from each place, the
+    // longest phrase met while the text is still a phrase prefix, else one character with its own reading
+    const pinyin = (word) => {
+      const cs = Array.from(String(word)), out = new Array(cs.length).fill(null);
+      for (let k = 0; k < cs.length;) {
+        if (!RE_HANS.test(cs[k])) { k++; continue; }
+        let w = "", n = 0;
+        for (let i = k; i < cs.length && RE_HANS.test(cs[i]) && prefix.has(w += cs[i]); i++) if (phrases.has(w)) n = i + 1 - k;
+        if (n) { const rd = phrases.get(cs.slice(k, k + n).join("")); for (let m = 0; m < n; m++) out[k + m] = rd.length ? rd[m] : chars.get(cs[k + m]) || null; k += n; }
+        else { out[k] = chars.get(cs[k]) || null; k++; }
+      }
+      return out;
+    };
+    pinyin.context = "word";
+    return pinyin;
+  }
+  // pinyin-pro (the second choice): one TONE3 syllable per character, its own 一/不 changes off (misaki makes those).
+  // Asked once per Chinese run, so that its word context picks polyphones (per word it does much worse).
+  function fromPinyinPro(pp) {
+    const P = pp && pp.pinyin ? pp.pinyin : pp;
+    const pinyin = (text) => {
+      const out = [];
+      for (const x of P(text, { type: "all", toneType: "num", toneSandhi: false, v: true })) {
+        const n = Math.max(1, len(x.origin || ""));
+        out.push(x.isZh ? x.pinyin : null);
+        for (let i = 1; i < n; i++) out.push(null);
+      }
+      return out;
+    };
+    pinyin.context = "run";
+    return pinyin;
+  }
+  // Cut a long text into pieces of at most max characters: after sentence marks, else after commas, else hard.
+  function split(text, max) {
+    max = max || 80;
+    const pieces = [];
+    for (const sent of String(text).match(/[^。！？!?；;\n]+[。！？!?；;\n]*[”’」』）》】"')\]]*|[。！？!?；;\n]+/gu) || []) {
+      if (len(sent) <= max) { pieces.push(sent); continue; }
+      for (const part of sent.match(/[^，,、：:]+[，,、：:]*|[，,、：:]+/gu)) {
+        const cs = cps(part);
+        for (let i = 0; i < cs.length; i += max) pieces.push(cs.slice(i, i + max).join(""));
+      }
+    }
+    const out = [];
+    let cur = "";
+    for (const p of pieces) {
+      if (cur && len(cur) + len(p) > max) { out.push(cur); cur = ""; }
+      cur += p;
+    }
+    if (cur) out.push(cur);
+    return out.map((s) => s.trim()).filter((s) => s);
+  }
+  return { make, fromJieba, fromPinyinPro, fromPinyinData, split, normalize, syllable, misaki: "0.9.4" };
+}
+</script>
+<script>
+// engines/kokorozh.js: Kokoro's Chinese voices (Kokoro-82M-v1.1-zh by hexgrad, 100 Mandarin speakers; the ONNX copy by
+// onnx-community), made on this device. Since 2026-12-20 the Chinese parts of a reading go to it by default (Jon: "Switch
+// to male Chinese voice. use Kokoro v1.1-zh. Have a female option available to select in voice settings."): a man's
+// voice unless the person picks another (player.js langChoice, the Other languages row of the settings). It is not in
+// the voice list (hidden). The PC makes the same voices with the same worker code (pc-relay services\voice\voice.mjs
+// runs this file's WORKER on onnxruntime-node).
+//
+// How a piece becomes sound (the worker): the Chinese text goes to the phonemes the model was trained on, misaki's
+// ZHG2P version 1.1 ported to JavaScript (zh/g2p.js: jieba's words and their tags (jieba-wasm), pinyin from pypinyin's own
+// readings with the phrases misaki loads (zh/zh-pinyin.json, made by tools\zh-pinyin.py; served from Cool tools, one
+// address for every app), the tone changes, erhua, bopomofo); English words inside it (AI, OK) go through espeak-ng (the
+// phonemizer Light uses). The
+// piece is cut at its sentence marks (the model has little training past about 100 phonemes) and each sentence gets
+// hexgrad's pace for its length (make_zh.py: 1.1 up to 83 phonemes, slower for longer ones, 0.88 from 183), times the
+// reading speed. The model: onnxruntime-web 1.22.0, one thread per worker, on the processor, the full file (339 MB; the
+// 8-bit ones fail in the browser, see MODEL); the PC runs the same file natively. Everything comes from the model store
+// (models.js), so after the first download (about 360 MB with the runtime) it works without internet; another voice is
+// 0.5 MB more.
+(function () {
+  const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
+  const REPO = "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/main/";
+  const JIEBA = "https://cdn.jsdelivr.net/npm/jieba-wasm@2.4.0/pkg/web/";
+  // The pinyin data (zh/zh-pinyin.json): one address for every Cool tools program, so a phone keeps one copy; a page
+  // somewhere else (a test) sets E.ZHDATA.url before the first Play. The PC reads it from the kit's source.
+  // Its name carries the data's own version (build.py checks the two agree), so a rebuilt file is a new address.
+  const ZHDATA = { url: "https://jonnystokes.github.io/cooltools/voice-kit/zh-pinyin-257ac36542bf.json", size: 1352716 };
+  const PHON = "https://cdn.jsdelivr.net/npm/phonemizer@1.2.1/dist/phonemizer.js";
+  // The full model, here and on the PC: in the browser's ONNX Runtime (1.22.0 wasm) the 8-bit files fail (2026-12-21,
+  // research in the README: model_quantized / model_uint8 give only NaN, model_int8 needs ConvInteger, which wasm lacks);
+  // fp16 needs a graphics card. The full one: 0.5x real time a worker on Jon's PC in Chrome, 1.6x natively (4 threads).
+  const MODEL = { file: "onnx/model.onnx", size: 339369442 };
+  const VOICE_SIZE = 522240;
+  // The voices offered in Settings, deep to high: the two hexgrad made his samples with (zm_010, zf_001: the defaults)
+  // and three more of each, picked on 2026-12-20 from all 100 by their measured speaking pitch (the median of the voiced
+  // 10 ms frames over three sentences), with a normal pace and clear voicing (README "Other languages"). zm_011 is the
+  // nearest to Jon's Pocket TTS voice (107 Hz). Any zm_/zf_ id works in the setting.
+  const VOICES = [
+    { id: "zm_014", name: "Man, deep", gender: "man", hz: 99 },
+    { id: "zm_011", name: "Man, low", gender: "man", hz: 111 },
+    { id: "zm_010", name: "Man, middle", gender: "man", hz: 123 },
+    { id: "zm_095", name: "Man, higher", gender: "man", hz: 157 },
+    { id: "zf_006", name: "Woman, low", gender: "woman", hz: 195 },
+    { id: "zf_003", name: "Woman, middle", gender: "woman", hz: 222 },
+    { id: "zf_001", name: "Woman, higher", gender: "woman", hz: 250 },
+    { id: "zf_072", name: "Woman, high", gender: "woman", hz: 276 },
+  ];
+  const DEFAULT = Object.freeze({ man: "zm_010", woman: "zf_001" });
+  const ID = /^z[fm]_\d{3}$/;
+  const LIBS = [{ url: ORT + "ort.wasm.min.mjs", size: 48259 }, { url: ORT + "ort-wasm-simd-threaded.mjs", size: 20856 }, { url: ORT + "ort-wasm-simd-threaded.wasm", size: 11210254 }, { url: PHON, size: 1322380 }];
+  const WORDS = () => [{ url: JIEBA + "jieba_rs_wasm.js", size: 13893 }, { url: JIEBA + "jieba_rs_wasm_bg.wasm", size: 4015140 }, { url: ZHDATA.url, size: ZHDATA.size }];
+  const MODEL_FILES = [{ url: REPO + "tokenizer.json", size: 4944 }, { url: REPO + MODEL.file, size: MODEL.size }];
+  const voiceFile = (id) => ({ url: REPO + "voices/" + id + ".bin", size: VOICE_SIZE });
+  const files = (o) => LIBS.concat(WORDS(), MODEL_FILES, [voiceFile((o && o.voice) || DEFAULT.man)]);
+  const catalog = () => [{ owner: "Piper shared files", files: LIBS.slice() }, { owner: "Chinese words and pinyin (jieba, pypinyin's readings)", files: WORDS() }, { owner: "Kokoro Chinese", files: MODEL_FILES.concat(VOICES.map((v) => voiceFile(v.id))) }];   // (the voices offered; another zm_/zf_ one shows as other files)
+
+  // The worker code (also run by the PC's voice service, which gives it its own fetch, importLib and libUrl).
+  const WORKER = `
+    const ORT = ${JSON.stringify(ORT)}, REPO = ${JSON.stringify(REPO)}, JIEBA = ${JSON.stringify(JIEBA)}, PHON = ${JSON.stringify(PHON)};
+    const ZH = (${typeof zhG2PLib === "function" ? String(zhG2PLib) : "function () { return null; }"})();
+    // hexgrad's pace for a sentence of n phonemes (Kokoro-82M-v1.1-zh samples/make_zh.py: it rushes past about 100)
+    const paceFor = (n) => 1.1 * (n <= 83 ? 1 : n < 183 ? 1 - (n - 83) / 500 : 0.8);
+    // A piece to its sentences (after each 。！？；… and the closing quotes that follow), each to chunks the model takes.
+    const sentences = (t) => (String(t).match(/[^。！？；!?;…]+[。！？；!?;…]*[」』”’"）)]*|[。！？；!?;…]+/g) || []).map((s) => s.trim()).filter(Boolean);
+    function fit(ps) {   // phonemes over 300: cut at the punctuation the rules keep (, : ;) near the middle; never over 510
+      if (ps.length <= 300) return [ps];
+      const mid = ps.length / 2;
+      let at = -1;
+      for (let i = 0; i < ps.length; i++) if (",:;".includes(ps[i]) && (at < 0 || Math.abs(i - mid) < Math.abs(at - mid))) at = i;
+      if (at <= 0 || at >= ps.length - 1) return [ps.slice(0, 510)].concat(ps.length > 510 ? fit(ps.slice(510)) : []);
+      return fit(ps.slice(0, at + 1).trim()).concat(fit(ps.slice(at + 1).trim()));
+    }
+    self.ENGINE = {
+      ort: null, session: null, vocab: null, g2p: null, phon: null, voices: new Map(), file: "", en: new Map(),
+      async init(opts, api) {
+        if (!ZH) throw new Error("the Chinese pronunciation rules are not in this build");
+        if (!this.ort) {
+          const m = await importLib(ORT + "ort.wasm.min.mjs");
+          this.ort = m.default || m;
+          this.ort.env.wasm.numThreads = 1;
+          this.ort.env.wasm.wasmPaths = { mjs: await libUrl(ORT + "ort-wasm-simd-threaded.mjs"), wasm: ORT + "ort-wasm-simd-threaded.wasm" };
+        }
+        if (!this.g2p) {
+          const jb = await importLib(JIEBA + "jieba_rs_wasm.js");
+          await jb.default({ module_or_path: await (await fetch(JIEBA + "jieba_rs_wasm_bg.wasm")).arrayBuffer() });
+          const data = await (await fetch(opts.zhData)).json();
+          this.g2p = ZH.make({ tag: ZH.fromJieba(jb), pinyin: ZH.fromPinyinData(data), en: (t) => (this.en.has(String(t).trim()) ? this.en.get(String(t).trim()) : null) });
+        }
+        const file = (opts && opts.file) || "onnx/model.onnx";
+        if (!this.session || this.file !== file) {
+          this.vocab = (await (await fetch(REPO + "tokenizer.json")).json()).model.vocab;
+          this.session = await this.ort.InferenceSession.create(await (await fetch(REPO + file)).arrayBuffer(), { executionProviders: ["wasm"] });
+          this.file = file;
+        }
+        await this.voiceOf((opts && opts.voice) || "zm_010");
+        return { sampleRate: 24000, file, inputs: this.session.inputNames, outputs: this.session.outputNames };
+      },
+      async voiceOf(id) {
+        if (!/^z[fm]_[0-9]{3}$/.test(String(id))) throw new Error("not a Chinese voice: " + id);
+        if (!this.voices.has(id)) this.voices.set(id, new Float32Array(await (await fetch(REPO + "voices/" + id + ".bin")).arrayBuffer()));
+        return this.voices.get(id);
+      },
+      // English words inside the Chinese: espeak-ng's American English, made as kokoro-js makes it for Kokoro.
+      async english(text) {
+        const runs = [...new Set((String(text).match(/[A-Za-z '-]*[A-Za-z][A-Za-z '-]*/g) || []).map((s) => s.trim()).filter(Boolean))].filter((s) => !this.en.has(s));
+        if (!runs.length) return;
+        if (!this.phon) this.phon = (await importLib(PHON)).phonemize;
+        for (const s of runs) {
+          const ps = (await this.phon(s, "en-us")).join(" ");
+          this.en.set(s, ps.replace(/ʲ/g, "j").replace(/r/g, "ɹ").replace(/x/g, "k").replace(/ɬ/g, "l").trim());
+        }
+      },
+      async phonemes(text) { await this.english(text); return this.g2p(text); },
+      async synth(text, opts, api) {
+        const ort = this.ort, pack = await this.voiceOf((opts && opts.voice) || "zm_010");
+        const pace = Number(opts && opts.pace) > 0 ? Number(opts.pace) : 1;
+        const parts = [], said = [];
+        let n = 0;
+        for (const s of sentences(text)) {
+          const ps = String(await this.phonemes(s)).trim();
+          if (!ps) continue;
+          for (const chunk of fit(ps)) {
+            const ids = [0];
+            for (const ch of chunk) { const id = this.vocab[ch]; if (id !== undefined && ch !== "$") ids.push(id); }
+            ids.push(0);
+            if (ids.length < 3) continue;
+            const row = Math.min(Math.max(chunk.length - 1, 0), 509);
+            const feeds = {
+              input_ids: new ort.Tensor("int64", BigInt64Array.from(ids.map(BigInt)), [1, ids.length]),
+              style: new ort.Tensor("float32", pack.slice(row * 256, row * 256 + 256), [1, 256]),
+              speed: new ort.Tensor("float32", Float32Array.from([paceFor(chunk.length) * pace]), [1]),
+            };
+            const out = await this.session.run(feeds);
+            const wav = out[this.session.outputNames[0]].data;
+            parts.push(wav); n += wav.length; said.push(chunk);
+          }
+        }
+        const audio = new Float32Array(n);
+        let o = 0;
+        for (const p of parts) { audio.set(p, o); o += p.length; }
+        return { audio, sampleRate: 24000, phonemes: said.join(" ") };
+      },
+      stop() {},
+    };
+  `;
+
+  const valid = (v) => (ID.test(String(v || "")) ? String(v) : "");
+  const phone = () => { try { return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent); } catch (e) { return false; } };
+  const E = {
+    id: "kokorozh", name: "Kokoro Chinese", kind: "natural", hidden: true, langs: ["zh"],
+    voices: VOICES.map((v) => ({ id: v.id, name: v.name, gender: v.gender, size: VOICE_SIZE })),
+    can: { timing: false, reroll: false, copies: true },
+    sampleRate: 24000, maxChars: 120,
+    status: "", copies: 1, pool: null, voice: "",
+    files, catalog, code: WORKER, VOICES, DEFAULT, MODEL, REPO, ZHDATA, valid,
+    nameOf(id) { const v = VOICES.find((x) => x.id === id); return v ? v.name.charAt(0).toLowerCase() + v.name.slice(1) : id; },   // "man, middle" (status lines)
+
+    async init(opts) {
+      const o = { voice: valid(opts && opts.voice) || DEFAULT.man, file: MODEL.file, zhData: ZHDATA.url };
+      const r = await VOICEWORK.load(this, { owner: "Kokoro Chinese", files: files(o), code: WORKER, opts: o, copies: Math.min(phone() ? 1 : 2, VOICEWORK.copies(opts && opts.copies, { engine: "kokoro", runOn: "cpu", precision: "fp32" })) });   // each copy holds about 800 MB (the Book reader measured 829 and 774): one on a phone
+      if (this.voice !== o.voice) { this.voice = o.voice; log("voice", `Kokoro Chinese ${o.voice} (${MODEL.file}): ${r.sampleRate || 24000} Hz, ${this.copies} cop${this.copies === 1 ? "y" : "ies"}`); }
+    },
+    async synth(piece, opts) {
+      const r = await this.pool.synth(piece.speech, { voice: valid(opts && opts.voice) || this.voice || DEFAULT.man, pace: Number(opts && opts.pace) > 0 ? Number(opts.pace) : 1 });
+      return { audio: r.audio, sampleRate: r.sampleRate || 24000, peak: r.peak };
+    },
+    stop() { if (this.pool) this.pool.stop(); },
+    memory() { return this.pool ? this.pool.memory() : ""; },
+    describe() { return { runOn: [{ id: "cpu", label: "Processor", off: "" }], precisions: [], pace: true, steps: false }; },
+  };
+  ENGINE.register(E);
 })();
 </script>
 <script>
@@ -13350,7 +14326,9 @@ button:disabled{cursor:default;opacity:.55;background:none}
   function catalog() {
     if (index) return index;
     index = new Map();
+    // (the Chinese voices of Other languages are hidden from the voice list, but their files are owned too: 2026-12-20)
     for (const e of ENGINE.list()) if (typeof e.catalog === "function") for (const o of e.catalog()) for (const f of o.files) index.set(MODELS.href(f.url), o.owner);
+    for (const e of ["kokorozh", "piperzh"].map((id) => ENGINE.get(id)).filter(Boolean)) if (typeof e.catalog === "function") for (const o of e.catalog()) for (const f of o.files) if (!index.has(MODELS.href(f.url))) index.set(MODELS.href(f.url), o.owner);
     if (g.MP3 && MP3.FILE) index.set(MODELS.href(MP3.FILE.url), "MP3 encoder");
     if (g.LISTENER) for (const o of LISTENER.catalog()) for (const f of o.files) if (!index.has(MODELS.href(f.url))) index.set(MODELS.href(f.url), o.owner);
     // The shared runtime (Supertonic, the listeners: EFF-15) has ONE owner whatever an
@@ -13675,7 +14653,8 @@ button:disabled{cursor:default;opacity:.55;background:none}
   function fileTree() {
     const RUN = MODELS.RUNTIME.owner;
     const out = [];
-    for (const E of ENGINE.list()) {
+    // (the Chinese voices of Other languages, 2026-12-20, are hidden from the voice list but go into a package too)
+    for (const E of ENGINE.list().concat(["kokorozh", "piperzh"].map((id) => ENGINE.get(id)).filter(Boolean))) {
       if (typeof E.catalog !== "function") continue;
       const id = "e:" + E.id;
       const kids = E.catalog().filter((o) => o.owner !== RUN).map((o) => group(id + "/" + o.owner, o.owner.replace(/^Piper en_/, "Piper en_"), o.files.map((f) => leaf(id + "/" + o.owner, f, o.owner))));
@@ -14092,10 +15071,12 @@ button:disabled{cursor:default;opacity:.55;background:none}
 
   // offs: where each chunk starts in the entry, in seconds (chunk index -> offset; the listener's word times use it).
   // cover: the share of the piece's speech in the sound so far (1 = all; highlight.js, P6).
+  // hold: a placeholder of the player's (other languages, 2026-12-20): "device" (the stream waits there while the device's
+  // own voice says the piece) or "skip" (a piece not read); "" for sound.
   const entryOf = (item, start, end, run) => {
     const offs = item.offs ? item.offs.slice() : [];
     if (!item.offs) offs[item.chunk || 0] = 0;
-    return { id: item.id, piece: item.piece, ch: item.ch, start, end, dur: item.dur, words: item.words || null, run, url: item.url || null, offs, cover: item.cover || 1 };
+    return { id: item.id, piece: item.piece, ch: item.ch, start, end, dur: item.dur, words: item.words || null, run, url: item.url || null, offs, cover: item.cover || 1, hold: item.hold || "" };
   };
 
   // Add a piece's sound at the end of the timeline. item: { id, piece, ch, dur, sampleRate, words,
@@ -15804,8 +16785,8 @@ button:disabled{cursor:default;opacity:.55;background:none}
     S.readyMain = el("div", "nrmain"); S.readyBar = el("div", "nrbar"); S.readyFill = el("span"); S.readyBar.appendChild(S.readyFill); S.readySub = el("div", "nrsub");
     S.ready.v.append(S.readyMain, S.readyBar, S.readySub);
     S.voice = row("voice", "Voice");
-    S.voiceMain = el("div", "nrmain"); S.voiceSub = el("div", "nrsub");
-    S.voice.v.append(S.voiceMain, S.voiceSub);
+    S.voiceMain = el("div", "nrmain"); S.voiceSub = el("div", "nrsub"); S.voiceLangs = el("div", "nrsub nrlangs");   // nrlangs: the voices of other languages this reading (2026-12-20)
+    S.voice.v.append(S.voiceMain, S.voiceSub, S.voiceLangs);
     S.speed = row("speed", "Speed");
     S.speedMain = el("div", "nrmain"); S.speedSub = el("div", "nrsub");
     S.speed.v.append(S.speedMain, S.speedSub);
@@ -15861,6 +16842,9 @@ button:disabled{cursor:default;opacity:.55;background:none}
     const vw = voiceWords(where.pc);
     setText(S.voiceMain, vw.name);
     setText(S.voiceSub, vw.kind);
+    const langs = d && Array.isArray(d.langs) ? d.langs.map((x) => x.text).join(" · ") : "";   // other languages (player.js detail().langs)
+    setText(S.voiceLangs, langs ? `Other languages: ${langs}` : "");
+    show(S.voiceLangs, !!langs);
     const sp = w.speed && w.speed.x ? w.speed.x : 0;
     show(S.speed.r, !!sp);
     if (sp) { setBig(S.speedMain, `${x1(sp)}×`, ""); setText(S.speedSub, speedWords(sp)); S.speedMain.classList.toggle("slow", sp < 1); }
@@ -16616,6 +17600,20 @@ button:disabled{cursor:default;opacity:.55;background:none}
 // the reading starts inside it, at the part). Play from stopped with the start piece stored starts before the voice is
 // in (the PC unreachable: the stored sound plays, the PC is asked for the missing pieces when it is back). "Ready" counts
 // the stream plus the stored pieces after it (readyNow). A voice, place, Talking speed or text change is another key.
+// Other languages (Jon, 2026-12-20; OTHER-LANGUAGES.md, the Voice Kit's design): each piece has the language of its
+// script (pieces.js: lang, null for Latin letters) and each language a voice (Settings → Voice → Other languages, the
+// setting langVoice; langChoice below), so every piece has a route (routeFor): `main` the reading voice; `pc` Chinese
+// made on the PC with the reading's own requests (over: Kokoro's Chinese man unless another is chosen) while the PC
+// makes the reading voice; `alt` Chinese made on this device by engines/kokorozh.js (or piperzh.js), loaded when its
+// first piece is near; `device` another script said by the device's own voice for it: a short silent placeholder in the
+// stream, where the stream waits while the device says the piece (sayDevice); `skip` "Don't read", or no voice for it
+// here (a short silence, the reason on the status line). With the browser's voice reading, a piece in another language
+// is said by the device's voice for it, and a Chinese piece is made by the Chinese voice and played between (sayAlt).
+// Fallbacks: the PC cannot make a Chinese piece: this device makes the Chinese parts; the Chinese voice cannot start: the
+// device's own Chinese voice says them, else they are skipped, said. Every voice makes its own pieces' chunks, up to its
+// own copies; the read-ahead is shared. Another voice's sound is resampled to the reading voice's rate (one MP3 rate in
+// the stream) and brought to its loudness (levelMatch). The reading voice is loaded only when a piece needs it when it is
+// a model voice of this device (a Chinese book with Kokoro English chosen never loads the English voice).
 (function () {
   const MIN_ROOM_SEC = 10;           // the stream refusing sound with less than this ready is a failure, not a full buffer
   const BACKLOG_SEC = 60;            // made pieces waiting to go into the stream: a voice faster than the MP3 encoder waits at this much (memory), never a cap on Read ahead
@@ -16653,6 +17651,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
   let endMsg = "", lastStall = -1e9, appendFails = 0, playingSince = 0, mediaCh = -1, lastPiecesLog = 0;
   const stats = {};
   const fresh = () => Object.assign(stats, { pieces: 0, chunks: 0, chars: 0, synthMs: 0, sound: 0, failures: 0, timeouts: 0, stalls: 0, pumpRestarts: 0, playedMs: 0, holds: 0,
+    alt: 0, resampled: 0, device: 0, skipped: 0,           // other languages: chunks made by another voice, of them resampled; pieces said by the device, skipped
     spans: [], pc: { n: 0, queue: 0, gen: 0, post: 0, xfer: 0, net: 0, total: 0, bytes: 0, depth: 0 } });
   // Wall-clock time the voice was asked for something (overlapping asks counted once), in ms.
   const busyMs = () => {
@@ -16679,21 +17678,28 @@ button:disabled{cursor:default;opacity:.55;background:none}
     if (!e) throw Object.assign(new Error(`The voice "${SETTINGS.get("voice")}" is not in this build. Choose one in Settings → Voice.`), { cannot: true });
     return { engine: e, voice: want.voice };
   }
-  function loadEngine() {
+  // The reading voice as the settings name it (engine, its key and options, live, the sound store's key), not loaded:
+  // nothing changes when it is the one in hand.
+  function pickMain() {
     const pick = pickEngine();
     const opts = pick.engine.id === "cloud"
       ? { voice: pick.voice, pcVoice: SETTINGS.get("pcVoice"), pcChip: SETTINGS.get("pcChip"), pcSteps: SETTINGS.get("pcSteps"), pace: SETTINGS.get("pace") }   // the PC's own (Pace applies to whichever voice plays)
       : { voice: pick.voice, runOn: SETTINGS.get("runOn"), precision: SETTINGS.get("precision"), pace: SETTINGS.get("pace"), steps: SETTINGS.get("steps") };   // copies: automatic (2026-11-09)
     const key = pick.engine.id + " " + JSON.stringify(opts);
-    if (engineReady && engine === pick.engine && engineKey === key) return engineReady;
+    if (engine === pick.engine && engineKey === key) return;
     if (engineKey && engineKey !== key) reset();             // another voice: its pieces and sound are not this one's
     if (engine && engine !== pick.engine && engine.pool && typeof engine.pool.close === "function") {   // another engine: the old one's workers go (a phone's memory)
       try { engine.pool.close(); } catch (e) {}
       log("voice", `${engine.name} unloaded: the voice changed to ${pick.engine.name}`);
     }
-    engine = pick.engine; engineKey = key; engineOpts = opts; engineLoaded = false;
+    engine = pick.engine; engineKey = key; engineOpts = opts; engineLoaded = false; engineReady = null;
     soundKey = soundKeyFor(key, opts, false);
     live = typeof engine.speak === "function";
+  }
+  function loadEngine() {
+    pickMain();
+    if (engineReady) return engineReady;
+    const key = engineKey, opts = engineOpts;
     const t0 = performance.now();
     const p = Promise.resolve().then(() => engine.init(opts)).then(() => {
       if (engineReady !== p) return;
@@ -16703,6 +17709,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
       if (sk !== soundKey) { log("pieces", `the sound store: ${pcName()} makes another voice than the one remembered for these settings; the sound made with that one is not used`); for (const [id, m] of made) if (!making.has(id)) made.delete(id); soundKey = sk; }
       copies = copiesNow();
       log("voice", `${engine.name} (${opts.voice}) ready in ${sec(performance.now() - t0)} s${copies > 1 ? `, ${copies} copies` : ""}`);
+      warmPC();                                     // the PC asked to load the other language's voice too
     });
     engineReady = p;
     p.catch(() => { if (engineReady === p) engineReady = null; });
@@ -16809,13 +17816,13 @@ button:disabled{cursor:default;opacity:.55;background:none}
   // ---- The sound store (soundstore.js) ---------------------------------------------------------------
   // A piece's sound from the store, as a made record (complete, its MP3 chunks or its clip), or null.
   function restore(p) {
-    if (!soundKey || live || !p || p.pause) return null;
-    const r = SOUNDSTORE.get(soundKey, BOOK.current, p);
+    if (!soundKey || live || !p || p.pause || !kept(p)) return null;
+    const r = SOUNDSTORE.get(soundKey, BOOK.current, sp(p));
     if (!r) return null;
     const clips = STREAM.mode && STREAM.mode !== "stream";
     if (clips ? !r.url : !r.chunks.every((c) => c.mp3)) return null;
     const m = { piece: p, chunks: r.chunks.map((c) => Object.assign({}, c)), spans: r.spans, done: r.chunks.length, dur: r.dur, chars: p.speech.length, ms: 0, t0: performance.now(),
-      complete: true, appended: 0, want: STREAM.run, stored: true };
+      complete: true, appended: 0, want: STREAM.run, stored: true, route: routeFor(p.lang) };
     if (clips) { m.url = r.url; m.offs = r.offs; }
     made.set(p.id, m);
     HIGHLIGHT.made(p, m.chunks.map(() => true), m.spans);
@@ -16823,13 +17830,13 @@ button:disabled{cursor:default;opacity:.55;background:none}
   }
   const madeOrStored = (p) => made.get(p.id) || restore(p);
   // Its sound is on hand (made, or in the store): such a joined piece is never split (QUEUE.move, place, start2).
-  const keepWhole = (p) => { const m = made.get(p.id); return !!(m && m.complete) || (!!soundKey && !live && SOUNDSTORE.has(soundKey, BOOK.current, p)); };
-  // A piece all in the stream (its MP3 chunks, or its clip) goes into the store.
+  const keepWhole = (p) => { const m = made.get(p.id); return !!(m && m.complete && !m.hold) || (!!soundKey && !live && kept(p) && SOUNDSTORE.has(soundKey, BOOK.current, sp(p))); };
+  // A piece all in the stream (its MP3 chunks, or its clip) goes into the store (not a placeholder: the device's or skipped).
   function storeIt(m, ch) {
-    if (m.stored || !soundKey || live || m.piece.pause || !m.complete) return;
+    if (m.stored || !soundKey || live || m.piece.pause || !m.complete || m.hold || !kept(m.piece)) return;
     const clips = STREAM.mode !== "stream";
     if (clips ? !m.url : !m.chunks.every((c) => c.mp3)) return;
-    SOUNDSTORE.put(soundKey, BOOK.current, { ch, piece: m.piece, dur: m.dur, url: clips ? m.url : null, offs: clips ? m.offs : null, spans: m.spans,
+    SOUNDSTORE.put(soundKey, BOOK.current, { ch, piece: sp(m.piece), dur: m.dur, url: clips ? m.url : null, offs: clips ? m.offs : null, spans: m.spans,
       chunks: m.chunks.map((c) => ({ text: c.text, chars: c.chars, mp3: c.mp3, dur: c.dur, words: c.words || null, sampleRate: c.sampleRate, peak: c.peak, seed: c.seed })) });
     m.stored = true;
   }
@@ -16858,10 +17865,221 @@ button:disabled{cursor:default;opacity:.55;background:none}
       const p = list[k], m = made.get(p.id);
       if (p.pause) s += PAUSE_SEC;
       else if (m && m.complete) s += m.run === STREAM.run ? m.chunks.slice(Math.min(m.appended, m.chunks.length)).reduce((a, c) => a + (c.dur || 0), 0) : m.dur;
-      else { const r = soundKey ? SOUNDSTORE.peek(soundKey, BOOK.current, p) : null; if (!r) break; s += r.dur; }
+      else { const r = soundKey && kept(p) ? SOUNDSTORE.peek(soundKey, BOOK.current, sp(p)) : null; if (!r) break; s += r.dur; }
       k++; n++;
     }
     return s;
+  }
+
+  // ---- Other languages: which voice says each piece (OTHER-LANGUAGES.md) --------------------------------------
+  // The choice for a language (settings langVoice, as the Voice Kit's player.js reads it): { kind: "kokorozh" | "piperzh"
+  // | "device" | "skip", voice, set }. Chinese: Kokoro's man unless another is chosen; the others: the device's best.
+  const MAIN = Object.freeze({ kind: "main", lang: null });
+  function langChoice(l) {
+    const all = SETTINGS.get("langVoice") || {}, c = typeof all[l] === "string" ? all[l] : "", set = !!c;
+    const k = c.indexOf(":"), kind = k < 0 ? c : c.slice(0, k), voice = k < 0 ? "" : c.slice(k + 1);
+    if (kind === "skip") return { kind, voice: "", set };
+    if (kind === "device") return { kind, voice, set };
+    if (l === "zh" && kind === "piperzh" && ENGINE.get("piperzh")) return { kind, voice: "zh_CN-huayan-medium", set };
+    const K = ENGINE.get("kokorozh");
+    if (l === "zh" && K) return { kind: "kokorozh", voice: K.valid(voice) ? voice : K.DEFAULT.man, set };
+    return { kind: "device", voice: "", set };
+  }
+  // Chinese made by a model: the PC's request for it, this device's engine for it, and its name in plain words.
+  const zhPC = (c) => (c.kind === "piperzh" ? { engine: "piper", voice: "zh_CN-huayan-medium", runOn: "cpu" } : { engine: "kokorozh", voice: c.voice, runOn: "cpu" });
+  const zhHere = (c) => { const id = c && c.kind === "piperzh" ? "piperzh" : "kokorozh"; return c && ENGINE.get(id) ? { id, opts: { voice: c.voice, runOn: "cpu" } } : null; };
+  function zhName(c) {
+    const K = ENGINE.get("kokorozh"), v = c && c.kind === "kokorozh" && K && K.nameOf ? K.nameOf(c.voice) : "";
+    return c && c.kind === "piperzh" ? "Piper Chinese (Huayan)" : `Kokoro Chinese${v ? ", " + v : ""}`;
+  }
+  // The same in plain words (plan 4.4: no family names on the main screens): "Natural voice (man, middle)", "Light voice (Huayan)".
+  function zhPlain(c) {
+    const K = ENGINE.get("kokorozh"), v = c && c.kind === "kokorozh" && K && K.VOICES ? K.VOICES.find((x) => x.id === c.voice) : null;
+    const name = v ? v.name.charAt(0).toLowerCase() + v.name.slice(1) : c ? c.voice : "";
+    return c && c.kind === "piperzh" ? "Light voice (Huayan)" : `Natural voice (${name})`;
+  }
+  const HOW_TO_ADD = "To add one: on Windows, Settings → Time & language → Speech → Add voices; on Android, Settings → Text-to-speech → the engine's settings → Install voice data.";
+  const noVoice = (lang) => `This ${PLAYBAR.device} has no voice for ${PIECES.langName(lang)}: those parts are skipped. ${HOW_TO_ADD}`;
+  // The reading voice says this language itself: a browser voice chosen in that language (a Chinese book read with
+  // Google's Mandarin, 2026-12-20 12:15 AM), or a model voice that lists it. Then it reads those pieces, unless another
+  // voice was chosen for the language.
+  function mainSpeaks(lang) {
+    if (!engine || !lang) return false;
+    if (live) { const W = engine, v = W.voice, tags = (W.LANG_TAGS && W.LANG_TAGS[lang]) || [lang], t = v ? String(v.lang || "").toLowerCase().replace(/_/g, "-") : ""; return !!t && tags.some((w) => t === w || t.startsWith(w + "-")); }
+    return Array.isArray(engine.langs) && engine.langs.includes(lang);
+  }
+  // The last guard (Jon, 2026-12-21: V1.0.961 read a Chinese book to an English voice, "Chinese letter" for every
+  // character): what goes to the reading voice never holds Chinese, Japanese or Korean letters unless it speaks one of
+  // those languages (the pieces never give it any: pieces.js cuts them out into pieces of their own). Any that got there
+  // anyway (a spelling rule that writes them, say) go as spaces (the length kept, so the marks stay in place), said once.
+  const CJK_ANY = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]/u, CJK_ALL = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]/gu;
+  let guardSaid = false;
+  function forMain(text) {
+    const t = String(text == null ? "" : text);
+    if (!CJK_ANY.test(t) || mainSpeaks("zh") || mainSpeaks("ja") || mainSpeaks("ko")) return t;
+    if (!guardSaid) { guardSaid = true; log("voice", `Chinese, Japanese or Korean letters in a piece for ${engine ? engine.name : "the reading voice"} left out (it cannot say them): "${t.slice(0, 60)}"`); }
+    return t.replace(CJK_ALL, " ");
+  }
+  let routes = new Map();            // lang -> route, for this reading (start() and a settings change start it again)
+  const alts = new Map();            // engine id -> { id, engine, opts, key, ready, loading, failed }: this device's Chinese voice
+  // The route of a language for this reading: { kind: "main" | "pc" | "alt" | "device" | "skip", lang, ... }.
+  function routeFor(lang) {
+    if (!lang) return MAIN;
+    if (routes.has(lang)) return routes.get(lang);
+    const c = langChoice(lang), name = PIECES.langName(lang);
+    let r;
+    if (c.kind === "skip") r = { kind: "skip", lang, why: `${name} is set to Don't read (Settings → Voice → Other languages): those parts are skipped.` };
+    else if (mainSpeaks(lang) && !c.set) r = Object.assign({}, MAIN, { lang, own: true });
+    else if (lang === "zh" && c.kind !== "device") {
+      const key = `${c.kind}:${c.voice}`;
+      if (engine && engine.id === "cloud") r = { kind: "pc", lang, c, key, over: zhPC(c), name: `${zhName(c)} on ${pcName()}` };
+      else { const h = zhHere(c); r = h ? { kind: "alt", lang, c, key, alt: altFor(h), name: zhName(c) } : deviceRoute(lang, ""); }
+    } else r = deviceRoute(lang, c.voice);
+    routes.set(lang, r);
+    log("voice", `${name}: ${r.kind === "main" ? `read by ${engine ? engine.name : "the reading voice"}${r.langVoice != null ? ` with ${r.name || "the device's voice for it"}` : ""}` : r.kind === "pc" ? `made on ${pcName()} with ${r.over.engine} ${r.over.voice}` : r.kind === "alt" ? `made on this ${PLAYBAR.device} with ${r.name}` : r.kind === "device" ? `said by this ${PLAYBAR.device}'s own voice${r.name ? ` (${r.name})` : ""}` : r.why}`);
+    if (r.kind === "pc") warmPC();
+    return r;
+  }
+  // Another script said by the device's own voice: by the reading voice itself when it is the browser's (with the
+  // device's voice for that language), else between the model voice's pieces; none here: skipped.
+  function deviceRoute(lang, want) {
+    const W = ENGINE.get("webspeech"), listed = !!(W && W.list && W.list.length), v = listed ? W.pickFor(lang, want) : null;
+    if (live) return v ? Object.assign({}, MAIN, { lang, langVoice: want || "", name: v.name }) : { kind: "skip", lang, why: noVoice(lang) };
+    if (!W || (listed && !v)) return { kind: "skip", lang, why: noVoice(lang) };
+    return { kind: "device", lang, langVoice: want || "", name: v ? v.name : "" };
+  }
+  // This device's Chinese voice: one record per engine, loaded when its first piece is near (loadAlt).
+  function altFor(h) {
+    let a = alts.get(h.id);
+    if (!a) { a = { id: h.id, engine: ENGINE.get(h.id), opts: h.opts, key: "", ready: false, loading: null, failed: "" }; alts.set(h.id, a); }
+    if (JSON.stringify(h.opts) !== JSON.stringify(a.opts)) { a.opts = h.opts; a.ready = false; a.loading = null; }
+    return a;
+  }
+  // Load it (once; its progress on the status line); a voice that cannot start hands its pieces on (altFailed).
+  function loadAlt(a) {
+    if (a.ready || a.failed) return Promise.resolve(a.ready);
+    if (a.loading) return a.loading;
+    const t0 = performance.now(), myGen = gen, key = JSON.stringify(a.opts);
+    a.key = key;
+    log("voice", `${a.engine.name} (${a.opts.voice}) is started for the Chinese parts`);
+    const p = a.loading = Promise.resolve().then(() => a.engine.init(Object.assign({}, a.opts, { pace: SETTINGS.get("pace") }))).then(() => {
+      if (a.loading !== p) return a.ready;
+      a.ready = true; a.loading = null;
+      log("voice", `${a.engine.name} (${a.opts.voice}) ready for the Chinese parts in ${sec(performance.now() - t0)} s${a.engine.copies > 1 ? `, ${a.engine.copies} copies` : ""}`);
+      if (gen === myGen && state !== "stopped") { if (live) say(); else { pump(); feed(); } PLAYBAR.refresh(); }
+      return true;
+    }, (e) => {
+      if (a.loading !== p) return false;
+      a.loading = null;
+      altFailed(a, firstLine((e && e.message) || e).slice(0, 200) || "unknown error", myGen);
+      return false;
+    });
+    return p;
+  }
+  // The Chinese voice cannot start here: the device's own Chinese voice says the Chinese parts, else they are skipped.
+  function altFailed(a, why, myGen) {
+    a.failed = why;
+    log("error", `${a.engine.name} could not start for the Chinese parts: ${why}`);
+    for (const [l, r] of routes) {
+      if (r.kind !== "alt" || r.alt !== a) continue;
+      const d = deviceRoute(l, "");
+      const next = d.kind === "skip" ? { kind: "skip", lang: l, why: `The Chinese voice could not start (${why}): the Chinese parts are skipped.` } : d;
+      routes.set(l, next);
+      const note = next.kind === "skip" ? next.why : `The Chinese voice could not start (${why}): ${next.name || `this ${PLAYBAR.device}'s own voice`} says the Chinese parts.`;
+      log("voice", note);
+      if (gen === myGen && state !== "stopped") status(note);
+    }
+    if (gen === myGen && state !== "stopped") { if (live) say(); else { pump(); feed(); } }
+  }
+  // The PC is asked to load the Chinese voice as the reading starts (once it is connected), so its first piece waits less.
+  function warmPC() {
+    if (!engine || engine.id !== "cloud" || !engineLoaded || typeof engine.warm !== "function") return;
+    for (const r of routes.values()) if (r.kind === "pc" && !r.warmed) r.warmed = engine.warm(r.over);
+  }
+  // The PC could not make a Chinese piece: this device makes the Chinese parts from now on (the reading goes on).
+  function pcFailed(rec, e) {
+    const r = rec.route, why = firstLine((e && e.message) || e).slice(0, 200);
+    if (routes.get(r.lang) === r) {
+      const h = zhHere(r.c), next = h ? { kind: "alt", lang: r.lang, c: r.c, key: r.key, alt: altFor(h), name: zhName(r.c) } : deviceRoute(r.lang, "");
+      routes.set(r.lang, next);
+      log("error", `${pcName()} could not make piece ${rec.name} (Chinese): ${why}; this ${PLAYBAR.device} makes the Chinese parts`);
+      status(`${Cap(pcName())} could not make the Chinese parts (${why}): this ${PLAYBAR.device} makes them.`);
+    }
+    if (made.get(rec.piece.id) === rec.m && !rec.m.complete) made.delete(rec.piece.id);   // its chunks again, for this device's voice
+    pump(true);
+  }
+  // The reading voice, loaded when a piece first needs it (it is not loaded at Play when the reading starts on a piece
+  // another voice makes: a model voice of this device only).
+  function wakeMain() {
+    if (engineReady || live || !engine) return engineReady;
+    const myGen = gen;
+    log("voice", `${engine.name} is loaded now: a piece for it comes up`);
+    const p = loadEngine();
+    p.then(() => { if (gen !== myGen || state === "stopped") return; chooseChunk(); LISTENER.begin(); pump(); feed(); PLAYBAR.refresh(); },
+      (e) => { if (gen !== myGen || state === "stopped") return; stop(settingFailed(e) ? firstLine(e.message) : `The voice could not be loaded: ${firstLine(e.message)}`, true); });
+    return p;
+  }
+  // The engine a route's pieces are made by, when it is ready to make them now (else null, and it is started).
+  function makerOf(r) {
+    if (r.kind === "alt") { if (r.alt.ready) return r.alt.engine; loadAlt(r.alt); return null; }
+    if (r.kind === "main" || r.kind === "pc") { if (engineLoaded && !recovering) return engine; if (!engineReady && !recovering) wakeMain(); return null; }
+    return null;
+  }
+  // The options a piece's chunks are made with.
+  function optsOf(r) {
+    if (r.kind === "alt") return Object.assign({}, r.alt.opts, { pace: SETTINGS.get("pace") });
+    if (r.kind === "pc") return Object.assign({}, engineOpts, { over: r.over });
+    return engineOpts;
+  }
+  // The voice that says the piece being heard, in words, when it is not the reading voice (the bar's technical line).
+  function otherVoice(p) {
+    if (!p || !p.lang) return "";
+    const r = routeFor(p.lang), name = PIECES.langName(p.lang);
+    if (r.kind === "pc" || r.kind === "alt") return `${name}: ${r.name}${r.kind === "alt" ? " (processor)" : ""}`;
+    if (r.kind === "device" || (r.kind === "main" && r.name)) return `${name}: ${r.name || `this ${PLAYBAR.device}'s voice`}`;
+    if (r.kind === "skip") return `${name}: not read`;
+    return "";
+  }
+  // The sound store's view of a piece: a piece made by another voice is kept with that voice (another Chinese voice is
+  // other sound); a piece the device says (or skips) is never kept.
+  const kept = (p) => { if (!p || !p.lang) return true; const k = routeFor(p.lang).kind; return k === "main" || k === "pc" || k === "alt"; };
+  function sp(p) {
+    if (!p || !p.lang) return p;
+    const r = routeFor(p.lang);
+    return r.key ? { id: p.id, speech: `${p.speech} #voice ${r.key}` } : p;
+  }
+  // Another voice's piece at the reading voice's rate and loudness (Jon: "Insert it as smoothly as you can"): the level of
+  // speech is the 60th percentile of the 50 ms frames that are not quiet; the reading voice's is the median of its last
+  // pieces; another voice's piece is scaled to it, between half and twice, never past a 0.98 peak (the Voice Kit's rule).
+  let levels = [];
+  function levelOf(a, rate) {
+    const n = Math.max(1, Math.round((rate || 24000) / 20)), f = [];
+    for (let s = 0; s + n <= a.length; s += n) { let e = 0; for (let k = s; k < s + n; k++) e += a[k] * a[k]; const v = Math.sqrt(e / n); if (v > 0.01) f.push(v); }
+    if (f.length < 4) return 0;
+    f.sort((x, y) => x - y);
+    return f[Math.floor(f.length * 0.6)];
+  }
+  function shape(m, i, r) {
+    const route = m.route || MAIN;
+    if (!r || !r.audio || !r.audio.length) return r;
+    if (route.kind === "main") { const lv = levelOf(r.audio, r.sampleRate); if (lv > 0) { levels.push(lv); if (levels.length > 6) levels.shift(); } return r; }
+    let audio = r.audio, rate = r.sampleRate;
+    const to = engineLoaded && engine && engine.sampleRate > 0 ? engine.sampleRate : 0;   // (not known yet: the reading voice not loaded; Chrome plays mixed rates too)
+    if (to && rate && to !== rate) { audio = ENGINE.resample(audio, rate, to); if (!stats.resampled) log("playback", `${PIECES.langName(m.piece.lang)} sound at ${rate} Hz is made ${to} Hz, the reading voice's (one rate in the stream)`); stats.resampled++; rate = to; }
+    const lv = levelOf(audio, rate);
+    if (lv > 0 && levels.length) {
+      const ref = levels.slice().sort((x, y) => x - y)[Math.floor(levels.length / 2)];
+      let peak = 0;
+      for (let k = 0; k < audio.length; k++) { const v = Math.abs(audio[k]); if (v > peak) peak = v; }
+      const g = Math.min(2, Math.max(0.5, ref / lv), peak > 0 ? 0.98 / peak : 2);
+      if (Math.abs(g - 1) >= 0.08) {
+        const out = audio === r.audio ? new Float32Array(audio.length) : audio;
+        for (let k = 0; k < audio.length; k++) out[k] = audio[k] * g;
+        audio = out;
+        if (i === 0) log("playback", `piece ${m.piece.id} (${PIECES.langName(m.piece.lang)}) at the reading voice's loudness: ×${g.toFixed(2)}`);
+      }
+    }
+    return audio === r.audio && rate === r.sampleRate ? r : Object.assign({}, r, { audio, sampleRate: rate });
   }
 
   // ---- Making pieces: the pump -------------------------------------------------------------------
@@ -16874,6 +18092,16 @@ button:disabled{cursor:default;opacity:.55;background:none}
     const m = { piece: p, chunks: [{ text: "", chars: 0, audio: new Float32Array(Math.round(rate * PAUSE_SEC)), sampleRate: rate, dur: PAUSE_SEC, words: null, ms: 0 }], done: 1, dur: PAUSE_SEC, chars: 0, ms: 0, t0: performance.now(), complete: true, appended: 0, want: STREAM.run };
     made.set(p.id, m);
     HIGHLIGHT.made(p, [true]);
+  }
+  // A piece no voice of ours makes (other languages): the device says it (a placeholder the stream waits at, sayDevice;
+  // long enough for the 100 ms ticks to catch at any speed) or it is skipped (a short silence). Never kept in the store.
+  const HOLD_SEC = 0.35, SKIP_SEC = 0.2;
+  function madeHold(p, r) {
+    const rate = (engine && engine.sampleRate) || 24000, s = r.kind === "device" ? HOLD_SEC * Math.max(1, Math.min(3, Number(SETTINGS.get("speed")) || 1)) : SKIP_SEC;
+    const m = { piece: p, chunks: [{ text: "", chars: 0, audio: new Float32Array(Math.round(rate * s)), sampleRate: rate, dur: s, words: null, ms: 0 }], done: 1, dur: s, chars: 0, ms: 0, t0: performance.now(), complete: true, appended: 0, want: STREAM.run, hold: r.kind, route: r };
+    made.set(p.id, m);
+    HIGHLIGHT.made(p, [true]);
+    return m;
   }
   // ---- Read ahead (Jon, 2026-11-08: "don't limit me") ------------------------------------------------
   // The voice makes sound steadily: a piece is asked for whenever less than the Read ahead setting is ready (sound in
@@ -16898,6 +18126,8 @@ button:disabled{cursor:default;opacity:.55;background:none}
   // as wanted by this run (trimMade keeps it). Made pieces not yet in the stream (the MP3 encoder or the
   // stream behind a very fast voice) stop the making at BACKLOG_SEC of their sound: the pump goes on as
   // they go in, so the read-ahead is reached all the same and memory stays small.
+  // Other languages: each piece goes to its own voice (routeFor); a piece whose voice is busy or still loading is passed
+  // over, so another voice makes its next piece meanwhile; a placeholder (the device's piece, or one skipped) is made here.
   function nextToMake() {
     if (!head) return null;
     const max = aheadMax();
@@ -16914,11 +18144,20 @@ button:disabled{cursor:default;opacity:.55;background:none}
       if (m && m.complete) { ahead += m.dur; waiting += m.dur; }
       else if (making.has(p.id)) ahead += (m ? m.dur : 0) + estimateSec(p) * (m ? 1 - m.done / m.chunks.length : 1);
       else if (p.pause) { madePause(p); ahead += PAUSE_SEC; feed(); }
-      else return { ch, k, piece: p };
+      else {
+        const r = routeFor(p.lang);
+        if (r.kind === "device" || r.kind === "skip") { ahead += madeHold(p, r).dur; feed(); }
+        else { const E = makerOf(r); if (E && free(E)) return { ch, k, piece: p, route: r, E }; }
+      }
       k++; looked++;
     }
     return null;
   }
+  // Chunks in flight per voice, and how many each may have at once: the reading voice its copies (the PC: its
+  // read-ahead), another voice its own copies running.
+  const jobsOn = (E) => { let n = 0; for (const r of making.values()) if ((r.E || engine) === E) n += r.jobs.size; return n; };
+  const limitOf = (E) => (E === engine ? inFlightMax() : Math.max(1, Math.min(3, Number(E.copies) || 1, E.pool && typeof E.pool.ready === "number" ? Math.max(1, E.pool.ready) : 3)));
+  const free = (E) => !!E && jobsOn(E) < limitOf(E);
   // The made pieces kept: at most MADE_MAX, the oldest let go first, but never one still ahead of the reading (in
   // the stream, a clip still to play, or made for this run and waiting to go in): with a long Read ahead there can
   // be more pieces ahead than MADE_MAX, and letting those go would make them twice and drop their made marks.
@@ -16940,6 +18179,8 @@ button:disabled{cursor:default;opacity:.55;background:none}
   const jobsInFlight = () => { let n = 0; for (const r of making.values()) n += r.jobs.size; return n; };
   function nextJob(peek) {
     for (const rec of making.values()) {
+      const E = rec.E || engine;
+      if (makerOf(rec.route || MAIN) !== E || !free(E)) continue;    // its voice busy (each voice its own copies), or not up
       const i = rec.m.chunks.findIndex((c, j) => c.dur == null && !rec.jobs.has(j));
       if (i >= 0) return { rec, i };
     }
@@ -16947,13 +18188,14 @@ button:disabled{cursor:default;opacity:.55;background:none}
     if (!x || peek) return x ? true : null;
     let m = made.get(x.piece.id);
     if (!m) {
-      const spans = PIECES.chunks(x.piece.speech, chunkSize);
+      const spans = PIECES.chunks(x.piece.speech, x.route.kind === "alt" ? PIECES.CHUNK : chunkSize);   // this device's Chinese voice: a sentence or two at a time
       const chunks = spans.map((c) => ({ text: c.text, chars: c.text.length }));
       m = { piece: x.piece, chunks: chunks.length ? chunks : [{ text: x.piece.speech, chars: x.piece.speech.length }], spans: spans.length ? spans : null, done: 0, dur: 0, chars: x.piece.speech.length, ms: 0, t0: performance.now(), complete: false, appended: 0, want: STREAM.run };
       made.set(x.piece.id, m);
       trimMade();
     }
-    const rec = { piece: x.piece, ch: x.ch, k: x.k, name: nameOf(x.ch, x.k), t0: performance.now(), m, jobs: new Map() };
+    m.route = x.route;
+    const rec = { piece: x.piece, ch: x.ch, k: x.k, name: nameOf(x.ch, x.k), t0: performance.now(), m, jobs: new Map(), route: x.route, E: x.E };
     making.set(x.piece.id, rec);
     return { rec, i: m.chunks.findIndex((c) => c.dur == null) };
   }
@@ -17047,10 +18289,11 @@ button:disabled{cursor:default;opacity:.55;background:none}
     return true;
   }
   function pump(force) {
-    if (state === "stopped" || !engineUp()) return;
-    if (live) { say(); return; }
+    if (state === "stopped" || recovering) return;
+    if (live) { if (engineUp()) say(); return; }
     if (hooks.pumpOff && !force) return;
-    while (jobsInFlight() < inFlightMax()) {
+    for (;;) {                                     // as many chunks as the voices have room for (each its own: free())
+      if (!nextJob(true)) return;                  // (no voice has room now: no hold is started or ended for nothing)
       if (holding()) return;
       const j = nextJob();
       if (!j) return;
@@ -17058,12 +18301,12 @@ button:disabled{cursor:default;opacity:.55;background:none}
     }
   }
   function startJob(rec, i) {
-    const m = rec.m, c = m.chunks[i], myGen = gen;
+    const m = rec.m, c = m.chunks[i], myGen = gen, E = rec.E || engine, route = rec.route || MAIN;
     const limit = hooks.watchdogMs || QUEUE.watchdogLimit(stats, c.chars);
     const job = { t0: performance.now(), timer: 0 };
     rec.jobs.set(i, job);
     const mine = () => gen === myGen && making.get(rec.piece.id) === rec && rec.jobs.get(i) === job;
-    const part = { id: `${rec.piece.id}#${i}`, chapter: rec.piece.chapter, parts: rec.piece.parts, speech: c.text, chunk: i, chunks: m.chunks.length, title: rec.piece.title };
+    const part = { id: `${rec.piece.id}#${i}`, chapter: rec.piece.chapter, parts: rec.piece.parts, speech: route.kind === "main" ? forMain(c.text) : c.text, chunk: i, chunks: m.chunks.length, title: rec.piece.title };
     // Through the card gate (listener.js): with a card listener beside a card voice, one card job at a
     // time, the voice first; the watchdog starts when the chunk really starts.
     const run = () => {
@@ -17071,17 +18314,17 @@ button:disabled{cursor:default;opacity:.55;background:none}
       job.t0 = performance.now();
       // Use my PC: while the connection is being tried again (engines/cloud.js), the chunk is not stuck: the
       // watchdog starts over (the chunk is sent again when the PC is back).
-      const arm = () => { job.timer = setTimeout(() => { if (!mine()) return; if (engine && engine.waiting) { arm(); return; } failed(rec, i, Object.assign(new Error(`no answer from the voice in ${Math.round(limit / 1000)} s`), { timeout: true })); }, limit); };
+      const arm = () => { job.timer = setTimeout(() => { if (!mine()) return; if (E && E.waiting) { arm(); return; } failed(rec, i, Object.assign(new Error(`no answer from the voice in ${Math.round(limit / 1000)} s`), { timeout: true })); }, limit); };
       arm();
-      return engine.synth(part, engineOpts);
+      return E.synth(part, optsOf(route));
     };
-    const p = LISTENER.gate("voice", run);
+    const p = route.kind === "alt" ? Promise.resolve().then(run) : LISTENER.gate("voice", run);   // this device's Chinese voice runs on the processor: no card turns
     p.then((r) => { if (mine()) done(rec, i, job, r); else if (gen === myGen && made.get(rec.piece.id) === m && c.dur == null && r && r.audio && r.audio.length) late(m, i, job, r); },
       (e) => {
         if (!mine()) return;
         // Ended by our own stop or restart (another chunk's recovery, the newer Kokoro engine closing its
         // workers after a failed run): not this chunk's failure. It is asked again when the voice is up (P4).
-        if (e && e.stopped) { clearTimeout(job.timer); rec.jobs.delete(i); if (!engineUp()) return; setTimeout(() => pump(), 0); return; }
+        if (e && e.stopped) { clearTimeout(job.timer); rec.jobs.delete(i); if (recovering) return; setTimeout(() => pump(), 0); return; }
         failed(rec, i, e);
       });
   }
@@ -17093,6 +18336,8 @@ button:disabled{cursor:default;opacity:.55;background:none}
     settle(rec || { piece: m.piece, name: m.piece.id, m }, i);
   }
   function fill(m, i, job, r) {
+    r = shape(m, i, r);                            // another voice's piece: the reading voice's rate and loudness
+    if (m.route && m.route.kind !== "main") stats.alt++;
     // The making time: from when it was asked; with the PC from its LAST asking (a piece asked again after a drop: the
     // time offline is not making time, so the speed figure and the made line measure only the making; 2026-11-17).
     const now = performance.now(), ms = r.pc && r.pc.total > 0 ? Math.min(now - job.t0, r.pc.total) : now - job.t0;
@@ -17110,14 +18355,14 @@ button:disabled{cursor:default;opacity:.55;background:none}
       P.n++; P.queue += t.queue; P.gen += t.gen; P.post += t.post; P.xfer += t.xfer; P.net += t.net; P.total += t.total; P.bytes += t.bytes; P.depth = Math.max(P.depth, t.depth || 0);
       log("pieces", `PC times for ${(making.get(m.piece.id) || { name: m.piece.id }).name}${m.chunks.length > 1 ? ` chunk ${i + 1}` : ""}: ${dur.toFixed(1)} s of sound here ${sec(t.total)} s after asking: ${sec(t.queue)} s waiting in the PC's queue, ${sec(t.gen)} s making it (${(dur / Math.max(0.001, t.gen / 1000)).toFixed(1)}× real time), ${sec(t.post)} s word times and packing, ${sec(t.xfer)} s bringing ${Math.round(t.bytes / 1024)} KB, ${sec(t.net)} s network and the rest · ${t.depth} asked at once`);
     }
-    if (stats.chunks === 3 && onCard() && !speeds.has(engineKey) && stats.chars) { speeds.set(engineKey, measured()); chooseChunk(); }   // the first measurement of this voice on the card
+    if (stats.chunks === 3 && onCard() && !speeds.has(engineKey) && stats.chars && !stats.alt) { speeds.set(engineKey, measured()); chooseChunk(); }   // the first measurement of this voice on the card (its own chunks only)
     listen(m, i);
   }
   // The listener (listener.js) hears the chunk: in "check before reading" the chunk waits (c.checked
   // false: feed() holds it) until its check is done, and a re-roll the listener kept replaces its sound.
   function listen(m, i) {
     const c = m.chunks[i], piece = m.piece, myGen = gen;
-    if (!LISTENER.active || !c.audio || !c.text) return;
+    if (!LISTENER.active || !c.audio || !c.text || (m.route && m.route.kind !== "main")) return;   // (another language's voice: the listener hears English)
     const ch = chapterOf(piece), list = lists.get(ch), k = list ? QUEUE.indexOf(list, piece.id) : -1;
     const spans = m.spans || [{ from: 0 }];
     // A re-roll is the voice's work: the same watchdog as a chunk; a failure of the setting itself stops
@@ -17127,7 +18372,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
       const limit = hooks.watchdogMs || QUEUE.watchdogLimit(stats, c.chars);
       let timer = 0;
       const timeout = new Promise((res, rej) => { timer = setTimeout(() => rej(new Error(`no answer from the voice in ${Math.round(limit / 1000)} s`)), limit); });
-      const asked = Promise.resolve().then(() => engine.synth({ id: `${piece.id}#${i}`, chapter: piece.chapter, parts: piece.parts, speech: c.text, chunk: i, chunks: m.chunks.length, title: piece.title, retake: true }, Object.assign({}, engineOpts, { seed: undefined })));
+      const asked = Promise.resolve().then(() => engine.synth({ id: `${piece.id}#${i}`, chapter: piece.chapter, parts: piece.parts, speech: forMain(c.text), chunk: i, chunks: m.chunks.length, title: piece.title, retake: true }, Object.assign({}, engineOpts, { seed: undefined })));
       return Promise.race([asked, timeout]).finally(() => clearTimeout(timer));
     }).catch((e) => {
       if (gen === myGen && settingFailed(e)) stop(firstLine(e.message), true);
@@ -17157,9 +18402,10 @@ button:disabled{cursor:default;opacity:.55;background:none}
     if (!(r && r.audio && r.audio.length > 0 && r.sampleRate > 0)) { failed(rec, i, new Error("the voice gave no sound")); return; }
     // The silent-chunk check (job 4): a seed-based voice (Supertonic) makes such a chunk again itself; a
     // deterministic one would give the same sound again, so it is only logged, plainly, and played.
-    if (!(engine.can && engine.can.reroll)) {
+    const E = rec.E || engine;
+    if (!(E.can && E.can.reroll)) {
       const c = rec.m.chunks[i], q = ENGINE.silence(r.audio, r.sampleRate, c && c.text);
-      if (q) log("voice", `${engine.name} gave ${q.why.replace(/^all silent/, "only silence")} for "${String(c.text).length > 40 ? String(c.text).slice(0, 40).trimEnd() + "…" : c.text}" (piece ${rec.name}${rec.m.chunks.length > 1 ? `, chunk ${i + 1} of ${rec.m.chunks.length}` : ""}); it plays as it is: this voice is not seed-based, so making it again would give the same sound`);
+      if (q) log("voice", `${E.name} gave ${q.why.replace(/^all silent/, "only silence")} for "${String(c.text).length > 40 ? String(c.text).slice(0, 40).trimEnd() + "…" : c.text}" (piece ${rec.name}${rec.m.chunks.length > 1 ? `, chunk ${i + 1} of ${rec.m.chunks.length}` : ""}); it plays as it is: this voice is not seed-based, so making it again would give the same sound`);
     }
     clearTimeout(job.timer);
     rec.jobs.delete(i);
@@ -17197,6 +18443,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
     making.delete(rec.piece.id);
     stats.failures++;
     if (e && e.timeout) stats.timeouts++;
+    if (rec.route && rec.route.kind === "pc") { pcFailed(rec, e); return; }      // the PC could not make a Chinese piece: this device makes them
     if (settingFailed(e)) { stop(firstLine(e.message), true); return; }
     // The count is the chunk's own (P15): other chunks made meanwhile by other copies do not reset it.
     const t = trouble.get(`${rec.piece.id}#${i}`) || { n: 0, at: 0 };
@@ -17215,7 +18462,16 @@ button:disabled{cursor:default;opacity:.55;background:none}
     const what = restart ? TROUBLE[1] + (step === 0 ? " (it gave no answer)" : "") : TROUBLE[0];
     log("error", `recovery ${step + 1} of ${TROUBLE.length}: ${what}`);
     status(`The voice failed: ${what} (${step + 1} of ${TROUBLE.length})`);
-    if (restart) {
+    const altR = rec.route && rec.route.kind === "alt" ? rec.route.alt : null;
+    if (restart && altR) {                         // this device's Chinese voice: it alone starts again; the reading voice goes on
+      const myGen = gen;
+      for (const r of making.values()) if (r.E === altR.engine) { for (const j of r.jobs.values()) clearTimeout(j.timer); r.jobs.clear(); }
+      try { altR.engine.stop(); } catch (x) {}
+      altR.ready = false; altR.loading = null;
+      const ok = await loadAlt(altR);
+      if (gen !== myGen || !ok) return;            // (it could not start again: altFailed handed its pieces on)
+      log("voice", "the Chinese voice is back after the restart");
+    } else if (restart) {
       const myGen = gen;
       // Every other chunk in flight goes with the restart: asked again after it (an answer that still lands counts, late()) (P4).
       for (const r of making.values()) { for (const j of r.jobs.values()) clearTimeout(j.timer); r.jobs.clear(); }
@@ -17275,8 +18531,8 @@ button:disabled{cursor:default;opacity:.55;background:none}
         // (an almost empty buffer always tries, so a piece longer than the room can never wedge the reading).
         if (room && STREAM.ahead() > 0.5 && STREAM.ahead() + (clips ? m.dur : c.dur) > room.ahead) break;
         const myGen = gen;
-        const item = clips ? Object.assign({ id: piece.id, piece, ch: h.ch, url: m.url, dur: m.dur, sampleRate: m.chunks[0].sampleRate, offs: m.offs }, m.url ? {} : whole(m))
-          : { id: piece.id, piece, ch: h.ch, audio: c.audio, mp3: c.mp3, sampleRate: c.sampleRate, dur: c.dur, words: c.words, chunk: i, chunks: n, cover: coverOf(m, i) };
+        const item = clips ? Object.assign({ id: piece.id, piece, ch: h.ch, url: m.url, dur: m.dur, sampleRate: m.chunks[0].sampleRate, offs: m.offs, hold: m.hold || "" }, m.url ? {} : whole(m))
+          : { id: piece.id, piece, ch: h.ch, audio: c.audio, mp3: c.mp3, sampleRate: c.sampleRate, dur: c.dur, words: c.words, chunk: i, chunks: n, cover: coverOf(m, i), hold: m.hold || "" };   // hold: a placeholder (the device says the piece there, or it is skipped)
         // m.appending: not let go while its clip is going into the stream. Before (steady-tests 2026-10-22),
         // a piece evicted during this await had no url yet, so letGo skipped STREAM.forget: its entry and
         // blob stayed in the stream with no made record (playfix P3 on a busy PC).
@@ -17322,11 +18578,11 @@ button:disabled{cursor:default;opacity:.55;background:none}
       stop(h.ch + 1 >= BOOK.count ? "The end of the book." : `The end of ${BOOK.label(h.ch).toLowerCase()} (Continue into the next chapter is off).`);
       return;
     }
-    const piece = list[h.k], myGen = gen;
-    const rec = { piece, ch: h.ch, k: h.k, name: nameOf(h.ch, h.k), t0: performance.now(), jobs: new Map() };
+    const piece = list[h.k], myGen = gen, route = piece.pause ? MAIN : routeFor(piece.lang);
+    const rec = { piece, ch: h.ch, k: h.k, name: nameOf(h.ch, h.k), t0: performance.now(), jobs: new Map(), route };
     saying = rec;
     making.set(piece.id, rec);
-    const from = cut && cut.id === piece.id ? wordsBack(piece.speech, cut.chars, 2) : 0;
+    const from = cut && cut.id === piece.id && route.kind === "main" ? wordsBack(piece.speech, cut.chars, 2) : 0;
     cut = null;
     const entry = { id: piece.id, piece, ch: h.ch, dur: piece.speech.length || 1, words: HIGHLIGHT.wordsOf(piece.speech).map((w) => [w.text, w.from, w.to]) };
     liveEntry = entry;
@@ -17335,26 +18591,105 @@ button:disabled{cursor:default;opacity:.55;background:none}
       if (gen !== myGen || saying !== rec) return;
       saying = null; making.delete(piece.id);
       if (r && r.cancelled) return;
+      if (r && r.skipped && route.lang) { skipNote({ lang: route.lang, why: noVoice(route.lang) }); stats.skipped++; }   // no voice of its language here (webspeech.js said nothing)
       const ms = performance.now() - rec.t0;
       stats.pieces++; stats.chars += piece.speech.length; stats.synthMs += ms; stats.sound += ms / 1000;
       trouble.delete(`${piece.id}#0`);
-      if (!piece.pause) log("pieces", `said ${rec.name} — ${piece.speech.length} chars in ${sec(ms)} s${from ? ` (from character ${from})` : ""}${r && r.stuck ? " (the voice never said it had finished)" : ""}`);
+      if (!piece.pause) log("pieces", `${route.kind === "skip" ? "skipped" : route.kind === "alt" ? `played (${route.name})` : "said"} ${rec.name} — ${piece.speech.length} chars in ${sec(ms)} s${from ? ` (from character ${from})` : ""}${r && r.stuck ? " (the voice never said it had finished)" : ""}`);
       if (head && head.ch === h.ch && head.k === h.k) head = { ch: h.ch, k: h.k + 1 };   // else a jump moved it meanwhile
       say();
     };
     let p;
     if (piece.pause) p = new Promise((r) => setTimeout(() => r({}), PAUSE_SEC * 1000));
+    else if (route.kind === "skip") { skipNote(route); stats.skipped++; p = new Promise((r) => setTimeout(() => r({}), SKIP_SEC * 1000)); }
+    else if (route.kind === "alt") p = sayAlt(rec, route, entry);
     else {
       const on = { boundary: (chars) => { if (gen === myGen && saying === rec) follow(entry, chars); } };
-      try { p = Promise.resolve(engine.speak(piece, Object.assign({}, engineOpts, { from, speed: SETTINGS.get("speed"), volume: SETTINGS.get("volume") }), on)); }
+      const other = !!(route.lang && !route.own), lang = other ? { lang: route.lang, langVoice: route.langVoice || "" } : {};   // another language: the device's voice for it (only a voice of that language: webspeech.js)
+      try { p = Promise.resolve(engine.speak(other ? piece : Object.assign({}, piece, { speech: forMain(piece.speech) }), Object.assign({}, engineOpts, { from, speed: SETTINGS.get("speed"), volume: SETTINGS.get("volume") }, lang), on)); }
       catch (e) { p = Promise.reject(e); }
+      prefetchLive(h);                              // the next Chinese pieces are made while this one is said
     }
     p.then(settle, (e) => { if (gen === myGen && saying === rec) { saying = null; failed(Object.assign(rec, { m: { chunks: [{}], done: 0 } }), 0, e); } });
+  }
+  // ---- Live mode: a Chinese piece made by this device's Chinese voice and played here (an AudioContext of its own),
+  // between the browser's pieces; made ahead while the browser speaks (prefetchLive). The browser's own speed is Talking
+  // speed times Playback speed, so the Chinese is made at that pace too. Pause suspends it in place; a jump drops it.
+  let actx = null, again = null;
+  const liveBufs = new Map();        // piece id -> { key, p: Promise of its sound }: Chinese pieces made ahead (live mode)
+  function liveCtx() {
+    if (!actx || actx.state === "closed") { actx = new (globalThis.AudioContext || globalThis.webkitAudioContext)(); again = actx.createGain(); again.connect(actx.destination); }
+    return actx;
+  }
+  function makeLive(p, route) {
+    const pace = (Number(SETTINGS.get("pace")) || 1) * (Number(SETTINGS.get("speed")) || 1), key = `${route.key} ${pace}`, had = liveBufs.get(p.id);
+    if (had && had.key === key) return had.p;
+    const a = route.alt;
+    const pr = (async () => {
+      if (!a.ready && !(await loadAlt(a))) throw Object.assign(new Error("the Chinese voice could not start"), { moved: true });
+      const r = await a.engine.synth({ id: `${p.id}#live`, chapter: p.chapter, parts: p.parts, speech: p.speech, chunk: 0, chunks: 1, title: p.title }, Object.assign({}, a.opts, { pace }));
+      if (!r || !r.audio || !r.audio.length) throw new Error(`${a.engine.name} gave no sound for piece ${p.id}`);
+      return r;
+    })();
+    pr.catch(() => {});
+    liveBufs.set(p.id, { key, p: pr });
+    while (liveBufs.size > 8) liveBufs.delete(liveBufs.keys().next().value);
+    return pr;
+  }
+  function prefetchLive(h) {
+    const list = lists.get(h.ch);
+    if (!list) return;
+    for (let k = h.k + 1; k < Math.min(list.length, h.k + 4); k++) { const q = list[k], r = q.pause ? MAIN : routeFor(q.lang); if (r.kind === "alt") makeLive(q, r); }
+  }
+  async function sayAlt(rec, route, entry) {
+    const myGen = gen, p = rec.piece, mine = () => gen === myGen && saying === rec;
+    let r;
+    try { r = await makeLive(p, route); }
+    catch (e) {
+      if (!mine()) return { cancelled: true };
+      if (e && e.moved) { saying = null; making.delete(p.id); setTimeout(say, 0); return { cancelled: true }; }   // the route changed (altFailed): said the new way
+      throw e;
+    }
+    while (mine() && state === "paused") { await new Promise((w) => { rec.wake = w; }); rec.wake = null; }
+    if (!mine()) return { cancelled: true };
+    liveBufs.delete(p.id);
+    prefetchLive({ ch: rec.ch, k: rec.k });
+    const c = liveCtx();
+    try { await c.resume(); } catch (e) {}
+    if (!mine()) return { cancelled: true };
+    const buf = c.createBuffer(1, r.audio.length, r.sampleRate || route.alt.engine.sampleRate || 24000);
+    buf.copyToChannel(r.audio instanceof Float32Array ? r.audio : Float32Array.from(r.audio), 0);
+    again.gain.value = Math.max(0, Math.min(1, Number(SETTINGS.get("volume"))));
+    Object.assign(entry, { dur: buf.duration, words: null, timing: null });   // the marks follow its sound's clock (the 250 ms tick)
+    return new Promise((res) => {
+      const src = c.createBufferSource();
+      src.buffer = buf; src.connect(again);
+      const play = rec.play = { src, start: c.currentTime + 0.02, done: false };
+      const end = (cancelled) => { if (play.done) return; play.done = true; try { src.disconnect(); } catch (e) {} if (rec.play === play) rec.play = null; res(cancelled ? { cancelled: true } : {}); };
+      play.cancel = () => { try { src.stop(); } catch (e) {} end(true); };
+      src.onended = () => end(false);
+      src.start(play.start);
+    });
+  }
+  // A language with no voice here (or set to Don't read): its parts are skipped, said once per reading.
+  const skipSaid = new Set();
+  function skipNote(route) {
+    if (skipSaid.has(route.lang)) return;
+    skipSaid.add(route.lang);
+    log("voice", route.why);
+    status(route.why);
   }
   // Stop saying the piece in hand (a pause, a jump); keeps where it was cut when asked.
   function hush(keep) {
     const r = saying;
     if (!r) { if (!keep) cut = null; return; }
+    if (r.route && r.route.kind === "alt") {      // a Chinese piece of our own: a pause suspends it in place, a jump drops it
+      if (keep) { if (r.play && actx) { try { actx.suspend(); } catch (e) {} } return; }
+      saying = null; making.delete(r.piece.id);
+      if (r.play) r.play.cancel();
+      if (r.wake) r.wake();
+      return;
+    }
     const p = keep && !r.piece.pause && engine.position ? engine.position() : null;
     cut = p ? { id: r.piece.id, chars: Math.round(p.chars) } : null;
     saying = null; making.delete(r.piece.id);
@@ -17462,11 +18797,83 @@ button:disabled{cursor:default;opacity:.55;background:none}
     if (STREAM.busy) w.push(STREAM.busy);
     if (loading.size) w.push(`preparing ${Array.from(loading.keys()).map((ch) => BOOK.label(ch, true)).join(", ")}`);
     if (recovering) w.push("restarting the voice");
-    else if (engine && !engineLoaded) w.push("loading the voice");
+    else if (engine && engineReady && !engineLoaded) w.push("loading the voice");
+    for (const a of alts.values()) if (a.loading) w.push(`loading ${a.engine.name}`);
+    if (dev) w.push(`the device says ${dev.piece.id} (${PIECES.langName(dev.piece.lang)})`);
     if (!w.length && head && STREAM.ahead() >= aheadMax() - 0.5) return `nothing: the read-ahead is full (${STREAM.ahead().toFixed(0)} s ready)`;
     return w.join("; ") || "nothing (idle)";
   }
-  STREAM.on("time", (entry, at) => { if (state !== "stopped" && entry && !live) follow(entry, at); });
+  STREAM.on("time", (entry, at) => {
+    if (state === "stopped" || !entry || live) return;
+    if (dev) return;                                           // the device is saying a piece: its own boundaries move the marks
+    if (entry.hold === "device") { if (!entry.said && state === "playing") sayDevice(entry, ""); return; }
+    const missed = state === "playing" ? passedHold(entry) : null;
+    if (missed) { sayDevice(missed, entry.id); return; }     // a placeholder slipped past between two ticks: said now, then this piece from its start
+    if (entry.hold === "skip" && !entry.told) { entry.told = true; skipNote(routeFor(entry.piece.lang)); stats.skipped++; }
+    follow(entry, at);
+  });
+  // ---- Another script said by the device's own voice between a model voice's pieces (synth mode) ------------------
+  // The stream reaches the piece's placeholder (madeHold): it pauses there, the device says the piece with its voice for
+  // that language (the marks follow its word boundaries, or the estimate), then the stream goes on. Pause cuts it (said
+  // again from two words before at Play), a jump or Stop drops it. On Android with the page hidden Chrome says nothing:
+  // the piece is skipped, said in the log, and the reading goes on.
+  let dev = null, devCut = null;     // dev: the piece being said now; devCut: { e, id, from, back } where a pause cut it
+  function passedHold(entry) {
+    const es = STREAM.entries, i = es.indexOf(entry);
+    let found = null;
+    for (let j = i - 1; j >= 0 && es[j].run === entry.run && es[j].hold; j--) if (es[j].hold === "device" && !es[j].said) found = es[j];
+    return found;
+  }
+  async function sayDevice(e, back) {
+    const piece = e.piece, route = routeFor(piece.lang), W = ENGINE.get("webspeech"), myGen = gen;
+    e.said = true;
+    STREAM.pause();
+    const d = dev = { e, back, piece, W, entry: { id: piece.id, piece, ch: e.ch, dur: piece.speech.length || 1, words: HIGHLIGHT.wordsOf(piece.speech).map((w) => [w.text, w.from, w.to]) } };
+    const from = devCut && devCut.id === piece.id ? devCut.from : 0;
+    devCut = null;
+    follow(d.entry, from);
+    const name = PIECES.langName(piece.lang);
+    let why = "";
+    if (ANDROID && document.visibilityState === "hidden") why = `${name} is said only while the screen is on (Chrome speaks only for a page in view)`;
+    else if (!W || !(await W.listReady())) why = `this ${PLAYBAR.device} lists no voices`;
+    if (gen !== myGen || dev !== d) return;
+    const v = why ? null : W.pickFor(piece.lang, route.langVoice || "");
+    if (!why && !v) why = noVoice(piece.lang);
+    if (why) {
+      log("voice", `piece ${piece.id} (${name}) not said: ${why}`);
+      if (!skipSaid.has(piece.lang + " here")) { skipSaid.add(piece.lang + " here"); status(Cap(why) + (/[.]$/.test(why) ? "" : ": those parts are skipped.")); }
+      stats.skipped++;
+      devEnd(d);
+      return;
+    }
+    stats.device++;
+    let res = null;
+    try {
+      res = await W.speak({ id: piece.id, speech: piece.speech }, { from, lang: piece.lang, langVoice: route.langVoice || "", speed: SETTINGS.get("speed"), pace: SETTINGS.get("pace"), volume: SETTINGS.get("volume") }, { boundary: (chars) => { if (dev === d) follow(d.entry, chars); } });
+    } catch (x) {
+      if (gen !== myGen || dev !== d) return;
+      log("error", `${v.name} could not say piece ${piece.id} (${name}): ${firstLine((x && x.message) || x)}; the reading goes on`);
+      status(`This ${PLAYBAR.device}'s ${name} voice could not say a part (${firstLine((x && x.message) || x)}): the reading goes on.`);
+    }
+    if (gen !== myGen || dev !== d || (res && res.cancelled)) return;   // a pause, a jump or a stop took over
+    log("pieces", `said ${piece.id} (${name}) with ${v.name}${from ? ` (from character ${from})` : ""}`);
+    devEnd(d);
+  }
+  function devEnd(d) {
+    if (dev !== d) return;
+    dev = null;
+    if (state !== "playing") return;
+    if (d.back) STREAM.seek(d.back, 0);           // the piece after it had begun: from its start
+    STREAM.play();
+  }
+  function devStop(keep) {                         // keep: a pause (said again from two words before at Play)
+    const d = dev;
+    if (!keep) devCut = null;
+    if (!d) return;
+    dev = null;
+    if (keep) { const pos = d.W.position && d.W.position(); devCut = { e: d.e, id: d.piece.id, back: d.back, from: pos ? wordsBack(d.piece.speech, Math.round(pos.chars), 2) : 0 }; d.e.said = false; }
+    try { d.W.stop(); } catch (x) {}
+  }
   // The reading's own spot (P10), saved on every paragraph change even while the screen shows another
   // chapter: { n: chapter number, p: paragraph, screen: the chapter number shown when saved }. After a
   // reload (a tab Android discarded) Play goes back there, like `last`, while the screen still shows
@@ -17540,6 +18947,13 @@ button:disabled{cursor:default;opacity:.55;background:none}
     moved(piece, part);
     startLag(nameOf(ch, k));
     if (live) { hush(false); head = { ch, k }; status(""); say(); return; }
+    // The device saying another language's piece: dropped, and the stream (waiting for it) plays from the new place. The
+    // placeholders before the place jumped to count as passed (never "slipped past": passedHold), those from it on are
+    // said when the stream reaches them (a jump back over one says it again).
+    const wasDev = !!dev, tgt = STREAM.entries.find((x) => x.id === piece.id && x.run === STREAM.run);
+    devStop(false);
+    for (const e of STREAM.entries) if (e.hold === "device") e.said = !!(tgt && e.run === tgt.run && e.start < tgt.start);
+    if (wasDev && state === "playing") STREAM.play();
     if (STREAM.seek(piece.id, off)) return;
     STREAM.park({ id: piece.id, off });
     // Use my PC: the pieces asked for the old place are dropped on the PC at once, so the new place's
@@ -17632,6 +19046,22 @@ button:disabled{cursor:default;opacity:.55;background:none}
     return `${name}${where ? ` (${where})` : ""}`;
   }
   const noticeNow = () => (lastStatus && statusState === state && (state !== "playing" || performance.now() - statusAt < NOTICE_MS) ? lastStatus : "");
+  // The voice the reading waits for now, or null: the reading voice before it is in (a restart too), or, when the next
+  // piece to hear is another voice's, that voice while it loads (the Chinese voice's first download). { E, restart, alt }.
+  const nextHeard = () => { const l = head && lists.get(head.ch); return l && head.k < l.length ? l[head.k] : null; };
+  const heardPiece = () => { const l = playhead && lists.get(playhead.ch), k = l ? QUEUE.indexOf(l, playhead.id) : -1; return k >= 0 ? l[k] : null; };
+  function waitsFor() {
+    if (!engine) return { E: null };
+    if (recovering) return { E: engine, restart: true };
+    const altWait = (r) => (r && r.kind === "alt" && !r.alt.ready && !r.alt.failed ? { E: r.alt.engine, alt: true } : null);
+    if (live) return !engineLoaded ? { E: engine } : altWait(saying && saying.route);
+    const p = nextHeard();
+    if (!p) return engineReady && !engineLoaded ? { E: engine } : null;
+    const r = p.pause ? MAIN : routeFor(p.lang);
+    if (r.kind === "alt") return altWait(r);
+    if ((r.kind === "main" || r.kind === "pc") && !engineLoaded) return { E: engine };
+    return null;
+  }
   function line1() {
     const notice = noticeNow();
     if (state === "stopped") {
@@ -17639,12 +19069,15 @@ button:disabled{cursor:default;opacity:.55;background:none}
       return { lead: "", text: ["Stopped", notice, browserNote(), globalThis.CLOUDVOICE ? CLOUDVOICE.using() : ""].filter(Boolean).join(" · "), err: false };
     }
     const lead = LISTENER.state.why ? LISTENER.note() : lastError && notice ? notice : "";
-    const parts = [];
+    const parts = [], w = waitsFor();
     if (state === "paused") parts.push("Paused");
-    if (!engine || !engineLoaded) parts.push(recovering ? "Restarting the voice…" : engine && engine.waiting && engine.status ? "" : "Loading voice…", engine && engine.status ? engine.status : "");   // Use my PC waiting: "Waiting for the PC · Can't reach the PC yet: …"
+    if (w && !w.alt) parts.push(recovering ? "Restarting the voice…" : engine && engine.waiting && engine.status ? "" : "Loading voice…", engine && engine.status ? engine.status : "");   // Use my PC waiting: "Waiting for the PC · Can't reach the PC yet: …"
     else {
       if (state === "playing") parts.push("Playing");
-      parts.push(voiceShort());
+      if (engineLoaded) parts.push(voiceShort());                  // (a reading voice not needed yet is not loaded: other languages)
+      const other = otherVoice(dev ? dev.piece : heardPiece());
+      if (other) parts.push(other);
+      if (w) parts.push(`the Chinese voice: ${w.E.status || "starting…"}`);
       const L = LISTENER.brief();
       if (L) parts.push(L);
       if (held) parts.push("scroll pause");
@@ -17698,13 +19131,15 @@ button:disabled{cursor:default;opacity:.55;background:none}
     if (p) return { text: p.short, kind: p.kind, suffix: " · tap" };
     const where = whereNow(), notice = noticeNow();
     const word = state === "playing" ? "Playing" : state === "paused" ? "Paused" : "Stopped";
-    if (state !== "stopped" && (!engine || !engineLoaded || recovering) && !(early && !recovering)) {   // (early: stored sound plays meanwhile)
+    // Waiting for a voice (its load, a restart; another language's voice when the sound has run out at its piece).
+    const w = state !== "stopped" ? waitsFor() : null, dry = live || !STREAM.isOpen || STREAM.ahead() < 0.5;
+    if (w && (w.restart || dry) && !(early && !recovering)) {   // (early: stored sound plays meanwhile)
       if (recovering) return { text: "Restarting the voice…", kind: "", suffix: "" };
       // The PC checks its voices' speed (once per new system, or Check again): the reading waits (plan 3.2, E1).
       if (engine && engine.id === "cloud" && engine.checking != null) return { text: `Checking ${where.name}…`, kind: "", suffix: engine.checking ? ` ${engine.checking} s` : "" };
       if (engine && engine.id === "cloud" && engine.waiting) return { text: `Waiting for ${where.name}…`, kind: "", suffix: "" };
-      const pct = percentOf(engine && engine.status);
-      return { text: "Getting the voice ready…", kind: "", suffix: pct != null ? ` ${pct}%` : "" };
+      const pct = percentOf(w.E && w.E.status);
+      return { text: w.alt ? "Getting the Chinese voice ready…" : "Getting the voice ready…", kind: "", suffix: pct != null ? ` ${pct}%` : "" };
     }
     if (notice) return { text: state === "stopped" || notice.toLowerCase().startsWith(word.toLowerCase()) ? notice : `${word} · ${notice}`, kind: "", suffix: "" };
     return { text: `${word} · ${where.words}`, kind: "", suffix: "" };
@@ -17732,10 +19167,10 @@ button:disabled{cursor:default;opacity:.55;background:none}
     return {
       verb: live ? "saying" : "making", making: group(mk, 6), checking: group(ck, 6), counts: { making: mk.length, checking: ck.length },
       ready: state === "stopped" ? 0 : live ? null : readyNow(), idle: state === "stopped",
-      speed: state === "stopped" || live || !engineLoaded ? null : speedNow(),
+      speed: state === "stopped" || live || (!engineLoaded && !stats.alt) ? null : speedNow(),
     };
   }
-  const statusNow = () => { const p = problemNow(); return { state, loading: state !== "stopped" && !engineLoaded, live, bar: barNow(p), problem: p, where: whereNow(), line1: line1(), work: work() }; };
+  const statusNow = () => { const p = problemNow(); return { state, loading: state !== "stopped" && !!waitsFor(), live, bar: barNow(p), problem: p, where: whereNow(), line1: line1(), work: work() }; };
   // The full-status window: everything above plus each piece's chunks from the one being read on
   // (waiting / making / made, then to check / checking / checked), the voice's measured speed, the
   // buffer, the last error, the listener and the word lag.
@@ -17774,6 +19209,10 @@ button:disabled{cursor:default;opacity:.55;background:none}
       lag: lastLag,
       activity: state === "stopped" ? "" : activity(),
       pieces: pieceRows(40),
+      // Other languages this reading: which voice says each, in plain words ("Chinese: Natural voice, Man 1", the "Now
+      // reading" sheet: no family names there, plan 4.4).
+      langs: state === "stopped" ? [] : Array.from(routes.values()).filter((r) => !(r.kind === "main" && !r.name)).map((r) => ({ lang: r.lang, kind: r.kind,
+        text: `${PIECES.langName(r.lang)}: ${r.kind === "skip" ? "not read" : r.kind === "device" ? `this ${PLAYBAR.device}'s ${r.name || "own voice"}` : r.kind === "alt" ? zhPlain(r.c) : r.kind === "pc" ? `${zhPlain(r.c)}, on ${pcName()}` : r.name || "the reading voice"}${r.kind === "alt" ? (r.alt.ready ? "" : r.alt.failed ? " (could not start)" : " (getting ready…)") : ""}` })),
     });
   }
 
@@ -17866,15 +19305,30 @@ button:disabled{cursor:default;opacity:.55;background:none}
       log("playback", `back to ${BOOK.label(ch).toLowerCase()}, paragraph ${para + 1}, where the reading stopped (the page showed ${BOOK.label(READER.chapter).toLowerCase()})`);
       READER.go(ch, { p: para, top: para });
     }
-    let voice;
-    try { voice = loadEngine(); } catch (e) { stop(firstLine(e.message), true); return; }
+    let voice = null, lazy = false;
+    try { pickMain(); } catch (e) { stop(firstLine(e.message), true); return; }
+    routes = new Map(); levels = []; skipSaid.clear(); dev = null; devCut = null; liveBufs.clear();   // other languages: this reading's routes
+    for (const a of alts.values()) a.failed = "";                   // a Chinese voice that could not start is tried again by a new reading
+    // Other languages: a model voice of this device that the piece Play starts at does not need (a Chinese book with an
+    // English voice chosen) is loaded only when a piece needs it (wakeMain), never for nothing.
+    if (!live && engine.id !== "cloud" && !engineLoaded && !engineReady) {
+      try {
+        const l0 = await loadList(ch);
+        if (gen !== myGen) return;
+        const s0 = keepHead(ch, () => QUEUE.start2(l0, para, keepWhole)), p0 = s0.k >= 0 ? l0[s0.k] : null;
+        lazy = !!p0 && !p0.pause && routeFor(p0.lang).kind !== "main";
+      } catch (e) { lazy = false; }
+      if (gen !== myGen) return;
+    }
+    if (lazy) log("voice", `${engine.name} is not loaded yet: the reading starts on a piece another voice makes (it loads when a piece needs it)`);
+    else { try { voice = loadEngine(); } catch (e) { stop(firstLine(e.message), true); return; } }
     const wantMp3 = () => SETTINGS.get("backgroundPlay") && STREAM.supported();
     const mp3 = !live && wantMp3() ? MP3.load().catch((e) => e) : null;
     const voiceFailed = (e) => stop(settingFailed(e) ? firstLine(e.message) : `The voice could not be loaded: ${firstLine(e.message)}`, true);
     // The sound store (2026-11-17): the voice not in yet (the PC to be reached, or out of reach) and the piece Play starts
     // at already made: the reading starts from the store now, and the voice comes in behind it for what is missing.
     early = false;
-    if (!live && !engineLoaded) {
+    if (!live && !engineLoaded && !lazy) {
       try {
         const l0 = await loadList(ch);
         if (gen !== myGen) return;
@@ -17882,7 +19336,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
         early = s0.k >= 0 && keepWhole(l0[s0.k]);
       } catch (e) { early = false; }
     }
-    if (!early) {
+    if (!early && !lazy) {
       try { await voice; }
       catch (e) { if (gen !== myGen) return; voiceFailed(e); return; }
       if (gen !== myGen) return;
@@ -17909,14 +19363,14 @@ button:disabled{cursor:default;opacity:.55;background:none}
     source = timingSource();
     if (!live) STREAM.wantFrames(source !== "off");        // job 3, C1: no frame loop when no word tint can show
     log("timing", `word times: ${source === "off" ? "off (the highlight is off)" : source === "voice" ? (live ? "the voice's word boundaries where it gives them, else estimated" : "from the voice") : source === "listener" ? "from the listener (each chunk's heard words; estimated until a chunk is heard)" : `estimated from the piece length (${engine.name} gives no word times)`}`);
-    log("playback", `play: ${BOOK.label(ch).toLowerCase()} from ${list[k].title ? "the title" : "paragraph " + (list[k].parts[off ? part : 0].para + 1)}, ${live ? "the device speaks" : mode === "stream" ? "one stream" : "clips"}, ${engine.name}${live ? "" : `, ${copiesAsked() > 1 ? copiesAsked() + " chunks at a time" : "one chunk at a time"}${copiesNow() < copiesAsked() ? ` (${copiesNow()} running, the others loading)` : ""}`}${early ? " · from the sound already made, while the voice gets ready" : ""}`);
+    log("playback", `play: ${BOOK.label(ch).toLowerCase()} from ${list[k].title ? "the title" : "paragraph " + (list[k].parts[off ? part : 0].para + 1)}, ${live ? "the device speaks" : mode === "stream" ? "one stream" : "clips"}, ${engine.name}${lazy ? " (when a piece needs it)" : ""}${live ? "" : `, ${copiesAsked() > 1 ? copiesAsked() + " chunks at a time" : "one chunk at a time"}${copiesNow() < copiesAsked() ? ` (${copiesNow()} running, the others loading)` : ""}`}${early ? " · from the sound already made, while the voice gets ready" : ""}`);
     head = { ch, k };
     playhead = { ch, id: list[k].id, part: off ? part : 0, word: -1 };
     moved(list[k], off ? part : 0);
     startLag(nameOf(ch, k));
     if (off && !live) STREAM.park({ id: list[k].id, off });
     setup = -1;
-    if (early) {
+    if (early && voice) {
       // The voice behind the stored sound: once it is in, the pump makes what is missing; its failure stops as before.
       voice.then(() => { if (gen !== myGen) return; early = false; chooseChunk(); LISTENER.begin(); log("playback", "the voice is in: the pieces not on hand are made from here"); pump(); feed(); PLAYBAR.refresh(); },
         (e) => { if (gen !== myGen) return; early = false; voiceFailed(e); });
@@ -17936,7 +19390,12 @@ button:disabled{cursor:default;opacity:.55;background:none}
     status("");
     if (setup === gen) return;                 // still setting up: play() starts the sound when it is ready (P1)
     if (hiddenHold()) return;
-    if (live) { say(); return; }
+    if (live) {
+      if (saying && saying.route && saying.route.kind === "alt") { if (saying.play && actx) { try { actx.resume(); } catch (e) {} } if (saying.wake) saying.wake(); }   // a Chinese piece of our own: on from where it was
+      else say();
+      return;
+    }
+    if (devCut && devCut.e) { const c = devCut; sayDevice(c.e, c.back); pump(); feed(); return; }   // the device's piece a pause cut: again from two words before, then the stream
     STREAM.play();
     pump();
     feed();
@@ -17956,7 +19415,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
     // Play waiting for the PC (Use my PC, trying again): Pause cancels the waiting, like Stop (Jon, 2026-10-25).
     if (setup === gen && engine && engine.waiting) { log("playback", "pause while waiting for the PC: the waiting is cancelled"); stop(`Stopped waiting for ${pcName()}. Press Play to try again.`); return; }
     setState("paused");
-    if (live) hush(true); else STREAM.pause();
+    if (live) hush(true); else { STREAM.pause(); devStop(true); }
   }
   function toggle() { if (state === "playing") pause(); else play(); }
   function summary() {
@@ -17985,8 +19444,15 @@ button:disabled{cursor:default;opacity:.55;background:none}
     for (const rec of making.values()) for (const j of rec.jobs.values()) clearTimeout(j.timer);
     making.clear();
     recovering = null;
+    const sr = saying;
     saying = null; cut = null; liveEntry = null; hiddenPause = false; mediaCh = -1;
+    if (sr && sr.play) sr.play.cancel();          // a Chinese piece of our own playing (live mode)
+    if (sr && sr.wake) sr.wake();
+    devStop(false);                               // the device saying another language's piece
+    if (actx && actx.state === "suspended") { try { actx.resume(); } catch (e) {} }
+    liveBufs.clear();
     if (engine) { try { engine.stop(); } catch (e) {} }
+    for (const a of alts.values()) if (a.engine && a.engine !== engine) { try { a.engine.stop(); } catch (e) {} }
     STREAM.close();
     head = null; playhead = null;
     nowKey = ""; nowSaid = null; MEDIA.now(null);
@@ -18002,10 +19468,11 @@ button:disabled{cursor:default;opacity:.55;background:none}
   function why() {
     const w = [];
     if (recovering) w.push("the voice is being restarted");
-    else if (!engineLoaded) w.push("the voice is still loading");
+    else if (engineReady && !engineLoaded) w.push("the voice is still loading");
+    for (const a of alts.values()) if (a.loading) w.push(`${a.engine.name} is still loading${a.engine.status ? ` (${a.engine.status})` : ""}`);
     if (loading.size) w.push("the next chapter is being prepared");
-    if (making.size) w.push(`${Array.from(making.values()).map((r) => `${r.name}${progress(r)} is being made (${sec(performance.now() - r.t0)} s so far, ${r.piece.speech.length} chars)`).join("; ")}`);
-    else if (engineUp() && nextJob(true)) { stats.pumpRestarts++; w.push("pieces were waiting with nothing being made: the pump was restarted"); pump(true); }
+    if (making.size) w.push(`${Array.from(making.values()).map((r) => `${r.name}${progress(r)} is being made${r.route && r.route.kind !== "main" ? ` by ${r.route.name || r.route.kind}` : ""} (${sec(performance.now() - r.t0)} s so far, ${r.piece.speech.length} chars)`).join("; ")}`);
+    else if (!recovering && nextJob(true)) { stats.pumpRestarts++; w.push("pieces were waiting with nothing being made: the pump was restarted"); pump(true); }
     else if (!head) w.push("nothing more is queued");
     if (LISTENER.why()) w.push(LISTENER.why());
     const n = copiesNow(), speed = cloudOn() ? (busyMs() ? stats.sound / (busyMs() / 1000) : 0) : stats.synthMs ? stats.sound / (stats.synthMs / 1000) * n : 0;   // the copies run side by side: together (Use my PC: the pieces asked at once overlap; their span counts once)
@@ -18055,15 +19522,27 @@ button:disabled{cursor:default;opacity:.55;background:none}
   function settingsChanged(names) {
     const has = (keys) => keys.some((k) => names.includes(k));
     const voiceChanged = has(["pace", "useMyPC"]) || has(SETTINGS.get("useMyPC") ? PC_VOICE : DEVICE_VOICE), textChanged = has(TEXT_KEYS), listenChanged = has(LISTEN_KEYS);
+    const langChanged = names.includes("langVoice");    // Other languages (2026-12-20): a voice for a language changed
     if (listenChanged) {
-      if (state !== "stopped" && !voiceChanged && !textChanged) stop("Stopped: the listener settings changed. Press Play to continue with the new settings.");
+      if (state !== "stopped" && !voiceChanged && !textChanged && !langChanged) stop("Stopped: the listener settings changed. Press Play to continue with the new settings.");
       LISTENER.settingsChanged();
     }
-    if (voiceChanged || textChanged) {
+    if (langChanged || voiceChanged) {
+      routes = new Map();
+      // This device's Chinese voice the new choice does not use gives its workers back (a phone's memory); the one it uses
+      // loads its new voice at its next piece.
+      const want = zhHere(langChoice("zh"));
+      for (const [id, a] of Array.from(alts)) {
+        if (want && want.id === id) continue;
+        if (a.engine && a.engine.pool && typeof a.engine.pool.close === "function") { try { a.engine.pool.close(); a.engine.pool = null; } catch (e) {} log("voice", `${a.engine.name} unloaded: Other languages no longer use it`); }
+        alts.delete(id);
+      }
+    }
+    if (voiceChanged || textChanged || langChanged) {
       // While reading (Jon, 2026-11-15: "it just kept using the old voice"): the reading goes on at once with the new
       // settings from the paragraph being heard; everything made the old way goes (the PC's queue is cancelled by the
       // engine's stop). Paused: stopped, its place kept for Play.
-      const what = voiceChanged && textChanged ? "voice and text" : voiceChanged ? "voice" : "text", wasPlaying = state === "playing";
+      const what = voiceChanged && textChanged ? "voice and text" : voiceChanged || langChanged ? "voice" : "text", wasPlaying = state === "playing";
       if (state !== "stopped") stop(wasPlaying ? "" : `Stopped: the ${what} settings changed. Press Play to continue with the new settings.`);
       else if (lastError) status("");                        // an error about the old settings does not outlive them (2026-10-26)
       reset();
@@ -18073,7 +19552,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
       if (wasPlaying) {
         const pc = SETTINGS.get("useMyPC") && globalThis.CLOUDVOICE;
         const label = pc ? `${CLOUDVOICE.voiceLabel(CLOUDVOICE.choice().voice)} on ${CLOUDVOICE.pcName()}` : ENGINE.voiceLabel ? ENGINE.voiceLabel(SETTINGS.get("voice")) : SETTINGS.get("voice");
-        switchNote = voiceChanged ? `Switching to ${label}…` : "Going on with the new text settings…";
+        switchNote = voiceChanged ? `Switching to ${label}…` : langChanged && !textChanged ? "Going on with the new voice for other languages…" : "Going on with the new text settings…";
         log("playback", `the ${what} settings changed while reading: going on with them at once${last ? ` from ${BOOK.label(last.ch).toLowerCase()}, paragraph ${last.para + 1}` : ""}`);
         play();
       }
@@ -18142,7 +19621,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
       say();
       return;
     }
-    if (!engineUp() || jobsInFlight() > 0 || held) { pw.since = 0; return; }   // a hold while scrolling is not a stall
+    if (recovering || jobsInFlight() > 0 || held) { pw.since = 0; return; }   // a hold while scrolling is not a stall (a voice not up yet: nextJob has nothing for it)
     if (!nextJob(true)) { pw.since = 0; return; }
     if (!pw.since) { pw.since = now; return; }              // seen once: the normal path gets a second
     if (now - pw.lastFire < 5000) return;
@@ -18162,7 +19641,12 @@ button:disabled{cursor:default;opacity:.55;background:none}
   }, 1000);
   // The estimate between word boundaries, or without them (a plain timer: it runs with the page hidden).
   setInterval(() => {
-    if (!live || state !== "playing" || !saying || !liveEntry || saying.piece.pause || !engine.position) return;
+    if (state !== "playing") return;
+    if (dev && dev.W.position) { const p = dev.W.position(); if (p) follow(dev.entry, p.chars); return; }   // the device saying another language's piece (synth mode)
+    if (!live || !saying || !liveEntry || saying.piece.pause) return;
+    if (saying.play) { if (actx) follow(liveEntry, Math.max(0, actx.currentTime - saying.play.start)); return; }   // a Chinese piece of our own: its sound's clock
+    if (saying.route && saying.route.kind !== "main") return;
+    if (!engine.position) return;
     const p = engine.position();
     if (p) follow(liveEntry, p.chars);
   }, 250);
@@ -18202,6 +19686,12 @@ button:disabled{cursor:default;opacity:.55;background:none}
     made: (id) => made.get(id) || null,            // the chunk record (the tests look at it)
     get making() { return Array.from(making.keys()); },
     get jobs() { return jobsInFlight(); },
+    // Other languages (2026-12-20): the route of a language this reading ({ kind: main / pc / alt / device / skip, ... }),
+    // every route in use, the choice for a language as the settings give it, the device saying a piece now.
+    routeOf: (lang) => routeFor(lang || null),
+    get routes() { return Array.from(routes.values()).map((r) => ({ lang: r.lang, kind: r.kind, name: r.name || "", why: r.why || "", own: !!r.own })); },
+    langChoice,
+    get deviceSaying() { return dev ? dev.piece.id : ""; },
     get readAhead() { return aheadMax(); },         // seconds made ahead at most now: the setting, or less when the browser had no room (room)
     get room() { return room; },                    // { ahead, why, at }: the browser refused more sound this reading; null
     get held() { return !!held; },                  // the next chunk waiting while the page is scrolled (E3)
@@ -18222,7 +19712,8 @@ button:disabled{cursor:default;opacity:.55;background:none}
 //     into the next chapter, Highlight the word being read (on / off: its timing picks itself, HIGHLIGHT.source), Keep
 //     the screen on, Keep reading with the screen off, the quiet tone, also while stopped or paused.
 //   Voice (this device's own): Voice on this phone (grouped by kind, best first, "✓ Runs well on this phone") with its Demo
-//     (the voice as chosen, before Apply; on the PC when its voice is on), Talking speed and Playback speed side by side, Read ahead, Check this phone again; More voice settings ▸ Runs on (graphics chip / processor), Quality,
+//     (the voice as chosen, before Apply; on the PC when its voice is on), Talking speed and Playback speed side by side, Other languages
+//     (2026-12-20: one row, the language, its voice, Demo, a note; saved at once), Read ahead, Check this phone again; More voice settings ▸ Runs on (graphics chip / processor), Quality,
 //     Steps (Experimental), Pause making sound while I scroll, the Mistake check (the listener: an Experimental voice
 //     only, Jon's plan 16).
 //   Text: Skip website junk (More ▸ the watermark rules), Say these words differently, CAPITALS, short lines, numbers.
@@ -18260,7 +19751,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
   const LISTEN_KEYS = ["listenerOn", "listener", "listenMode", "reroll"];
   const OWNS = {
     Reading: ["volume", "textSize", "uiSize", "theme", "readTitle", "continueChapters", "wordHighlight", "screenAwake", "backgroundPlay", "keepAlive", "keepAliveIdle"],
-    Voice: ["useMyPC", "pcVoice", "pcChip", "pcSteps", "pcPickedAt", "voice", "pace", "speed", "runOn", "precision", "steps", "readAhead", "readAheadUnit", "holdOnScroll"].concat(LISTEN_KEYS),
+    Voice: ["useMyPC", "pcVoice", "pcChip", "pcSteps", "pcPickedAt", "voice", "pace", "speed", "langVoice", "runOn", "precision", "steps", "readAhead", "readAheadUnit", "holdOnScroll"].concat(LISTEN_KEYS),
     Text: ["skipWatermarks", "watermarkRules", "spelling", "capsAsWords", "numbersToWords", "joinShort"],
     Storage: ["offline"],
     Debug: ["detailedMarks", "logTypesOff"].concat(LISTEN_KEYS),
@@ -18273,13 +19764,14 @@ button:disabled{cursor:default;opacity:.55;background:none}
     backgroundPlay: "Keep reading with the screen off", keepAlive: "Quiet tone that keeps the sound open", keepAliveIdle: "Quiet tone while stopped or paused", screenAwake: "Keep the screen on while reading",
     offline: "Never download", holdOnScroll: "Pause making sound while I scroll",
     listenerOn: "Mistake check", listener: "Listener model", listenMode: "When to check", reroll: "Re-roll faulty chunks",
-    detailedMarks: "Detailed marks", logTypesOff: "Log types",
+    detailedMarks: "Detailed marks", logTypesOff: "Log types", langVoice: "Other languages",
     get useMyPC() { return `Make the voice on ${pcName()}`; }, get pcVoice() { return `Voice on ${pcName()}`; }, pcChip: "Speed check pick", pcSteps: "Steps on the PC", pcPickedAt: "Speed check pick",
   };
   // Saved and applied the moment they change (Jon, 2026-10-20). Everything else a tab owns waits for Apply. The PC's
   // own voice (pcVoice, pcChip, pcSteps) too: nothing is checked or downloaded on this device for it, and a row of the
   // speed check is used the moment it is tapped (plan 5: "Tap a row to use it").
-  const LIVE = ["theme", "textSize", "uiSize", "speed", "pace", "volume", "readTitle", "continueChapters", "wordHighlight", "holdOnScroll", "keepAlive", "keepAliveIdle", "screenAwake", "detailedMarks", "logTypesOff", "readAhead", "readAheadUnit", "pcVoice", "pcChip", "pcSteps", "pcPickedAt"];
+  const LIVE = ["theme", "textSize", "uiSize", "speed", "pace", "volume", "readTitle", "continueChapters", "wordHighlight", "holdOnScroll", "keepAlive", "keepAliveIdle", "screenAwake", "detailedMarks", "logTypesOff", "readAhead", "readAheadUnit", "pcVoice", "pcChip", "pcSteps", "pcPickedAt",
+    "langVoice"];   // Other languages (2026-12-20): saved at once like the kit's; the voice downloads at its first piece, its size said on the row
   const HEAVY = new Set(Object.values(OWNS).flat().filter((n) => !LIVE.includes(n)));
   const APPLY_NOTE = "The marked changes apply when you press Apply.";
   const FILE_KEYS = ["voice", "runOn", "precision", "offline", "listenerOn", "listener", "useMyPC"];   // a change here may need model files (Use my PC off again: the device runs the voice)
@@ -18589,6 +20081,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
       const part = PC().status(body);
       if (part.signed) body.appendChild(PC().voiceRow(demoPick));
       body.appendChild(speedPair(ENGINE.get("cloud"), "pc"));
+      body.appendChild(langRow());
       body.appendChild(readAheadRow());
       PC().fold(body, part);
       return;
@@ -18598,6 +20091,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
     const E = ENGINE.get(eid);
     if (E && E.id === "webspeech") body.appendChild(h("div", "snote", "Nothing to download; it stops when the screen goes off."));
     body.appendChild(speedPair(E, vid));
+    body.appendChild(langRow());
     body.appendChild(readAheadRow());
     if (globalThis.BENCH && globalThis.FIRSTRUN) body.appendChild(row(`Check this ${device()} again`, "Finds the best voice here in about 10 seconds.", button("sbtn", "Check now", () => FIRSTRUN.open({ reason: "recheck" }))));
     if (E && E.id !== "webspeech") voiceMore(body, E, vid);
@@ -18746,6 +20240,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
   }
   async function demoClick() {
     if (demo) { demoStop("Demo stopped."); log("voice", "demo stopped by hand"); return; }
+    langStopDemo();                                          // the Other languages row's Demo, if it plays
     const a = after(), C = globalThis.CLOUDVOICE, onPC = !!(a.useMyPC && pcVisible() && ENGINE.get("cloud") && C && C.sample);
     const voice = String(a.voice || ""), E = engineOf(voice), vid = ENGINE.parse(voice).voice;
     const d = demo = { cancelled: false, end() {} };
@@ -18809,6 +20304,185 @@ button:disabled{cursor:default;opacity:.55;background:none}
         E.pool = null;
         log("voice", `${E.name}'s workers closed after the demo (the saved voice does not use them)`);
       }
+    }
+  }
+  // ---- Other languages (2026-12-20, OTHER-LANGUAGES.md; the Voice Kit's langBlock) ------------------------------------
+  // A voice for each language not written in Latin letters, in ONE row: the language, its voice, a Demo that says a short
+  // sentence in it, and one note (where it is made, what it downloads). Chinese: Kokoro's men and women (the man zm_010
+  // by default; "Natural voices · men / women", Man 1, Woman 1: plain words, plan 4.4), Piper's Huayan ("Light voice"),
+  // this device's own voices, or Don't read; the others: this device's best voice for the
+  // language, one of its voices, or Don't read. A browser voice chosen in that language (a Chinese book read with
+  // Google's Mandarin) reads it itself until another is chosen here. Saved at once (langVoice, a live setting); a
+  // reading in progress goes on with it at once (PLAYER.settingsChanged). Made where the reading voice is made.
+  const LANG_SAMPLE = {
+    zh: "你好！这是朗读中文时用的声音。", ja: "こんにちは。これは日本語を読むときの声です。", ko: "안녕하세요. 한국어를 읽을 때 쓰는 목소리입니다.",
+    ru: "Здравствуйте! Этим голосом читается русский текст.", el: "Γεια σας! Αυτή είναι η φωνή για τα ελληνικά.", ar: "مرحبا! هذا هو الصوت الذي يقرأ العربية.",
+    he: "שלום! זה הקול שקורא עברית.", th: "สวัสดี นี่คือเสียงที่ใช้อ่านภาษาไทย", hi: "नमस्ते! यह हिंदी पढ़ने वाली आवाज़ है।",
+  };
+  const LANG_FIRST = ["zh", "ja", "ko", "ru"];
+  const LANG_HOW = "To add one: on Windows, Settings → Time & language → Speech → Add voices; on Android, Settings → Text-to-speech → the engine's settings → Install voice data.";
+  let langShown = "zh", langListAsked = false;            // the language on show (kept across redraws); the device's list asked for once
+  let ldemo = null, ldemoSaid = "";                         // the row's own Demo, while it is made or played, and its line
+  // The reading voice speaks this language itself (a browser voice of that language): its name, else "".
+  function readingSpeaks(l) {
+    const a = after();
+    if (a.useMyPC && pcVisible()) return "";
+    const p = ENGINE.parse(a.voice), E = ENGINE.get(p.engine);
+    if (!E) return "";
+    if (E.id === "webspeech") {
+      const v = (E.list || []).find((x) => (x.voiceURI || x.name) === p.voice || x.name === p.voice);
+      const tags = (E.LANG_TAGS && E.LANG_TAGS[l]) || [l], t = v ? String(v.lang || "").toLowerCase().replace(/_/g, "-") : "";
+      return t && tags.some((w) => t === w || t.startsWith(w + "-")) ? v.name : "";
+    }
+    return Array.isArray(E.langs) && E.langs.includes(l) ? E.name : "";
+  }
+  function langRow() {
+    const W = ENGINE.get("webspeech"), K = ENGINE.get("kokorozh"), Z = ENGINE.get("piperzh");
+    const all = LANG_FIRST.concat(Object.keys(PIECES.LANG_NAME).filter((x) => !LANG_FIRST.includes(x)));
+    const l = all.includes(langShown) ? langShown : "zh", name = PIECES.langName(l);
+    const box = h("div", "slangs"), line = h("div", "slangline");
+    const ls = h("select", "slang");
+    ls.setAttribute("aria-label", "Language");
+    for (const x of all) { const o = h("option", null, PIECES.langName(x)); o.value = x; ls.appendChild(o); }
+    ls.value = l;
+    ls.addEventListener("change", () => { langShown = ls.value; langStopDemo(); rerender(); });
+    const vs = h("select", "slangvoice");
+    vs.setAttribute("aria-label", `Voice for ${name}`);
+    const dev = W && W.voicesFor ? W.voicesFor(l) : [];
+    const add = (parent, v, text) => { const o = h("option", null, text); o.value = v; parent.appendChild(o); };
+    const group = (label) => { const g = h("optgroup"); g.label = label; vs.appendChild(g); return g; };
+    const saved = (value("langVoice") || {})[l], own = readingSpeaks(l);
+    const fallback = l === "zh" ? (K ? "kokorozh:" + K.DEFAULT.man : Z ? "piperzh" : "device") : "device";
+    let cur = typeof saved === "string" && saved ? saved : own ? "" : fallback;
+    if (own) add(vs, "", `The reading voice (${own})`);
+    if (l === "zh") {   // in plain words (plan 4.4): Natural = Kokoro's Chinese voices, Light = Piper's Huayan
+      if (K) { const men = group("Natural voices · men"), women = group("Natural voices · women"); for (const v of K.VOICES) add(v.gender === "man" ? men : women, "kokorozh:" + v.id, v.name); }
+      const other = group("Other");
+      if (Z) add(other, "piperzh", "Light voice · Huayan (a woman, smaller download)");
+      add(other, "device", dev.length ? `This ${device()}'s voice (${dev[0].name})` : `This ${device()}'s voice (it has none)`);
+      for (const v of dev.slice(1)) add(other, "device:" + v.id, v.name + (v.online ? " (online)" : ""));
+      add(other, "skip", "Don't read Chinese");
+    } else {
+      add(vs, "device", dev.length ? `This ${device()}'s best (${dev[0].name})` : `This ${device()} has no ${name} voice`);
+      for (const v of dev) add(vs, "device:" + v.id, v.name + (v.online ? " (online)" : ""));
+      add(vs, "skip", `Don't read ${name}`);
+    }
+    vs.value = cur;
+    if (vs.value !== cur) { vs.value = own ? "" : fallback; cur = vs.value; }   // a voice no longer here
+    vs.addEventListener("change", () => {
+      const next = Object.assign({}, value("langVoice") || {});
+      if (vs.value) next[l] = vs.value; else delete next[l];
+      langStopDemo();
+      change("langVoice", next);
+    });
+    const demo = button("sbtn slangdemo", ldemo ? "Stop" : "Demo", () => langDemo(l, vs.value));
+    demo.title = `Hear the voice for ${name}`;
+    demo.disabled = !ldemo && (!LANG_SAMPLE[l] || vs.value === "skip" || (vs.value.startsWith("device") && !dev.length));
+    line.append(ls, vs, demo);
+    const note = h("div", "shelp slangnote"), said = h("div", "shelp slangsaid", ldemoSaid);
+    said.hidden = !ldemoSaid;
+    said.classList.toggle("swarn", /^The demo failed/.test(ldemoSaid));
+    box.append(line, note, said);
+    langNote(note, l, vs.value, dev);
+    // The device lists its voices late (Android: not until its speech engine is awake): asked once, then drawn again.
+    if (W && !(W.list || []).length && !langListAsked && W.listReady) { langListAsked = true; W.listReady().then((ok) => { if (ok && el && tab === "Voice") rerender(); }, () => {}); }
+    return row("Other languages", "Text not in Latin letters gets a voice for its language.", box, { name: "langVoice", block: true });
+  }
+  // The note under the row: where the voice is made and what it downloads (the files not stored yet).
+  function langNote(note, l, v, dev) {
+    const name = PIECES.langName(l), model = v.startsWith("kokorozh") || v === "piperzh";
+    if (v === "") { note.textContent = `Your reading voice speaks ${name}, so it reads those parts.`; return; }
+    if (v === "skip") { note.textContent = `${name} parts are skipped.`; return; }
+    if (!model) {
+      const chosen = dev.find((x) => "device:" + x.id === v) || dev[0];
+      note.textContent = chosen ? `Said by this ${device()}'s own voice${chosen.online ? ", which needs the internet" : ""}.` : `${name} parts are skipped until this ${device()} has a voice for ${name}. ${LANG_HOW}`;
+      return;
+    }
+    if (after().useMyPC && pcVisible()) { note.textContent = `Made on ${pcName()} with the rest of the reading; on this ${device()} when ${pcName()} can't make it.`; return; }
+    note.textContent = `Made on this ${device()}.`;
+    (async () => {
+      const E = ENGINE.get(v === "piperzh" ? "piperzh" : "kokorozh");
+      if (!E) return;
+      let need = 0;
+      for (const f of E.files({ voice: v === "piperzh" ? "zh_CN-huayan-medium" : v.slice(9) })) if (!(await MODELS.has(f.url))) need += Number(f.size) || 0;
+      note.textContent = need ? `Made on this ${device()}: about ${MODELS.MB(need)} to download the first time, then it works without internet.` : `Made on this ${device()}; already downloaded, works without internet.`;   // (a row drawn again meanwhile: this one is off the page, no harm)
+    })().catch(() => {});
+  }
+  function langSay(t) {
+    ldemoSaid = t || "";
+    if (!el) return;
+    const s = el.body.querySelector(".slangsaid"), b = el.body.querySelector(".slangdemo");
+    if (s) { s.textContent = ldemoSaid; s.hidden = !ldemoSaid; s.classList.toggle("swarn", /^The demo failed/.test(ldemoSaid)); }
+    if (b) { b.textContent = ldemo ? "Stop" : "Demo"; b.setAttribute("aria-pressed", ldemo ? "true" : "false"); }
+  }
+  function langStopDemo(why) { const d = ldemo; if (!d) return; ldemo = null; d.cancelled = true; try { d.end(); } catch (e) {} langSay(why || ""); }
+  // The row's Demo: a short sentence in the language with the voice as chosen in the row (saved at once anyway). A
+  // Kokoro or Piper Chinese voice is made where the reading voice is made (the PC on a connection of its own, as the
+  // voice's Demo; else this device, its download shown); the device's own voice says it itself. Demo again stops it.
+  async function langDemo(l, v) {
+    if (ldemo) { langStopDemo("Demo stopped."); return; }
+    demoStop();                                              // the voice's own Demo, if it plays
+    const text = LANG_SAMPLE[l];
+    if (!text) return;
+    const d = ldemo = { cancelled: false, end() {} };
+    let lead = "";
+    if (globalThis.PLAYER && PLAYER.state !== "stopped") { PLAYER.stop("Stopped for the voice demo. Press Play to go on from here."); lead = "The reading stopped for the demo (Play goes on from there). "; }
+    langSay(lead + "Getting the voice ready…");
+    const a = after(), C = globalThis.CLOUDVOICE, onPC = !!(a.useMyPC && pcVisible() && C && C.sample);
+    const k = v.indexOf(":"), kind = v === "" ? "reading" : k < 0 ? v : v.slice(0, k), id = k < 0 ? "" : v.slice(k + 1);
+    try {
+      let audio = null, rate = 24000;
+      if (kind === "kokorozh" || kind === "piperzh") {
+        const K = ENGINE.get("kokorozh"), req = kind === "piperzh" ? { engine: "piper", voice: "zh_CN-huayan-medium" } : { engine: "kokorozh", voice: (K && K.valid(id)) || (K ? K.DEFAULT.man : "zm_010") };
+        if (onPC) {
+          const p = C.sample({ text, engine: req.engine, voice: req.voice, runOn: "cpu", pace: a.pace }, (t) => { if (ldemo === d) langSay(lead + t); });
+          d.end = () => p.cancel();
+          const got = await p;
+          rate = got.head.sampleRate || 24000; audio = new Float32Array(got.pcm.length);
+          for (let i = 0; i < got.pcm.length; i++) audio[i] = got.pcm[i] / 32768;
+        } else {
+          const E = ENGINE.get(kind);
+          if (!E) throw new Error(`${kind} is not in this build`);
+          d.end = () => { try { E.stop(); } catch (e) {} };
+          const prog = setInterval(() => { if (ldemo === d && E.status) langSay(lead + `Getting the voice ready: ${E.status}`); }, 300);
+          try { await E.init({ voice: kind === "piperzh" ? "zh_CN-huayan-medium" : req.voice, runOn: "cpu" }); } finally { clearInterval(prog); }
+          if (d.cancelled) return;
+          langSay(lead + "Making the demo…");
+          const r = await E.synth({ id: "demo", speech: text }, { voice: kind === "piperzh" ? "zh_CN-huayan-medium" : req.voice, pace: a.pace });
+          audio = r.audio; rate = r.sampleRate || E.sampleRate || 24000;
+        }
+        log("voice", `demo of the ${PIECES.langName(l)} voice: ${req.engine} ${req.voice} made ${onPC ? `on ${pcName()}` : "here"}`);
+      } else {
+        const W = ENGINE.get("webspeech");
+        if (!W || !(await W.listReady())) throw new Error(`this ${device()} lists no voices`);
+        if (d.cancelled) return;
+        const want = kind === "reading" ? ENGINE.parse(a.voice).voice : id, vv = W.pickFor(l, want);
+        if (!vv) throw new Error(`this ${device()} has no ${PIECES.langName(l)} voice`);
+        d.end = () => { try { W.stop(); } catch (e) {} };
+        langSay(lead + `Playing the demo (${vv.name})…`);
+        await W.speak({ id: "demo", speech: text }, { lang: l, langVoice: want, speed: S.get("speed"), volume: S.get("volume"), pace: a.pace }, {});
+      }
+      if (d.cancelled) return;
+      if (audio) {
+        langSay(lead + "Playing the demo…");
+        const ac = new AudioContext(), buf = ac.createBuffer(1, audio.length, rate);
+        buf.getChannelData(0).set(audio);
+        const src = ac.createBufferSource(), gain = ac.createGain();
+        gain.gain.value = Math.max(0, Math.min(1, Number(S.get("volume")) || 0));
+        src.buffer = buf; src.connect(gain); gain.connect(ac.destination);
+        const ended = new Promise((r) => { src.onended = r; });
+        d.end = () => { try { src.stop(); } catch (e) {} ac.close().catch(() => {}); };
+        src.start();
+        ac.resume().catch(() => {});
+        await ended;
+        ac.close().catch(() => {});
+      }
+      if (ldemo === d) { ldemo = null; langSay(""); }
+    } catch (e) {
+      if (d.cancelled || (e && e.stopped)) return;
+      if (ldemo === d) ldemo = null;
+      langSay(`The demo failed: ${firstLine(e.message).replace(/\.$/, "")}.`);
+      log("voice", `demo of the ${PIECES.langName(l)} voice failed (${v || "the reading voice"}${onPC ? `, ${pcName()}` : ""}): ${firstLine(e.message)}`);
     }
   }
   // How a voice setting does on this device, from the stored benchmark; null without one: { cls, p, text (with the
@@ -19205,7 +20879,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
 
   function open() {
     if (win) { FLOAT.open("settings"); return win; }
-    win = FLOAT.open("settings", { title: "Settings", width: 620, height: 680, onClose: () => { demoStop(); win = null; el = null; if (tabView) { tabView.close(); tabView = null; } } });
+    win = FLOAT.open("settings", { title: "Settings", width: 620, height: 680, onClose: () => { demoStop(); langStopDemo(); win = null; el = null; if (tabView) { tabView.close(); tabView = null; } } });
     build(win.body);
     return win;
   }
@@ -19254,6 +20928,10 @@ button:disabled{cursor:default;opacity:.55;background:none}
     // The Voice tab's Demo (the tests): demo() is the button; demoState { on, text }.
     demo: () => demoClick(),
     get demoState() { return { on: !!demo, text: demoSaid }; },
+    // The Other languages row (the tests): the language on show, its Demo and that Demo's line.
+    langShow(l) { langShown = l; if (el) rerender(); },
+    langDemo: (l, v) => langDemo(l, v),
+    get langDemoState() { return { on: !!ldemo, text: ldemoSaid }; },
     // The tab's name as shown, and whether it is shown (the tests, the next layout).
     tabLabel, tabHidden,
     ui: { h, button, row, toggle, choice, warn, value, after, change, pend, say, voiceName, pcName, pcSigned, tabsChanged, liveMany, more, device, clearLabel, clearData, save: (opts) => (working ? Promise.resolve(false) : doSave(opts)), progress, busy, overall, rerender, refreshNeed, refreshClear, count, FILE_KEYS, LIVE, apply, folds, get working() { return working; }, get refused() { return refused; } },
@@ -19297,6 +20975,11 @@ button:disabled{cursor:default;opacity:.55;background:none}
     if (owner === "Piper shared files") return "Light voices: shared files";
     if ((m = /^Piper (en_\S+)$/.exec(owner))) return `Light voice: ${ENGINE.voiceLabel ? ENGINE.voiceLabel("piper:" + m[1]) : m[1]}`;
     if (owner === "Supertonic") return "Experimental voice";
+    // Other languages (2026-12-20): the Chinese voices' files
+    if (owner === "Kokoro Chinese") return "Chinese voices (Natural)";
+    if (/^Chinese words and pinyin/.test(owner)) return "Chinese voices: words and pinyin";
+    if (/^Chinese pronunciation/.test(owner)) return "Chinese voice (Light): pronunciation";
+    if (owner === "Piper Chinese (Huayan)" || /^Piper zh_/.test(owner)) return "Chinese voice (Light): Huayan";
     if (owner === MODELS.RUNTIME.owner) return "Shared runtime (Experimental voice, mistake check)";
     if ((m = /^(.+) listener$/.exec(owner))) return `Mistake check: ${m[1]}`;
     if (owner === "MP3 encoder") return "Sound encoder (MP3)";
