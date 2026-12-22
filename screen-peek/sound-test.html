@@ -37,11 +37,14 @@
 
    - Nothing happens until the page calls something: no background traffic of its own (seen() is the page's call).
    - The PC's address: read from relay.json beside the programs ("../relay.json" from a program's page, or
-     opts.addressFile), fresh before the first connection and again after a failed one (at most once a minute).
+     opts.addressFile), fresh before the first connection and again after a failed one (at most once a minute). The
+     last address read is kept in this browser ("relay-address"): the next page begins with it at once and reads the file
+     beside it (a slow phone is there half a second to a second sooner; screen-peek measured it), again every few seconds
+     until it comes; the file always wins: another address in it ends what was begun with the old one ("address" event).
      {"address": "https://..."}; http only for 127.0.0.1 and localhost (the stage). No address is built in: if the file
      cannot be read the cloud is simply off, with a plain reason (status "off", where.why). opts.base names the address
      instead (tests, the relay's own window on the local door).
-   - Kept in this browser (localStorage, shared by every page of the site): "relay-pass" ({pass, device, at}) and
+   - Kept in this browser (localStorage, shared by every page of the site): "relay-address", "relay-pass" ({pass, device, at}) and
      "relay-account" ({id, name, kind, number, at}), so the name shows at once, even with the cloud off. Another tab's
      sign-in, sign-out or change arrives as an "account" event. And "relay-mark" ({mark, at}; relay 3.6): the PC knows this
      device by it. It stays after signing out (never delete it): somebody without a password signs in only on a device they
@@ -67,6 +70,7 @@
    await R.update({ name, password });  // { ok, kind, why, account }   (password: null removes it)
    R.seen();                       // "this app is open" (call once a minute while the page is visible)
    R.on("account", fn);            // fn(account or null)
+   R.on("address", fn);            // fn(url): the PC has another address than this page began with (connect again)
    R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
    await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
    await R.link("home-link", "api/...", "clip.mp4");   // { ok, url }: for <video src>: read in pieces, no sign-in to send
@@ -75,7 +79,7 @@
 (function (root) {
   "use strict";
   const VERSION = 3;
-  const RECHECK_MS = 60000, ADDRESS_MS = 6000;
+  const RECHECK_MS = 60000, ADDRESS_MS = 6000, AGAIN_MS = 4000, KEPT_MS = 60 * 86400000, ADDRESS_KEY = "relay-address";
   const MARK_KEY = "relay-mark", PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
   const trim = (u) => String(u || "").trim().replace(/\/+$/, "");
   const goodAddress = (a) =>
@@ -121,7 +125,8 @@
       this.latency = 0;
       this.bytes = 0;
       this._me = null;
-      this._subs = { status: new Set(), account: new Set() };
+      this._subs = { status: new Set(), account: new Set(), address: new Set() };
+      this._live = new Set(); // the relay's own requests under way
       this._job = null;
       this._readAt = 0;
       this._acctSeen = JSON.stringify(shortAcct(json(ACCOUNT_KEY)));
@@ -147,14 +152,26 @@
     async _ready() {
       if (this.given) return;
       const w = this.where.from;
-      if (w === "unread" || (w === "none" && Date.now() - this._readAt >= RECHECK_MS)) await this._read();
+      if (w === "file") return;
+      const due = w === "unread" || Date.now() - this._readAt >= AGAIN_MS;
+      if (this.base) { if (due) this._read(); return; }                  // (the kept address works meanwhile)
+      if (!due && !this._job) return;
+      const kept = this._kept();
+      if (!kept) { if (due || this._job) await this._read(); return; }
+      this._useKept(kept, "still reading " + this._fileUrl());
+      this._read();
     }
+    _kept() {
+      const k = json(ADDRESS_KEY);
+      return k && !Array.isArray(k) && k.file === this._fileUrl() && goodAddress(k.url) && Date.now() - (k.at || 0) < KEPT_MS ? k.url : "";
+    }
+    _useKept(url, why) { this.base = url; this.where = { url, from: "kept", why }; }
     _read() {
       if (!this._job) this._job = this._readNow().finally(() => { this._job = null; });
       return this._job;
     }
     async _recheck() {
-      if (this.given || this._job || Date.now() - this._readAt < RECHECK_MS) return false;
+      if (this.given || this._job || Date.now() - this._readAt < (this.where.from === "file" ? RECHECK_MS : AGAIN_MS)) return false;
       const was = this.base;
       await this._read();
       return this.base !== was;
@@ -163,17 +180,21 @@
       this._readAt = Date.now();
       const file = this._fileUrl(), was = this.where;
       const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ADDRESS_MS);
-      let why = "";
+      let why = "", away = true; // away: no answer from the site at all (an answer that says "there is none" counts)
       try {
         const sep = file.includes("?") ? "&" : "?";
         const r = await fetch(`${file}${sep}t=${Date.now()}`, { cache: "no-store", credentials: "omit", signal: ac.signal });
+        away = r.status >= 500;
         if (!r.ok) throw new Error(`the site answered ${r.status}`);
         const j = await r.json().catch(() => null);
         const a = trim(j && j.address);
         if (!goodAddress(a)) throw new Error(j ? "it holds no usable address" : "it is not JSON");
         if (this.given) return;
+        const old = this.base;
         this.base = a;
         this.where = { url: a, from: "file", why: "" };
+        if (old && old !== a) { for (const x of this._live) x.abort(); for (const f of this._subs.address) { try { f(a); } catch (e) {} } }
+        store.set(ADDRESS_KEY, JSON.stringify({ file, url: a, at: Date.now() }));
         if (was.url !== a) this._note(`the PC's address: ${a} (from ${file})`, false);
         return;
       } catch (e) {
@@ -183,6 +204,13 @@
           : String((e && e.message) || e);
       } finally { clearTimeout(timer); }
       if (this.given || was.from === "file") return; // read fine earlier in this page's life: that address stays
+      const kept = away ? this._kept() : "";
+      if (kept) {
+        if (this.where.from !== "kept") this._note(`the PC's address (${file}) could not be read (${why}): the last one is used, ${kept}`, false);
+        this._useKept(kept, why);
+        return;
+      }
+      if (!away) store.set(ADDRESS_KEY, "");
       const text = `the PC's address (${file}) could not be read (${why}): the cloud is off`;
       this.base = "";
       this.where = { url: "", from: "none", why: text };
@@ -232,6 +260,7 @@
     // the pass sent is still the one kept.
     _current(sent) { return sent === this._pass(); }
     _info(r, sent) { // every answer: the PC may say the pass is not valid any more
+      this._heard = Date.now();
       const i = (r.headers && r.headers.get("X-Relay-Info")) || "";
       if (/pass-unknown/.test(i) && this._current(sent)) this._forget("the PC does not know it");
     }
@@ -338,10 +367,10 @@
       const ms = opts.timeout || 15000; delete opts.timeout;
       await this._ready();
       if (!this.base) return this._off();
-      const sent = this._pass();
+      const sent = this._pass(), base = this.base, own = opts.headers;
       opts.headers = this.headers(opts.headers);
-      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms);
-      opts.signal = opts.signal || ac.signal;
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms), given = opts.signal;
+      opts.signal = opts.signal || ac.signal; this._live.add(ac);
       try {
         const r = await fetch(`${this.base}/relay/${String(path).replace(/^\/+/, "")}`, opts);
         this._info(r, sent);
@@ -349,9 +378,10 @@
         res.current = this._current(sent);
         return res;
       } catch (err) {
+        if (base !== this.base && this.base && !(given && given.aborted)) return this.api(path, Object.assign({}, opts, { headers: own, signal: given, timeout: ms })); // (it went to an address that is no longer the PC's)
         this._recheck().catch(() => {});
         return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
-      } finally { clearTimeout(timer); }
+      } finally { clearTimeout(timer); this._live.delete(ac); }
     }
     // link: an address for one file of a program that the browser reads by itself, in pieces: <video src>, <audio src>, a
     // download (relay 3.7). path as in url(); name: what the file is called. { ok, url, until, why, kind }. It is this
@@ -363,10 +393,12 @@
     // ---- the light check ----
     async ping(timeoutMs) {
       timeoutMs = timeoutMs || 8000;
+      const was = this.status.state;
       this._set("checking", { why: "checking the connection…" });
       await this._ready();
       if (!this.base) { const why = this.where.why || "the cloud is off"; this._set("off", { why }); return { ok: false, why, kind: "off" }; }
-      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs), t0 = performance.now();
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs), t0 = performance.now(), base = this.base;
+      this._live.add(ac);
       try {
         const sent = this._pass();
         const r = await fetch(`${this.base}/relay/ping?t=${Date.now()}`, { headers: this.headers(), cache: "no-store", signal: ac.signal });
@@ -386,11 +418,14 @@
         return { ok: true, info, latency: this.latency };
       } catch (err) {
         clearTimeout(timer);
-        if (await this._recheck()) return this.ping(timeoutMs);
-        const why = netWhy(err, timeoutMs);
+        if (base !== this.base && this.base || await this._recheck()) return this.ping(timeoutMs);
+        const why = netWhy(err, timeoutMs), kind = netKind(err);
+        // a phone with one bar stands still for seconds: one check that takes too long is "slow", not "offline", while the PC was
+        // heard a moment ago. The next check, a second later (watch), decides. (2026-12-22, test/slow.test.mjs)
+        if (kind === "timeout" && was === "connected" && Date.now() - (this._heard || 0) < 25000) { this._set("connected", { why: "the connection is slow", slow: true, info: this.info, latency: this.latency }); return { ok: false, slow: true, why, kind }; }
         this._set("offline", { why });
-        return { ok: false, why, kind: netKind(err) };
-      } finally { clearTimeout(timer); }
+        return { ok: false, why, kind };
+      } finally { clearTimeout(timer); this._live.delete(ac); }
     }
     service(id) { return ((this.info && this.info.services) || []).find((s) => s.id === id) || null; }
     _names() { const j = json(NAME_KEY); return j && !Array.isArray(j) ? j : {}; }
@@ -739,7 +774,7 @@
 </script>
 <script>
 "use strict";
-const APP_VERSION = "V1.0.31", APP_BUILT = "2026-12-22 1:40 PM";
+const APP_VERSION = "V1.0.34", APP_BUILT = "2026-12-22 2:32 PM";
 const $ = (id) => document.getElementById(id), R = RelayClient.create({ base: "", app: "screen-peek" });
 const KEY = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
 let ctl = null, snd = null, p = null, sid = "", way = "", notes = [], dark = null, no = 0, pinger = 0;

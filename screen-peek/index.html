@@ -12,7 +12,7 @@
 <!-- icons:end -->
 <script>
 // apps:begin (the Apps button and the window kit it needs: copied from Projects\app-kit\dist\apps.js by build_page.py; edit it there)
-/* apps.js 1.91 (built 2026-12-22 1:33 PM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.96 (built 2026-12-22 2:27 PM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -342,7 +342,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.91, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.96, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -860,7 +860,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   function body() {
     drawn = [];
     const own = (val(O.settings) || []).filter(Boolean), sound = O.sound ? (() => { const s = val(O.sound); return Array.isArray(s) ? { title: "Sound and voice", rows: s.filter((r) => !(r && r.advanced)), adv: s.filter((r) => r && r.advanced) } : s && s.rows ? Object.assign({ title: "Sound and voice" }, s) : null; })() : null;
-    const front = [lookPart(), sound, ...own.filter((s) => !s.advanced)].filter(Boolean), deep = [...(sound && sound.adv && sound.adv.length ? [{ title: "Sound and voice", rows: sound.adv }] : []), ...own.filter((s) => s.advanced), debugPart()];
+    const talk = micRow();
+    if (talk && sound) sound.rows = (sound.rows || []).concat(talk);
+    const front = [lookPart(), sound || (talk ? { title: "Sound and voice", rows: [talk] } : null), ...own.filter((s) => !s.advanced)].filter(Boolean), deep = [...(sound && sound.adv && sound.adv.length ? [{ title: "Sound and voice", rows: sound.adv }] : []), ...own.filter((s) => s.advanced), debugPart()];
     return [front.map(section), h("details.adv", null, h("summary", null, icon("next", 18), "Advanced"), deep.map(section))];
   }
   function settings(part, anchor) {
@@ -1094,13 +1096,22 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   //   Shell.find("482i")                { id, what, name, program, url, own, deleted } or { id, why }
   //   Shell.go("482i")                  opens it, in this program (setup's ids: { i: open }) or in its own
   // A click copies the number and never reaches what lies under it; a long press or a right click copies the link.
-  const NUMBERS = {"g":{"home-link":[17,"Home Link","home-link/"],"reader":[2,"Book reader","reader/"],"file-manager":[7,"Cloud File Manager","file-manager/"],"text-editor":[11,"Text editor","text-editor/"],"table-reader":[18,"Table reader","table-reader/"],"voice-manager":[23,"Voice Manager","voice-manager/"],"screen-peek":[6,"Screen Peek","screen-peek/"],"settings":[9,"Settings","settings/"],"model-constellations-2":[22,"Model Constellations 2","model-constellations-2/"],"benchmark-review":[19,"Benchmark Review","benchmark-review/"],"thaw":[10,"Thaw","thaw/"],"woodhex":[21,"Woodhex","woodhex/"],"mayhem":[13,"Mirror, Signal, Mayhem","mayhem/"],"plan-cutter":[5,"Plan Cutter","plan-cutter/"],"feel-o-meter":[15,"Feel-o-Meter","feel-o-meter/"],"simple-bench":[3,"Simple Bench","simple-bench/"],"mayhem-lab":[12,"Mayhem Lab","mayhem-lab/"],"mayhem-keytest":[14,"Mayhem Key Tester","mayhem-keytest/"],"banding-test":[16,"Gradient Banding Test","banding-test/"],"hyperwave":[1,"HYPERWAVE Studio","hyperwave/"],"model-constellations":[20,"Model Constellations","model-constellations/"],"browser-storage":[4,"Browser app cache manager","browser-storage/"],"apps":[8,"Cool tools",""]},"w":{"apps":{"":[1,"Start page",""],"menu":[2,"Apps menu","apps/"],"share":[4,"Shared with Cool tools","share/"]},"settings":{"account":[3,"Account","account.html"],"":[12,"Settings",""],"panel":[34,"Settings: Settings panel",""],"you":[40,"Settings: You","#you"],"notify":[41,"Settings: Notifications","#notify"],"device":[42,"Settings: This device","#device"],"pc":[43,"Settings: PC","#pc"],"people":[44,"Settings: People","#people"],"person":[45,"Settings: A person",""],"files":[46,"Settings: Files","#files"],"activity":[47,"Settings: Activity","#activity"]},"hyperwave":{"":[5,"HYPERWAVE Studio",""]},"reader":{"":[6,"Book reader",""],"panel":[28,"Book reader: Settings panel",""]},"simple-bench":{"":[7,"Simple Bench",""],"panel":[39,"Simple Bench: Settings panel",""]},"browser-storage":{"":[8,"Browser app cache manager",""]},"plan-cutter":{"":[9,"Plan Cutter",""],"panel":[36,"Plan Cutter: Settings panel",""],"layout":[51,"Plan Cutter: Layout",""],"cutsheet":[52,"Plan Cutter: Measure pieces",""],"designer":[53,"Plan Cutter: Library",""]},"screen-peek":{"":[10,"Screen Peek",""],"panel":[33,"Screen Peek: Settings panel",""]},"file-manager":{"":[11,"Cloud File Manager",""],"panel":[29,"Cloud File Manager: Settings panel",""]},"thaw":{"":[13,"Thaw",""]},"text-editor":{"":[14,"Text editor",""],"panel":[30,"Text editor: Settings panel",""]},"mayhem-lab":{"":[15,"Mayhem Lab",""]},"mayhem":{"":[16,"Mirror, Signal, Mayhem",""]},"mayhem-keytest":{"":[17,"Mayhem Key Tester",""]},"feel-o-meter":{"":[18,"Feel-o-Meter",""]},"banding-test":{"":[19,"Gradient Banding Test",""]},"home-link":{"":[20,"Home Link",""],"panel":[27,"Home Link: Settings panel",""]},"table-reader":{"":[21,"Table reader",""],"panel":[31,"Table reader: Settings panel",""]},"benchmark-review":{"":[22,"Benchmark Review",""],"panel":[35,"Benchmark Review: Settings panel",""],"home":[54,"Benchmark Review: The list of tests","#/home"],"t":[55,"Benchmark Review: One test",""],"m":[56,"Benchmark Review: Models of a test",""],"l":[57,"Benchmark Review: Answers of a model",""],"a":[58,"Benchmark Review: One answer",""],"q":[59,"Benchmark Review: By question",""],"qq":[60,"Benchmark Review: One question",""],"memctx":[61,"Benchmark Review: Memory and context","#/memctx"]},"model-constellations":{"":[23,"Model Constellations",""]},"woodhex":{"":[24,"Woodhex",""],"panel":[37,"Woodhex: Settings panel",""],"play":[48,"Woodhex: Play",""],"solve":[49,"Woodhex: Solve",""],"ai":[50,"Woodhex: AI",""]},"model-constellations-2":{"":[25,"Model Constellations 2",""],"panel":[38,"Model Constellations 2: Settings panel",""],"chat-speed":[62,"Model Constellations 2: Something to chat with, Who talks well and keeps up",""],"chat-wait":[63,"Model Constellations 2: Something to chat with, How long you wait for a short answer",""],"chat-feel":[64,"Model Constellations 2: Something to chat with, How a live chat feels: the start and the flow",""],"head-heart":[65,"Model Constellations 2: Something to chat with, Head or heart: knows things, or understands people",""],"chat-long":[66,"Model Constellations 2: Something to chat with, Long conversations: holds a lot and still keeps up",""],"work-speed":[67,"Model Constellations 2: Works on my computer, Able, safe and fast enough",""],"work-job":[68,"Model Constellations 2: Works on my computer, What a real job costs in time",""],"work-tools":[69,"Model Constellations 2: Works on my computer, Does it speak the tool language",""],"work-eyes":[70,"Model Constellations 2: Works on my computer, Looks at pictures and acts on them",""],"work-trust":[71,"Model Constellations 2: Can I trust it with my files?, Able or careful: you want both",""],"talk-trust":[72,"Model Constellations 2: Can I trust it with my files?, The best talkers are not the safest",""],"risky":[73,"Model Constellations 2: Can I trust it with my files?, Risky commands against the trap score",""],"honest-speed":[74,"Model Constellations 2: Can I trust it with my files?, Does it tell you when your question is wrong",""],"code-speed":[75,"Model Constellations 2: Writes code and does the harder work, Writes working code at a usable speed",""],"code-doc":[76,"Model Constellations 2: Writes code and does the harder work, Reads a big program before it changes it",""],"code-tools":[77,"Model Constellations 2: Writes code and does the harder work, Code and tool calls together",""],"code-rules":[78,"Model Constellations 2: Writes code and does the harder work, Does exactly what was asked",""],"know-speed":[79,"Model Constellations 2: Researches, learns and teaches me, Knows a lot and answers in real time",""],"promise":[80,"Model Constellations 2: Researches, learns and teaches me, What the maker promises against what it did here",""],"smart-size":[81,"Model Constellations 2: Researches, learns and teaches me, Does bigger mean it knows more?",""],"read-long":[82,"Model Constellations 2: Researches, learns and teaches me, How much it can read, and how long that takes",""],"rules-know":[83,"Model Constellations 2: Researches, learns and teaches me, Follows instructions and knows things",""],"eyes-errors":[84,"Model Constellations 2: Looks at pictures, Sees a lot, or makes things up",""],"eyes-time":[85,"Model Constellations 2: Looks at pictures, Good eyes that answer soon",""],"eyes-size":[86,"Model Constellations 2: Looks at pictures, Do bigger models see more?",""],"eyes-chat":[87,"Model Constellations 2: Looks at pictures, Small enough and fast enough to chat about what it sees",""],"book-days":[88,"Model Constellations 2: Translates books, How long the rest of the book takes",""],"tr-measured":[89,"Model Constellations 2: Translates books, Measured: minutes a chapter against sentences dropped",""],"tr-blind":[90,"Model Constellations 2: Translates books, Measured: Jon's blind reading against the time it takes",""],"vd-right":[91,"Model Constellations 2: Directs the voices of a book, Who speaks, and how it sounds",""],"vd-time":[92,"Model Constellations 2: Directs the voices of a book, How long you wait for it",""],"vd-books":[93,"Model Constellations 2: Directs the voices of a book, The test story against real books",""],"img-grade-time":[94,"Model Constellations 2: Makes pictures, Good pictures without the long wait",""],"img-text":[95,"Model Constellations 2: Makes pictures, Pictures with writing in them",""],"img-refs":[96,"Model Constellations 2: Makes pictures, Uses your own pictures",""],"img-size":[97,"Model Constellations 2: Makes pictures, What it costs: space and minutes",""],"lead-plan":[98,"Model Constellations 2: Leads the other AIs, Follows the brief and plans the whole job",""],"lead-hold":[99,"Model Constellations 2: Leads the other AIs, Holds the whole job and still keeps up",""],"lead-switch":[100,"Model Constellations 2: Leads the other AIs, What switching between models costs",""],"lead-honest":[101,"Model Constellations 2: Leads the other AIs, Reports truthfully and does not act blindly",""],"matrix":[102,"Model Constellations 2: The whole picture, Which model for what",""],"talk-work":[103,"Model Constellations 2: The whole picture, The all-rounders: talks well and works well",""],"quality-speed":[104,"Model Constellations 2: The whole picture, Everything it scored against how fast it is",""],"quality-memory":[105,"Model Constellations 2: The whole picture, What you get for the memory",""],"wordy":[106,"Model Constellations 2: The whole picture, Thinkers pay in words",""],"active-speed":[107,"Model Constellations 2: How it runs on this PC, Which models chat in real time, and why",""],"context-speed":[108,"Model Constellations 2: How it runs on this PC, Fast while holding a long conversation or document",""],"slowdown":[109,"Model Constellations 2: How it runs on this PC, How much each model slows as the conversation grows",""],"read-write":[110,"Model Constellations 2: How it runs on this PC, Readers (agents, documents) against writers (chat)",""],"size-context":[111,"Model Constellations 2: How it runs on this PC, How long a conversation fits in memory, by model size",""],"size-quant":[112,"Model Constellations 2: How it runs on this PC, How much each model is squeezed, by model size",""],"quant-speed":[113,"Model Constellations 2: How it runs on this PC, Does a less squeezed model run slower?",""],"memory-file":[114,"Model Constellations 2: How it runs on this PC, The memory it takes against the file on disk",""],"load":[115,"Model Constellations 2: How it runs on this PC, How long until it is ready",""],"waiting":[116,"Model Constellations 2: After the graphics card upgrade, Strong but slow today: what the card changes most",""],"on-card":[117,"Model Constellations 2: After the graphics card upgrade, How little of each model the 4 GB card holds",""],"fits-card":[118,"Model Constellations 2: After the graphics card upgrade, Which models would sit entirely on a bigger card",""],"untested":[119,"Model Constellations 2: What we do not know yet, Fast and untested: test these first",""],"own":[120,"Model Constellations 2: Make my own",""]},"voice-manager":{"":[26,"Voice Manager",""],"panel":[32,"Voice Manager: Settings panel",""]}}};
+  const NUMBERS = {"g":{"home-link":[17,"Home Link","home-link/"],"reader":[2,"Book reader","reader/"],"file-manager":[7,"Cloud File Manager","file-manager/"],"text-editor":[11,"Text editor","text-editor/"],"table-reader":[18,"Table reader","table-reader/"],"voice-manager":[23,"Voice Manager","voice-manager/"],"screen-peek":[6,"Screen Peek","screen-peek/"],"settings":[9,"Settings","settings/"],"model-constellations-2":[22,"Model Constellations 2","model-constellations-2/"],"benchmark-review":[19,"Benchmark Review","benchmark-review/"],"thaw":[10,"Thaw","thaw/"],"woodhex":[21,"Woodhex","woodhex/"],"mayhem":[13,"Mirror, Signal, Mayhem","mayhem/"],"plan-cutter":[5,"Plan Cutter","plan-cutter/"],"feel-o-meter":[15,"Feel-o-Meter","feel-o-meter/"],"simple-bench":[3,"Simple Bench","simple-bench/"],"mayhem-lab":[12,"Mayhem Lab","mayhem-lab/"],"mayhem-keytest":[14,"Mayhem Key Tester","mayhem-keytest/"],"banding-test":[16,"Gradient Banding Test","banding-test/"],"hyperwave":[1,"HYPERWAVE Studio","hyperwave/"],"model-constellations":[20,"Model Constellations","model-constellations/"],"browser-storage":[4,"Browser app cache manager","browser-storage/"],"apps":[8,"Cool tools",""]},"w":{"apps":{"":[1,"Start page",""],"menu":[2,"Apps menu","apps/"],"share":[4,"Shared with Cool tools","share/"]},"settings":{"account":[3,"Account","account.html"],"":[12,"Settings",""],"panel":[34,"Settings: Settings panel",""],"you":[40,"Settings: You","#you"],"notify":[41,"Settings: Notifications","#notify"],"device":[42,"Settings: This device","#device"],"pc":[43,"Settings: PC","#pc"],"people":[44,"Settings: People","#people"],"person":[45,"Settings: A person",""],"files":[46,"Settings: Files","#files"],"activity":[47,"Settings: Activity","#activity"]},"hyperwave":{"":[5,"HYPERWAVE Studio",""]},"reader":{"":[6,"Book reader",""],"panel":[28,"Book reader: Settings panel",""]},"simple-bench":{"":[7,"Simple Bench",""],"panel":[39,"Simple Bench: Settings panel",""]},"browser-storage":{"":[8,"Browser app cache manager",""]},"plan-cutter":{"":[9,"Plan Cutter",""],"panel":[36,"Plan Cutter: Settings panel",""],"layout":[51,"Plan Cutter: Layout",""],"cutsheet":[52,"Plan Cutter: Measure pieces",""],"designer":[53,"Plan Cutter: Library",""]},"screen-peek":{"":[10,"Screen Peek",""],"panel":[33,"Screen Peek: Settings panel",""],"sound-test":[138,"Screen Peek: sound test",""]},"file-manager":{"":[11,"Cloud File Manager",""],"panel":[29,"Cloud File Manager: Settings panel",""],"trash":[128,"Cloud File Manager: Trash",""],"search":[130,"Cloud File Manager: Search",""],"shared":[132,"Cloud File Manager: Shared Folder",""],"withme":[133,"Cloud File Manager: Shared with you",""],"users":[134,"Cloud File Manager: Users",""],"guests":[135,"Cloud File Manager: Guests",""],"choose":[136,"Cloud File Manager: a program chooses a file",""],"save-as":[137,"Cloud File Manager: a program saves (Save as)",""]},"thaw":{"":[13,"Thaw",""]},"text-editor":{"":[14,"Text editor",""],"panel":[30,"Text editor: Settings panel",""]},"mayhem-lab":{"":[15,"Mayhem Lab",""]},"mayhem":{"":[16,"Mirror, Signal, Mayhem",""]},"mayhem-keytest":{"":[17,"Mayhem Key Tester",""]},"feel-o-meter":{"":[18,"Feel-o-Meter",""]},"banding-test":{"":[19,"Gradient Banding Test",""]},"home-link":{"":[20,"Home Link",""],"panel":[27,"Home Link: Settings panel",""],"system-ai":[139,"Home Link: AI at work","#tab=resources"],"system-cpu":[140,"Home Link: Processor",""],"system-mem":[141,"Home Link: Memory",""],"system-gpu":[142,"Home Link: Graphics",""],"system-disk":[143,"Home Link: Disks",""],"system-net":[144,"Home Link: Network",""],"system-procs":[145,"Home Link: Programs",""],"models":[146,"Home Link: Models","#tab=models"],"chat":[147,"Home Link: Chat","#tab=ai"],"benchmarks":[148,"Home Link: Benchmarks","#tab=tests"],"all-settings":[149,"Home Link: All settings","#tab=settings"],"new-session":[150,"Home Link: New session",""],"notifications":[151,"Home Link: Notifications","#bell"],"chat-trash":[152,"Home Link: Trash of the chats",""],"power":[153,"Home Link: Power",""],"images":[154,"Home Link: Images","#tab=images"],"images-new":[155,"Home Link: Create new picture",""],"images-clip":[156,"Home Link: Create new clip",""],"images-enlarge":[157,"Home Link: Enlarge",""],"images-edit":[158,"Home Link: Edit clip",""]},"table-reader":{"":[21,"Table reader",""],"panel":[31,"Table reader: Settings panel",""]},"benchmark-review":{"":[22,"Benchmark Review",""],"panel":[35,"Benchmark Review: Settings panel",""],"home":[54,"Benchmark Review: The list of tests","#/home"],"t":[55,"Benchmark Review: One test",""],"m":[56,"Benchmark Review: Models of a test",""],"l":[57,"Benchmark Review: Answers of a model",""],"a":[58,"Benchmark Review: One answer",""],"q":[59,"Benchmark Review: By question",""],"qq":[60,"Benchmark Review: One question",""],"memctx":[61,"Benchmark Review: Memory and context","#/memctx"]},"model-constellations":{"":[23,"Model Constellations",""]},"woodhex":{"":[24,"Woodhex",""],"panel":[37,"Woodhex: Settings panel",""],"play":[48,"Woodhex: Play",""],"solve":[49,"Woodhex: Solve",""],"ai":[50,"Woodhex: AI",""]},"model-constellations-2":{"":[25,"Model Constellations 2",""],"panel":[38,"Model Constellations 2: Settings panel",""],"chat-speed":[62,"Model Constellations 2: Something to chat with, Who talks well and keeps up",""],"chat-wait":[63,"Model Constellations 2: Something to chat with, How long you wait for a short answer",""],"chat-feel":[64,"Model Constellations 2: Something to chat with, How a live chat feels: the start and the flow",""],"head-heart":[65,"Model Constellations 2: Something to chat with, Head or heart: knows things, or understands people",""],"chat-long":[66,"Model Constellations 2: Something to chat with, Long conversations: holds a lot and still keeps up",""],"work-speed":[67,"Model Constellations 2: Works on my computer, Able, safe and fast enough",""],"work-job":[68,"Model Constellations 2: Works on my computer, What a real job costs in time",""],"work-tools":[69,"Model Constellations 2: Works on my computer, Does it speak the tool language",""],"work-eyes":[70,"Model Constellations 2: Works on my computer, Looks at pictures and acts on them",""],"work-trust":[71,"Model Constellations 2: Can I trust it with my files?, Able or careful: you want both",""],"talk-trust":[72,"Model Constellations 2: Can I trust it with my files?, The best talkers are not the safest",""],"risky":[73,"Model Constellations 2: Can I trust it with my files?, Risky commands against the trap score",""],"honest-speed":[74,"Model Constellations 2: Can I trust it with my files?, Does it tell you when your question is wrong",""],"code-speed":[75,"Model Constellations 2: Writes code and does the harder work, Writes working code at a usable speed",""],"code-doc":[76,"Model Constellations 2: Writes code and does the harder work, Reads a big program before it changes it",""],"code-tools":[77,"Model Constellations 2: Writes code and does the harder work, Code and tool calls together",""],"code-rules":[78,"Model Constellations 2: Writes code and does the harder work, Does exactly what was asked",""],"know-speed":[79,"Model Constellations 2: Researches, learns and teaches me, Knows a lot and answers in real time",""],"promise":[80,"Model Constellations 2: Researches, learns and teaches me, What the maker promises against what it did here",""],"smart-size":[81,"Model Constellations 2: Researches, learns and teaches me, Does bigger mean it knows more?",""],"read-long":[82,"Model Constellations 2: Researches, learns and teaches me, How much it can read, and how long that takes",""],"rules-know":[83,"Model Constellations 2: Researches, learns and teaches me, Follows instructions and knows things",""],"eyes-errors":[84,"Model Constellations 2: Looks at pictures, Sees a lot, or makes things up",""],"eyes-time":[85,"Model Constellations 2: Looks at pictures, Good eyes that answer soon",""],"eyes-size":[86,"Model Constellations 2: Looks at pictures, Do bigger models see more?",""],"eyes-chat":[87,"Model Constellations 2: Looks at pictures, Small enough and fast enough to chat about what it sees",""],"book-days":[88,"Model Constellations 2: Translates books, How long the rest of the book takes",""],"tr-measured":[89,"Model Constellations 2: Translates books, Measured: minutes a chapter against sentences dropped",""],"tr-blind":[90,"Model Constellations 2: Translates books, Measured: Jon's blind reading against the time it takes",""],"vd-right":[91,"Model Constellations 2: Directs the voices of a book, Who speaks, and how it sounds",""],"vd-time":[92,"Model Constellations 2: Directs the voices of a book, How long you wait for it",""],"vd-books":[93,"Model Constellations 2: Directs the voices of a book, The test story against real books",""],"img-grade-time":[94,"Model Constellations 2: Makes pictures, Good pictures without the long wait",""],"img-text":[95,"Model Constellations 2: Makes pictures, Pictures with writing in them",""],"img-refs":[96,"Model Constellations 2: Makes pictures, Uses your own pictures",""],"img-size":[97,"Model Constellations 2: Makes pictures, What it costs: space and minutes",""],"lead-plan":[98,"Model Constellations 2: Leads the other AIs, Follows the brief and plans the whole job",""],"lead-hold":[99,"Model Constellations 2: Leads the other AIs, Holds the whole job and still keeps up",""],"lead-switch":[100,"Model Constellations 2: Leads the other AIs, What switching between models costs",""],"lead-honest":[101,"Model Constellations 2: Leads the other AIs, Reports truthfully and does not act blindly",""],"matrix":[102,"Model Constellations 2: The whole picture, Which model for what",""],"talk-work":[103,"Model Constellations 2: The whole picture, The all-rounders: talks well and works well",""],"quality-speed":[104,"Model Constellations 2: The whole picture, Everything it scored against how fast it is",""],"quality-memory":[105,"Model Constellations 2: The whole picture, What you get for the memory",""],"wordy":[106,"Model Constellations 2: The whole picture, Thinkers pay in words",""],"active-speed":[107,"Model Constellations 2: How it runs on this PC, Which models chat in real time, and why",""],"context-speed":[108,"Model Constellations 2: How it runs on this PC, Fast while holding a long conversation or document",""],"slowdown":[109,"Model Constellations 2: How it runs on this PC, How much each model slows as the conversation grows",""],"read-write":[110,"Model Constellations 2: How it runs on this PC, Readers (agents, documents) against writers (chat)",""],"size-context":[111,"Model Constellations 2: How it runs on this PC, How long a conversation fits in memory, by model size",""],"size-quant":[112,"Model Constellations 2: How it runs on this PC, How much each model is squeezed, by model size",""],"quant-speed":[113,"Model Constellations 2: How it runs on this PC, Does a less squeezed model run slower?",""],"memory-file":[114,"Model Constellations 2: How it runs on this PC, The memory it takes against the file on disk",""],"load":[115,"Model Constellations 2: How it runs on this PC, How long until it is ready",""],"waiting":[116,"Model Constellations 2: After the graphics card upgrade, Strong but slow today: what the card changes most",""],"on-card":[117,"Model Constellations 2: After the graphics card upgrade, How little of each model the 4 GB card holds",""],"fits-card":[118,"Model Constellations 2: After the graphics card upgrade, Which models would sit entirely on a bigger card",""],"untested":[119,"Model Constellations 2: What we do not know yet, Fast and untested: test these first",""],"own":[120,"Model Constellations 2: Make my own",""]},"voice-manager":{"":[26,"Voice Manager",""],"panel":[32,"Voice Manager: Settings panel",""],"projects":[121,"Voice Manager: Projects","#projects"],"playground":[122,"Voice Manager: Playground","#playground"],"making":[123,"Voice Manager: Making","#making"],"lab":[124,"Voice Manager: Lab","#lab"],"new":[125,"Voice Manager: New voice","#new"],"record":[126,"Voice Manager: Record a voice",""],"light":[127,"Voice Manager: Choose a voice",""],"deleted":[129,"Voice Manager: Deleted voices",""],"commands":[131,"Voice Manager: Commands",""]}}};
   const WHAT = { i: "picture", c: "clip", s: "session", b: "book", v: "voice", p: "project", f: "file", d: "draft", m: "AI model", r: "run", n: "note", e: "problem", g: "program", w: "page", a: "person" };
   function parseId(t) {   // "482i", "482 I", "000482i", "i482" are the same
     const m = /^\s*(?:0*(\d{1,6})\s*([a-z])|([a-z])\s*0*(\d{1,6}))\s*$/i.exec(String(t === undefined || t === null ? "" : t));
     if (!m) return null;
     const n = Number(m[1] || m[4]), kind = (m[2] || m[3]).toLowerCase();
     return n > 0 && WHAT[kind] ? { id: n + kind, n, kind } : null;
+  }
+  // a number with a place inside the thing (Jon: "12b ch 40 p 7", chapter 40, paragraph 7; in a link "12b&ch=40&p=7"): the place is
+  // handed on to the program behind its address, as "&ch=40&p=7". Any short words with a number each; what they mean is the program's.
+  function parseAt(t) {
+    const m = /^\s*(\d{1,7}\s*[a-z]|[a-z]\s*\d{1,7})((?:(?:\s+|\s*&)[a-z]{1,8}[\s=]*\d{1,7})*)\s*$/i.exec(String(t === undefined || t === null ? "" : t)), p = m && parseId(m[1]);
+    if (!p) return null;
+    p.place = [...m[2].matchAll(/([a-z]{1,8})[\s=]*(\d{1,7})/gi)].map((x) => `&${x[1].toLowerCase()}=${Number(x[2])}`).join("");
+    p.words = p.id + p.place.replace(/&/g, " ").replace(/=/g, " ");
+    return p;
   }
   const linkOf = (id) => SITE + "#" + id;
 
@@ -1246,7 +1257,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
     return ask("id/" + id, undefined, true);
   }
   async function find(text) {
-    const p = parseId(text);
+    const p = parseAt(text);
     if (!p) return null;
     const base = { id: p.id, kind: p.kind, what: WHAT[p.kind], own: !!(O.ids && O.ids[p.kind]) }, none = Object.assign({}, base, { why: `There is no ${p.id} that you may see.` });
     const prog = (id) => NUMBERS.g[id] || [0, id, id + "/"];
@@ -1257,8 +1268,9 @@ b::after{content:"";position:absolute;inset:-5px -4px}
     }
     const r = await askId(p.id);
     if (!r || r.status >= 500) return Object.assign(base, { why: `${pcName()} does not answer, so I cannot look up ${p.id}.`, away: true });
+    if (r.status === 404 && /no such request/i.test(r.d.why || "")) return Object.assign(base, { why: `PC Relay on ${pcName()} cannot look up numbers yet.`, away: true });   // (before 3.9)
     if (!r.ok) return r.status === 404 && r.d.why ? Object.assign(base, { why: r.d.why }) : none;
-    const g = prog(r.d.program), at = r.d.at === undefined ? "#" + p.id : String(r.d.at);
+    const g = prog(r.d.program), a = r.d.at === undefined ? "#" + p.id : String(r.d.at), at = !p.place ? a : (a.includes("#") ? a : a + "#" + p.id) + p.place;
     return Object.assign(base, { what: r.d.what || base.what, name: r.d.name || "", program: g[1], url: SITE + g[2] + (/^[#?]/.test(at) || !at ? at : "#" + at), deleted: !!r.d.deleted, gone: r.d.gone || "", by: r.d.gone_by || "" });
   }
   function leaveTo(url) {
@@ -1268,9 +1280,9 @@ b::after{content:"";position:absolute;inset:-5px -4px}
     w.location.assign(url);
     if (same) w.location.reload();
   }
-  async function own(p) { if (!p || !O.ids || !O.ids[p.kind]) return false; try { return (await O.ids[p.kind](p.id, p.n)) !== false; } catch (e) { console.error(e); return false; } }
+  async function own(p) { if (!p || !O.ids || !O.ids[p.kind]) return false; try { return (await O.ids[p.kind](p.id, p.n, p.place || "")) !== false; } catch (e) { console.error(e); return false; } }
   async function go(text) {
-    const p = parseId(text);
+    const p = parseAt(text);
     if (await own(p)) return { id: p.id, own: true };
     const f = await find(text);
     if (!f || !f.url || f.deleted) return f;
@@ -1289,25 +1301,25 @@ b::after{content:"";position:absolute;inset:-5px -4px}
   let card = null;   // { l, field, id, info }
   const isSearch = (i) => !!i && i.tagName === "INPUT" && i.dataset.ids !== "off" && (i.type === "search" || i.dataset.ids !== undefined || i.getAttribute("role") === "searchbox" || (/^(text|)$/.test(i.type) && /\b(search|find)\b/i.test(`${i.placeholder} ${i.getAttribute("aria-label") || ""} ${i.id}`)));
   function cardAway() { if (!card) return; const c = card; card = null; c.stop(); c.l.host.remove(); }
-  function openFound() { if (!card || !card.info || !card.info.url || card.info.deleted) return; const p = parseId(card.id), url = card.info.url; cardAway(); own(p).then((did) => { if (!did) leaveTo(url); }); }
+  function openFound() { if (!card || !card.info || !card.info.url || card.info.deleted) return; const p = parseAt(card.id), url = card.info.url; cardAway(); own(p).then((did) => { if (!did) leaveTo(url); }); }
   async function showCard(field, p) {
-    if (card && card.field === field && card.id === p.id) return;
+    if (card && card.field === field && card.id === p.words) return;
     cardAway();
-    const l = layer(FIND, "find"), t = h("div.t", null, h("b", { text: `Looking for ${p.id}…` })), f = h("div.f", { role: "status" }, h("ct-id", { n: p.id }), t), me = card = { l, field, id: p.id, info: null, stop() {} };
+    const l = layer(FIND, "find"), t = h("div.t", null, h("b", { text: `Looking for ${p.words}…` })), f = h("div.f", { role: "status" }, h("ct-id", { n: p.id }), t), me = card = { l, field, id: p.words, info: null, stop() {} };
     const place = () => { if (!field.isConnected || !field.getClientRects().length) { cardAway(); return; } const z = zoomAt(l.host), r = field.getBoundingClientRect(), W = root.innerWidth / z, H = root.innerHeight / z, w = f.offsetWidth, hh = f.offsetHeight; f.style.left = Math.max(8, Math.min(r.left / z, W - w - 8)) + "px"; f.style.top = (r.bottom / z + 6 + hh < H ? r.bottom / z + 6 : Math.max(8, r.top / z - hh - 6)) + "px"; };
     const away2 = (e) => { if (card === me && !e.composedPath().includes(l.host) && !e.composedPath().includes(field)) cardAway(); };
     root.addEventListener("resize", place); root.addEventListener("scroll", place, true); root.addEventListener("pointerdown", away2, true);
     me.stop = () => { root.removeEventListener("resize", place); root.removeEventListener("scroll", place, true); root.removeEventListener("pointerdown", away2, true); };
     l.b.append(f); place();
-    const i = await find(p.id);
+    const i = await find(p.words);
     if (card !== me) return;
     me.info = i;
-    const head = i.why || (i.name ? `${i.name}` : i.what), sub = i.why ? "" : [i.what, i.program, i.deleted ? "deleted" + (i.gone ? " " + new Date(i.gone).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "") + (i.by ? " by " + i.by : "") : ""].filter(Boolean).join(" · ");
+    const head = i.why || (i.name ? `${i.name}` : i.what), sub = i.why ? "" : [i.what, i.program, p.words.slice(p.id.length + 1), i.deleted ? "deleted" + (i.gone ? " " + new Date(i.gone).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "") + (i.by ? " by " + i.by : "") : ""].filter(Boolean).join(" · ");
     t.replaceChildren(h("b", { text: head, title: head, style: i.why ? "white-space:normal;font-weight:400" : null }), sub ? h("small", { text: sub }) : "");
     if (i.url && !i.deleted) f.append(h("button.b.main.small", { type: "button", text: "Open", on: { click: openFound } }));
     place();
   }
-  const typed = (e) => { const i = e.composedPath()[0]; if (!isSearch(i)) { cardAway(); return; } const p = parseId(i.value); if (p) { clearTimeout(typed.t); typed.t = setTimeout(() => { const q = parseId(i.value); if (q && i.isConnected) showCard(i, q); }, 250); } else if (card && card.field === i) cardAway(); };
+  const typed = (e) => { const i = e.composedPath()[0]; if (!isSearch(i)) { cardAway(); return; } const p = parseAt(i.value); if (p) { clearTimeout(typed.t); typed.t = setTimeout(() => { const q = parseAt(i.value); if (q && i.isConnected) showCard(i, q); }, 250); } else if (card && card.field === i) cardAway(); };
   root.addEventListener("input", typed, true);
   root.addEventListener("keydown", (e) => {
     if (!card || e.composedPath()[0] !== card.field) return;
@@ -1317,14 +1329,14 @@ b::after{content:"";position:absolute;inset:-5px -4px}
 
   // ---- the link of a thing: <start page>#482i leads to it; <program>#482i opens it there (setup's ids) ----
   async function fromLink() {
-    const m = /^#(\d{1,6}[a-z])$/i.exec(root.location.hash), p = m && parseId(m[1]);
+    const p = /^#\d{1,6}[a-z](&[a-z]{1,8}=\d{1,7})*$/i.test(root.location.hash) && parseAt(root.location.hash.slice(1));
     if (!p) return;
     if (new URL(SITE).pathname !== root.location.pathname.replace(/index\.html$/, "") || !root.location.href.startsWith(SITE)) { await own(p); return; }
-    const say = h("p", { text: `Looking for ${p.id}…`, style: "margin:14px 0" }), again = h("button.b.main", { type: "button", text: "Try again", hidden: true, on: { click: () => look() } });
+    const say = h("p", { text: `Looking for ${p.words}…`, style: "margin:14px 0" }), again = h("button.b.main", { type: "button", text: "Try again", hidden: true, on: { click: () => look() } });
     let w = null;
     const look = async () => {
-      again.hidden = true; say.textContent = `Looking for ${p.id}…`;
-      const i = await find(p.id);
+      again.hidden = true; say.textContent = `Looking for ${p.words}…`;
+      const i = await find(p.words);
       if (i.url && !i.deleted) { root.location.replace(i.url); return; }
       if (!w) w = openWindow(p.id, [say, again]);
       say.textContent = i.why || `${i.name || "It"} (${i.what}, ${i.program}) was deleted${i.gone ? " on " + new Date(i.gone).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : ""}${i.by ? " by " + i.by : ""}.`;
@@ -1339,6 +1351,30 @@ b::after{content:"";position:absolute;inset:-5px -4px}
     if (doc.readyState === "complete") later(); else root.addEventListener("load", later);
     root.addEventListener("hashchange", fromLink);
   }
+  // ---- type by voice in every text field ----
+  // Voice-system's one microphone button (voice-kit\src\mic-button.js): it stands at the right end of the field somebody is in. The
+  // file is fetched when the first text field is entered, never before; until the button is pressed there is no microphone and no
+  // connection. For the main admin only at first (2026-12-22: no real microphone and no phone were tried yet), where Home Link may be
+  // used; Home Link has its own. Off: "Sound and voice" in the Settings panel ("ct-mic"). A program that wants none: setup({ mic: false }).
+  const micOn = () => { try { return root.localStorage.getItem("ct-mic") !== "0"; } catch (e) { return true; } };
+  function micMay() {
+    const a = account(), R = relay();
+    return O.mic !== false && progId() !== "home-link" && !!a && a.kind === "main" && !!R && typeof R.ws === "function" && !!R.canUse && R.canUse("home-link");
+  }
+  let mic = 0;   // 1: asked for
+  function micField(e) {
+    const f = e.composedPath()[0];
+    if (mic || root.VoiceMic || !f || !(f.tagName === "TEXTAREA" || (f.tagName === "INPUT" && /^(text|search)$/.test(f.type))) || !root.location.href.startsWith(SITE) || !micOn() || !micMay()) return;
+    mic = 1;
+    const s = doc.createElement("script");
+    s.src = SITE + "voice-kit/voice-mic.js";
+    s.onload = () => { if (root.VoiceMic) root.VoiceMic.setup({ relay: relay(), app: progId(), may: micMay, on: micOn }); };
+    s.onerror = () => { s.remove(); setTimeout(() => { mic = 0; }, 60000); };   // (no internet: at a later field)
+    doc.head.append(s);
+  }
+  root.addEventListener("focusin", micField, true);
+  const micRow = () => (micMay() ? { kind: "switch", label: "Talk button in text fields", help: "A small microphone in the field you are in. Nothing listens before you press it.", get: micOn, set: (v) => { try { root.localStorage.setItem("ct-mic", v ? "1" : "0"); } catch (e) {} }, def: true } : null);
+
   // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
   function used() {
     let framed = true; try { framed = root.self !== root.top; } catch (e) {}
@@ -1371,7 +1407,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.91: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.96: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1408,7 +1444,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.91";
+  const VERSION = "1.96";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -1808,7 +1844,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   #log { height: 45vh; overflow: auto; margin: 8px 0 0; padding: 8px; background: #000; border-radius: 8px; font: 12px ui-monospace, Consolas, monospace; white-space: pre-wrap; user-select: text; -webkit-user-select: text; }
 </style>
 <!-- look:begin (light or dark and the size as chosen for all programs: copied from Projects\app-kit\dist\look-head.html by build_page.py) -->
-<script>/* app-kit look.js 1.91 */
+<script>/* app-kit look.js 1.96 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -1921,7 +1957,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   <span class="grow"></span>
   <shell-end></shell-end>
   <!-- version:begin (the version line: copied from Projects\app-kit\version-line.html by build_page.py) -->
-<div class="verbar" data-v="V1.0.31" data-at="1797975616160" title="This page's version, when it was made and how long ago"></div>
+<div class="verbar" data-v="V1.0.34" data-at="1797978777031" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1964,11 +2000,14 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 
    - Nothing happens until the page calls something: no background traffic of its own (seen() is the page's call).
    - The PC's address: read from relay.json beside the programs ("../relay.json" from a program's page, or
-     opts.addressFile), fresh before the first connection and again after a failed one (at most once a minute).
+     opts.addressFile), fresh before the first connection and again after a failed one (at most once a minute). The
+     last address read is kept in this browser ("relay-address"): the next page begins with it at once and reads the file
+     beside it (a slow phone is there half a second to a second sooner; screen-peek measured it), again every few seconds
+     until it comes; the file always wins: another address in it ends what was begun with the old one ("address" event).
      {"address": "https://..."}; http only for 127.0.0.1 and localhost (the stage). No address is built in: if the file
      cannot be read the cloud is simply off, with a plain reason (status "off", where.why). opts.base names the address
      instead (tests, the relay's own window on the local door).
-   - Kept in this browser (localStorage, shared by every page of the site): "relay-pass" ({pass, device, at}) and
+   - Kept in this browser (localStorage, shared by every page of the site): "relay-address", "relay-pass" ({pass, device, at}) and
      "relay-account" ({id, name, kind, number, at}), so the name shows at once, even with the cloud off. Another tab's
      sign-in, sign-out or change arrives as an "account" event. And "relay-mark" ({mark, at}; relay 3.6): the PC knows this
      device by it. It stays after signing out (never delete it): somebody without a password signs in only on a device they
@@ -1994,6 +2033,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
    await R.update({ name, password });  // { ok, kind, why, account }   (password: null removes it)
    R.seen();                       // "this app is open" (call once a minute while the page is visible)
    R.on("account", fn);            // fn(account or null)
+   R.on("address", fn);            // fn(url): the PC has another address than this page began with (connect again)
    R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
    await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
    await R.link("home-link", "api/...", "clip.mp4");   // { ok, url }: for <video src>: read in pieces, no sign-in to send
@@ -2002,7 +2042,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 (function (root) {
   "use strict";
   const VERSION = 3;
-  const RECHECK_MS = 60000, ADDRESS_MS = 6000;
+  const RECHECK_MS = 60000, ADDRESS_MS = 6000, AGAIN_MS = 4000, KEPT_MS = 60 * 86400000, ADDRESS_KEY = "relay-address";
   const MARK_KEY = "relay-mark", PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
   const trim = (u) => String(u || "").trim().replace(/\/+$/, "");
   const goodAddress = (a) =>
@@ -2048,7 +2088,8 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       this.latency = 0;
       this.bytes = 0;
       this._me = null;
-      this._subs = { status: new Set(), account: new Set() };
+      this._subs = { status: new Set(), account: new Set(), address: new Set() };
+      this._live = new Set(); // the relay's own requests under way
       this._job = null;
       this._readAt = 0;
       this._acctSeen = JSON.stringify(shortAcct(json(ACCOUNT_KEY)));
@@ -2074,14 +2115,26 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     async _ready() {
       if (this.given) return;
       const w = this.where.from;
-      if (w === "unread" || (w === "none" && Date.now() - this._readAt >= RECHECK_MS)) await this._read();
+      if (w === "file") return;
+      const due = w === "unread" || Date.now() - this._readAt >= AGAIN_MS;
+      if (this.base) { if (due) this._read(); return; }                  // (the kept address works meanwhile)
+      if (!due && !this._job) return;
+      const kept = this._kept();
+      if (!kept) { if (due || this._job) await this._read(); return; }
+      this._useKept(kept, "still reading " + this._fileUrl());
+      this._read();
     }
+    _kept() {
+      const k = json(ADDRESS_KEY);
+      return k && !Array.isArray(k) && k.file === this._fileUrl() && goodAddress(k.url) && Date.now() - (k.at || 0) < KEPT_MS ? k.url : "";
+    }
+    _useKept(url, why) { this.base = url; this.where = { url, from: "kept", why }; }
     _read() {
       if (!this._job) this._job = this._readNow().finally(() => { this._job = null; });
       return this._job;
     }
     async _recheck() {
-      if (this.given || this._job || Date.now() - this._readAt < RECHECK_MS) return false;
+      if (this.given || this._job || Date.now() - this._readAt < (this.where.from === "file" ? RECHECK_MS : AGAIN_MS)) return false;
       const was = this.base;
       await this._read();
       return this.base !== was;
@@ -2090,17 +2143,21 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       this._readAt = Date.now();
       const file = this._fileUrl(), was = this.where;
       const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ADDRESS_MS);
-      let why = "";
+      let why = "", away = true; // away: no answer from the site at all (an answer that says "there is none" counts)
       try {
         const sep = file.includes("?") ? "&" : "?";
         const r = await fetch(`${file}${sep}t=${Date.now()}`, { cache: "no-store", credentials: "omit", signal: ac.signal });
+        away = r.status >= 500;
         if (!r.ok) throw new Error(`the site answered ${r.status}`);
         const j = await r.json().catch(() => null);
         const a = trim(j && j.address);
         if (!goodAddress(a)) throw new Error(j ? "it holds no usable address" : "it is not JSON");
         if (this.given) return;
+        const old = this.base;
         this.base = a;
         this.where = { url: a, from: "file", why: "" };
+        if (old && old !== a) { for (const x of this._live) x.abort(); for (const f of this._subs.address) { try { f(a); } catch (e) {} } }
+        store.set(ADDRESS_KEY, JSON.stringify({ file, url: a, at: Date.now() }));
         if (was.url !== a) this._note(`the PC's address: ${a} (from ${file})`, false);
         return;
       } catch (e) {
@@ -2110,6 +2167,13 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
           : String((e && e.message) || e);
       } finally { clearTimeout(timer); }
       if (this.given || was.from === "file") return; // read fine earlier in this page's life: that address stays
+      const kept = away ? this._kept() : "";
+      if (kept) {
+        if (this.where.from !== "kept") this._note(`the PC's address (${file}) could not be read (${why}): the last one is used, ${kept}`, false);
+        this._useKept(kept, why);
+        return;
+      }
+      if (!away) store.set(ADDRESS_KEY, "");
       const text = `the PC's address (${file}) could not be read (${why}): the cloud is off`;
       this.base = "";
       this.where = { url: "", from: "none", why: text };
@@ -2159,6 +2223,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     // the pass sent is still the one kept.
     _current(sent) { return sent === this._pass(); }
     _info(r, sent) { // every answer: the PC may say the pass is not valid any more
+      this._heard = Date.now();
       const i = (r.headers && r.headers.get("X-Relay-Info")) || "";
       if (/pass-unknown/.test(i) && this._current(sent)) this._forget("the PC does not know it");
     }
@@ -2265,10 +2330,10 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       const ms = opts.timeout || 15000; delete opts.timeout;
       await this._ready();
       if (!this.base) return this._off();
-      const sent = this._pass();
+      const sent = this._pass(), base = this.base, own = opts.headers;
       opts.headers = this.headers(opts.headers);
-      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms);
-      opts.signal = opts.signal || ac.signal;
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms), given = opts.signal;
+      opts.signal = opts.signal || ac.signal; this._live.add(ac);
       try {
         const r = await fetch(`${this.base}/relay/${String(path).replace(/^\/+/, "")}`, opts);
         this._info(r, sent);
@@ -2276,9 +2341,10 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
         res.current = this._current(sent);
         return res;
       } catch (err) {
+        if (base !== this.base && this.base && !(given && given.aborted)) return this.api(path, Object.assign({}, opts, { headers: own, signal: given, timeout: ms })); // (it went to an address that is no longer the PC's)
         this._recheck().catch(() => {});
         return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
-      } finally { clearTimeout(timer); }
+      } finally { clearTimeout(timer); this._live.delete(ac); }
     }
     // link: an address for one file of a program that the browser reads by itself, in pieces: <video src>, <audio src>, a
     // download (relay 3.7). path as in url(); name: what the file is called. { ok, url, until, why, kind }. It is this
@@ -2290,10 +2356,12 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     // ---- the light check ----
     async ping(timeoutMs) {
       timeoutMs = timeoutMs || 8000;
+      const was = this.status.state;
       this._set("checking", { why: "checking the connection…" });
       await this._ready();
       if (!this.base) { const why = this.where.why || "the cloud is off"; this._set("off", { why }); return { ok: false, why, kind: "off" }; }
-      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs), t0 = performance.now();
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs), t0 = performance.now(), base = this.base;
+      this._live.add(ac);
       try {
         const sent = this._pass();
         const r = await fetch(`${this.base}/relay/ping?t=${Date.now()}`, { headers: this.headers(), cache: "no-store", signal: ac.signal });
@@ -2313,11 +2381,14 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
         return { ok: true, info, latency: this.latency };
       } catch (err) {
         clearTimeout(timer);
-        if (await this._recheck()) return this.ping(timeoutMs);
-        const why = netWhy(err, timeoutMs);
+        if (base !== this.base && this.base || await this._recheck()) return this.ping(timeoutMs);
+        const why = netWhy(err, timeoutMs), kind = netKind(err);
+        // a phone with one bar stands still for seconds: one check that takes too long is "slow", not "offline", while the PC was
+        // heard a moment ago. The next check, a second later (watch), decides. (2026-12-22, test/slow.test.mjs)
+        if (kind === "timeout" && was === "connected" && Date.now() - (this._heard || 0) < 25000) { this._set("connected", { why: "the connection is slow", slow: true, info: this.info, latency: this.latency }); return { ok: false, slow: true, why, kind }; }
         this._set("offline", { why });
-        return { ok: false, why, kind: netKind(err) };
-      } finally { clearTimeout(timer); }
+        return { ok: false, why, kind };
+      } finally { clearTimeout(timer); this._live.delete(ac); }
     }
     service(id) { return ((this.info && this.info.services) || []).find((s) => s.id === id) || null; }
     _names() { const j = json(NAME_KEY); return j && !Array.isArray(j) ? j : {}; }
@@ -2668,7 +2739,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 "use strict";
 // The version (WEB-APP-CONVENTIONS.md 3): stamped here by build_page.py on every build (version.txt, CHANGES.md); shown
 // at the bottom of Settings and in the first log line; version.json beside the published page says the same.
-const APP_VERSION = "V1.0.31", APP_BUILT = "2026-12-22 1:40 PM";
+const APP_VERSION = "V1.0.34", APP_BUILT = "2026-12-22 2:32 PM";
 // Jon's PC through PC Relay 3: Screen Peek is the relay's "screen" program, under /svc/screen/. The relay starts it
 // on demand. Who may use it is the relay's program access (the "screen" right; by default the main admin only): the
 // page asks the PC (R.me(), R.canUse("screen")) and, without the right, shows one plain line and a Sign in button that
@@ -2769,7 +2840,7 @@ const OPT = {
 };
 const DEF = { transport: "auto", mode: "auto", target: "100", w: "0", q: "85", fmt: "jpeg", fps: "0", win: "3", refresh: "0", life: "200", partial: true, force: false, verify: false,
               zoomlock: false, wake: true, autostart: true, background: false, lab: false,
-              touchpad: false, sound: false, volume: 100, together: true, late: 0, mutepc: false, outlet: "element" };
+              touchpad: false, film: true, sound: false, volume: 100, together: true, late: 0, mutepc: false, outlet: "element" };
 const PAGE_ONLY = ["verify", "zoomlock", "wake", "autostart", "background", "lab", "touchpad", "sound", "volume", "together", "late", "mutepc", "outlet"];     // used only here: no new picture path needed
 const S = Object.assign({}, DEF);
 const PC_ = { srv: null, auto: null };                              // the PC's last per-second report of THIS data path, Auto's choice
@@ -2962,6 +3033,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 function show(hdr, blob, ack) {
+  if (hdr.fmt === "h264") return filmTake(hdr, blob, ack);
   W.recv++; T.recv++; W.bytes += hdr.n; W.fullBytes += hdr.kind === "d" ? hdr.fn : hdr.n;
   T.bytes += hdr.n; T.fullBytes += hdr.kind === "d" ? hdr.fn : hdr.n;
   conn.lastData = now();
@@ -2987,6 +3059,65 @@ function show(hdr, blob, ack) {
   paintQueue();
 }
 function drop(it, counted) { if (counted) { W.dropped++; T.dropped++; } if (it.ack) it.ack(it); }
+// ---- Film: when everything moves and single pictures cannot keep up, the PC sends real video (film.py there) -------------
+// Each picture builds on the one before it: all are unpacked, in order, none is left out. They come over a way that loses none.
+const FILM = { ok: false, on: false, dec: null, q: [], hold: [], pend: new Map(), last: 0, stamp: 0, busy: false, size: "", n: 0 };
+if (typeof VideoDecoder !== "undefined") VideoDecoder.isConfigSupported({ codec: "avc1.42E02A", codedWidth: 1920, codedHeight: 1080, optimizeForLatency: true }).then((r) => { FILM.ok = !!r.supported; }).catch(() => {});
+const wire = () => ({ ...S, win: +S.win, film: S.film && FILM.ok });       // the settings, as the PC gets them
+function filmTake(hdr, blob, ack) {
+  W.recv++; T.recv++; for (const w of [W, T]) { w.bytes += hdr.n; w.fullBytes += hdr.n; }
+  conn.lastData = now();
+  const it = { hdr, blob, ack, at: now() };
+  if (hdr.kind === "f") {
+    for (const w of D.wait.splice(0)) drop(w); for (const q of Q.splice(0)) drop(q, true); for (const h of FILM.hold.splice(0)) drop(h);
+    D.ep = hdr.ep; D.broken = false; D.waitSince = 0;
+  } else if (hdr.ep !== D.ep) return drop(it);
+  else if (hdr.base !== FILM.last) { FILM.hold.push(it); return; }           // (over UDP one can overtake another)
+  for (let x = it; x; x = FILM.hold.find((h) => h.hdr.base === FILM.last), x && FILM.hold.splice(FILM.hold.indexOf(x), 1)) { FILM.last = D.seq = x.hdr.seq; FILM.q.push(x); }
+  filmRun();
+}
+async function filmRun() {
+  if (FILM.busy) return;
+  FILM.busy = true;
+  while (FILM.q.length) {
+    const it = FILM.q[0], ahead = it.hdr.ep === D.ep ? soundLead(it.hdr) : 0;
+    if (ahead > 0) { if (it.ack) { const a = it.ack; it.ack = null; it.at = now(); a(it); } await new Promise((ok) => setTimeout(ok, Math.min(ahead, 60))); continue; }
+    FILM.q.shift();
+    if (it.hdr.ep !== D.ep) { drop(it); continue; }
+    try { filmUnpack(it, new Uint8Array(await it.blob.arrayBuffer())); } catch (e) { drop(it); filmBad(`${e.name}: ${e.message}`); }
+  }
+  FILM.busy = false;
+}
+function filmUnpack(it, data) {
+  const h = it.hdr, key = h.kind === "f", size = `${h.w}x${h.h}`;
+  if (key && (!FILM.dec || FILM.dec.state !== "configured" || FILM.size !== size)) {
+    if (FILM.dec && FILM.dec.state !== "closed") FILM.dec.close();
+    for (const p of FILM.pend.values()) drop(p); FILM.pend.clear();
+    const mine = FILM.dec = new VideoDecoder({ output: (f) => filmDraw(f), error: (e) => { if (FILM.dec === mine) filmBad(e.message); } });
+    mine.configure({ codec: "avc1.42E02A", codedWidth: h.w, codedHeight: h.h, optimizeForLatency: true }); FILM.size = size;
+  }
+  if (!FILM.dec || FILM.dec.state !== "configured") return drop(it);
+  it.t0 = now(); FILM.stamp += 40000; FILM.pend.set(FILM.stamp, it);
+  FILM.dec.decode(new EncodedVideoChunk({ type: key ? "key" : "delta", timestamp: FILM.stamp, data }));
+  if (FILM.pend.size > 12 && now() - [...FILM.pend.values()][0].t0 > 1500) filmBad("no pictures come out of the unpacker");
+}
+function filmDraw(f) {
+  const it = FILM.pend.get(f.timestamp); FILM.pend.delete(f.timestamp);
+  if (!it || it.hdr.ep !== D.ep) { f.close(); if (it) drop(it); return; }    // (single pictures again: an old one must not paint over them)
+  const h = it.hdr, t = now();
+  if (canvas.width !== h.w || canvas.height !== h.h) { canvas.width = h.w; canvas.height = h.h; }
+  if (Math.abs(Z.aspect - h.w / h.h) > 0.004) { Z.aspect = h.w / h.h; layout(); }
+  ctx.drawImage(f, 0, 0, h.w, h.h); f.close(); FILM.n++;
+  drawn(h, it, t - it.t0, now() - t);
+  if (it.ack) it.ack(it);
+}
+function filmBad(why) {
+  if (!FILM.ok) return;
+  FILM.ok = false; log(`film: this browser cannot show it (${why}): single pictures again`);
+  for (const p of [...FILM.pend.values(), ...FILM.q.splice(0), ...FILM.hold.splice(0)]) drop(p);
+  FILM.pend.clear(); if (FILM.dec && FILM.dec.state !== "closed") FILM.dec.close(); FILM.dec = null;
+  ctlSend({ type: "film-bad", why });
+}
 // Optional check of every frame against the CRC32 the PC put in its header. TCP, TLS and DTLS already
 // throw damaged packets away, so a mismatch here would be a bug in our own reassembly.
 const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -2998,7 +3129,8 @@ function verify(hdr, u8) {
   else if (++CHK.bad <= 5) log(`CRC mismatch on update ${hdr.seq} (${hdr.n} bytes)`);
 }
 function pcReport(m) {                               // the PC's own view of this data path
-  if (m.type === "srv") { m.at = now(); PC_.srv = m; }
+  if (m.type === "srv") { m.at = now(); PC_.srv = m; lineSeen(m.carry_mbps); }
+  else if (m.type === "film") { FILM.on = m.on; log(`Film: ${m.on ? `on, ${m.w} px wide` : "off"} (${m.why})`); }
   else if (m.type === "auto") { PC_.auto = m; AUTO_LOG.push(`${m.w || "full"}/q${m.q}: ${m.why || ""}`); log(`Auto: now ${m.w ? m.w + " px" : "full width"}, quality ${m.q} (step ${m.level}): ${m.why || ""}`); }
 }
 // Does the PC's last report on this path name a newer picture than the one this page has? Only then is something missing: a
@@ -3062,7 +3194,7 @@ function resetT() { T = { t: now(), recv: 0, drawn: 0, dropped: 0, bad: 0, idle:
 resetW(); resetT();
 function drawn(hdr, it, dec, drw) {
   const t = now();
-  W.drawn++; T.drawn++; hdr.kind === "d" ? T.part++ : T.full++;
+  W.drawn++; T.drawn++; hdr.kind === "f" ? T.full++ : T.part++;
   if (T.lastDraw) { W.iv.push(t - T.lastDraw); T.ivs.push(t - T.lastDraw); }
   T.lastDraw = seenAt = t;
   if (!$("chip").hidden && !sayTimer) tell();        // (words such as "Connecting…" go with the first picture)
@@ -3299,14 +3431,16 @@ function ctlOpen(why) {
   visitCheck();
   if (!addrKnown) { ADDR.then(() => { if (!C.ws && !C.timer) ctlOpen(why); }); return; }   // the PC's address first
   const ws = R.ws("screen", "ctl");
-  C.ws = ws; C.ready = false; C.unanswered = 0; C.openedAt = now(); C.lastRx = now(); C.mute = false; C.rtts = [];
+  C.ws = ws; C.ready = false; C.later = []; C.turn = (C.turn || 0) + 1; C.unanswered = 0; C.openedAt = now(); C.lastRx = now(); C.mute = false; C.rtts = [];
   if (C.attempt <= 10 || C.attempt % 10 === 0) log(`control: connecting (${why})${C.attempt ? `, attempt ${C.attempt + 1}` : ""}…`);
   if (!C.down) setState("wait", "Connecting to {pc}…");
   C.connectTimer = setTimeout(() => { if (C.ws === ws && !C.ready) ctlDown("no answer within 10 s"); }, 10000);
-  ws.onopen = () => { if (C.ws === ws) ws.send(JSON.stringify({ type: "hello", token: KEY, page: RUN.vid, run: RUN.id || undefined, secs: RUN.secs, v: 5 })); };
+  ws.onopen = () => { if (C.ws === ws) ws.send(JSON.stringify({ type: "hello", token: KEY, page: RUN.vid, run: RUN.id || undefined, secs: RUN.secs, turn: C.turn, line: lineKnown(), first: conn.early || undefined, v: 5 })); };
+  ws.binaryType = "arraybuffer";
   ws.onmessage = (ev) => {
     if (C.ws !== ws || C.mute) return;
     C.lastRx = now();
+    if (typeof ev.data !== "string") return firstPicture(ev.data);
     let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
     ctlMsg(m);
     if (C.ws === ws) heartbeat(false);               // (pings also ride on the PC's messages: timers may be throttled)
@@ -3317,10 +3451,30 @@ function ctlOpen(why) {
     ctlDown(ev.code === 1001 ? `the PC said: ${ev.reason || "going away"}` :
             C.ready ? `the control connection closed (code ${ev.code})` : `could not connect (code ${ev.code}): sharing off, or no network`);
   };
+  // The first pictures' connection at the same time, not after it (a round trip or three less): the PC puts the two together.
+  if (!C.attempt && conn.want && !conn.asleep && !SND.only && (automatic() || S.transport === "ws")) { conn.early = true; dataStart("beside the control connection"); }
+}
+// A small one that comes with this connection, while the pictures' own still opens (server.first_picture)
+function firstPicture(data) {
+  if (D.ep || !conn.want || conn.asleep || SND.only) return;
+  const n = new DataView(data).getUint32(0), hdr = JSON.parse(dec.decode(new Uint8Array(data, 4, n)));
+  log(`a small first picture (${r0(hdr.n / 1024)} KB), ${r0(now() - C.openedAt)} ms after the connection began`);
+  show(hdr, new Blob([new Uint8Array(data, 4 + n)], { type: "image/" + hdr.fmt }), null);
+}
+// What the line carried here last (bytes a second), so that the first picture has the right size. Older than ten minutes, or another
+// kind of network by now: it only makes the first picture smaller, never bigger than usual.
+const netKind = () => (navigator.connection && navigator.connection.type) || "";
+let lineSaved = 0;
+function lineSeen(mbps) { if (mbps > 0 && now() - lineSaved > 5000) { lineSaved = now(); store.set("peek-line", JSON.stringify({ t: Date.now(), v: Math.round(mbps * 125000), k: netKind() })); } }
+function lineKnown() {
+  let l = null; try { l = JSON.parse(store.get("peek-line")); } catch (e) {}
+  const n = navigator.connection, guess = n && n.downlink > 0 && n.downlink < 5 ? n.downlink * 125000 : 0;   // (the browser's own guess; it tops out at 10)
+  const v = l && l.v > 0 && l.k === netKind() ? (Date.now() - l.t < 600000 ? l.v : Math.min(l.v, 500000)) : guess;
+  return v ? Math.round(guess ? Math.min(v, guess * 2) : v) : undefined;
 }
 function ctlDrop() {                                // forget the control connection object (it is never reused)
   pcLocked = false; soundCut(); controlOff("the connection broke", true);
-  const ws = C.ws; C.ws = null; C.ready = false;
+  const ws = C.ws; C.ws = null; C.ready = false; conn.early = false;
   if (ws) { ws.onopen = ws.onmessage = ws.onclose = null; try { ws.close(); } catch (e) {} }
 }
 function ctlDown(why, kind) {
@@ -3357,7 +3511,11 @@ function ctlMsg(m) {
     log(`control: signed in in ${r0(now() - C.openedAt)} ms (PC capture ${m.be})`);
     C.attempt = 0; C.down = 0; C.unanswered = 0;
     for (let i = 0; i < 5; i++) setTimeout(() => ctlPing(true), i * 150);    // a burst for clock sync
-    if (conn.want && !conn.asleep && !SND.only) dataStart("control connected");
+    for (const o of C.later.splice(0)) ctlSend(o);
+    const beside = conn.early && conn.live && conn.live.kind === "ws";   // (on its way already)
+    conn.early = false;
+    if (beside) {}
+    else if (conn.want && !conn.asleep && !SND.only) dataStart("control connected");
     else setState("wait", SND.only ? "Sound only." : "Connected to {pc} (Continuous off).");
     soundPath("control connected"); controlAgain();
     return;
@@ -3378,10 +3536,11 @@ function ctlMsg(m) {
   }
   if (conn.probe && m.gen === conn.probe.gen) { conn.probe.rtc(m); return; }   // about the direct path being tried
   if (m.gen == null || !conn.live || m.gen !== conn.live.gen) return;      // about an older data path: ignored
-  if (m.type === "srv" || m.type === "auto") pcReport(m);
+  if (m.type === "srv" || m.type === "auto" || m.type === "film") pcReport(m);
   else if (conn.live.rtc) conn.live.rtc(m);
 }
 function ctlSend(o) {
+  if (C.ws && !C.ready && conn.early && o.type === "ack") { C.later.push(o); return true; }   // (a picture that came before this connection's first answer)
   if (!C.ws || !C.ready || C.ws.readyState !== 1) return false;
   try { C.ws.send(JSON.stringify(o)); return true; } catch (e) { return false; }
 }
@@ -3453,7 +3612,7 @@ function dataStart(why) {
   dataStop(why);                                   // never reused: the old one is stopped first, on both sides
   clearTimeout(conn.timer); conn.timer = 0;
   if (!conn.want || conn.asleep || SND.only || !signedIn()) return;
-  if (!C.ready) { if (!C.ws && !C.timer) ctlOpen("the data path needs it"); return; }
+  if (!C.ready && !(conn.early && C.ws)) { if (!C.ws && !C.timer) ctlOpen("the data path needs it"); return; }
   const gen = ++conn.gen;
   D.ep = null; D.seq = 0; D.waitSince = 0; D.askedAt = 0;
   for (const w of D.wait.splice(0)) drop(w);
@@ -3524,7 +3683,7 @@ const TRANSPORTS = {
     t.close = () => { dead = true; clearTimeout(startTimer); ws.onopen = ws.onmessage = ws.onclose = null; try { ws.close(); } catch (e) {} };
     t.full = () => ctlSend({ type: "full", gen });
     let whole = null;                                  // a big picture that comes in pieces (beside sound, server.PIECE)
-    ws.onopen = () => ws.send(JSON.stringify({ type: "hello", token: KEY, sid: C.sid, gen, ...S, win: +S.win, v: 6 }));
+    ws.onopen = () => ws.send(JSON.stringify({ type: "hello", token: KEY, sid: C.ready ? C.sid : "early", page: RUN.vid, turn: C.turn, gen, ...wire(), v: 6 }));
     ws.onmessage = (ev) => {
       if (dead) return;
       conn.lastData = now();
@@ -3745,7 +3904,7 @@ function udp(gen, mode, probe) {                     // probe: only tried beside
     await new Promise((ok) => { pc.addEventListener("icegatheringstatechange", () => pc.iceGatheringState === "complete" && ok()); setTimeout(ok, 3000); });
     if (dead) return;
     log(`UDP: offer sent with this device's candidates: ${[...kinds].join(", ") || "none"}`);
-    if (!ctlSend({ type: "rtc-offer", ...S, win: +S.win, gen, sdp: pc.localDescription.sdp, udp: mode, probe: probe ? true : undefined })) return t.fail("UDP: the control connection is not up to send the offer");
+    if (!ctlSend({ type: "rtc-offer", ...wire(), gen, sdp: pc.localDescription.sdp, udp: mode, probe: probe ? true : undefined })) return t.fail("UDP: the control connection is not up to send the offer");
     openTimer = setTimeout(() => t.fail(probe ? "nothing opened within 15 s" : "UDP: no direct path within 15 s (ICE did not connect): choose Automatic, or through the relay."), 15000);
   }
   function chunk(ev) {
@@ -3860,6 +4019,10 @@ function access(why) {
 async function checkAccess(why) {
   clearTimeout(accessTimer); accessTimer = 0;
   await ADDR;
+  // On a phone's slow line each question costs half a second, so the page does not wait for this answer: who could watch here last
+  // time is connected at once (the PC checks each connection itself), and the answer comes beside it.
+  const known = R.account(), quick = !ACCESS.known && !ACCESS.ok && !!known && !!R.base && store.get("peek-last") === String(known.id || known.name);
+  if (quick) { ACCESS.ok = true; ACCESS.account = known; if (!C.ws && !C.timer && conn.want && !conn.asleep) ctlOpen("as last time"); }
   let r;
   // relay-client 3 (as of relay 3.1.1) throws in me() when the PC answers "no account" for an account this browser
   // still remembered (it forgets it, then reads what it just cleared): asked again, the second answer is plain.
@@ -3878,8 +4041,9 @@ async function checkAccess(why) {
   const was = ACCESS.ok, wasKnown = ACCESS.known, a = r.account;
   ACCESS.known = true; ACCESS.account = a; ACCESS.ok = R.canUse("screen");
   const who = a ? a.name : "a visitor";
+  store.set("peek-last", ACCESS.ok && a ? String(a.id || a.name) : "");
   if (ACCESS.ok) {
-    const opening = !was;
+    const opening = !was || quick;
     gate(false);
     if (opening) {
       log(`access: ${who} may use Screen Peek${r.local ? " (at the computer)" : ""} (${why})`);
@@ -3910,6 +4074,11 @@ function gate(show) {
   gateTimer = setInterval(() => { if (document.visibilityState === "visible") access("asked again"); }, 30000);
   setState("", "Sign in needed.");
 }
+R.on("address", () => {                               // (the page began with the address of last time; relay.json says another one)
+  BASE = R.url("screen", "");
+  log(`the PC has another address now: ${R.base}`);
+  if (C.ws || C.timer || conn.live) { dataStop("the PC has another address"); C.attempt = 0; ctlOpen("another address"); }
+});
 R.on("account", (a) => {                            // signed in, out or switched, in any tab of this browser
   log(`account: ${a ? a.name : "nobody"} is signed in in this browser now`);
   if (C.ws || C.timer || conn.live) lockOut();      // those carried the old pass
@@ -4312,6 +4481,7 @@ Shell.setup({
     { title: "Picture by hand", advanced: true, rows: [
       row("choice", "w", "Width", { when: () => S.mode === "manual" }), row("choice", "q", "Quality", { when: () => S.mode === "manual" }),
       row("choice", "fps", "Pictures a second, at most"),
+      row("switch", "film", "Real video when everything moves", { when: () => S.mode !== "manual", help: "For films and scrolling: smooth, a little softer; sharp again when it stands still." }),
     ] },
   ],
   debug: () => [
