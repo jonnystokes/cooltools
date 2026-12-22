@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="dark">
 <title>Screen Peek</title>
 <!-- icons:begin (the Apps kit's Screen Peek icon, 16, 32 and 180 px: copied from Projects\app-kit\favicons\screen-peek.html by build_page.py) -->
@@ -12,7 +12,7 @@
 <!-- icons:end -->
 <script>
 // apps:begin (the Apps button and the window kit it needs: copied from Projects\app-kit\dist\apps.js by build_page.py; edit it there)
-/* apps.js 1.86 (built 2026-12-22 12:04 PM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.90 (built 2026-12-22 12:39 PM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -342,7 +342,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.86, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.90, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -485,7 +485,7 @@ if (!window.WindowKit) {
   "use strict";
   if (!root.Shell) {
     const q = [], S = root.Shell = { q };
-    for (const n of ["setup", "refresh", "settings", "menu", "window", "away", "back", "gate", "account", "close", "closeMenu"]) S[n] = (...a) => { q.push([n, a]); };
+    for (const n of ["setup", "refresh", "settings", "menu", "window", "away", "back", "gate", "account", "close", "closeMenu", "last", "page", "here", "go"]) S[n] = (...a) => { q.push([n, a]); };
   }
   if (root.AppsKit || root.__appsKitLoading) return;
   root.__appsKitLoading = true;
@@ -512,6 +512,8 @@ if (!window.WindowKit) {
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
      Shell.last("The robot's garden", "#open=<id>")   what is open, for "Last used" on the start page (null: nothing)
+     Shell.page("people"), Shell.here("482i", "robot cat"), Shell.find("482i"), Shell.go("482i"), <ct-id n="482i">, <ct-here>
+                                      the ID numbers of everything: ids.js, built in below
      Shell.app                        Cool tools as an app: .can (the browser offers it), .install(), .here (it runs as one), .on(fn)
      Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
      Shell.look()                     the part Look, for a page that shows it among its own (Settings, This device)
@@ -566,7 +568,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:
 .ib{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:var(--shell-h,40px);height:var(--shell-h,40px);border-radius:10px;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .ib::after{content:"";position:absolute;inset:calc((var(--shell-h,40px) - 44px)/2) 0}
 .ib:hover,.ib[aria-expanded=true]{background:rgba(127,127,127,.18)}.ib:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-.me{margin-left:4px}.av{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font:700 15px/1 "Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.end ct-id{margin-right:4px}.me{margin-left:4px}.av{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font:700 15px/1 "Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
 .av.none{background:rgba(127,127,127,.35);color:inherit}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dot{position:absolute;right:calc(50% - 18px);bottom:calc(50% - 18px);width:12px;height:12px;border-radius:50%;background:var(--off);box-shadow:0 0 0 2px var(--shell-bar,var(--ring,#fff))}
 .d{--ring:#171b22}.dot.ok,.dot.busy{background:var(--ok)}.dot.wait{background:var(--wait)}.dot.bad{background:var(--bad)}.dot.busy{animation:p 1s ease-in-out infinite alternate}@keyframes p{to{opacity:.4}}
@@ -746,7 +748,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     o = o || {};
     if (win) win.close();
     const l = layer(PANEL + ROWS, "panel"), back = doc.activeElement;
-    const p = h("div.p", { role: "dialog", "aria-label": title, tabindex: "-1" }, h("div.ph", null, h("h2", { text: title }), h("button.x", { type: "button", "aria-label": "Close", title: "Close (Escape)", on: { click: () => me.close() } }, icon("close"))), h("div.pb", null, body));
+    const p = h("div.p", { role: "dialog", "aria-label": title, tabindex: "-1" }, h("div.ph", null, h("h2", { text: title }), o.id ? h("ct-id", { n: o.id[0] + "w", name: o.id[1] }) : null, h("button.x", { type: "button", "aria-label": "Close", title: "Close (Escape)", on: { click: () => me.close() } }, icon("close"))), h("div.pb", null, body));
     l.b.append(p);
     let step = false;
     const place = () => {
@@ -863,7 +865,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   }
   function settings(part, anchor) {
     if (win && win.isSettings && !part) { win.close(); return null; }
-    const a = anchor || gearOf(), w = openWindow("Settings", body(), { anchor: a });
+    const a = anchor || gearOf(), w = openWindow("Settings", body(), { anchor: a, id: pageOf(progId(), "panel") });
     w.isSettings = true;
     if (part) { const e = [...w.el.querySelectorAll("[data-part]")].find((x) => x.dataset.part === part); if (e) { const d = e.closest("details"); if (d) d.open = true; e.scrollIntoView({ block: "start" }); } }
     return w;
@@ -933,14 +935,15 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       super();
       const sr = this.attachShadow({ mode: "open" });
       this._b = box("end"); this._b.keep = true;
+      this._id = bigChip();   // where you are, or what is open (ids.js)
       this._more = h("button.ib.more", { type: "button", "aria-label": "More", title: "More", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => menu(this._more, O.more) } }, icon("more"));
       this._gear = h("button.ib.gear", { type: "button", "aria-label": "Settings", title: "Settings", "aria-haspopup": "dialog", "aria-expanded": "false", on: { click: () => settings("", this._gear) } }, icon("gear"));
       this._me = h("button.ib.me", { type: "button", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => whoCard(this._me) } });
-      this._b.append(this._more, this._gear, this._me);
+      this._b.append(this._id, this._more, this._gear, this._me);
       sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + END }), this._b);
       for (const t of ["keydown", "keypress", "keyup"]) sr.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
     }
-    connectedCallback() { ends.add(this); this.draw(); }
+    connectedCallback() { ends.add(this); this.draw(); drawHere(); }
     disconnectedCallback() { ends.delete(this); }
     draw() {
       const a = account(), s = state(), items = O.more ? (typeof O.more === "function" ? null : O.more) : [];
@@ -971,6 +974,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     if (R && R.on) relayOff.push(R.on("account", refresh), R.on("status", refresh));
     if (O.cloud && O.cloud.on) { const off = O.cloud.on("state", refresh); if (typeof off === "function") relayOff.push(off); }
     refresh();
+    drawHere();
   }
   root.addEventListener("storage", (e) => { if (e.key === "relay-picture" || e.key === "relay-account" || e.key === null) refresh(); });
   if (L()) L().on(() => refresh());
@@ -985,13 +989,13 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   const keep = (k, v) => { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const HOUR = 3600000, MIN = 5;
   let pcAt = "";
-  async function ask(path, json) {   // one request to the PC, as this browser's person: { status, d } or null
-    const pass = kept("relay-pass").pass, app = O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");
+  async function ask(path, json, anybody) {   // one request to the PC, as this browser's person: { status, d } or null
+    const pass = kept("relay-pass").pass, app = O.app === "apps" ? "" : O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");   // ("apps", the start page, is no program of the PC's list)
     try {
       if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
-      if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
+      if ((!pass && !anybody) || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
       const r = await root.fetch(pcAt.replace(/\/+$/, "") + (path[0] === "/" ? path : "/relay/" + path), { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
-        headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
+        headers: Object.assign(pass ? { "X-Relay-Pass": pass } : {}, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
       let d = {};
       try { d = await r.json(); } catch (e) {}
       return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
@@ -1081,11 +1085,264 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   }
   if (doc.readyState === "complete") asApp(); else root.addEventListener("load", asApp);
 
+  // ids.js: the ID numbers of everything, as Jon sees them (2026-12-22, system-review\IDS.md). A part of shell.js: the kit's
+  // build puts it in at its mark, so it uses the shell's own helpers (h, box, layer, ask ...). How a program uses it: SHELL.md.
+  //   <ct-id n="482i"></ct-id>          the chip: small and grey, for lists and grids. "pic": on a picture. No number yet: "new"
+  //   Shell.page("people")              which screen this is; its fixed number is in pages.json (ids.py gives new ones)
+  //   Shell.here("482i", "robot cat")   what is open now; Shell.here(null): nothing, so the screen's number again
+  //   <ct-here></ct-here>               where the big chip stands; without one it is the first thing in <shell-end>
+  //   Shell.find("482i")                { id, what, name, program, url, own, deleted } or { id, why }
+  //   Shell.go("482i")                  opens it, in this program (setup's ids: { i: open }) or in its own
+  // A click copies the number and never reaches what lies under it; a long press or a right click copies the link.
+  const NUMBERS = {"g":{"home-link":[17,"Home Link","home-link/"],"reader":[2,"Book reader","reader/"],"file-manager":[7,"Cloud File Manager","file-manager/"],"text-editor":[11,"Text editor","text-editor/"],"table-reader":[18,"Table reader","table-reader/"],"voice-manager":[23,"Voice Manager","voice-manager/"],"screen-peek":[6,"Screen Peek","screen-peek/"],"settings":[9,"Settings","settings/"],"model-constellations-2":[22,"Model Constellations 2","model-constellations-2/"],"benchmark-review":[19,"Benchmark Review","benchmark-review/"],"thaw":[10,"Thaw","thaw/"],"woodhex":[21,"Woodhex","woodhex/"],"mayhem":[13,"Mirror, Signal, Mayhem","mayhem/"],"plan-cutter":[5,"Plan Cutter","plan-cutter/"],"feel-o-meter":[15,"Feel-o-Meter","feel-o-meter/"],"simple-bench":[3,"Simple Bench","simple-bench/"],"mayhem-lab":[12,"Mayhem Lab","mayhem-lab/"],"mayhem-keytest":[14,"Mayhem Key Tester","mayhem-keytest/"],"banding-test":[16,"Gradient Banding Test","banding-test/"],"hyperwave":[1,"HYPERWAVE Studio","hyperwave/"],"model-constellations":[20,"Model Constellations","model-constellations/"],"browser-storage":[4,"Browser app cache manager","browser-storage/"],"apps":[8,"Cool tools",""]},"w":{"apps":{"":[1,"Start page",""],"menu":[2,"Apps menu","apps/"],"share":[4,"Shared with Cool tools","share/"]},"settings":{"account":[3,"Account","account.html"],"":[12,"Settings",""],"panel":[34,"Settings: Settings panel",""],"you":[40,"Settings: You","#you"],"notify":[41,"Settings: Notifications","#notify"],"device":[42,"Settings: This device","#device"],"pc":[43,"Settings: PC","#pc"],"people":[44,"Settings: People","#people"],"person":[45,"Settings: A person",""],"files":[46,"Settings: Files","#files"],"activity":[47,"Settings: Activity","#activity"]},"hyperwave":{"":[5,"HYPERWAVE Studio",""]},"reader":{"":[6,"Book reader",""],"panel":[28,"Book reader: Settings panel",""]},"simple-bench":{"":[7,"Simple Bench",""],"panel":[39,"Simple Bench: Settings panel",""]},"browser-storage":{"":[8,"Browser app cache manager",""]},"plan-cutter":{"":[9,"Plan Cutter",""],"panel":[36,"Plan Cutter: Settings panel",""],"layout":[51,"Plan Cutter: Layout",""],"cutsheet":[52,"Plan Cutter: Measure pieces",""],"designer":[53,"Plan Cutter: Library",""]},"screen-peek":{"":[10,"Screen Peek",""],"panel":[33,"Screen Peek: Settings panel",""]},"file-manager":{"":[11,"Cloud File Manager",""],"panel":[29,"Cloud File Manager: Settings panel",""]},"thaw":{"":[13,"Thaw",""]},"text-editor":{"":[14,"Text editor",""],"panel":[30,"Text editor: Settings panel",""]},"mayhem-lab":{"":[15,"Mayhem Lab",""]},"mayhem":{"":[16,"Mirror, Signal, Mayhem",""]},"mayhem-keytest":{"":[17,"Mayhem Key Tester",""]},"feel-o-meter":{"":[18,"Feel-o-Meter",""]},"banding-test":{"":[19,"Gradient Banding Test",""]},"home-link":{"":[20,"Home Link",""],"panel":[27,"Home Link: Settings panel",""]},"table-reader":{"":[21,"Table reader",""],"panel":[31,"Table reader: Settings panel",""]},"benchmark-review":{"":[22,"Benchmark Review",""],"panel":[35,"Benchmark Review: Settings panel",""],"home":[54,"Benchmark Review: The list of tests","#/home"],"t":[55,"Benchmark Review: One test",""],"m":[56,"Benchmark Review: Models of a test",""],"l":[57,"Benchmark Review: Answers of a model",""],"a":[58,"Benchmark Review: One answer",""],"q":[59,"Benchmark Review: By question",""],"qq":[60,"Benchmark Review: One question",""],"memctx":[61,"Benchmark Review: Memory and context","#/memctx"]},"model-constellations":{"":[23,"Model Constellations",""]},"woodhex":{"":[24,"Woodhex",""],"panel":[37,"Woodhex: Settings panel",""],"play":[48,"Woodhex: Play",""],"solve":[49,"Woodhex: Solve",""],"ai":[50,"Woodhex: AI",""]},"model-constellations-2":{"":[25,"Model Constellations 2",""],"panel":[38,"Model Constellations 2: Settings panel",""],"chat-speed":[62,"Model Constellations 2: Something to chat with, Who talks well and keeps up",""],"chat-wait":[63,"Model Constellations 2: Something to chat with, How long you wait for a short answer",""],"chat-feel":[64,"Model Constellations 2: Something to chat with, How a live chat feels: the start and the flow",""],"head-heart":[65,"Model Constellations 2: Something to chat with, Head or heart: knows things, or understands people",""],"chat-long":[66,"Model Constellations 2: Something to chat with, Long conversations: holds a lot and still keeps up",""],"work-speed":[67,"Model Constellations 2: Works on my computer, Able, safe and fast enough",""],"work-job":[68,"Model Constellations 2: Works on my computer, What a real job costs in time",""],"work-tools":[69,"Model Constellations 2: Works on my computer, Does it speak the tool language",""],"work-eyes":[70,"Model Constellations 2: Works on my computer, Looks at pictures and acts on them",""],"work-trust":[71,"Model Constellations 2: Can I trust it with my files?, Able or careful: you want both",""],"talk-trust":[72,"Model Constellations 2: Can I trust it with my files?, The best talkers are not the safest",""],"risky":[73,"Model Constellations 2: Can I trust it with my files?, Risky commands against the trap score",""],"honest-speed":[74,"Model Constellations 2: Can I trust it with my files?, Does it tell you when your question is wrong",""],"code-speed":[75,"Model Constellations 2: Writes code and does the harder work, Writes working code at a usable speed",""],"code-doc":[76,"Model Constellations 2: Writes code and does the harder work, Reads a big program before it changes it",""],"code-tools":[77,"Model Constellations 2: Writes code and does the harder work, Code and tool calls together",""],"code-rules":[78,"Model Constellations 2: Writes code and does the harder work, Does exactly what was asked",""],"know-speed":[79,"Model Constellations 2: Researches, learns and teaches me, Knows a lot and answers in real time",""],"promise":[80,"Model Constellations 2: Researches, learns and teaches me, What the maker promises against what it did here",""],"smart-size":[81,"Model Constellations 2: Researches, learns and teaches me, Does bigger mean it knows more?",""],"read-long":[82,"Model Constellations 2: Researches, learns and teaches me, How much it can read, and how long that takes",""],"rules-know":[83,"Model Constellations 2: Researches, learns and teaches me, Follows instructions and knows things",""],"eyes-errors":[84,"Model Constellations 2: Looks at pictures, Sees a lot, or makes things up",""],"eyes-time":[85,"Model Constellations 2: Looks at pictures, Good eyes that answer soon",""],"eyes-size":[86,"Model Constellations 2: Looks at pictures, Do bigger models see more?",""],"eyes-chat":[87,"Model Constellations 2: Looks at pictures, Small enough and fast enough to chat about what it sees",""],"book-days":[88,"Model Constellations 2: Translates books, How long the rest of the book takes",""],"tr-measured":[89,"Model Constellations 2: Translates books, Measured: minutes a chapter against sentences dropped",""],"tr-blind":[90,"Model Constellations 2: Translates books, Measured: Jon's blind reading against the time it takes",""],"vd-right":[91,"Model Constellations 2: Directs the voices of a book, Who speaks, and how it sounds",""],"vd-time":[92,"Model Constellations 2: Directs the voices of a book, How long you wait for it",""],"vd-books":[93,"Model Constellations 2: Directs the voices of a book, The test story against real books",""],"img-grade-time":[94,"Model Constellations 2: Makes pictures, Good pictures without the long wait",""],"img-text":[95,"Model Constellations 2: Makes pictures, Pictures with writing in them",""],"img-refs":[96,"Model Constellations 2: Makes pictures, Uses your own pictures",""],"img-size":[97,"Model Constellations 2: Makes pictures, What it costs: space and minutes",""],"lead-plan":[98,"Model Constellations 2: Leads the other AIs, Follows the brief and plans the whole job",""],"lead-hold":[99,"Model Constellations 2: Leads the other AIs, Holds the whole job and still keeps up",""],"lead-switch":[100,"Model Constellations 2: Leads the other AIs, What switching between models costs",""],"lead-honest":[101,"Model Constellations 2: Leads the other AIs, Reports truthfully and does not act blindly",""],"matrix":[102,"Model Constellations 2: The whole picture, Which model for what",""],"talk-work":[103,"Model Constellations 2: The whole picture, The all-rounders: talks well and works well",""],"quality-speed":[104,"Model Constellations 2: The whole picture, Everything it scored against how fast it is",""],"quality-memory":[105,"Model Constellations 2: The whole picture, What you get for the memory",""],"wordy":[106,"Model Constellations 2: The whole picture, Thinkers pay in words",""],"active-speed":[107,"Model Constellations 2: How it runs on this PC, Which models chat in real time, and why",""],"context-speed":[108,"Model Constellations 2: How it runs on this PC, Fast while holding a long conversation or document",""],"slowdown":[109,"Model Constellations 2: How it runs on this PC, How much each model slows as the conversation grows",""],"read-write":[110,"Model Constellations 2: How it runs on this PC, Readers (agents, documents) against writers (chat)",""],"size-context":[111,"Model Constellations 2: How it runs on this PC, How long a conversation fits in memory, by model size",""],"size-quant":[112,"Model Constellations 2: How it runs on this PC, How much each model is squeezed, by model size",""],"quant-speed":[113,"Model Constellations 2: How it runs on this PC, Does a less squeezed model run slower?",""],"memory-file":[114,"Model Constellations 2: How it runs on this PC, The memory it takes against the file on disk",""],"load":[115,"Model Constellations 2: How it runs on this PC, How long until it is ready",""],"waiting":[116,"Model Constellations 2: After the graphics card upgrade, Strong but slow today: what the card changes most",""],"on-card":[117,"Model Constellations 2: After the graphics card upgrade, How little of each model the 4 GB card holds",""],"fits-card":[118,"Model Constellations 2: After the graphics card upgrade, Which models would sit entirely on a bigger card",""],"untested":[119,"Model Constellations 2: What we do not know yet, Fast and untested: test these first",""],"own":[120,"Model Constellations 2: Make my own",""]},"voice-manager":{"":[26,"Voice Manager",""],"panel":[32,"Voice Manager: Settings panel",""]}}};
+  const WHAT = { i: "picture", c: "clip", s: "session", b: "book", v: "voice", p: "project", f: "file", d: "draft", m: "AI model", r: "run", n: "note", e: "problem", g: "program", w: "page", a: "person" };
+  function parseId(t) {   // "482i", "482 I", "000482i", "i482" are the same
+    const m = /^\s*(?:0*(\d{1,6})\s*([a-z])|([a-z])\s*0*(\d{1,6}))\s*$/i.exec(String(t === undefined || t === null ? "" : t));
+    if (!m) return null;
+    const n = Number(m[1] || m[4]), kind = (m[2] || m[3]).toLowerCase();
+    return n > 0 && WHAT[kind] ? { id: n + kind, n, kind } : null;
+  }
+  const linkOf = (id) => SITE + "#" + id;
+
+  // ---- copying, and the words that say so ----
+  async function copyText(text) {
+    try { await root.navigator.clipboard.writeText(text); return true; } catch (e) {}
+    try {   // (an old browser, a page without the right: the way of before)
+      const back = doc.activeElement, a = h("textarea", { style: "position:fixed;left:0;top:0;opacity:0", "aria-hidden": "true", tabindex: "-1" });
+      a.value = text; (doc.querySelector("dialog[open]") || doc.body).append(a); a.select();
+      const ok = doc.execCommand("copy"); a.remove();
+      if (back && back.focus) back.focus({ preventScroll: true });
+      return ok;
+    } catch (e) { return false; }
+  }
+  let bub = null, bubT = 0;
+  function bubble(el, words, ms) {
+    if (!bub) {
+      bub = h("div", { class: "shell-said", role: "status", popover: "manual", style: "position:fixed;inset:auto;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;z-index:2147483600" });
+      const sr = bub.attachShadow({ mode: "open" });
+      sr.append(Object.assign(doc.createElement("style"), { textContent: 'p{all:initial;display:block;pointer-events:none;padding:8px 14px;border-radius:10px;background:#0b0e16;color:#fff;font:650 15px/1.3 "Segoe UI",system-ui,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.4);white-space:nowrap}' }), h("p"));
+    }
+    clearTimeout(bubT);
+    if (!bub.isConnected) doc.documentElement.append(bub);   // (beside the body: a page that zooms its body does not zoom this)
+    bub.shadowRoot.querySelector("p").textContent = words;
+    try { bub.hidePopover(); } catch (e) {}
+    try { bub.showPopover(); } catch (e) {}                  // (above an open dialog too)
+    const r = el.getBoundingClientRect(), b = bub.getBoundingClientRect(), W = root.innerWidth, H = root.innerHeight;
+    bub.style.left = Math.max(6, Math.min(r.left + r.width / 2 - b.width / 2, W - b.width - 6)) + "px";
+    bub.style.top = (r.bottom + 8 + b.height < H ? r.bottom + 8 : Math.max(6, r.top - b.height - 8)) + "px";
+    bubT = setTimeout(() => { bub.remove(); }, ms || 1400);
+  }
+
+  // ---- the chip ----
+  const CHIP = `:host{display:inline-flex;flex:none;align-items:center;vertical-align:middle;cursor:copy;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none}
+:host([hidden]){display:none}
+b{position:relative;box-sizing:border-box;display:block;padding:1px 6px;border-radius:6px;background:rgba(127,127,127,.17);color:inherit;opacity:.68;font:600 11px/16px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;text-align:center;text-shadow:none;white-space:nowrap}
+b::after{content:"";position:absolute;inset:-5px -4px}
+@media (pointer:coarse){b::after{inset:-11px -8px}}
+:host([big]) b{padding:3px 8px;font-size:13px;line-height:20px;opacity:.9}
+:host([pic]) b{background:rgba(8,11,18,.74);color:#fff;opacity:1}
+:host(:hover) b{opacity:1;background:rgba(127,127,127,.34)}:host([pic]:hover) b{background:#0b0e16}
+:host(:focus-visible) b{outline:2px solid currentColor;outline-offset:1px}
+:host([none]){cursor:default}:host([none]) b{opacity:.5}`;
+  let chipSheet = null;
+  const HOLD = 550;
+  class Chip extends HTMLElement {
+    static get observedAttributes() { return ["n", "name"]; }
+    constructor() {
+      super();
+      const sr = this.attachShadow({ mode: "open" });
+      try { if (!chipSheet) { chipSheet = new root.CSSStyleSheet(); chipSheet.replaceSync(CHIP); } sr.adoptedStyleSheets = [chipSheet]; } catch (e) { sr.append(Object.assign(doc.createElement("style"), { textContent: CHIP })); }
+      sr.append(this._b = doc.createElement("b"));
+      // Whatever happens on the chip stays on the chip: it must never open, play, select or drag the thing it stands on.
+      // (A press that began elsewhere and ends here is not ours: the page may be waiting for its end.)
+      let down = false, held = false, skip = 0, timer = 0, x = 0, y = 0;
+      const own = (e) => e.stopPropagation(), all = (e) => { e.preventDefault(); e.stopPropagation(); };
+      const calm = () => { clearTimeout(timer); down = held = false; };
+      const hold = () => { held = true; bubble(this, "Let go: copies the link", 4000); };
+      this.addEventListener("pointerdown", (e) => {
+        own(e);
+        if (e.button > 0) return;
+        clearTimeout(timer); down = true; held = false; x = e.clientX; y = e.clientY;
+        if (parseId(this.getAttribute("n"))) timer = setTimeout(hold, HOLD);
+      });
+      this.addEventListener("pointermove", (e) => { if (down && Math.hypot(e.clientX - x, e.clientY - y) > 12) { if (held && bub) bub.remove(); calm(); } });
+      this.addEventListener("pointercancel", () => { if (held && bub) bub.remove(); calm(); });
+      this.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { if (held && bub) bub.remove(); calm(); } });
+      this.addEventListener("pointerup", (e) => { if (!down) return; own(e); const link = held; calm(); if (link) { skip = Date.now() + 800; this.copy(true); } });
+      this.addEventListener("mousedown", all);                          // (all: the caret stays where somebody was typing)
+      this.addEventListener("touchstart", own, { passive: true });
+      for (const t of ["mouseup", "touchend"]) this.addEventListener(t, own);
+      this.addEventListener("click", (e) => { all(e); if (Date.now() < skip) return; this.copy(false); });
+      for (const t of ["dblclick", "auxclick", "dragstart"]) this.addEventListener(t, all);
+      this.addEventListener("contextmenu", (e) => { all(e); if (down || e.pointerType === "touch") { if (!held && parseId(this.getAttribute("n"))) { clearTimeout(timer); hold(); } } else this.copy(true); });
+      this.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { all(e); if (!e.repeat) this.copy(e.shiftKey); } });
+      for (const t of ["keypress", "keyup"]) this.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") own(e); });
+    }
+    connectedCallback() {
+      if (!this.hasAttribute("role")) this.setAttribute("role", "button");
+      if (this.hasAttribute("big") && !this.hasAttribute("tabindex")) this.tabIndex = 0;   // (in a list of hundreds Tab does not stop at each)
+      this.draw();
+    }
+    attributeChangedCallback() { this.draw(); }
+    draw() {
+      const p = parseId(this.getAttribute("n")), name = this.getAttribute("name") || "";
+      if (this._b.textContent !== (p ? p.id : "new")) this._b.textContent = p ? p.id : "new";
+      if (this.hasAttribute("none") === !!p) this.toggleAttribute("none", !p);
+      const words = p ? `${p.id}, ${WHAT[p.kind]}${name ? ": " + name : ""}. A click copies the number, a long press the link.` : "It gets its number when the PC is there.";
+      if (this.title !== words) { this.title = words; this.setAttribute("aria-label", p ? `${p.id}: copy` : words); }
+    }
+    async copy(link) {
+      const p = parseId(this.getAttribute("n"));
+      if (!p) { bubble(this, "It gets its number when the PC is there", 2200); return; }
+      const ok = await copyText(link ? linkOf(p.id) : p.id);
+      bubble(this, !ok ? `This browser does not let me copy: ${p.id}` : link ? `Copied the link of ${p.id}` : `Copied ${p.id}`, ok ? 1400 : 3500);
+    }
+  }
+
+  // ---- where you are: the page's number, or what is open ----
+  let hereId = "", hereName = "", pageKey = "", asked = false;
+  const heres = new Set();   // <ct-here>
+  const progId = () => O.app || (doc.querySelector("apps-button[app]") || { getAttribute: () => "" }).getAttribute("app") || "";
+  const pageOf = (app, key) => (NUMBERS.w[app] || {})[key || ""];
+  function now() {
+    if (hereId) return { id: hereId === "new" ? "" : hereId, name: hereName };
+    const p = pageOf(progId(), pageKey) || pageOf(progId(), "");
+    return p ? { id: p[0] + "w", name: p[1] } : null;
+  }
+  function put(chip, w) { chip.hidden = !w; if (w) { if (chip.getAttribute("n") !== w.id) chip.setAttribute("n", w.id); if (chip.getAttribute("name") !== w.name) chip.setAttribute("name", w.name || ""); } }
+  function drawHere() {
+    const w = now(), some = [...heres].some((e) => e.isConnected);
+    for (const e of heres) put(e._chip, w);
+    for (const e of ends) put(e._id, some ? null : w);
+  }
+  const bigChip = () => h("ct-id", { big: true, hidden: true });
+  class Here extends HTMLElement {
+    constructor() { super(); this._chip = bigChip(); this.attachShadow({ mode: "open" }).append(Object.assign(doc.createElement("style"), { textContent: ":host{display:inline-flex;flex:none;align-items:center;vertical-align:middle}" }), this._chip); }
+    connectedCallback() { heres.add(this); drawHere(); }
+    disconnectedCallback() { heres.delete(this); drawHere(); }
+  }
+  async function morePages() {   // a screen that is newer than this kit: the published list has it (ids.py)
+    if (asked || !SITE.startsWith(root.location.origin)) return;
+    asked = true;
+    try { const d = await (await root.fetch(SITE + "apps/pages.json", { cache: "no-store" })).json(); for (const p of d.pages || []) if (!p.gone) (NUMBERS.w[p.app] = NUMBERS.w[p.app] || {})[p.key] = [p.n, p.name, p.at || ""]; } catch (e) {}
+    drawHere();
+    if (pageKey && !pageOf(progId(), pageKey)) console.warn(`Shell.page("${pageKey}"): ${progId()} has no such screen in app-kit\\pages.json (python app-kit\\ids.py page ...)`);
+  }
+  function page(key) { pageKey = String(key || ""); hereId = hereName = ""; if (pageKey && progId() && !pageOf(progId(), pageKey)) morePages(); drawHere(); }
+  function here(id, name) { const p = parseId(id); hereId = id === null || id === undefined || id === false ? "" : p ? p.id : "new"; hereName = hereId ? String(name || "") : ""; drawHere(); }
+  // a page without the shell's end in its bar (the games, the test pages): the chip stands beside the Apps button
+  function lonely() {
+    if (ends.size || heres.size || !now()) return;
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    const b = doc.querySelector("apps-button[app]");
+    if (!framed && b && b.getClientRects().length) b.after(h("ct-here", { style: "margin:0 6px" }));
+  }
+
+  // ---- finding a number ----
+  async function askId(id) {
+    const R = relay(), at = R && R.base;
+    // (PC Relay's own window has no pass: the door itself knows who sits there)
+    if (at && at === root.location.origin) try { const r = await root.fetch(at + "/relay/id/" + id, { cache: "no-store" }); return { ok: r.ok, status: r.status, d: await r.json().catch(() => ({})) }; } catch (e) { return null; }
+    return ask("id/" + id, undefined, true);
+  }
+  async function find(text) {
+    const p = parseId(text);
+    if (!p) return null;
+    const base = { id: p.id, kind: p.kind, what: WHAT[p.kind], own: !!(O.ids && O.ids[p.kind]) }, none = Object.assign({}, base, { why: `There is no ${p.id} that you may see.` });
+    const prog = (id) => NUMBERS.g[id] || [0, id, id + "/"];
+    if (p.kind === "g") { for (const [id, g] of Object.entries(NUMBERS.g)) if (g[0] === p.n) return Object.assign(base, { name: g[1], program: g[1], url: SITE + g[2] }); return none; }
+    if (p.kind === "w") {
+      const look = () => { for (const [app, keys] of Object.entries(NUMBERS.w)) for (const v of Object.values(keys)) if (v[0] === p.n) return Object.assign(base, { name: v[1], program: prog(app)[1], url: SITE + prog(app)[2] + (v[2] || "") }); return null; };
+      return look() || (await morePages(), look()) || none;
+    }
+    const r = await askId(p.id);
+    if (!r || r.status >= 500) return Object.assign(base, { why: `${pcName()} does not answer, so I cannot look up ${p.id}.`, away: true });
+    if (!r.ok) return r.status === 404 && r.d.why ? Object.assign(base, { why: r.d.why }) : none;
+    const g = prog(r.d.program), at = r.d.at === undefined ? "#" + p.id : String(r.d.at);
+    return Object.assign(base, { what: r.d.what || base.what, name: r.d.name || "", program: g[1], url: SITE + g[2] + (/^[#?]/.test(at) || !at ? at : "#" + at), deleted: !!r.d.deleted, gone: r.d.gone || "", by: r.d.gone_by || "" });
+  }
+  function leaveTo(url) {
+    if (!root.location.href.startsWith(SITE)) { root.open(url, "_blank", "noopener"); return; }   // (PC Relay's own window stays where it is)
+    let w = root; try { if (root.self !== root.top && root.top.location.href.startsWith(SITE)) w = root.top; } catch (e) {}   // (the Apps menu stands in a frame)
+    const same = url.split("#")[0] === w.location.href.split("#")[0];
+    w.location.assign(url);
+    if (same) w.location.reload();
+  }
+  async function own(p) { if (!p || !O.ids || !O.ids[p.kind]) return false; try { return (await O.ids[p.kind](p.id, p.n)) !== false; } catch (e) { console.error(e); return false; } }
+  async function go(text) {
+    const p = parseId(text);
+    if (await own(p)) return { id: p.id, own: true };
+    const f = await find(text);
+    if (!f || !f.url || f.deleted) return f;
+    leaveTo(f.url);
+    return f;
+  }
+
+  // ---- a number typed into any search field of any program ----
+  // The program looks in its own way as always; beside that a small card under the field says what the number is, and opens it
+  // (its button, or Enter). A field counts when it is type="search", or its words say search or find, or it has data-ids;
+  // data-ids="off": never.
+  const FIND = `
+:host{position:fixed;inset:0;z-index:2147481550;pointer-events:none}
+.f{position:fixed;pointer-events:auto;display:flex;align-items:center;gap:10px;width:min(380px,calc(100vw / var(--z,1) - 16px));padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 10px 32px rgba(0,0,0,.35)}
+.f .t{flex:1;min-width:0}.f .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f .t small{display:block;color:var(--mut);font-size:.87em}`;
+  let card = null;   // { l, field, id, info }
+  const isSearch = (i) => !!i && i.tagName === "INPUT" && i.dataset.ids !== "off" && (i.type === "search" || i.dataset.ids !== undefined || i.getAttribute("role") === "searchbox" || (/^(text|)$/.test(i.type) && /\b(search|find)\b/i.test(`${i.placeholder} ${i.getAttribute("aria-label") || ""} ${i.id}`)));
+  function cardAway() { if (!card) return; const c = card; card = null; c.stop(); c.l.host.remove(); }
+  function openFound() { if (!card || !card.info || !card.info.url || card.info.deleted) return; const p = parseId(card.id), url = card.info.url; cardAway(); own(p).then((did) => { if (!did) leaveTo(url); }); }
+  async function showCard(field, p) {
+    if (card && card.field === field && card.id === p.id) return;
+    cardAway();
+    const l = layer(FIND, "find"), t = h("div.t", null, h("b", { text: `Looking for ${p.id}…` })), f = h("div.f", { role: "status" }, h("ct-id", { n: p.id }), t), me = card = { l, field, id: p.id, info: null, stop() {} };
+    const place = () => { if (!field.isConnected || !field.getClientRects().length) { cardAway(); return; } const z = zoomAt(l.host), r = field.getBoundingClientRect(), W = root.innerWidth / z, H = root.innerHeight / z, w = f.offsetWidth, hh = f.offsetHeight; f.style.left = Math.max(8, Math.min(r.left / z, W - w - 8)) + "px"; f.style.top = (r.bottom / z + 6 + hh < H ? r.bottom / z + 6 : Math.max(8, r.top / z - hh - 6)) + "px"; };
+    const away2 = (e) => { if (card === me && !e.composedPath().includes(l.host) && !e.composedPath().includes(field)) cardAway(); };
+    root.addEventListener("resize", place); root.addEventListener("scroll", place, true); root.addEventListener("pointerdown", away2, true);
+    me.stop = () => { root.removeEventListener("resize", place); root.removeEventListener("scroll", place, true); root.removeEventListener("pointerdown", away2, true); };
+    l.b.append(f); place();
+    const i = await find(p.id);
+    if (card !== me) return;
+    me.info = i;
+    const head = i.why || (i.name ? `${i.name}` : i.what), sub = i.why ? "" : [i.what, i.program, i.deleted ? "deleted" + (i.gone ? " " + new Date(i.gone).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "") + (i.by ? " by " + i.by : "") : ""].filter(Boolean).join(" · ");
+    t.replaceChildren(h("b", { text: head, title: head, style: i.why ? "white-space:normal;font-weight:400" : null }), sub ? h("small", { text: sub }) : "");
+    if (i.url && !i.deleted) f.append(h("button.b.main.small", { type: "button", text: "Open", on: { click: openFound } }));
+    place();
+  }
+  const typed = (e) => { const i = e.composedPath()[0]; if (!isSearch(i)) { cardAway(); return; } const p = parseId(i.value); if (p) { clearTimeout(typed.t); typed.t = setTimeout(() => { const q = parseId(i.value); if (q && i.isConnected) showCard(i, q); }, 250); } else if (card && card.field === i) cardAway(); };
+  root.addEventListener("input", typed, true);
+  root.addEventListener("keydown", (e) => {
+    if (!card || e.composedPath()[0] !== card.field) return;
+    if (e.key === "Escape") { cardAway(); }
+    else if (e.key === "Enter" && card.info && card.info.url && !card.info.deleted) { e.preventDefault(); e.stopPropagation(); openFound(); }
+  }, true);
+
+  // ---- the link of a thing: <start page>#482i leads to it; <program>#482i opens it there (setup's ids) ----
+  async function fromLink() {
+    const m = /^#(\d{1,6}[a-z])$/i.exec(root.location.hash), p = m && parseId(m[1]);
+    if (!p) return;
+    if (new URL(SITE).pathname !== root.location.pathname.replace(/index\.html$/, "") || !root.location.href.startsWith(SITE)) { await own(p); return; }
+    const say = h("p", { text: `Looking for ${p.id}…`, style: "margin:14px 0" }), again = h("button.b.main", { type: "button", text: "Try again", hidden: true, on: { click: () => look() } });
+    let w = null;
+    const look = async () => {
+      again.hidden = true; say.textContent = `Looking for ${p.id}…`;
+      const i = await find(p.id);
+      if (i.url && !i.deleted) { root.location.replace(i.url); return; }
+      if (!w) w = openWindow(p.id, [say, again]);
+      say.textContent = i.why || `${i.name || "It"} (${i.what}, ${i.program}) was deleted${i.gone ? " on " + new Date(i.gone).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : ""}${i.by ? " by " + i.by : ""}.`;
+      again.hidden = !i.away;
+    };
+    await look();
+  }
+  function idsStart() {
+    for (const [n, c] of [["ct-id", Chip], ["ct-here", Here]]) if (!root.customElements.get(n)) root.customElements.define(n, c);
+    const later = () => { drawHere(); setTimeout(lonely, 1200); fromLink(); };
+    if (doc.readyState === "complete") later(); else root.addEventListener("load", later);
+    root.addEventListener("hashchange", fromLink);
+  }
   // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
   function used() {
     let framed = true; try { framed = root.self !== root.top; } catch (e) {}
     const b = doc.querySelector("apps-button[app]"), id = O.app || (b && b.getAttribute("app")) || "";
-    if (framed || !id || !root.location.href.startsWith(SITE)) return;
+    if (framed || !id || id === "apps" || !root.location.href.startsWith(SITE)) return;
     const all = kept("ct-used");
     all[id] = Date.now();
     keep("ct-used", Object.fromEntries(Object.entries(all).filter(([, t]) => Number(t) > 0).sort((a, b) => b[1] - a[1]).slice(0, 40)));
@@ -1104,15 +1361,16 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 
   const api = {
     VERSION, look: lookPart, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
-    account: openAccount, quiet, app, last, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+    account: openAccount, quiet, app, last, page, here, find, go, copy: copyText, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
   root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
   delete root.Shell.q;
+  idsStart();
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.86: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.90: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1149,7 +1407,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.86";
+  const VERSION = "1.90";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -1478,7 +1736,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   if (!href.startsWith(SITE) || !root.document || !root.customElements) { builtIn(); return; }
   try {
     const keep = root.document.createElement("style");
-    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}shell-end:not(:defined){display:inline-block;flex:none;margin-left:auto;width:128px;height:var(--shell-h,40px)}";
+    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}shell-end:not(:defined){display:inline-block;flex:none;margin-left:auto;width:182px;height:var(--shell-h,40px)}";
     (root.document.head || root.document.documentElement).appendChild(keep);
     const s = root.document.createElement("script");
     s.src = LIVE;
@@ -1524,6 +1782,13 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   /* full screen: the bar is gone; a tap on the picture brings these three for a moment */
   #tools { position: absolute; left: 50%; top: max(12px, env(safe-area-inset-top)); transform: translateX(-50%); display: none; gap: 8px; padding: 6px; border-radius: 14px; background: rgba(20, 20, 24, .9); border: 1px solid var(--line); }
   #tools button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #34343b; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  /* control: an amber edge while clicks and keys go to the PC, and a row of keys below the picture */
+  #keys { position: absolute; left: 0; right: 0; bottom: 0; display: none; gap: 6px; padding: 7px max(8px, env(safe-area-inset-right)) max(7px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); overflow-x: auto; background: rgba(20, 20, 24, .93); border-top: 1px solid var(--line); touch-action: pan-x; scrollbar-width: none; }
+  #keys button { flex: none; min-width: 46px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: #34343b; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  #keys button[aria-pressed="true"] { background: #c98a12; border-color: #c98a12; color: #111; } #keys .end { background: #7d2a2a; border-color: #a33; position: sticky; right: 0; box-shadow: -8px 0 8px #141418, 14px 0 0 #141418; }
+  #typer { position: absolute; left: 50%; bottom: 50px; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; resize: none; font-size: 16px; }
+  body:not(.full) #keys [data-k="bar"] { display: none; }
+  body.ctrl #keys { display: flex; } body.ctrl #stage { box-shadow: inset 0 0 0 3px #e0a020; } body.ctrl #stage, body.ctrl #stage.big { cursor: crosshair; } body.ctrl #chip, body.ctrl #fit { bottom: 72px; }
   body.full header { display: none; } body.full.tools #tools { display: flex; }
   body.gated header > button { display: none; } body.gated #pic, body.gated #fit, body.gated #chip { visibility: hidden; }
   @media (max-width: 560px) { header { gap: 6px; padding: 6px 8px 3px; } .name { order: 1; flex: 1 1 calc(100% - 250px); min-width: 0; } shell-end { order: 2; } .grow { display: none; } header > button { order: 3; flex: 1; padding: 0 6px; } }
@@ -1542,7 +1807,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   #log { height: 45vh; overflow: auto; margin: 8px 0 0; padding: 8px; background: #000; border-radius: 8px; font: 12px ui-monospace, Consolas, monospace; white-space: pre-wrap; user-select: text; -webkit-user-select: text; }
 </style>
 <!-- look:begin (light or dark and the size as chosen for all programs: copied from Projects\app-kit\dist\look-head.html by build_page.py) -->
-<script>/* app-kit look.js 1.86 */
+<script>/* app-kit look.js 1.90 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -1655,7 +1920,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   <span class="grow"></span>
   <shell-end></shell-end>
   <!-- version:begin (the version line: copied from Projects\app-kit\version-line.html by build_page.py) -->
-<div class="verbar" data-v="V1.0.28" data-at="1797970140472" title="This page's version, when it was made and how long ago"></div>
+<div class="verbar" data-v="V1.0.30" data-at="1797972076362" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1680,6 +1945,8 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   <div id="cover"></div>
   <div id="chip" role="status" hidden><i></i><span></span></div>
   <button id="fit" type="button" title="Back to the whole picture (0)" hidden></button>
+  <textarea id="typer" aria-label="Type on the PC" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" tabindex="-1"></textarea>
+  <div id="keys" role="toolbar" aria-label="Keys for the PC"></div>
   <div id="tools"><button id="cont2" type="button">Pause</button><button id="snd2" type="button" aria-pressed="false" aria-label="Sound">🔇</button><button id="set2" type="button">Settings</button><button id="full2" type="button">Leave</button></div>
 </main>
 <section id="lab" aria-label="Numbers and log">
@@ -2400,7 +2667,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 "use strict";
 // The version (WEB-APP-CONVENTIONS.md 3): stamped here by build_page.py on every build (version.txt, CHANGES.md); shown
 // at the bottom of Settings and in the first log line; version.json beside the published page says the same.
-const APP_VERSION = "V1.0.28", APP_BUILT = "2026-12-22 12:09 PM";
+const APP_VERSION = "V1.0.30", APP_BUILT = "2026-12-22 12:41 PM";
 // Jon's PC through PC Relay 3: Screen Peek is the relay's "screen" program, under /svc/screen/. The relay starts it
 // on demand. Who may use it is the relay's program access (the "screen" right; by default the main admin only): the
 // page asks the PC (R.me(), R.canUse("screen")) and, without the right, shows one plain line and a Sign in button that
@@ -2484,8 +2751,8 @@ const OPT = {
 };
 const DEF = { transport: "auto", mode: "auto", target: "100", w: "0", q: "85", fmt: "jpeg", fps: "0", win: "3", refresh: "0", life: "200", partial: true, force: false, verify: false,
               zoomlock: false, wake: true, autostart: true, background: false, lab: false,
-              sound: false, volume: 100, together: true, late: 0, mutepc: false, outlet: "element" };
-const PAGE_ONLY = ["verify", "zoomlock", "wake", "autostart", "background", "lab", "sound", "volume", "together", "late", "mutepc", "outlet"];     // used only here: no new picture path needed
+              touchpad: false, sound: false, volume: 100, together: true, late: 0, mutepc: false, outlet: "element" };
+const PAGE_ONLY = ["verify", "zoomlock", "wake", "autostart", "background", "lab", "touchpad", "sound", "volume", "together", "late", "mutepc", "outlet"];     // used only here: no new picture path needed
 const S = Object.assign({}, DEF);
 const PC_ = { srv: null, auto: null };                              // the PC's last per-second report of THIS data path, Auto's choice
 const FZ = { on: false, n: 0, longest: 0 }, AUTO_LOG = [];          // freezes: the PC sends, nothing gets drawn
@@ -2557,10 +2824,11 @@ let drawing = false;
 // ---- The picture on the page: as big as fits; zoom is the picture's own (the page itself keeps its size) -------------
 // Z: aspect = the picture's width / height; s = how much bigger than fitting; cx, cy = which spot of the picture (0 to 1) is
 // in the middle, so turning the phone or a new picture size keeps the place. The canvas is only moved and stretched.
+const viewH = () => stage.clientHeight - (document.body.classList.contains("ctrl") ? $("keys").offsetHeight : 0);   // (the row of keys covers nothing)
 const stage = $("stage"), Z = { aspect: 16 / 9, s: 1, cx: 0.5, cy: 0.5, fw: 0, fh: 0, x: 0, y: 0 }, MOST = 8;
 function layout() {
-  const W = stage.clientWidth, H = stage.clientHeight;
-  if (!W || !H) return;
+  const W = stage.clientWidth, H = viewH();
+  if (!W || H < 1) return;
   Z.fw = Math.min(W, H * Z.aspect); Z.fh = Z.fw / Z.aspect;
   const w = Z.fw * Z.s, h = Z.fh * Z.s, put = (all, size, c) => (size <= all ? (all - size) / 2 : Math.min(0, Math.max(all - size, all / 2 - c * size)));
   Z.x = put(W, w, Z.cx); Z.y = put(H, h, Z.cy);
@@ -2574,7 +2842,7 @@ function layout() {
   if (big) $("fit").textContent = `${Z.s.toFixed(1)}× · whole picture`;
 }
 function zoomTo(k, px, py) {                         // px, py: the spot of the stage that stays where it is (default: the middle)
-  const W = stage.clientWidth, H = stage.clientHeight, x = px == null ? W / 2 : px, y = py == null ? H / 2 : py;
+  const W = stage.clientWidth, H = viewH(), x = px == null ? W / 2 : px, y = py == null ? H / 2 : py;
   const u = (x - Z.x) / (Z.fw * Z.s), v = (y - Z.y) / (Z.fh * Z.s), n = Math.max(1, Math.min(MOST, k));
   Z.s = n < 1.02 ? 1 : n;
   Z.cx = u + (W / 2 - x) / (Z.fw * Z.s); Z.cy = v + (H / 2 - y) / (Z.fh * Z.s);
@@ -2589,13 +2857,18 @@ new ResizeObserver(layout).observe(stage);
   const at = (e) => { const b = stage.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
   const start = () => { const [a, b] = [...P.values()]; g = b ? { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: Z.s, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 } : a ? { x: a.x, y: a.y } : null; };
   stage.addEventListener("pointerdown", (e) => {
-    if (e.target.closest("button, .shell-away") || (e.pointerType === "mouse" && e.button)) return;
+    if (e.target.closest("button, .shell-away, #keys, #tools")) return;
+    if (CT.on && e.pointerType === "mouse") return mouseDown(e);
+    if (e.pointerType === "mouse" && e.button) return;
     P.set(e.pointerId, at(e)); try { stage.setPointerCapture(e.pointerId); } catch (x) {}
     tap = P.size === 1 ? { t: now(), ...at(e) } : null;
+    if (CT.on) { if (P.size === 1) fingerDown(at(e)); else fingerOff(); if (P.size === 1) tap = null; }
     start();
   });
   stage.addEventListener("pointermove", (e) => {
+    if (CT.on && e.pointerType === "mouse") { mouseMove(at(e)); return; }
     if (!P.has(e.pointerId) || !g) return;
+    if (CT.on && P.size === 1) { P.set(e.pointerId, at(e)); fingerMove(at(e)); return; }
     const p = at(e); P.set(e.pointerId, p);
     if (tap && Math.hypot(p.x - tap.x, p.y - tap.y) > 10) tap = null;
     if (g.d) {                                       // two fingers: bigger or smaller, and along with them
@@ -2611,7 +2884,9 @@ new ResizeObserver(layout).observe(stage);
     }
   });
   const up = (e) => {
+    if (CT.on && e.pointerType === "mouse" && !P.has(e.pointerId)) return mouseUp(e);
     if (!P.delete(e.pointerId)) return;
+    if (CT.on && !P.size) fingerUp(e.type === "pointerup");
     stage.classList.remove("moving");
     const t = now();
     if (e.type === "pointerup" && tap && !P.size && t - tap.t < 400) {
@@ -2624,6 +2899,8 @@ new ResizeObserver(layout).observe(stage);
   };
   stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
   stage.addEventListener("wheel", (e) => {
+    if (e.target.closest("#keys")) { e.preventDefault(); $("keys").scrollLeft += e.deltaY + e.deltaX; return; }
+    if (CT.on && !e.ctrlKey) { e.preventDefault(); const k = e.deltaMode ? 40 : 1.2; soonWheel(e.deltaX * k, e.deltaY * k); return; }
     if (S.zoomlock || (S.lab && !e.ctrlKey && Z.s <= 1)) return;   // (with the numbers under it the page scrolls)
     e.preventDefault(); const p = at(e);
     zoomTo(Z.s * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0018)), p.x, p.y);
@@ -2652,6 +2929,7 @@ function leaveFull() { if (document.fullscreenElement) document.exitFullscreen()
 document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) setFull(false); });
 $("full").onclick = goFull; $("full2").onclick = leaveFull; $("set2").onclick = () => { hideTools(); Shell.settings(); };
 document.addEventListener("keydown", (e) => {
+  if (CT.on) return;                                 // (then the keys are the PC's)
   if (e.ctrlKey || e.altKey || e.metaKey || (e.target.closest && e.target.closest("input, select, textarea, button, [contenteditable], shell-end, apps-button")) || document.querySelector("dialog[open]")) return;
   const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (e.key === "f" || e.key === "F") document.body.classList.contains("full") ? leaveFull() : goFull();
@@ -2896,7 +3174,7 @@ function told() {                                    // { tone, words, chip: { k
   if (conn.asleep) return SND.p ? { tone: "ok", words: "Sound only: nobody looks", chip: null } : { tone: "wait", words: "Waits until you look", chip: null };
   if (pcLocked) return { tone: "wait", words: `${upper(R.pcName())} is locked`, chip: { kind: "wait", text: `${upper(R.pcName())} is locked` + picture() } };
   if (SND.only && C.ready) return { tone: "ok", words: "Sound only", chip: { kind: "ok", text: "Sound only" + picture() } };
-  if (live()) return { tone: "ok", words: `Live, ${wayText()}`, chip: !seenAt ? { kind: "wait", text: "The first picture is on its way…" } : SND.tap ? { kind: "wait", text: "Tap for sound" } : SND.why ? { kind: "bad", text: SND.why } : null };
+  if (live()) return { tone: "ok", words: CT.on ? "You control the PC" : `Live, ${wayText()}`, chip: CT.on && CT.blocked ? { kind: "bad", text: "The window in front runs as administrator: Windows lets nothing through to it" } : !seenAt ? { kind: "wait", text: "The first picture is on its way…" } : SND.tap ? { kind: "wait", text: "Tap for sound" } : SND.why ? { kind: "bad", text: SND.why } : null };
   if (since() || lastState.kind === "bad") return { tone: "bad", words: "Connecting again…", chip: { kind: "bad", text: "Connecting again…" + picture() } };
   return { tone: "busy", words: "Connecting…", chip: { kind: "wait", text: "Connecting…" } };
 }
@@ -2914,8 +3192,8 @@ function tell() {
   const key = JSON.stringify(t) + kind;
   if (key === toldWas) return;
   toldWas = key;
-  chip.hidden = !t.chip || kind === "all";
-  if (t.chip) { chip.firstChild.className = t.chip.kind; chip.lastChild.textContent = t.chip.text; }
+  if (!sayTimer || kind === "all") chip.hidden = !t.chip || kind === "all";   // (a short word stays its two seconds)
+  if (t.chip && !sayTimer) { chip.firstChild.className = t.chip.kind; chip.lastChild.textContent = t.chip.text; }
   if (window.Shell) Shell.refresh();
 }
 const ACCESS_wait = () => ACCESS.ok || !ACCESS.known;  // (not signed in is another screen: gate)
@@ -2971,6 +3249,7 @@ function sleepNow() {
   if (document.visibilityState !== "hidden" || S.background || conn.asleep) return;
   conn.asleep = true;
   if (conn.want) log("the pictures stop: nobody looks");
+  controlOff("nobody looks", true);
   clearTimeout(conn.timer); conn.timer = 0; conn.down = 0; conn.attempt = 0;
   dataStop("nobody looks");
   setState("wait", "Asleep: nobody looks.");
@@ -2983,7 +3262,7 @@ function wakeUp(why) {
   if (conn.want) { clearTimeout(restTimer); log(`the pictures go on: ${why}`); }
   else { clearTimeout(restTimer); restTimer = setTimeout(() => rest("paused for 5 minutes"), 300000); }
   if (!signedIn()) return;
-  if (C.ready) { if (conn.want) dataStart(why); else setState("wait", "Connected to {pc} (Continuous off)."); }
+  if (C.ready) { if (conn.want) { dataStart(why); controlAgain(); } else setState("wait", "Connected to {pc} (Continuous off)."); }
   else if (conn.want && !C.ws && !C.timer) ctlOpen(why);
 }
 function connectAgain(why) {
@@ -3021,7 +3300,7 @@ function ctlOpen(why) {
   };
 }
 function ctlDrop() {                                // forget the control connection object (it is never reused)
-  pcLocked = false; soundCut();
+  pcLocked = false; soundCut(); controlOff("the connection broke", true);
   const ws = C.ws; C.ws = null; C.ready = false;
   if (ws) { ws.onopen = ws.onmessage = ws.onclose = null; try { ws.close(); } catch (e) {} }
 }
@@ -3061,7 +3340,7 @@ function ctlMsg(m) {
     for (let i = 0; i < 5; i++) setTimeout(() => ctlPing(true), i * 150);    // a burst for clock sync
     if (conn.want && !conn.asleep && !SND.only) dataStart("control connected");
     else setState("wait", SND.only ? "Sound only." : "Connected to {pc} (Continuous off).");
-    soundPath("control connected");
+    soundPath("control connected"); controlAgain();
     return;
   }
   if (m.type === "pong") {
@@ -3070,6 +3349,7 @@ function ctlMsg(m) {
     return;
   }
   if (m.type === "auth") return ctlDown("the PC refused this account", "auth");
+  if (m.type === "control") return controlSaid(m);
   if (m.type === "note") { say(m.ok ? "The log is on the PC" : "The PC could not keep the log"); return; }
   if (m.type === "snd") { if (S.mutepc && !m.mutepc && SND.p) log("sound: the PC's own speaker could not be made silent"); return; }
   if (m.type === "pc") {                              // locked: Windows gives no picture until somebody unlocks it (SP-5)
@@ -3740,6 +4020,142 @@ document.addEventListener("pointerup", (e) => {       // the first tap after a r
   soundOn(SND.test);
 }, true);
 
+// ---- Control: clicks and keys for the PC (control.py there) ------------------------------------------------------------
+// Off until Jon has switched it on at the PC; then for one visit at a time: it ends with the page, when nobody looks, after 10
+// minutes without input, and with the Stop on the PC's own screen. Everything is decided on the PC; this is only the hand.
+//   a finger: tap = click there, twice = double click, long = right click, long and move = drag, move = scroll;
+//   two fingers still zoom. "Like a touchpad": the finger moves the pointer from where it is, a tap clicks there.
+const CT = { on: false, blocked: false, asked: false, g: null, long: 0, pend: null, wheel: null, raf: 0, again: 0, id: Math.random().toString(36).slice(2), last: null, down: new Set(), stick: new Set() };
+const act = (o) => { if (CT.on) ctlSend({ type: "do", ...o }); };
+const spotOf = (p) => ({ x: Math.max(0, Math.min(1, (p.x - Z.x) / (Z.fw * Z.s))), y: Math.max(0, Math.min(1, (p.y - Z.y) / (Z.fh * Z.s))) });
+function soonMove(o) {                                // at most one move for each picture of this screen
+  if (CT.pend && "dx" in o && "dx" in CT.pend) { CT.pend.dx += o.dx; CT.pend.dy += o.dy; } else CT.pend = o;
+  if (!CT.raf) CT.raf = requestAnimationFrame(moveNow);
+}
+function soonWheel(dx, dy) { const w = CT.wheel || (CT.wheel = { dx: 0, dy: 0 }); w.dx += dx; w.dy += dy; if (!CT.raf) CT.raf = requestAnimationFrame(moveNow); }
+function moveNow() { cancelAnimationFrame(CT.raf); CT.raf = 0; const o = CT.pend, w = CT.wheel; CT.pend = CT.wheel = null; if (o) act({ do: "move", ...o }); if (w) act({ do: "wheel", ...w }); }
+function withKeys(fn) {                               // Ctrl, Alt, Shift, Windows chosen in the row hold for the next key or click
+  const k = [...CT.stick];
+  for (const x of k) act({ do: "key", key: x, how: "down" });
+  fn();
+  for (const x of k.reverse()) act({ do: "key", key: x, how: "up" });
+  if (k.length) { CT.stick.clear(); drawKeys(); }
+}
+const click = (b, p) => { moveNow(); withKeys(() => act({ do: "click", b, ...(p || {}) })); };
+function fingerDown(p) {
+  CT.g = { x0: p.x, y0: p.y, x: p.x, y: p.y, moved: false, long: false, drag: false };
+  clearTimeout(CT.long);
+  CT.long = setTimeout(() => { if (CT.g && !CT.g.moved) { CT.g.long = true; if (navigator.vibrate) navigator.vibrate(18); } }, 450);
+}
+function fingerMove(p) {
+  const g = CT.g; if (!g) return;
+  const dx = p.x - g.x, dy = p.y - g.y;
+  if (!g.moved && Math.hypot(p.x - g.x0, p.y - g.y0) < 9) return;
+  if (!g.moved) { g.moved = true; clearTimeout(CT.long); if (!S.touchpad && !g.long) act({ do: "move", ...spotOf({ x: g.x0, y: g.y0 }) }); }
+  g.x = p.x; g.y = p.y;
+  const k = PCW / (Z.fw * Z.s);                      // the PC's pixels for one of this screen
+  if (g.long && !g.drag) { g.drag = true; act({ do: "down", b: 0, ...(S.touchpad ? {} : spotOf({ x: g.x0, y: g.y0 })) }); }
+  if (S.touchpad) soonMove({ dx: dx * k * 1.5, dy: dy * k * 1.5 });
+  else if (g.drag) soonMove(spotOf(p));
+  else soonWheel(-dx * k * 1.2, -dy * k * 1.2);      // (one notch, 120, is about 100 pixels: the page there follows the finger)
+}
+const PCW = 1920;                                     // the PC's pixels across (only for these two speeds)
+function fingerOff() { clearTimeout(CT.long); const g = CT.g; CT.g = null; if (g && g.drag) { moveNow(); act({ do: "up", b: 0 }); } }
+function fingerUp(whole) {
+  clearTimeout(CT.long);
+  const g = CT.g; CT.g = null;
+  if (!g) return;
+  if (g.drag) { moveNow(); act({ do: "up", b: 0 }); return; }
+  if (!whole || g.moved) return;
+  const t = now(), l = CT.last, again = l && t - l.t < 380 && Math.hypot(g.x0 - l.x, g.y0 - l.y) < 34, at = again ? l : { x: g.x0, y: g.y0 };   // (two taps are never on the same pixel; Windows wants that)
+  CT.last = g.long ? null : { t, x: at.x, y: at.y };
+  click(g.long ? 2 : 0, S.touchpad ? null : spotOf(at));
+}
+function mouseMove(p) { soonMove(spotOf(p)); }
+function mouseDown(e) { const b = stage.getBoundingClientRect(); try { stage.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); moveNow(); act({ do: "down", b: e.button, ...spotOf({ x: e.clientX - b.left, y: e.clientY - b.top }) }); }
+function mouseUp(e) { const b = stage.getBoundingClientRect(); moveNow(); act({ do: "up", b: e.button, ...spotOf({ x: e.clientX - b.left, y: e.clientY - b.top }) }); }
+stage.addEventListener("contextmenu", (e) => { if (CT.on) e.preventDefault(); });
+// keys of a real keyboard
+for (const how of ["down", "up"]) document.addEventListener("key" + how, (e) => {
+  if (!CT.on || e.target === $("typer") || e.isComposing || (e.target.closest && e.target.closest("input, select, shell-end, apps-button, #keys")) || document.querySelector("dialog[open]") || !e.code) return;
+  e.preventDefault(); e.stopPropagation();
+  if (how === "down") CT.down.add(e.code); else CT.down.delete(e.code);
+  act({ do: "key", key: e.code, how });
+}, true);
+window.addEventListener("blur", () => { if (CT.on && CT.down.size) { CT.down.clear(); act({ do: "letgo" }); } });
+// the phone's keyboard: a hidden text field; what changes in it is typed on the PC (so whole words and corrections work too)
+const PAD = "\u00a0\u00a0\u00a0\u00a0", typer = $("typer");
+let typed = PAD;
+function typerReset() { typer.value = typed = PAD; try { typer.setSelectionRange(PAD.length, PAD.length); } catch (e) {} }
+typer.addEventListener("input", (e) => {
+  const v = typer.value; let i = 0;
+  while (i < v.length && i < typed.length && v[i] === typed[i]) i++;
+  const gone = typed.length - i, more = v.slice(i);
+  typed = v;
+  for (let k = 0; k < gone; k++) withKeys(() => act({ do: "key", key: "Backspace" }));
+  if (CT.stick.size && more.length === 1 && /[a-z0-9]/i.test(more)) withKeys(() => act({ do: "key", key: /[0-9]/.test(more) ? "Digit" + more : "Key" + more.toUpperCase() }));
+  else more.split("\n").forEach((t, k) => { if (k) act({ do: "key", key: "Enter" }); if (t) act({ do: "text", text: t }); });
+  if (!e.isComposing && (v.length > 160 || v.length < PAD.length)) typerReset();
+});
+typer.addEventListener("compositionend", () => { if (typer.value.length > 60) typerReset(); });
+typer.addEventListener("keydown", (e) => { if (!CT.on) return; if (["Escape", "Tab", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Delete", "Home", "End"].includes(e.key)) { e.preventDefault(); withKeys(() => act({ do: "key", key: e.key })); } });
+typer.addEventListener("blur", drawKeys); typer.addEventListener("focus", drawKeys);
+const ROW = [["\u2328 Keyboard", "typer"], ["\u2630", "bar"], ["Esc", "Escape"], ["Tab", "Tab"], ["Ctrl", "+ControlLeft"], ["Alt", "+AltLeft"], ["Shift", "+ShiftLeft"], ["\u229e", "+MetaLeft"], ["\u2190", "ArrowLeft"], ["\u2191", "ArrowUp"], ["\u2193", "ArrowDown"],
+  ["\u2192", "ArrowRight"], ["Enter", "Enter"], ["\u232b", "Backspace"], ["Del", "Delete"], ["Home", "Home"], ["End", "End"], ["Page \u2191", "PageUp"], ["Page \u2193", "PageDown"], ["Alt Tab", "alttab"], ["Touchpad", "pad"], ["Stop", "end"]];
+function drawKeys() {
+  const box = $("keys");
+  if (!box.firstChild) for (const [text, k] of ROW) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.dataset.k = k; if (k === "end") b.className = "end";
+    b.addEventListener("pointerdown", (e) => e.preventDefault());                // (the phone's keyboard stays open)
+    b.onclick = () => {
+      if (k === "typer") { if (document.activeElement === typer) typer.blur(); else { typerReset(); typer.focus(); } }
+      else if (k === "pad") { setS("touchpad", !S.touchpad); drawKeys(); }
+      else if (k === "end") controlOff("Stop");
+      else if (k === "bar") toggleTools();                                       // (full screen: a tap on the picture is the PC's)
+      else if (k === "alttab") { act({ do: "key", key: "Tab", with: ["AltLeft"] }); }
+      else if (k[0] === "+") { const m = k.slice(1); if (CT.stick.has(m)) { CT.stick.delete(m); if (m === "MetaLeft") act({ do: "key", key: m }); } else CT.stick.add(m); drawKeys(); }   // (Windows twice = the start menu)
+      else withKeys(() => act({ do: "key", key: k }));
+    };
+    box.append(b);
+  }
+  for (const b of box.children) { const k = b.dataset.k; if (k === "typer") b.setAttribute("aria-pressed", String(document.activeElement === typer)); else if (k === "pad") b.setAttribute("aria-pressed", String(S.touchpad)); else if (k[0] === "+") b.setAttribute("aria-pressed", String(CT.stick.has(k.slice(1)))); }
+}
+function controlOn() {
+  if (CT.on) return controlOff("asked for");
+  if (!conn.want) setCont(true);
+  CT.asked = true;
+  if (!ctlSend({ type: "control", on: true, page: CT.id })) say("Not connected yet");
+}
+function controlOff(why, again) {                      // again: the connection broke, or he looked away: back within 2 minutes it goes on
+  if (!CT.on) return;
+  CT.again = again ? now() + 120000 : 0;
+  ctlSend({ type: "control", on: false }); controlEnd(why);
+}
+function controlEnd(why) {
+  fingerOff(); CT.on = CT.blocked = false; CT.stick.clear(); CT.down.clear(); typer.blur();
+  document.body.classList.remove("ctrl"); layout(); log(`control: off (${why})`); toldWas = ""; tell();
+}
+const helpText = (t) => { const d = document.createElement("div"); d.style.cssText = "max-width:30em;line-height:1.5"; for (const x of t) { const p = document.createElement("p"); p.textContent = x; p.style.margin = "0 0 10px"; d.append(p); } return d; };
+function controlAgain() { if (!CT.on && now() < CT.again && C.ready && conn.want && !document.hidden) { CT.again = 0; controlOn(); } }
+function controlSaid(m) {
+  if (m.blocked != null && m.on) { CT.blocked = m.blocked; toldWas = ""; return tell(); }
+  if (m.on) { CT.on = true; CT.asked = false; document.body.classList.add("ctrl"); drawKeys(); layout(); log("control: on"); say("Your taps and keys go to the PC"); return; }
+  if (CT.on) { controlEnd(m.ended || "ended by the PC"); say("Control ended: " + (m.ended || "the PC ended it")); return; }
+  if (!CT.asked) return;
+  CT.asked = false; log(`control: no (${m.why})`);
+  if (m.why === "off") Shell.window("Control the PC", helpText(["Clicking and typing from here is switched off. For safety it can only be switched on at the PC itself, once:",
+    "Open PC Relay's window there (the icon by the clock), then Programs, Screen Peek: Let my other devices click and type here.",
+    "After that you start it here for one visit at a time. The PC shows a small sign with Stop while it is on."]));
+  else say(m.why === "busy" ? "Another of your pages controls the PC now" : m.why === "locked" ? "The PC is locked: unlock it there" : m.why === "right" ? "Only Jon may control this PC" : "The PC does not allow it now");
+}
+// at the PC itself: the switch
+let mayControl = null;                                // { allowed } once the PC has told
+async function controlState(on) {
+  const r = await R.call("screen", "control" + (on == null ? "" : "?on=" + (on ? 1 : 0)), { method: on == null ? "GET" : "POST" }).catch(() => null);
+  if (r && r.ok) mayControl = r.data; else if (on != null) say((r && r.why) || "That did not work");
+  Shell.refresh();
+}
+
 // ---- Screen Wake Lock (on by default): asked for whenever the page is shown -------------------------
 let wakeLock = null;
 let wakeText = "";
@@ -3794,7 +4210,7 @@ window.PEEK = { S, sync, conn, C, log: LOG, cont: setCont,
   killUdp: () => (conn.live && conn.live.killPc ? conn.live.killPc() : "no UDP connection"),
   muteCtl: () => { C.mute = true; return "test: the control connection's messages are ignored from now on (a stalled connection)"; },
   dropCtl: () => { if (C.ws) { const ws = C.ws; ws.onclose = null; try { ws.close(); } catch (e) {} } return "test: closed the control WebSocket with no event"; },
-  set: (k, v) => { setS(k, v); return `${k} = ${v}`; }, one: onePicture, sleep: sleepNow, told, zoom: zoomTo, Z, SND, sound: soundOn, soundOff,
+  set: (k, v) => { setS(k, v); return `${k} = ${v}`; }, one: onePicture, sleep: sleepNow, told, zoom: zoomTo, Z, SND, sound: soundOn, soundOff, CT, control: controlOn,
   state: () => ({ live: conn.live ? conn.live.kind : null, gen: conn.live ? conn.live.gen : null, ready: !!(conn.live && conn.live.ready), want: conn.want,
                   ctl: C.ready, retries: conn.retries, text: $("conntext").textContent, first: T.first, firstOnPath: conn.firstOnPath,
                   drawn: T.drawn, lastDraw: T.lastDraw ? Math.round(now() - T.lastDraw) : null, warm: conn.warmAtOn }),
@@ -3844,6 +4260,7 @@ Shell.setup({
   state: () => { const t = told(); return { tone: t.tone, words: t.words }; },
   more: () => [
     { text: "One picture now", sub: "A whole new one, also while it is paused", off: signedIn() ? false : "Sign in first", run: onePicture },
+    R.can("screen.control") && !atPC() ? { text: CT.on ? "Stop controlling the PC" : "Control the PC", sub: CT.on ? "" : "Click and type there from here, for this visit", run: controlOn } : null,
     { text: "Copy the picture", off: seenAt ? false : "No picture yet", run: copyPicture },
     { text: "Save the picture", off: seenAt ? false : "No picture yet", run: savePicture },
     "-",
@@ -3862,6 +4279,11 @@ Shell.setup({
       row("switch", "autostart", "Start watching when the page opens"),
       row("switch", "background", "Go on in the background", { help: "Off: the pictures stop while you look at something else. On: they go on and use data." }),
     ] },
+    R.can("screen.control") ? { title: "Control", advanced: true, rows: [
+      nearRelay ? { kind: "switch", label: "Let my other devices click and type here", get: () => !!(mayControl && mayControl.allowed), set: (v) => controlState(v), help: "Only you, signed in, for one visit at a time. This PC shows a sign with Stop meanwhile." }
+        : { kind: "note", text: "Control the PC stands under the three dots. It is allowed once at the PC itself, in PC Relay's window." },
+      row("switch", "touchpad", "The finger works like a touchpad", { help: "Off: a tap clicks where the finger is." }),
+    ] } : null,
     { title: "Sound", advanced: true, rows: [
       row("switch", "together", "Sound and picture together", { help: "Off: the picture comes as soon as it can, before its sound." }),
       { kind: "amount", label: "The sound comes late by", min: -300, max: 700, step: 20, unit: " ms", get: () => S.late, set: (v) => setS("late", v), def: 0, when: () => S.together, help: "For Bluetooth: move it until lips and voice fit." },
@@ -3892,6 +4314,7 @@ Shell.setup({
   ],
 });
 showLab(S.lab);
+if (nearRelay) controlState();
 log(`Screen Peek ${APP_VERSION}${APP_BUILT ? " (built " + APP_BUILT + ")" : ""}: page loaded (${own ? "served by the PC" : "Cool tools"}); ${settingsText()}`);
 ADDR.then(() => log(R.base ? `talks to ${BASE}${own ? " (the relay that served this page)" : " (from the Cool tools address file)"}` : `no PC to talk to: ${R.where.why}`));
 // the PC's name ("Jon's desktop") from one light check at the start: the connection line and the Sign in box
