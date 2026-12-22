@@ -9,94 +9,131 @@
 <link rel="icon" type="image/png" sizes="16x16" href="icons/apps-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/apps-32.png">
 <link rel="apple-touch-icon" href="icons/apps-180.png">
-<!-- The Apps menu (1.73, built 2026-12-22 6:09 AM). Written by Projects\app-kit\build.py from launcher.html and
-     programs.json: edit those, never this file. Each program's Apps button opens this page in a floating window
-     (?app=<id> marks the program it came from). A tap goes to a program in the same tab (the whole tab, not this
-     window); Ctrl+click, a middle click or a long press open it in a new tab, as links do. -->
+<!-- The start page of Cool tools and the Apps menu, one page (Jon's go of 2026-12-22; 1.79, built 2026-12-22 11:40 AM). Written by
+     Projects\app-kit\build.py from launcher.html and programs.json: edit those, never this file. It is built twice: as the
+     site's index.html (the start page: with the bell for new versions) and as apps/index.html (the menu every program's Apps
+     button opens in a floating window; ?app=<id> marks the program it came from). A tap goes to a program in the same tab
+     (the whole tab, not the window); Ctrl+click, a middle click or a long press open it in a new tab, as links do. -->
 <style>
   /* No page zoom on phones (as every Cool tools page): a quick second tap is a tap, never a zoom. */
   html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; min-height: 100vh; background: #05060c; color: #eaf1ff; font: 15px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-  main { width: min(34rem, 100%); margin: 0 auto; padding: 12px 12px 16px; }
-  .alone main { padding-top: 24px; }
-  h1 { display: none; margin: 0 0 14px 4px; font-size: 2rem; background: linear-gradient(90deg, #ff3df2, #ffd23d, #3dfcff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  main { width: min(64rem, 100%); margin: 0 auto; padding: 12px 12px 16px; }
+  .alone main { padding: 18px 14px 70px; }
+  /* the title, and at the right who this browser is */
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 14px; }
+  h1 { display: none; margin: 0 0 0 2px; font-size: 2rem; line-height: 1.2; background: linear-gradient(90deg, #ff3df2, #ffd23d, #3dfcff); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .alone h1 { display: block; }
-  /* a group per box of the front page, in its colour (--accent is r, g, b) */
-  .group { --accent: 61, 252, 255; margin: 0 0 12px; }
-  .group.now { --accent: 255, 210, 61; }
-  .group.fun { --accent: 255, 61, 242; }
-  .group h2 { margin: 0 0 6px 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--accent)); }
-  a.app { display: flex; align-items: center; gap: 12px; min-height: 64px; margin: 0 0 6px; padding: 8px 10px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 13px; background: rgba(22, 26, 46, .92); color: inherit; text-decoration: none; outline: none; }
-  a.app:hover { border-color: rgba(var(--accent), .85); background: rgba(var(--accent), .07); }
-  a.app:focus-visible { border-color: rgb(var(--accent)); box-shadow: 0 0 0 2px rgb(var(--accent)); }
-  a.app:active { transform: scale(.985); }
-  a.app img { flex: none; width: 48px; height: 48px; border-radius: 11px; }
-  a.app .t { flex: 1; min-width: 0; }
-  a.app b { display: block; font-size: 15.5px; font-weight: 650; line-height: 1.25; }
-  a.app .d { display: block; margin-top: 2px; color: #9aa8c4; font-size: 13px; line-height: 1.35; }
-  a.app .ver { display: block; min-height: 1.3em; margin-top: 1px; color: #6f7c98; font-size: 11.5px; line-height: 1.3; letter-spacing: .02em; }  /* kept even while empty: nothing moves when the version arrives */
-  /* the program the menu was opened from */
-  a.app.current { border-color: rgba(var(--accent), .9); background: rgba(var(--accent), .1); }
-  a.app .here { flex: none; padding: 4px 9px; border-radius: 99px; background: rgb(var(--accent)); color: #05060c; font-size: 11px; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
-  .group.archived a.app { opacity: .82; }
-  /* the account strip: who this browser is, and the one button that matters for them */
-  .who { display: flex; align-items: center; gap: 12px; min-height: 64px; margin: 0 0 14px; padding: 8px 10px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 13px; background: rgba(30, 34, 58, .95); }
-  .who .pic { flex: none; position: relative; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: hsl(var(--hue, 220) 45% 38%); color: #fff; font-size: 20px; font-weight: 700; }
+  .who { display: flex; align-items: center; gap: 12px; min-height: 60px; flex: 1 1 100%; padding: 7px 9px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 13px; background: rgba(30, 34, 58, .95); }
+  .alone .who { flex: 0 1 auto; min-width: 0; min-height: 52px; padding: 4px 5px 4px 6px; border-radius: 99px; }
+  .who .pic { flex: none; position: relative; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: hsl(var(--hue, 220) 45% 38%); color: #fff; font-size: 20px; font-weight: 700; }
   .who .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .who .pic svg { width: 26px; height: 26px; fill: rgba(255, 255, 255, .85); }
   .who .nm { flex: 1; min-width: 0; font-size: 16px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .who .nm.none { color: #9aa8c4; font-weight: 500; }
-  .who button { all: unset; box-sizing: border-box; flex: none; min-height: 44px; padding: 0 18px; border-radius: 11px; background: #ffd23d; color: #05060c; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; }
+  .who button { all: unset; box-sizing: border-box; flex: none; min-height: 44px; padding: 0 16px; border-radius: 11px; background: #ffd23d; color: #05060c; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; }
+  .alone .who button { border-radius: 99px; }
   .who button:hover { filter: brightness(1.08); }
   .who button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin: 10px 6px 0; color: #6f7c98; font-size: 12.5px; }
+  h2 { margin: 0 0 7px 5px; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--accent)); }
+  /* what was used last on this device: four big pictures */
+  .last { --accent: 234, 241, 255; margin: 0 0 16px; }
+  .last .row4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 34rem; }
+  .last a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px 8px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 15px; background: rgba(22, 26, 46, .92); color: inherit; text-decoration: none; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+  .last a img { width: 56px; height: 56px; border-radius: 13px; }
+  .last a span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .last a:hover { border-color: rgba(255, 210, 61, .85); } .last a:focus-visible { outline: 2px solid #ffd23d; }
+  /* a group in its colour (--accent is r, g, b); two of a program beside each other on a phone, more where there is room */
+  .group { --accent: 61, 252, 255; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 7px; }
+  @media (min-width: 720px) { .alone .grid { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 9px; } .alone main { padding-top: 28px; } .alone h1 { font-size: 2.4rem; } }
+  a.app { display: flex; align-items: flex-start; gap: 10px; min-height: 74px; padding: 9px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 13px; background: rgba(22, 26, 46, .92); color: inherit; text-decoration: none; outline: none; }
+  a.app:hover { border-color: rgba(var(--accent), .85); background: rgba(var(--accent), .07); }
+  a.app:focus-visible { border-color: rgb(var(--accent)); box-shadow: 0 0 0 2px rgb(var(--accent)); }
+  a.app:active { transform: scale(.985); }
+  a.app img { flex: none; width: 44px; height: 44px; border-radius: 10px; }
+  a.app .t { flex: 1; min-width: 0; }
+  a.app b { display: block; font-size: 14.5px; font-weight: 650; line-height: 1.2; overflow-wrap: break-word; hyphens: manual; }
+  a.app .d, a.app .a { display: block; margin-top: 2px; color: #9aa8c4; font-size: 12.5px; line-height: 1.3; }
+  a.app .a { display: none; }
+  a.app .ver { display: block; min-height: 1.3em; margin-top: 3px; color: #6f7c98; font-size: 11px; line-height: 1.3; }  /* kept even while empty: nothing moves when the version arrives */
+  a.app .vl { display: none; }
+  /* "What is what?": the long descriptions, and the whole version line */
+  .what .grid { grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); }
+  .what a.app .d, .what a.app .vs { display: none; } .what a.app .a { display: block; font-size: 13.5px; line-height: 1.4; } .what a.app .vl { display: inline; }
+  /* the program the menu was opened from */
+  a.app.current { border-color: rgba(var(--accent), .9); background: rgba(var(--accent), .1); }
+  a.app .here { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 99px; background: rgb(var(--accent)); color: #05060c; font-size: 10.5px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  /* Workshop and Archived: folded */
+  details.group > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 5px; cursor: pointer; border-radius: 10px; }
+  details.group > summary::-webkit-details-marker { display: none; }
+  details.group > summary h2 { margin: 0; }
+  details.group > summary::before { content: ""; border: 5px solid transparent; border-left: 7px solid rgb(var(--accent)); border-right: 0; transition: transform .12s; }
+  details.group[open] > summary::before { transform: rotate(90deg); }
+  details.group > summary span { color: #6f7c98; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  details.group > summary:focus-visible { outline: 2px solid rgb(var(--accent)); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin: 10px 4px 0; color: #6f7c98; font-size: 12.5px; }
   .foot a { color: #b8c6e6; }
-  @media (max-width: 380px) { main { padding: 10px 8px 14px; } a.app { gap: 10px; padding: 8px; } a.app .here { padding: 3px 7px; font-size: 10px; } }
+  .foot button { all: unset; box-sizing: border-box; min-height: 40px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 10px; color: #b8c6e6; cursor: pointer; display: inline-flex; align-items: center; }
+  .foot button:hover { border-color: #ffd23d; } .foot button:focus-visible { outline: 2px solid #ffd23d; }
+  /* a program with a new version flashes (Jon, 2026-12-13) */
+  @keyframes newver { 0%, 100% { box-shadow: none; } 15%, 45%, 75% { box-shadow: 0 0 0 3px rgb(var(--accent)), 0 0 2.2rem rgba(var(--accent), .9); background: rgba(var(--accent), .22); } 30%, 60% { box-shadow: 0 0 0 1px rgba(var(--accent), .4); } }
+  a.app.newver { animation: newver 3.2s ease-in-out 1; }
+  #bell { position: fixed; right: .8rem; bottom: calc(.8rem + env(safe-area-inset-bottom)); padding: .45rem .7rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,.2); background: rgba(22,26,46,.95); color: #9aa8c4; font: inherit; font-size: .85rem; cursor: pointer; }
+  #bell.on { color: #ffd23d; border-color: #ffd23d; }
+  @media (max-width: 480px) { .alone .top { flex-wrap: nowrap; } .alone .who .nm { display: none; } .alone .who { gap: 8px; } }
+  @media (max-width: 380px) { main { padding: 10px 8px 14px; } a.app { gap: 8px; padding: 8px 7px; } a.app img { width: 38px; height: 38px; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>Apps</h1>
-  <div class="who" id="who"><span class="pic" id="who-pic" aria-hidden="true"></span><span class="nm none" id="who-name">Not signed in</span><button type="button" id="who-btn">Sign in</button></div>
-  <section class="group now" style="--accent: 255, 210, 61" aria-labelledby="g-now">
-    <h2 id="g-now">Current Projects</h2>
-    <a class="app" data-id="reader" data-ver=".t" href="../reader/" target="_top"><img src="icons/reader-48.png" srcset="icons/reader-96.png 2x, icons/reader-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Book reader</b><span class="d">Reads books aloud with AI voices</span><span class="ver"></span></span></a>
-    <a class="app" data-id="voice-manager" data-ver=".t" href="../voice-manager/" target="_top"><img src="icons/voice-manager-48.png" srcset="icons/voice-manager-96.png 2x, icons/voice-manager-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Voice Manager</b><span class="d">Make voices and give them to the people of your books</span><span class="ver"></span></span></a>
-    <a class="app" data-id="file-manager" data-ver=".t" href="../file-manager/" target="_top"><img src="icons/file-manager-48.png" srcset="icons/file-manager-96.png 2x, icons/file-manager-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Cloud File Manager</b><span class="d">Your files and the Shared Folder</span><span class="ver"></span></span></a>
-    <a class="app" data-id="settings" data-ver=".t" href="../settings/" target="_top"><img src="icons/settings-48.png" srcset="icons/settings-96.png 2x, icons/settings-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Settings</b><span class="d">Your account, and the PC's settings</span><span class="ver"></span></span></a>
-    <a class="app" data-id="text-editor" data-ver=".t" href="../text-editor/" target="_top"><img src="icons/text-editor-48.png" srcset="icons/text-editor-96.png 2x, icons/text-editor-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Text editor</b><span class="d">Write and change plain text files</span><span class="ver"></span></span></a>
-    <a class="app" data-id="model-constellations" data-ver=".t" href="../model-constellations/" target="_top"><img src="icons/model-constellations-48.png" srcset="icons/model-constellations-96.png 2x, icons/model-constellations-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Model Constellations</b><span class="d">Charts of the local AI models, to pick one</span><span class="ver"></span></span></a>
-    <a class="app" data-id="model-constellations-2" data-ver=".t" href="../model-constellations-2/" target="_top"><img src="icons/model-constellations-2-48.png" srcset="icons/model-constellations-2-96.png 2x, icons/model-constellations-2-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Model Constellations 2</b><span class="d">Which AI model for which job, in living charts</span><span class="ver"></span></span></a>
-    <a class="app" data-id="table-reader" data-ver=".t" href="../table-reader/" target="_top"><img src="icons/table-reader-48.png" srcset="icons/table-reader-96.png 2x, icons/table-reader-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Table reader</b><span class="d">View, sort, filter and edit tables</span><span class="ver"></span></span></a>
-    <a class="app" data-id="home-link" data-ver=".t" href="../home-link/" target="_top"><img src="icons/home-link-48.png" srcset="icons/home-link-96.png 2x, icons/home-link-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Home Link</b><span class="d">Jon's desktop and its AI, live</span><span class="ver"></span></span></a>
+  <header class="top"><h1>Cool tools</h1>
+  <div class="who" id="who"><span class="pic" id="who-pic" aria-hidden="true"></span><span class="nm none" id="who-name">Not signed in</span><button type="button" id="who-btn">Sign in</button></div></header>
+  <section class="last" id="last" aria-labelledby="g-last" hidden><h2 id="g-last">Last used</h2><div class="row4" id="last4"></div></section>
+  <section class="group day" style="--accent: 255, 210, 61" aria-labelledby="g-day"><h2 id="g-day">Every day</h2>
+    <div class="grid">
+    <a class="app" data-id="home-link" data-ver=".t" data-short href="../home-link/" target="_top"><img src="icons/home-link-48.png" srcset="icons/home-link-96.png 2x, icons/home-link-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Home Link</b><span class="d">The PC and its AI, live</span><span class="a">Live graphs of Jon's desktop (processor, memory, graphics, disks, network) and the local AI: its models, sessions, memory saves and a live chat.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="reader" data-ver=".t" data-short href="../reader/" target="_top"><img src="icons/reader-48.png" srcset="icons/reader-96.png 2x, icons/reader-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Book reader</b><span class="d">Reads books aloud with AI voices</span><span class="a">Reads books and documents aloud with AI voices that run in your browser. Open from the Cloud File Manager or this device; several books, each with its own place.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="file-manager" data-ver=".t" data-short href="../file-manager/" target="_top"><img src="icons/file-manager-48.png" srcset="icons/file-manager-96.png 2x, icons/file-manager-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Cloud File Manager</b><span class="d">Your files and the Shared Folder</span><span class="a">Your files and the Shared Folder, from anywhere: open, download, upload, move, rename and delete (into a trash).</span><span class="ver"></span></span></a>
+    <a class="app" data-id="text-editor" data-ver=".t" data-short href="../text-editor/" target="_top"><img src="icons/text-editor-48.png" srcset="icons/text-editor-96.png 2x, icons/text-editor-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Text editor</b><span class="d">Write and change plain text files</span><span class="a">Opens, changes and saves any plain text file in the Cloud File Manager or on this device: notes, lists, subtitles, settings files. Search and replace across the whole file.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="table-reader" data-ver=".t" data-short href="../table-reader/" target="_top"><img src="icons/table-reader-48.png" srcset="icons/table-reader-96.png 2x, icons/table-reader-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Table reader</b><span class="d">View, sort, filter and edit tables</span><span class="a">Opens CSV and spreadsheet files, shows them as tables you can sort, filter, tidy and calculate on, with formulas that find themselves as you type. Saves back as CSV, Excel or JSON.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="voice-manager" data-ver=".t" data-short href="../voice-manager/" target="_top"><img src="icons/voice-manager-48.png" srcset="icons/voice-manager-96.png 2x, icons/voice-manager-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Voice Manager</b><span class="d">Make voices, give them to your books</span><span class="a">Make a voice from your own words, change it, hear it at once, and let several voices play a small scene. The people of your books get their voices here.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="screen-peek" data-ver=".t" data-short href="../screen-peek/" target="_top"><img src="icons/screen-peek-48.png" srcset="icons/screen-peek-96.png 2x, icons/screen-peek-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Screen Peek</b><span class="d">The PC's screen, live</span><span class="a">The screen of Jon's PC, live: opens and watches by itself. For those allowed to use it.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="settings" data-ver=".t" data-short href="../settings/" target="_top"><img src="icons/settings-48.png" srcset="icons/settings-96.png 2x, icons/settings-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Settings</b><span class="d">Your account, this device, the PC</span><span class="a">Your name, picture, password and devices; what this device keeps, and light or dark for all programs. For Jon also the PC, the people, the files and who did what.</span><span class="ver"></span></span></a>
+    </div>
   </section>
-  <section class="group fun" style="--accent: 255, 61, 242" aria-labelledby="g-fun">
-    <h2 id="g-fun">Fun Projects</h2>
-    <a class="app" data-id="plan-cutter" data-ver=".t" href="../plan-cutter/" target="_top"><img src="icons/plan-cutter-48.png" srcset="icons/plan-cutter-96.png 2x, icons/plan-cutter-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Plan Cutter</b><span class="d">Lay and cut sheets in a crooked room</span><span class="ver"></span></span></a>
+  <section class="group ai" style="--accent: 61, 252, 255" aria-labelledby="g-ai"><h2 id="g-ai">Local AI</h2>
+    <div class="grid">
+    <a class="app" data-id="model-constellations-2" data-ver=".t" data-short href="../model-constellations-2/" target="_top"><img src="icons/model-constellations-2-48.png" srcset="icons/model-constellations-2-96.png 2x, icons/model-constellations-2-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Model Constellations 2</b><span class="d">Which AI model for which job</span><span class="a">Every local AI model seen from many sides: the best ones for each job, bubble charts that move and play music, and the tests still worth running.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="benchmark-review" data-ver=".t" data-short href="../benchmark-review/" target="_top"><img src="icons/benchmark-review-48.png" srcset="icons/benchmark-review-96.png 2x, icons/benchmark-review-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Benchmark Review</b><span class="d">Every benchmark question and answer</span><span class="a">Browse every local-model benchmark test: the questions, the answers, the grades and why, and add your own grades on Preliminary 2.</span><span class="ver"></span></span></a>
+    </div>
   </section>
-  <section class="group games" style="--accent: 61, 142, 255" aria-labelledby="g-games">
-    <h2 id="g-games">Games</h2>
-    <a class="app" data-id="thaw" data-ver=".t" href="../thaw/" target="_top"><img src="icons/thaw-48.png" srcset="icons/thaw-96.png 2x, icons/thaw-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Thaw</b><span class="d">Bring dead planets back to life</span><span class="ver"></span></span></a>
-    <a class="app" data-id="woodhex" data-ver=".t" href="../woodhex/" target="_top"><img src="icons/woodhex-48.png" srcset="icons/woodhex-96.png 2x, icons/woodhex-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Woodhex</b><span class="d">Wooden triangle puzzles, with solvers to watch</span><span class="ver"></span></span></a>
-    <a class="app" data-id="mayhem" data-ver=".t" href="../mayhem/" target="_top"><img src="icons/mayhem-48.png" srcset="icons/mayhem-96.png 2x, icons/mayhem-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Mirror, Signal, Mayhem (prototype)</b><span class="d">Learn to drive in Oregon. Then cause mayhem. (Prototype)</span><span class="ver"></span></span></a>
+  <section class="group fun" style="--accent: 255, 61, 242" aria-labelledby="g-fun"><h2 id="g-fun">Fun</h2>
+    <div class="grid">
+    <a class="app" data-id="thaw" data-ver=".t" data-short href="../thaw/" target="_top"><img src="icons/thaw-48.png" srcset="icons/thaw-96.png 2x, icons/thaw-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Thaw</b><span class="d">Bring dead planets back to life</span><span class="a">A game with a real climate model. Wake a planet that is frozen solid or far too hot, then switch your machines off and see whether it stays alive on its own.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="woodhex" data-ver=".t" data-short href="../woodhex/" target="_top"><img src="icons/woodhex-48.png" srcset="icons/woodhex-96.png 2x, icons/woodhex-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Woodhex</b><span class="d">Wooden triangle puzzles, with solvers to watch</span><span class="a">Fit wooden pieces into a hexagon and other boards. Every level is solvable. Watch six solving methods race, and let local AIs play it with a command.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="mayhem" data-ver=".t" data-short href="../mayhem/" target="_top"><img src="icons/mayhem-48.png" srcset="icons/mayhem-96.png 2x, icons/mayhem-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Mirror, Signal, Mayhem</b><span class="d">Learn to drive in Oregon. Then cause mayhem.</span><span class="a">A 3D driving game that teaches the 2026-2027 Oregon Driver Manual: signs, lanes, turns, parking, weather and defensive driving, with cops when you speed. Silly, true and fun. Prototype: one town to drive freely for now; the roads, lessons and voices are still being built.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="plan-cutter" data-ver=".t" data-short href="../plan-cutter/" target="_top"><img src="icons/plan-cutter-48.png" srcset="icons/plan-cutter-96.png 2x, icons/plan-cutter-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Plan Cutter</b><span class="d">Lay and cut sheets in a crooked room</span><span class="a">Draw a crooked room, lay sheet material on a ceiling or wall, cut it along the walls and get the numbers to mark on the real board.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="feel-o-meter" data-ver=".t" data-short href="../feel-o-meter/" target="_top"><img src="icons/feel-o-meter-48.png" srcset="icons/feel-o-meter-96.png 2x, icons/feel-o-meter-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Feel-o-Meter</b><span class="d">Slide from bad to good: show how you feel</span><span class="a">One slider from bad to good, and a face that fills the screen: from a skull, through every kind of sick, up to star-struck.</span><span class="ver"></span></span></a>
+    </div>
   </section>
-  <section class="group test" style="--accent: 61, 252, 255" aria-labelledby="g-test">
-    <h2 id="g-test">Testing</h2>
-    <a class="app" data-id="screen-peek" data-ver=".t" href="../screen-peek/" target="_top"><img src="icons/screen-peek-48.png" srcset="icons/screen-peek-96.png 2x, icons/screen-peek-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Screen Peek</b><span class="d">The screen of Jon's PC, live</span><span class="ver"></span></span></a>
-    <a class="app" data-id="simple-bench" data-ver=".t" href="../simple-bench/" target="_top"><img src="icons/simple-bench-48.png" srcset="icons/simple-bench-96.png 2x, icons/simple-bench-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Simple Bench</b><span class="d">A 10-second test of this device</span><span class="ver"></span></span></a>
-    <a class="app" data-id="benchmark-review" data-ver=".t" href="../benchmark-review/" target="_top"><img src="icons/benchmark-review-48.png" srcset="icons/benchmark-review-96.png 2x, icons/benchmark-review-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Benchmark Review</b><span class="d">Read every benchmark question, answer and grade</span><span class="ver"></span></span></a>
-    <a class="app" data-id="browser-storage" data-ver=".t" href="../browser-storage/" target="_top"><img src="icons/browser-storage-48.png" srcset="icons/browser-storage-96.png 2x, icons/browser-storage-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Browser app cache manager</b><span class="d">See and delete what these tools stored</span><span class="ver"></span></span></a>
-    <a class="app" data-id="mayhem-lab" data-ver=".t" href="../mayhem-lab/" target="_top"><img src="icons/mayhem-lab-48.png" srcset="icons/mayhem-lab-96.png 2x, icons/mayhem-lab-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Mayhem Lab</b><span class="d">Test the driving game's horns, voices and sounds</span><span class="ver"></span></span></a>
-    <a class="app" data-id="mayhem-keytest" data-ver=".t" href="../mayhem-keytest/" target="_top"><img src="icons/mayhem-keytest-48.png" srcset="icons/mayhem-keytest-96.png 2x, icons/mayhem-keytest-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Mayhem Key Tester</b><span class="d">See which keys the driving game can really use</span><span class="ver"></span></span></a>
-    <a class="app" data-id="feel-o-meter" data-ver=".t" href="../feel-o-meter/" target="_top"><img src="icons/feel-o-meter-48.png" srcset="icons/feel-o-meter-96.png 2x, icons/feel-o-meter-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Feel-o-Meter</b><span class="d">Slide from bad to good: show how you feel</span><span class="ver"></span></span></a>
-    <a class="app" data-id="banding-test" data-ver=".t" href="../banding-test/" target="_top"><img src="icons/banding-test-48.png" srcset="icons/banding-test-96.png 2x, icons/banding-test-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Gradient Banding Test</b><span class="d">A moving dark gradient to test video codecs</span><span class="ver"></span></span></a>
-  </section>
-  <section class="group archived" style="--accent: 150, 160, 182" aria-labelledby="g-archived">
-    <h2 id="g-archived">Archived</h2>
-    <a class="app" data-id="hyperwave" data-ver=".t" href="../hyperwave/" target="_top"><img src="icons/hyperwave-48.png" srcset="icons/hyperwave-96.png 2x, icons/hyperwave-144.png 3x" width="48" height="48" alt=""><span class="t"><b>HYPERWAVE Studio</b><span class="d">Experimental, no longer worked on</span><span class="ver"></span></span></a>
-  </section>
-  <p class="foot"><a href="../" target="_top">The Cool tools front page</a><span>Apps 1.73</span></p>
+  <details class="group workshop" style="--accent: 61, 142, 255"><summary><h2 id="g-workshop">Workshop</h2><span>Simple Bench, Mayhem Lab, Mayhem Key Tester, Gradient Banding Test</span></summary>
+    <div class="grid">
+    <a class="app" data-id="simple-bench" data-ver=".t" data-short href="../simple-bench/" target="_top"><img src="icons/simple-bench-48.png" srcset="icons/simple-bench-96.png 2x, icons/simple-bench-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Simple Bench</b><span class="d">A 10-second test of this device</span><span class="a">A 10-second device test: processor and graphics card scores, and which voice and settings the Book reader would suggest on this device.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="mayhem-lab" data-ver=".t" data-short href="../mayhem-lab/" target="_top"><img src="icons/mayhem-lab-48.png" srcset="icons/mayhem-lab-96.png 2x, icons/mayhem-lab-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Mayhem Lab</b><span class="d">Test the driving game's horns, voices and sounds</span><span class="a">The test bench for Mirror, Signal, Mayhem: horns made in code next to recordings, voices through every kind of speaker, engines, sounds, music, signs and car physics.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="mayhem-keytest" data-ver=".t" data-short href="../mayhem-keytest/" target="_top"><img src="icons/mayhem-keytest-48.png" srcset="icons/mayhem-keytest-96.png 2x, icons/mayhem-keytest-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Mayhem Key Tester</b><span class="d">See which keys the driving game can really use</span><span class="a">Logs every key press and focus change through the driving game's own key handling, on a drawn keyboard, so you can see which keys a web page can catch and keep.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="banding-test" data-ver=".t" data-short href="../banding-test/" target="_top"><img src="icons/banding-test-48.png" srcset="icons/banding-test-96.png 2x, icons/banding-test-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Gradient Banding Test</b><span class="d">A moving dark gradient to test video codecs</span><span class="a">A full-screen gradient from pitch black to deep shadow, to record and see how a video codec bands the dark.</span><span class="ver"></span></span></a>
+    </div>
+  </details>
+  <details class="group archived" style="--accent: 150, 160, 182"><summary><h2 id="g-archived">Archived</h2><span>HYPERWAVE Studio, Model Constellations</span></summary>
+    <div class="grid">
+    <a class="app" data-id="hyperwave" data-ver=".t" data-short href="../hyperwave/" target="_top"><img src="icons/hyperwave-48.png" srcset="icons/hyperwave-96.png 2x, icons/hyperwave-144.png 3x" width="48" height="48" alt=""><span class="t"><b>HYPERWAVE Studio</b><span class="d">Experimental, no longer worked on</span><span class="a">Sound-reactive visuals: shapes, fractals and 4D forms that react to sound. Experimental and no longer worked on.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="model-constellations" data-ver=".t" data-short href="../model-constellations/" target="_top"><img src="icons/model-constellations-48.png" srcset="icons/model-constellations-96.png 2x, icons/model-constellations-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Model Constellations</b><span class="d">The first charts of the AI models</span><span class="a">Interactive bubble charts of Jon's local AI models: live speed, size, context and reading vs writing, to help pick the right model.</span><span class="ver"></span></span></a>
+    </div>
+  </details>
+  <p class="foot"><button type="button" id="what" aria-pressed="false">What is what?</button><a href="../" target="_top">The start page</a><span>Apps 1.79</span></p>
 </main>
 <script>
 (function () {
@@ -105,10 +142,11 @@
   // README.md): "ready" as soon as this runs (the button shows a plain message instead when it never comes),
   // "escape" for an Escape nothing here used, "close" to close the window. This page has no powers (a list of links),
   // so it answers whichever page framed it.
-  const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  const front = document.documentElement.hasAttribute("data-front");
+  const framed = !front && (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
   const post = (m) => { if (framed) window.parent.postMessage(Object.assign({ wk: 1 }, m), "*"); };
   document.documentElement.classList.add(framed ? "framed" : "alone");
-  const links = Array.from(document.querySelectorAll("a.app"));
+  const links = Array.from(document.querySelectorAll(".group a.app"));
   // The program this menu was opened from (?app=<id>): marked "You are here"; a plain click on it closes the menu
   // instead of loading the same program again (Ctrl+click still opens it in a new tab).
   const here = new URLSearchParams(location.search).get("app") || "";
@@ -119,8 +157,32 @@
     const tag = document.createElement("span");
     tag.className = "here";
     tag.textContent = "You are here";
-    a.append(tag);
+    a.querySelector(".t").append(tag);
+    const fold = a.closest("details"); if (fold) fold.open = true;
   }
+  // What was used last on this device: every program says so when it opens (the live Apps button, shell.js: localStorage
+  // "ct-used", { id: time }). Four of them, the newest first, without the one this menu was opened from.
+  function last() {
+    let used = {};
+    try { used = JSON.parse(localStorage.getItem("ct-used") || "{}") || {}; } catch (e) {}
+    const list = Object.entries(used).filter(([id, t]) => id !== here && Number(t) > 0).sort((a, b) => b[1] - a[1]).map(([id]) => links.find((a) => a.dataset.id === id)).filter(Boolean).slice(0, 4);
+    const box = document.getElementById("last4");
+    document.getElementById("last").hidden = !list.length;
+    const key = list.map((a) => a.dataset.id).join();
+    if (box.dataset.key === key) return;
+    box.dataset.key = key;
+    box.replaceChildren(...list.map((a) => {
+      const l = document.createElement("a"), i = a.querySelector("img").cloneNode(), s = document.createElement("span");
+      l.className = "app4"; l.href = a.href; l.target = "_top"; l.dataset.id = a.dataset.id;
+      i.width = i.height = 56;
+      s.textContent = a.querySelector("b").textContent;
+      l.append(i, s);
+      return l;
+    }));
+  }
+  last();
+  window.addEventListener("storage", (e) => { if (e.key === "ct-used") last(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) last(); });
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a.app.current");
     if (!a || !framed || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -131,7 +193,7 @@
   // A program opened from here takes that step's place instead of coming after it: otherwise the first Back from the
   // new program lands on the old page with no sheet, and nothing seems to happen (2026-12-22).
   document.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest("a.app, .foot a");
+    const a = e.target.closest && e.target.closest("a.app, a.app4, .foot a");
     if (!a || !framed || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     let step = false;
     try { step = !!(window.top.history.state && window.top.history.state.wkSheet); } catch (x) {}   // (a host on another site: a plain link)
@@ -139,29 +201,47 @@
     e.preventDefault();
     window.top.location.replace(a.href);
   });
-  // Keys: up and down (Home, End) move between the programs, Enter goes, Escape closes the window.
+  // "What is what?": the long descriptions of all programs at once
+  const what = document.getElementById("what");
+  what.addEventListener("click", () => { const on = document.documentElement.classList.toggle("what"); what.setAttribute("aria-pressed", String(on)); what.textContent = on ? "Short again" : "What is what?"; });
+  // Keys: the arrows move between the programs (to the nearest one in that direction), Home and End to the first and the
+  // last, Enter goes, Escape closes the window.
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { if (!e.defaultPrevented) post({ type: "escape" }); return; }
-    const i = links.indexOf(document.activeElement);
-    let j = -1;
-    if (e.key === "ArrowDown") j = i < 0 ? 0 : Math.min(links.length - 1, i + 1);
-    else if (e.key === "ArrowUp") j = i < 0 ? links.length - 1 : Math.max(0, i - 1);
-    else if (e.key === "Home") j = 0;
-    else if (e.key === "End") j = links.length - 1;
-    if (j >= 0) { e.preventDefault(); links[j].focus(); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const all = [...document.querySelectorAll("a.app4, .group a.app")].filter((a) => a.getClientRects().length && !a.closest("details:not([open])")), cur = all.indexOf(document.activeElement);
+    let to = null;
+    if (e.key === "Home") to = all[0];
+    else if (e.key === "End") to = all[all.length - 1];
+    else if (/^Arrow/.test(e.key)) {
+      if (cur < 0) to = e.key === "ArrowUp" || e.key === "ArrowLeft" ? all[all.length - 1] : all[0];
+      else {
+        const r = all[cur].getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, side = e.key === "ArrowLeft" || e.key === "ArrowRight", sign = e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1;
+        if (side) to = all[cur + sign] || null;
+        else {
+          let best = Infinity;
+          for (const a of all) {
+            const q = a.getBoundingClientRect(), dy = (q.top + q.height / 2 - y) * sign, dx = Math.abs(q.left + q.width / 2 - x);
+            if (dy > 12 && dy * 4 + dx < best) { best = dy * 4 + dx; to = a; }
+          }
+        }
+      }
+    } else return;
+    e.preventDefault();
+    if (to) to.focus();
   });
-  // Each program's version and build date ("Version 1.0.29 · updated Nov 7, 2026, 5:03 PM") come from its
-  // version.json: versions.js, below, fills the links marked data-ver.
+  // Each program's version and how long ago it was made come from its version.json: versions.js, below, fills the links
+  // marked data-ver.
   if (framed) {
     post({ type: "ready", version: 1, app: "apps" });
     // The keys start on the first other program: now, and again when the window kit focuses this frame (which
     // happens just after it opens and would leave nothing focused here).
-    const first = links.find((a) => !a.classList.contains("current")) || links[0];
+    const first = document.querySelector("a.app4") || links.find((a) => !a.classList.contains("current")) || links[0];
     const start = () => { if (first && (!document.activeElement || document.activeElement === document.body)) try { first.focus({ preventScroll: true }); } catch (e) {} };
     start();
     window.addEventListener("focus", () => setTimeout(start, 0), { once: true });
   }
-  window.APPS_MENU = { version: "1.73", here, framed };
+  window.APPS_MENU = { version: "1.79", here, framed, front, last };
   // Back from the account page (it goes back in this frame's history): the window's title is the menu's again.
   if (framed) post({ type: "title", text: "Apps" });
 })();
@@ -206,6 +286,7 @@
    R.on("account", fn);            // fn(account or null)
    R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
    await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
+   await R.link("home-link", "api/...", "clip.mp4");   // { ok, url }: for <video src>: read in pieces, no sign-in to send
    R.call, R.fetch, R.url, R.ws, R.open, R.pcName, R.address, R.watch     // as in relay-client 2
 */
 (function (root) {
@@ -489,6 +570,13 @@
         return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
       } finally { clearTimeout(timer); }
     }
+    // link: an address for one file of a program that the browser reads by itself, in pieces: <video src>, <audio src>, a
+    // download (relay 3.7). path as in url(); name: what the file is called. { ok, url, until, why, kind }. It is this
+    // person's on this device, for 12 hours after its last use; when it has ended (the video's "error"), ask again.
+    async link(service, path, name) {
+      const r = await this.api("link", { method: "POST", json: { path: `/svc/${service}/${String(path || "").replace(/^\/+/, "")}`, name: name || "" } });
+      return r.ok ? { ok: true, url: this.base + r.data.url, until: r.data.until, why: "", kind: "" } : { ok: false, url: "", until: 0, why: r.why, kind: r.kind };
+    }
     // ---- the light check ----
     async ping(timeoutMs) {
       timeoutMs = timeoutMs || 8000;
@@ -672,7 +760,7 @@
 (function () {
   "use strict";
   if (!window.RelayClient) return;
-  const R = RelayClient.create({ app: "apps" });
+  const R = RelayClient.create(window.APPS_MENU.front ? { app: "apps", addressFile: "relay.json" } : { app: "apps" });
   const $ = (id) => document.getElementById(id);
   const pic = $("who-pic"), nameEl = $("who-name"), btn = $("who-btn");
   const PERSON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z"/></svg>';
@@ -718,6 +806,7 @@
     draw(r.ok ? r.account : R.account());
   }
   btn.addEventListener("click", () => {
+    if (window.APPS_MENU.front) { location.href = new URL("settings/#you", location.href).href; return; }   // (the start page: Settings, You)
     const u = new URL("../settings/account.html?from=apps&r=2", location.href), app = new URLSearchParams(location.search).get("app");
     if (app) u.searchParams.set("app", app);
     location.replace(u.href);
@@ -731,7 +820,7 @@
 })();
 </script>
 <script>
-/* versions.js 1.73: each program's version, the date it was last built and how long ago that was, under its line
+/* versions.js 1.79: each program's version, the date it was last built and how long ago that was, under its line
    on the Cool tools front page and in the Apps menu. ONE source: Projects\app-kit\versions.js (built into the menu;
    published as https://jonnystokes.github.io/cooltools/apps/versions.js, which the front page loads).
 
@@ -739,6 +828,8 @@
    (Jon's 12-hour time on his PC, read as this device's local time; an ISO date is understood too). A link marked
    data-ver="<selector>" gets a line inside that element:
        Version 1.0.29 · updated Nov 7, 2026, 5:03 PM · 2 minutes and 30 seconds ago
+   A link with data-short gets a short one too ("V1.0.29 · 2 min ago", .vs) beside the whole one (.vl): the page's own CSS
+   shows one of the two (the start page: the short one, with "What is what?" the whole one).
    No date: just the version. No file (or one that cannot be read): nothing.
 
    "Ago" (Jon, 2026-11-07): the two biggest units, from years, months (calendar years and months), weeks, days,
@@ -830,6 +921,17 @@
     if (m >= 1) return both(m, "month", Math.round((b - addMonths(a, m)) / WEEK), "week") + " ago";
     return fixed(ms) + " ago";
   }
+  // the biggest unit alone, for a narrow place: "2 min ago", "22 h ago", "3 days ago", "4 months ago"
+  function shortAgo(a, b) {
+    b = b || new Date();
+    const ms = b - a;
+    if (!(ms >= 45 * SEC)) return "just now";
+    if (ms < 59.5 * MIN) return Math.max(1, Math.round(ms / MIN)) + " min ago";
+    if (ms < 23.5 * HOUR) return Math.max(1, Math.round(ms / HOUR)) + " h ago";
+    const m = monthsBetween(a, b);
+    if (m >= 12) return plural(Math.round(m / 12), "year") + " ago";
+    return m >= 1 ? plural(m, "month") + " ago" : plural(Math.max(1, Math.round(ms / DAY)), "day") + " ago";
+  }
   const tickFor = (ms) => (ms < MIN ? 50 : ms < HOUR ? SEC : ms < DAY ? 15 * SEC : ms < 30 * DAY ? 5 * MIN : 30 * MIN);
 
   // ---- the lines ---------------------------------------------------------------------------------------------------
@@ -855,7 +957,7 @@
     let next = 30 * MIN;
     for (const x of live) {
       if (!x.el.isConnected) continue;
-      x.el.textContent = sep + nb(ago(x.at, now));
+      x.el.textContent = sep + nb(x.short ? shortAgo(x.at, now) : ago(x.at, now));
       next = Math.min(next, tickFor(now - x.at));
     }
     timer = setTimeout(tick, next);
@@ -870,18 +972,28 @@
       let s = box.querySelector(".ver");   // the line's place, kept by the page so nothing moves when it arrives
       if (!s) { s = document.createElement("span"); s.className = "ver"; box.append(s); }
       s.textContent = "";
-      s.append(nb("Version " + v.version) + (v.date ? sep + nb("updated " + v.date) : ""));
-      if (v.at) {
+      const put = (box, text, short) => {
+        box.append(text);
+        if (!v.at) return;
         const g = document.createElement("span");
         g.className = "ago";
-        s.append(g);
-        live.push({ el: g, at: v.at });
+        box.append(g);
+        live.push({ el: g, at: v.at, short });
+      };
+      const long = nb("Version " + v.version) + (v.date ? sep + nb("updated " + v.date) : "");
+      if (!a.hasAttribute("data-short")) put(s, long, false);
+      else {   // both: .vs the short one, .vl the whole one (the page shows one of them); the whole one also as a hint
+        const vs = document.createElement("span"), vl = document.createElement("span");
+        vs.className = "vs"; vl.className = "vl";
+        put(vs, "V" + v.version, true); put(vl, long, false);
+        s.append(vs, vl);
+        s.title = v.text;
       }
       tick();
     }).catch(() => {});
   }
   function fillAll(scope) { for (const a of (scope || document).querySelectorAll("a[data-ver]")) fill(a, a.getAttribute("data-ver")); }
-  root.AppsVersions = { parse, when, ago, line, info, fill, fillAll };
+  root.AppsVersions = { parse, when, ago, shortAgo, line, info, fill, fillAll };
   if (typeof document !== "undefined") {
     document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else tick(); });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => fillAll());

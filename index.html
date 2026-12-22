@@ -1,103 +1,1018 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-front>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05060c">
 <title>Cool tools</title>
 <link rel="icon" type="image/png" sizes="16x16" href="apps/icons/apps-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="apps/icons/apps-32.png">
 <link rel="apple-touch-icon" href="apps/icons/apps-180.png">
+<!-- The start page of Cool tools and the Apps menu, one page (Jon's go of 2026-12-22; 1.79, built 2026-12-22 11:40 AM). Written by
+     Projects\app-kit\build.py from launcher.html and programs.json: edit those, never this file. It is built twice: as the
+     site's index.html (the start page: with the bell for new versions) and as apps/index.html (the menu every program's Apps
+     button opens in a floating window; ?app=<id> marks the program it came from). A tap goes to a program in the same tab
+     (the whole tab, not the window); Ctrl+click, a middle click or a long press open it in a new tab, as links do. -->
 <style>
-  /* No page zoom on phones (Jon, 2026-11-07): the viewport tag fixes the scale; a quick second tap is a tap, never a zoom. */
-  html { touch-action: manipulation; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #05060c; color: #eaf1ff; font-family: "Segoe UI", system-ui, sans-serif; }
-  main { width: min(40rem, calc(100vw - 2rem)); padding: 1.6rem 0 2rem; }
-  h1 { width: fit-content; font-size: 2.4rem; margin: 0 0 1.2rem; background: linear-gradient(90deg, #ff3df2, #ffd23d, #3dfcff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  /* A box per group, edged in one of the title's three colours (--accent is r, g, b). */
-  .group { --accent: 61, 252, 255; margin: 0 0 1.3rem; padding: 1rem; border: 1px solid rgba(var(--accent), .42); border-radius: 1.1rem; background: rgba(var(--accent), .035); box-shadow: 0 0 2rem -1.2rem rgba(var(--accent), .7); }
-  .group.now { --accent: 255, 210, 61; }
-  .group.fun { --accent: 255, 61, 242; }
-  .group h2 { margin: 0 0 .8rem .2rem; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--accent)); }
-  /* A program: its icon (Projects\app-kit\icons), its name, its line, and its version and build date once its
-     version.json is read. */
-  a.tool { display: flex; align-items: center; gap: 1rem; margin-top: .7rem; padding: 1rem 1.2rem; border-radius: .8rem; border: 1px solid rgba(255,255,255,.16); background: rgba(22,26,46,.9); color: inherit; text-decoration: none; }
-  .group h2 + a.tool { margin-top: 0; }
-  a.tool:hover, a.tool:focus-visible { border-color: rgb(var(--accent)); }
-  a.tool .ico { flex: none; width: 48px; height: 48px; border-radius: 11px; }
-  a.tool .txt { display: block; flex: 1; min-width: 0; }
-  a.tool b { font-size: 1.2rem; }
-  a.tool .txt > span { display: block; margin-top: .3rem; color: #9aa8c4; line-height: 1.45; }
-  a.tool .txt > .ver { min-height: 1.3em; margin-top: .35rem; color: #6f7c98; font-size: .85rem; letter-spacing: .02em; line-height: 1.3; }  /* kept even while empty: nothing moves when the version arrives */
-  /* Auto refresh (Jon, 2026-12-13): a program whose version changed is scrolled to and flashes. */
+  /* No page zoom on phones (as every Cool tools page): a quick second tap is a tap, never a zoom. */
+  html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100vh; background: #05060c; color: #eaf1ff; font: 15px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+  main { width: min(64rem, 100%); margin: 0 auto; padding: 12px 12px 16px; }
+  .alone main { padding: 18px 14px 70px; }
+  /* the title, and at the right who this browser is */
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 14px; }
+  h1 { display: none; margin: 0 0 0 2px; font-size: 2rem; line-height: 1.2; background: linear-gradient(90deg, #ff3df2, #ffd23d, #3dfcff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .alone h1 { display: block; }
+  .who { display: flex; align-items: center; gap: 12px; min-height: 60px; flex: 1 1 100%; padding: 7px 9px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 13px; background: rgba(30, 34, 58, .95); }
+  .alone .who { flex: 0 1 auto; min-width: 0; min-height: 52px; padding: 4px 5px 4px 6px; border-radius: 99px; }
+  .who .pic { flex: none; position: relative; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: hsl(var(--hue, 220) 45% 38%); color: #fff; font-size: 20px; font-weight: 700; }
+  .who .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .who .pic svg { width: 26px; height: 26px; fill: rgba(255, 255, 255, .85); }
+  .who .nm { flex: 1; min-width: 0; font-size: 16px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .who .nm.none { color: #9aa8c4; font-weight: 500; }
+  .who button { all: unset; box-sizing: border-box; flex: none; min-height: 44px; padding: 0 16px; border-radius: 11px; background: #ffd23d; color: #05060c; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; }
+  .alone .who button { border-radius: 99px; }
+  .who button:hover { filter: brightness(1.08); }
+  .who button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  h2 { margin: 0 0 7px 5px; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--accent)); }
+  /* what was used last on this device: four big pictures */
+  .last { --accent: 234, 241, 255; margin: 0 0 16px; }
+  .last .row4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 34rem; }
+  .last a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px 8px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 15px; background: rgba(22, 26, 46, .92); color: inherit; text-decoration: none; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+  .last a img { width: 56px; height: 56px; border-radius: 13px; }
+  .last a span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .last a:hover { border-color: rgba(255, 210, 61, .85); } .last a:focus-visible { outline: 2px solid #ffd23d; }
+  /* a group in its colour (--accent is r, g, b); two of a program beside each other on a phone, more where there is room */
+  .group { --accent: 61, 252, 255; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 7px; }
+  @media (min-width: 720px) { .alone .grid { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 9px; } .alone main { padding-top: 28px; } .alone h1 { font-size: 2.4rem; } }
+  a.app { display: flex; align-items: flex-start; gap: 10px; min-height: 74px; padding: 9px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 13px; background: rgba(22, 26, 46, .92); color: inherit; text-decoration: none; outline: none; }
+  a.app:hover { border-color: rgba(var(--accent), .85); background: rgba(var(--accent), .07); }
+  a.app:focus-visible { border-color: rgb(var(--accent)); box-shadow: 0 0 0 2px rgb(var(--accent)); }
+  a.app:active { transform: scale(.985); }
+  a.app img { flex: none; width: 44px; height: 44px; border-radius: 10px; }
+  a.app .t { flex: 1; min-width: 0; }
+  a.app b { display: block; font-size: 14.5px; font-weight: 650; line-height: 1.2; overflow-wrap: break-word; hyphens: manual; }
+  a.app .d, a.app .a { display: block; margin-top: 2px; color: #9aa8c4; font-size: 12.5px; line-height: 1.3; }
+  a.app .a { display: none; }
+  a.app .ver { display: block; min-height: 1.3em; margin-top: 3px; color: #6f7c98; font-size: 11px; line-height: 1.3; }  /* kept even while empty: nothing moves when the version arrives */
+  a.app .vl { display: none; }
+  /* "What is what?": the long descriptions, and the whole version line */
+  .what .grid { grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); }
+  .what a.app .d, .what a.app .vs { display: none; } .what a.app .a { display: block; font-size: 13.5px; line-height: 1.4; } .what a.app .vl { display: inline; }
+  /* the program the menu was opened from */
+  a.app.current { border-color: rgba(var(--accent), .9); background: rgba(var(--accent), .1); }
+  a.app .here { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 99px; background: rgb(var(--accent)); color: #05060c; font-size: 10.5px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  /* Workshop and Archived: folded */
+  details.group > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 5px; cursor: pointer; border-radius: 10px; }
+  details.group > summary::-webkit-details-marker { display: none; }
+  details.group > summary h2 { margin: 0; }
+  details.group > summary::before { content: ""; border: 5px solid transparent; border-left: 7px solid rgb(var(--accent)); border-right: 0; transition: transform .12s; }
+  details.group[open] > summary::before { transform: rotate(90deg); }
+  details.group > summary span { color: #6f7c98; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  details.group > summary:focus-visible { outline: 2px solid rgb(var(--accent)); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin: 10px 4px 0; color: #6f7c98; font-size: 12.5px; }
+  .foot a { color: #b8c6e6; }
+  .foot button { all: unset; box-sizing: border-box; min-height: 40px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 10px; color: #b8c6e6; cursor: pointer; display: inline-flex; align-items: center; }
+  .foot button:hover { border-color: #ffd23d; } .foot button:focus-visible { outline: 2px solid #ffd23d; }
+  /* a program with a new version flashes (Jon, 2026-12-13) */
   @keyframes newver { 0%, 100% { box-shadow: none; } 15%, 45%, 75% { box-shadow: 0 0 0 3px rgb(var(--accent)), 0 0 2.2rem rgba(var(--accent), .9); background: rgba(var(--accent), .22); } 30%, 60% { box-shadow: 0 0 0 1px rgba(var(--accent), .4); } }
-  a.tool.newver { animation: newver 3.2s ease-in-out 1; }
-  #bell { position: fixed; right: .8rem; bottom: .8rem; padding: .45rem .7rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,.2); background: rgba(22,26,46,.95); color: #9aa8c4; font: inherit; font-size: .85rem; cursor: pointer; }
+  a.app.newver { animation: newver 3.2s ease-in-out 1; }
+  #bell { position: fixed; right: .8rem; bottom: calc(.8rem + env(safe-area-inset-bottom)); padding: .45rem .7rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,.2); background: rgba(22,26,46,.95); color: #9aa8c4; font: inherit; font-size: .85rem; cursor: pointer; }
   #bell.on { color: #ffd23d; border-color: #ffd23d; }
-  @media (max-width: 30rem) {
-    .group { padding: .8rem; }
-    a.tool { gap: .8rem; padding: .9rem 1rem; }
-  }
+  @media (max-width: 480px) { .alone .top { flex-wrap: nowrap; } .alone .who .nm { display: none; } .alone .who { gap: 8px; } }
+  @media (max-width: 380px) { main { padding: 10px 8px 14px; } a.app { gap: 8px; padding: 8px 7px; } a.app img { width: 38px; height: 38px; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>Cool tools</h1>
-  <!-- programs: written by Projects\app-kit\build.py from app-kit\programs.json (python build.py --publish); change that list, never these lines -->
-  <section class="group now" style="--accent: 255, 210, 61" aria-labelledby="group-now">
-    <h2 id="group-now">Current Projects</h2>
-    <a class="tool" data-ver=".txt" href="reader/"><img class="ico" src="apps/icons/reader-48.png" srcset="apps/icons/reader-96.png 2x, apps/icons/reader-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Book reader</b><span>Reads books and documents aloud with AI voices that run in your browser. Open from the Cloud File Manager or this device; several books, each with its own place.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="voice-manager/"><img class="ico" src="apps/icons/voice-manager-48.png" srcset="apps/icons/voice-manager-96.png 2x, apps/icons/voice-manager-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Voice Manager</b><span>Make a voice from your own words, change it, hear it at once, and let several voices play a small scene. The people of your books get their voices here.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="file-manager/"><img class="ico" src="apps/icons/file-manager-48.png" srcset="apps/icons/file-manager-96.png 2x, apps/icons/file-manager-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Cloud File Manager</b><span>Your files and the Shared Folder, from anywhere: open, download, upload, move, rename and delete (into a trash).</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="settings/"><img class="ico" src="apps/icons/settings-48.png" srcset="apps/icons/settings-96.png 2x, apps/icons/settings-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Settings</b><span>Your name, picture and password. For admins: the people, programs, files and activity of the PC.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="text-editor/"><img class="ico" src="apps/icons/text-editor-48.png" srcset="apps/icons/text-editor-96.png 2x, apps/icons/text-editor-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Text editor</b><span>Opens, changes and saves any plain text file in the Cloud File Manager or on this device: notes, lists, subtitles, settings files. Search and replace across the whole file.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="model-constellations/"><img class="ico" src="apps/icons/model-constellations-48.png" srcset="apps/icons/model-constellations-96.png 2x, apps/icons/model-constellations-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Model Constellations</b><span>Interactive bubble charts of Jon's local AI models: live speed, size, context and reading vs writing, to help pick the right model.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="model-constellations-2/"><img class="ico" src="apps/icons/model-constellations-2-48.png" srcset="apps/icons/model-constellations-2-96.png 2x, apps/icons/model-constellations-2-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Model Constellations 2</b><span>Every local AI model seen from many sides: the best ones for each job, bubble charts that move and play music, and the tests still worth running.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="table-reader/"><img class="ico" src="apps/icons/table-reader-48.png" srcset="apps/icons/table-reader-96.png 2x, apps/icons/table-reader-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Table reader</b><span>Opens CSV and spreadsheet files, shows them as tables you can sort, filter, tidy and calculate on, with formulas that find themselves as you type. Saves back as CSV, Excel or JSON.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="home-link/"><img class="ico" src="apps/icons/home-link-48.png" srcset="apps/icons/home-link-96.png 2x, apps/icons/home-link-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Home Link</b><span>Live graphs of Jon's desktop (processor, memory, graphics, disks, network) and the local AI: its models, sessions, memory saves and a live chat.</span><span class="ver"></span></span></a>
+  <header class="top"><h1>Cool tools</h1>
+  <div class="who" id="who"><span class="pic" id="who-pic" aria-hidden="true"></span><span class="nm none" id="who-name">Not signed in</span><button type="button" id="who-btn">Sign in</button></div></header>
+  <section class="last" id="last" aria-labelledby="g-last" hidden><h2 id="g-last">Last used</h2><div class="row4" id="last4"></div></section>
+  <section class="group day" style="--accent: 255, 210, 61" aria-labelledby="g-day"><h2 id="g-day">Every day</h2>
+    <div class="grid">
+    <a class="app" data-id="home-link" data-ver=".t" data-short href="home-link/" target="_top"><img src="apps/icons/home-link-48.png" srcset="apps/icons/home-link-96.png 2x, apps/icons/home-link-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Home Link</b><span class="d">The PC and its AI, live</span><span class="a">Live graphs of Jon's desktop (processor, memory, graphics, disks, network) and the local AI: its models, sessions, memory saves and a live chat.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="reader" data-ver=".t" data-short href="reader/" target="_top"><img src="apps/icons/reader-48.png" srcset="apps/icons/reader-96.png 2x, apps/icons/reader-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Book reader</b><span class="d">Reads books aloud with AI voices</span><span class="a">Reads books and documents aloud with AI voices that run in your browser. Open from the Cloud File Manager or this device; several books, each with its own place.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="file-manager" data-ver=".t" data-short href="file-manager/" target="_top"><img src="apps/icons/file-manager-48.png" srcset="apps/icons/file-manager-96.png 2x, apps/icons/file-manager-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Cloud File Manager</b><span class="d">Your files and the Shared Folder</span><span class="a">Your files and the Shared Folder, from anywhere: open, download, upload, move, rename and delete (into a trash).</span><span class="ver"></span></span></a>
+    <a class="app" data-id="text-editor" data-ver=".t" data-short href="text-editor/" target="_top"><img src="apps/icons/text-editor-48.png" srcset="apps/icons/text-editor-96.png 2x, apps/icons/text-editor-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Text editor</b><span class="d">Write and change plain text files</span><span class="a">Opens, changes and saves any plain text file in the Cloud File Manager or on this device: notes, lists, subtitles, settings files. Search and replace across the whole file.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="table-reader" data-ver=".t" data-short href="table-reader/" target="_top"><img src="apps/icons/table-reader-48.png" srcset="apps/icons/table-reader-96.png 2x, apps/icons/table-reader-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Table reader</b><span class="d">View, sort, filter and edit tables</span><span class="a">Opens CSV and spreadsheet files, shows them as tables you can sort, filter, tidy and calculate on, with formulas that find themselves as you type. Saves back as CSV, Excel or JSON.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="voice-manager" data-ver=".t" data-short href="voice-manager/" target="_top"><img src="apps/icons/voice-manager-48.png" srcset="apps/icons/voice-manager-96.png 2x, apps/icons/voice-manager-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Voice Manager</b><span class="d">Make voices, give them to your books</span><span class="a">Make a voice from your own words, change it, hear it at once, and let several voices play a small scene. The people of your books get their voices here.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="screen-peek" data-ver=".t" data-short href="screen-peek/" target="_top"><img src="apps/icons/screen-peek-48.png" srcset="apps/icons/screen-peek-96.png 2x, apps/icons/screen-peek-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Screen Peek</b><span class="d">The PC's screen, live</span><span class="a">The screen of Jon's PC, live: opens and watches by itself. For those allowed to use it.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="settings" data-ver=".t" data-short href="settings/" target="_top"><img src="apps/icons/settings-48.png" srcset="apps/icons/settings-96.png 2x, apps/icons/settings-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Settings</b><span class="d">Your account, this device, the PC</span><span class="a">Your name, picture, password and devices; what this device keeps, and light or dark for all programs. For Jon also the PC, the people, the files and who did what.</span><span class="ver"></span></span></a>
+    </div>
   </section>
-  <section class="group fun" style="--accent: 255, 61, 242" aria-labelledby="group-fun">
-    <h2 id="group-fun">Fun Projects</h2>
-    <a class="tool" data-ver=".txt" href="plan-cutter/"><img class="ico" src="apps/icons/plan-cutter-48.png" srcset="apps/icons/plan-cutter-96.png 2x, apps/icons/plan-cutter-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Plan Cutter</b><span>Draw a crooked room, lay sheet material on a ceiling or wall, cut it along the walls and get the numbers to mark on the real board.</span><span class="ver"></span></span></a>
+  <section class="group ai" style="--accent: 61, 252, 255" aria-labelledby="g-ai"><h2 id="g-ai">Local AI</h2>
+    <div class="grid">
+    <a class="app" data-id="model-constellations-2" data-ver=".t" data-short href="model-constellations-2/" target="_top"><img src="apps/icons/model-constellations-2-48.png" srcset="apps/icons/model-constellations-2-96.png 2x, apps/icons/model-constellations-2-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Model Constellations 2</b><span class="d">Which AI model for which job</span><span class="a">Every local AI model seen from many sides: the best ones for each job, bubble charts that move and play music, and the tests still worth running.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="benchmark-review" data-ver=".t" data-short href="benchmark-review/" target="_top"><img src="apps/icons/benchmark-review-48.png" srcset="apps/icons/benchmark-review-96.png 2x, apps/icons/benchmark-review-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Benchmark Review</b><span class="d">Every benchmark question and answer</span><span class="a">Browse every local-model benchmark test: the questions, the answers, the grades and why, and add your own grades on Preliminary 2.</span><span class="ver"></span></span></a>
+    </div>
   </section>
-  <section class="group games" style="--accent: 61, 142, 255" aria-labelledby="group-games">
-    <h2 id="group-games">Games</h2>
-    <a class="tool" data-ver=".txt" href="thaw/"><img class="ico" src="apps/icons/thaw-48.png" srcset="apps/icons/thaw-96.png 2x, apps/icons/thaw-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Thaw</b><span>A game with a real climate model. Wake a planet that is frozen solid or far too hot, then switch your machines off and see whether it stays alive on its own.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="woodhex/"><img class="ico" src="apps/icons/woodhex-48.png" srcset="apps/icons/woodhex-96.png 2x, apps/icons/woodhex-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Woodhex</b><span>Fit wooden pieces into a hexagon and other boards. Every level is solvable. Watch six solving methods race, and let local AIs play it with a command.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="mayhem/"><img class="ico" src="apps/icons/mayhem-48.png" srcset="apps/icons/mayhem-96.png 2x, apps/icons/mayhem-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Mirror, Signal, Mayhem (prototype)</b><span>A 3D driving game that teaches the 2026-2027 Oregon Driver Manual: signs, lanes, turns, parking, weather and defensive driving, with cops when you speed. Silly, true and fun. Prototype: one town to drive freely for now; the roads, lessons and voices are still being built.</span><span class="ver"></span></span></a>
+  <section class="group fun" style="--accent: 255, 61, 242" aria-labelledby="g-fun"><h2 id="g-fun">Fun</h2>
+    <div class="grid">
+    <a class="app" data-id="thaw" data-ver=".t" data-short href="thaw/" target="_top"><img src="apps/icons/thaw-48.png" srcset="apps/icons/thaw-96.png 2x, apps/icons/thaw-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Thaw</b><span class="d">Bring dead planets back to life</span><span class="a">A game with a real climate model. Wake a planet that is frozen solid or far too hot, then switch your machines off and see whether it stays alive on its own.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="woodhex" data-ver=".t" data-short href="woodhex/" target="_top"><img src="apps/icons/woodhex-48.png" srcset="apps/icons/woodhex-96.png 2x, apps/icons/woodhex-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Woodhex</b><span class="d">Wooden triangle puzzles, with solvers to watch</span><span class="a">Fit wooden pieces into a hexagon and other boards. Every level is solvable. Watch six solving methods race, and let local AIs play it with a command.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="mayhem" data-ver=".t" data-short href="mayhem/" target="_top"><img src="apps/icons/mayhem-48.png" srcset="apps/icons/mayhem-96.png 2x, apps/icons/mayhem-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Mirror, Signal, Mayhem</b><span class="d">Learn to drive in Oregon. Then cause mayhem.</span><span class="a">A 3D driving game that teaches the 2026-2027 Oregon Driver Manual: signs, lanes, turns, parking, weather and defensive driving, with cops when you speed. Silly, true and fun. Prototype: one town to drive freely for now; the roads, lessons and voices are still being built.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="plan-cutter" data-ver=".t" data-short href="plan-cutter/" target="_top"><img src="apps/icons/plan-cutter-48.png" srcset="apps/icons/plan-cutter-96.png 2x, apps/icons/plan-cutter-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Plan Cutter</b><span class="d">Lay and cut sheets in a crooked room</span><span class="a">Draw a crooked room, lay sheet material on a ceiling or wall, cut it along the walls and get the numbers to mark on the real board.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="feel-o-meter" data-ver=".t" data-short href="feel-o-meter/" target="_top"><img src="apps/icons/feel-o-meter-48.png" srcset="apps/icons/feel-o-meter-96.png 2x, apps/icons/feel-o-meter-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Feel-o-Meter</b><span class="d">Slide from bad to good: show how you feel</span><span class="a">One slider from bad to good, and a face that fills the screen: from a skull, through every kind of sick, up to star-struck.</span><span class="ver"></span></span></a>
+    </div>
   </section>
-  <section class="group test" style="--accent: 61, 252, 255" aria-labelledby="group-test">
-    <h2 id="group-test">Testing</h2>
-    <a class="tool" data-ver=".txt" href="screen-peek/"><img class="ico" src="apps/icons/screen-peek-48.png" srcset="apps/icons/screen-peek-96.png 2x, apps/icons/screen-peek-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Screen Peek</b><span>The screen of Jon's PC, live: opens and watches by itself. For those allowed to use it.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="simple-bench/"><img class="ico" src="apps/icons/simple-bench-48.png" srcset="apps/icons/simple-bench-96.png 2x, apps/icons/simple-bench-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Simple Bench</b><span>A 10-second device test: processor and graphics card scores, and which voice and settings the Book reader would suggest on this device.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="benchmark-review/"><img class="ico" src="apps/icons/benchmark-review-48.png" srcset="apps/icons/benchmark-review-96.png 2x, apps/icons/benchmark-review-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Benchmark Review</b><span>Browse every local-model benchmark test: the questions, the answers, the grades and why, and add your own grades on Preliminary 2.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="browser-storage/"><img class="ico" src="apps/icons/browser-storage-48.png" srcset="apps/icons/browser-storage-96.png 2x, apps/icons/browser-storage-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Browser app cache manager</b><span>See and delete what these tools have stored in your browser: books, settings, downloaded voice files.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="mayhem-lab/"><img class="ico" src="apps/icons/mayhem-lab-48.png" srcset="apps/icons/mayhem-lab-96.png 2x, apps/icons/mayhem-lab-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Mayhem Lab</b><span>The test bench for Mirror, Signal, Mayhem: horns made in code next to recordings, voices through every kind of speaker, engines, sounds, music, signs and car physics.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="mayhem-keytest/"><img class="ico" src="apps/icons/mayhem-keytest-48.png" srcset="apps/icons/mayhem-keytest-96.png 2x, apps/icons/mayhem-keytest-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Mayhem Key Tester</b><span>Logs every key press and focus change through the driving game's own key handling, on a drawn keyboard, so you can see which keys a web page can catch and keep.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="feel-o-meter/"><img class="ico" src="apps/icons/feel-o-meter-48.png" srcset="apps/icons/feel-o-meter-96.png 2x, apps/icons/feel-o-meter-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Feel-o-Meter</b><span>One slider from bad to good, and a face that fills the screen: from a skull, through every kind of sick, up to star-struck.</span><span class="ver"></span></span></a>
-    <a class="tool" data-ver=".txt" href="banding-test/"><img class="ico" src="apps/icons/banding-test-48.png" srcset="apps/icons/banding-test-96.png 2x, apps/icons/banding-test-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>Gradient Banding Test</b><span>A full-screen gradient from pitch black to deep shadow, to record and see how a video codec bands the dark.</span><span class="ver"></span></span></a>
-  </section>
-  <section class="group archived" style="--accent: 150, 160, 182" aria-labelledby="group-archived">
-    <h2 id="group-archived">Archived</h2>
-    <a class="tool" data-ver=".txt" href="hyperwave/"><img class="ico" src="apps/icons/hyperwave-48.png" srcset="apps/icons/hyperwave-96.png 2x, apps/icons/hyperwave-144.png 3x" width="48" height="48" alt=""><span class="txt"><b>HYPERWAVE Studio</b><span>Sound-reactive visuals: shapes, fractals and 4D forms that react to sound. Experimental and no longer worked on.</span><span class="ver"></span></span></a>
-  </section>
-  <!-- /programs -->
+  <details class="group workshop" style="--accent: 61, 142, 255"><summary><h2 id="g-workshop">Workshop</h2><span>Simple Bench, Mayhem Lab, Mayhem Key Tester, Gradient Banding Test</span></summary>
+    <div class="grid">
+    <a class="app" data-id="simple-bench" data-ver=".t" data-short href="simple-bench/" target="_top"><img src="apps/icons/simple-bench-48.png" srcset="apps/icons/simple-bench-96.png 2x, apps/icons/simple-bench-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Simple Bench</b><span class="d">A 10-second test of this device</span><span class="a">A 10-second device test: processor and graphics card scores, and which voice and settings the Book reader would suggest on this device.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="mayhem-lab" data-ver=".t" data-short href="mayhem-lab/" target="_top"><img src="apps/icons/mayhem-lab-48.png" srcset="apps/icons/mayhem-lab-96.png 2x, apps/icons/mayhem-lab-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Mayhem Lab</b><span class="d">Test the driving game's horns, voices and sounds</span><span class="a">The test bench for Mirror, Signal, Mayhem: horns made in code next to recordings, voices through every kind of speaker, engines, sounds, music, signs and car physics.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="mayhem-keytest" data-ver=".t" data-short href="mayhem-keytest/" target="_top"><img src="apps/icons/mayhem-keytest-48.png" srcset="apps/icons/mayhem-keytest-96.png 2x, apps/icons/mayhem-keytest-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Mayhem Key Tester</b><span class="d">See which keys the driving game can really use</span><span class="a">Logs every key press and focus change through the driving game's own key handling, on a drawn keyboard, so you can see which keys a web page can catch and keep.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="banding-test" data-ver=".t" data-short href="banding-test/" target="_top"><img src="apps/icons/banding-test-48.png" srcset="apps/icons/banding-test-96.png 2x, apps/icons/banding-test-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Gradient Banding Test</b><span class="d">A moving dark gradient to test video codecs</span><span class="a">A full-screen gradient from pitch black to deep shadow, to record and see how a video codec bands the dark.</span><span class="ver"></span></span></a>
+    </div>
+  </details>
+  <details class="group archived" style="--accent: 150, 160, 182"><summary><h2 id="g-archived">Archived</h2><span>HYPERWAVE Studio, Model Constellations</span></summary>
+    <div class="grid">
+    <a class="app" data-id="hyperwave" data-ver=".t" data-short href="hyperwave/" target="_top"><img src="apps/icons/hyperwave-48.png" srcset="apps/icons/hyperwave-96.png 2x, apps/icons/hyperwave-144.png 3x" width="48" height="48" alt=""><span class="t"><b>HYPERWAVE Studio</b><span class="d">Experimental, no longer worked on</span><span class="a">Sound-reactive visuals: shapes, fractals and 4D forms that react to sound. Experimental and no longer worked on.</span><span class="ver"></span></span></a>
+    <a class="app" data-id="model-constellations" data-ver=".t" data-short href="model-constellations/" target="_top"><img src="apps/icons/model-constellations-48.png" srcset="apps/icons/model-constellations-96.png 2x, apps/icons/model-constellations-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Model Constellations</b><span class="d">The first charts of the AI models</span><span class="a">Interactive bubble charts of Jon's local AI models: live speed, size, context and reading vs writing, to help pick the right model.</span><span class="ver"></span></span></a>
+    </div>
+  </details>
+  <p class="foot"><button type="button" id="what" aria-pressed="false">What is what?</button><span>Apps 1.79</span></p>
 </main>
-<!-- Each program's version and the date it was last built, from its version.json ("Version 1.0.29 · updated Nov 7,
-     2026, 5:03 PM"; no date: the version alone; no file: nothing): app-kit's versions.js fills the links marked data-ver. -->
-<script src="apps/versions.js"></script>
-<!-- The live file every program has (the shell, app-kit\shell.js): here for the friendly "Please choose a password" and this
-     device's mark (2026-12-22); it shows no button on this page. -->
-<script src="apps/button.js" async></script>
-<!-- Auto refresh (Jon, 2026-12-13): every 10 s each program's version.json is read again; when a version changes, its
-     line is updated, the page scrolls to it, it flashes and a small bell rings. The timer and the reading run in a
-     worker so a background tab keeps checking every 10 s (browsers slow a hidden page's own timers to once a minute).
-     A browser lets a page play sound only after one click on it: the 🔔 button (bottom right) turns the bell on. -->
-<button id="bell" type="button" title="Turn the bell for new versions on or off (a browser needs one click before a page may play sound)">🔕 bell off</button>
 <script>
 (function () {
   "use strict";
-  const links = [...document.querySelectorAll("a.tool[data-ver]")];
+  // In a window (another program's Apps button): talk to it by the window kit's protocol (Projects\file-manager\kit\
+  // README.md): "ready" as soon as this runs (the button shows a plain message instead when it never comes),
+  // "escape" for an Escape nothing here used, "close" to close the window. This page has no powers (a list of links),
+  // so it answers whichever page framed it.
+  const front = document.documentElement.hasAttribute("data-front");
+  const framed = !front && (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  const post = (m) => { if (framed) window.parent.postMessage(Object.assign({ wk: 1 }, m), "*"); };
+  document.documentElement.classList.add(framed ? "framed" : "alone");
+  const links = Array.from(document.querySelectorAll(".group a.app"));
+  // The program this menu was opened from (?app=<id>): marked "You are here"; a plain click on it closes the menu
+  // instead of loading the same program again (Ctrl+click still opens it in a new tab).
+  const here = new URLSearchParams(location.search).get("app") || "";
+  for (const a of links) {
+    if (!here || a.dataset.id !== here) continue;
+    a.classList.add("current");
+    a.setAttribute("aria-current", "page");
+    const tag = document.createElement("span");
+    tag.className = "here";
+    tag.textContent = "You are here";
+    a.querySelector(".t").append(tag);
+    const fold = a.closest("details"); if (fold) fold.open = true;
+  }
+  // What was used last on this device: every program says so when it opens (the live Apps button, shell.js: localStorage
+  // "ct-used", { id: time }). Four of them, the newest first, without the one this menu was opened from.
+  function last() {
+    let used = {};
+    try { used = JSON.parse(localStorage.getItem("ct-used") || "{}") || {}; } catch (e) {}
+    const list = Object.entries(used).filter(([id, t]) => id !== here && Number(t) > 0).sort((a, b) => b[1] - a[1]).map(([id]) => links.find((a) => a.dataset.id === id)).filter(Boolean).slice(0, 4);
+    const box = document.getElementById("last4");
+    document.getElementById("last").hidden = !list.length;
+    const key = list.map((a) => a.dataset.id).join();
+    if (box.dataset.key === key) return;
+    box.dataset.key = key;
+    box.replaceChildren(...list.map((a) => {
+      const l = document.createElement("a"), i = a.querySelector("img").cloneNode(), s = document.createElement("span");
+      l.className = "app4"; l.href = a.href; l.target = "_top"; l.dataset.id = a.dataset.id;
+      i.width = i.height = 56;
+      s.textContent = a.querySelector("b").textContent;
+      l.append(i, s);
+      return l;
+    }));
+  }
+  last();
+  window.addEventListener("storage", (e) => { if (e.key === "ct-used") last(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) last(); });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a.app.current");
+    if (!a || !framed || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    post({ type: "close" });
+  });
+  // On a phone this menu is a sheet, and the sheet has put a step into the browser's history (so that Back closes it).
+  // A program opened from here takes that step's place instead of coming after it: otherwise the first Back from the
+  // new program lands on the old page with no sheet, and nothing seems to happen (2026-12-22).
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a.app, a.app4, .foot a");
+    if (!a || !framed || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    let step = false;
+    try { step = !!(window.top.history.state && window.top.history.state.wkSheet); } catch (x) {}   // (a host on another site: a plain link)
+    if (!step) return;
+    e.preventDefault();
+    window.top.location.replace(a.href);
+  });
+  // "What is what?": the long descriptions of all programs at once
+  const what = document.getElementById("what");
+  what.addEventListener("click", () => { const on = document.documentElement.classList.toggle("what"); what.setAttribute("aria-pressed", String(on)); what.textContent = on ? "Short again" : "What is what?"; });
+  // Keys: the arrows move between the programs (to the nearest one in that direction), Home and End to the first and the
+  // last, Enter goes, Escape closes the window.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { if (!e.defaultPrevented) post({ type: "escape" }); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const all = [...document.querySelectorAll("a.app4, .group a.app")].filter((a) => a.getClientRects().length && !a.closest("details:not([open])")), cur = all.indexOf(document.activeElement);
+    let to = null;
+    if (e.key === "Home") to = all[0];
+    else if (e.key === "End") to = all[all.length - 1];
+    else if (/^Arrow/.test(e.key)) {
+      if (cur < 0) to = e.key === "ArrowUp" || e.key === "ArrowLeft" ? all[all.length - 1] : all[0];
+      else {
+        const r = all[cur].getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, side = e.key === "ArrowLeft" || e.key === "ArrowRight", sign = e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1;
+        if (side) to = all[cur + sign] || null;
+        else {
+          let best = Infinity;
+          for (const a of all) {
+            const q = a.getBoundingClientRect(), dy = (q.top + q.height / 2 - y) * sign, dx = Math.abs(q.left + q.width / 2 - x);
+            if (dy > 12 && dy * 4 + dx < best) { best = dy * 4 + dx; to = a; }
+          }
+        }
+      }
+    } else return;
+    e.preventDefault();
+    if (to) to.focus();
+  });
+  // Each program's version and how long ago it was made come from its version.json: versions.js, below, fills the links
+  // marked data-ver.
+  if (framed) {
+    post({ type: "ready", version: 1, app: "apps" });
+    // The keys start on the first other program: now, and again when the window kit focuses this frame (which
+    // happens just after it opens and would leave nothing focused here).
+    const first = document.querySelector("a.app4") || links.find((a) => !a.classList.contains("current")) || links[0];
+    const start = () => { if (first && (!document.activeElement || document.activeElement === document.body)) try { first.focus({ preventScroll: true }); } catch (e) {} };
+    start();
+    window.addEventListener("focus", () => setTimeout(start, 0), { once: true });
+  }
+  window.APPS_MENU = { version: "1.79", here, framed, front, last };
+  // Back from the account page (it goes back in this frame's history): the window's title is the menu's again.
+  if (framed) post({ type: "title", text: "Apps" });
+})();
+</script>
+<script>
+/* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
+   copies it in, so never edit a copy). Talks to PC Relay 3 (accounts) on Jon's PC. The relay decides every request;
+   this file carries the pass, remembers who this browser is, and says plainly what the PC answered.
+   The exact requests: Projects\cool-tools-upgrade\API-relay.md.
+
+   - Nothing happens until the page calls something: no background traffic of its own (seen() is the page's call).
+   - The PC's address: read from relay.json beside the programs ("../relay.json" from a program's page, or
+     opts.addressFile), fresh before the first connection and again after a failed one (at most once a minute).
+     {"address": "https://..."}; http only for 127.0.0.1 and localhost (the stage). No address is built in: if the file
+     cannot be read the cloud is simply off, with a plain reason (status "off", where.why). opts.base names the address
+     instead (tests, the relay's own window on the local door).
+   - Kept in this browser (localStorage, shared by every page of the site): "relay-pass" ({pass, device, at}) and
+     "relay-account" ({id, name, kind, number, at}), so the name shows at once, even with the cloud off. Another tab's
+     sign-in, sign-out or change arrives as an "account" event. And "relay-mark" ({mark, at}; relay 3.6): the PC knows this
+     device by it. It stays after signing out (never delete it): somebody without a password signs in only on a device they
+     have used before. me() gets one for a browser that is signed in without; signIn() and setup() send it.
+   - The pass goes in the X-Relay-Pass header (HTTP) or the WebSocket subprotocol "pass.<p>"; never in a URL.
+   - When the PC says the pass is not valid any more (X-Relay-Info: pass-unknown, or the ping's pass "unknown"), the
+     pass and the account are forgotten and "account" fires with null. me() forgets them only on a whole answer that
+     says {account: null}. An answer cut off, garbled or late, a timeout or a network error never ends a sign-in:
+     it is a result with ok false and kind "network" or "timeout".
+   - Errors from the relay are { why, kind }; every result here carries why and kind.
+
+   const R = RelayClient.create({ app: "plan-cutter", log });
+   await R.ping();                 // { ok, latency, info }
+   R.account();                    // at once, from this browser: { id, name, kind, number } or null
+   await R.me();                   // from the PC: { ok, account, can, programs, network, limited, askPassword, guests, waiting }
+   R.can("files.shared.change");  R.canUse("voice");      // from the last me()
+   await R.accountsHere();         // { ok, accounts: [{ id, name, kind, number, picture, hasPassword }] }
+   await R.signIn(name, password); // { ok, kind, why, account, wait }   wait: seconds until the next try counts (kind
+                                   //   "wrong-password", "wait"); kind "asked": Jon was asked about this device
+   await R.signOut();              // { ok }
+   await R.guest();                // { ok, account }  (a guest for this browser; itself when it has an account)
+   await R.setup({ name, password });   // { ok, kind, why, account }   kind "asked": the account waits for Jon's yes
+   await R.update({ name, password });  // { ok, kind, why, account }   (password: null removes it)
+   R.seen();                       // "this app is open" (call once a minute while the page is visible)
+   R.on("account", fn);            // fn(account or null)
+   R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
+   await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
+   await R.link("home-link", "api/...", "clip.mp4");   // { ok, url }: for <video src>: read in pieces, no sign-in to send
+   R.call, R.fetch, R.url, R.ws, R.open, R.pcName, R.address, R.watch     // as in relay-client 2
+*/
+(function (root) {
+  "use strict";
+  const VERSION = 3;
+  const RECHECK_MS = 60000, ADDRESS_MS = 6000;
+  const MARK_KEY = "relay-mark", PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
+  const trim = (u) => String(u || "").trim().replace(/\/+$/, "");
+  const goodAddress = (a) =>
+    /^https:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*(:\d{1,5})?$/i.test(a) ||
+    /^http:\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?$/i.test(a);
+  const store = {
+    get(k) { try { return root.localStorage.getItem(k) || ""; } catch (e) { return mem[k] || ""; } },
+    set(k, v) {
+      try { if (v) root.localStorage.setItem(k, v); else root.localStorage.removeItem(k); }
+      catch (e) { if (v) mem[k] = v; else delete mem[k]; }
+    },
+  };
+  const mem = {}; // when localStorage is not available (a sandboxed page): this page only
+  const json = (k) => { try { const j = JSON.parse(store.get(k) || "null"); return j && typeof j === "object" ? j : null; } catch (e) { return null; } };
+  const cleanName = (n) => (typeof n === "string" ? Array.from(n.replace(/[\x00-\x1f\x7f-\x9f]/g, "").trim()).slice(0, 64).join("").trim() : "");
+  const shortAcct = (a) => (a && a.id ? { id: a.id, name: String(a.name || ""), kind: String(a.kind || ""), number: a.number || 0 } : null);
+
+  function httpWhy(status) {
+    return ({ 400: "the PC refused that request", 401: "sign-in needed", 403: "not allowed", 404: "not found on the PC",
+      409: "that clashes with something on the PC", 410: "this page is out of date: reload it", 426: "this page is out of date: reload it",
+      429: "too many requests: wait a minute", 502: "the program on the PC did not answer", 503: "the PC said it is busy or switched off" })[status] || `the PC answered ${status}`;
+  }
+  function netWhy(err, ms) {
+    if (err && err.name === "AbortError") return `no answer from the PC within ${Math.round(ms / 1000)} s`;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return "this device is offline";
+    return "could not reach the PC (no network, or the PC is off or asleep)";
+  }
+  function netKind(err) {
+    if (err && err.name === "AbortError") return "timeout";
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return "offline";
+    return "network";
+  }
+  const kindOf = (status) => status === 401 ? "signin" : status === 426 || status === 410 ? "reload" : "http";
+
+  class Relay {
+    constructor(opts) {
+      opts = opts || {};
+      this.app = String(opts.app || "page").toLowerCase().replace(/[^a-z0-9-]/g, "");
+      this.log = typeof opts.log === "function" ? opts.log : null;
+      this.addressFile = opts.addressFile || "";
+      this.status = { state: "idle", why: "", at: Date.now() };
+      this.info = null;
+      this.latency = 0;
+      this.bytes = 0;
+      this._me = null;
+      this._subs = { status: new Set(), account: new Set() };
+      this._job = null;
+      this._readAt = 0;
+      this._acctSeen = JSON.stringify(shortAcct(json(ACCOUNT_KEY)));
+      this._setBase(opts.base);
+      if (typeof opts.onStatus === "function") this._subs.status.add(opts.onStatus);
+      if (typeof addEventListener === "function") {
+        addEventListener("storage", (e) => { if (!e || e.key === ACCOUNT_KEY || e.key === PASS_KEY || e.key === null) this._acctChanged(); });
+      }
+    }
+    // ---- the PC's address ---------------------------------------------------------------------------------------
+    _setBase(url) {
+      this.given = trim(url);
+      this.base = this.given;
+      this.where = this.given ? { url: this.given, from: "page", why: "" } : { url: "", from: "unread", why: "" };
+      this._readAt = 0;
+    }
+    setBase(url) { if (trim(url) !== this.given) this._setBase(url); }
+    _fileUrl() {
+      if (this.addressFile) return this.addressFile;
+      try { return new URL("../relay.json", root.location.href).href; } catch (e) { return "../relay.json"; }
+    }
+    async address() { await this._ready(); return this.where; }
+    async _ready() {
+      if (this.given) return;
+      const w = this.where.from;
+      if (w === "unread" || (w === "none" && Date.now() - this._readAt >= RECHECK_MS)) await this._read();
+    }
+    _read() {
+      if (!this._job) this._job = this._readNow().finally(() => { this._job = null; });
+      return this._job;
+    }
+    async _recheck() {
+      if (this.given || this._job || Date.now() - this._readAt < RECHECK_MS) return false;
+      const was = this.base;
+      await this._read();
+      return this.base !== was;
+    }
+    async _readNow() {
+      this._readAt = Date.now();
+      const file = this._fileUrl(), was = this.where;
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ADDRESS_MS);
+      let why = "";
+      try {
+        const sep = file.includes("?") ? "&" : "?";
+        const r = await fetch(`${file}${sep}t=${Date.now()}`, { cache: "no-store", credentials: "omit", signal: ac.signal });
+        if (!r.ok) throw new Error(`the site answered ${r.status}`);
+        const j = await r.json().catch(() => null);
+        const a = trim(j && j.address);
+        if (!goodAddress(a)) throw new Error(j ? "it holds no usable address" : "it is not JSON");
+        if (this.given) return;
+        this.base = a;
+        this.where = { url: a, from: "file", why: "" };
+        if (was.url !== a) this._note(`the PC's address: ${a} (from ${file})`, false);
+        return;
+      } catch (e) {
+        why = e && e.name === "AbortError" ? `no answer within ${ADDRESS_MS / 1000} s`
+          : typeof navigator !== "undefined" && navigator.onLine === false ? "this device is offline"
+          : e && e.name === "TypeError" ? "the site could not be reached"
+          : String((e && e.message) || e);
+      } finally { clearTimeout(timer); }
+      if (this.given || was.from === "file") return; // read fine earlier in this page's life: that address stays
+      const text = `the PC's address (${file}) could not be read (${why}): the cloud is off`;
+      this.base = "";
+      this.where = { url: "", from: "none", why: text };
+      if (was.why !== text) this._note(text, true);
+    }
+    _note(text, warn) {
+      if (this.log) { try { this.log(text); } catch (e) {} }
+      try { if (typeof console !== "undefined") (warn ? console.warn : console.info)("relay-client: " + text); } catch (e) {}
+    }
+    // ---- events ----
+    on(what, fn) {
+      if (typeof what === "function") { fn = what; what = "status"; }
+      const set = this._subs[what];
+      if (!set || typeof fn !== "function") return () => {};
+      set.add(fn);
+      return () => set.delete(fn);
+    }
+    _set(state, extra) {
+      this.status = Object.assign({ state, why: "", at: Date.now() }, extra || {});
+      for (const f of this._subs.status) { try { f(this.status); } catch (e) {} }
+    }
+    _acctChanged() {
+      const now = JSON.stringify(this.account());
+      if (now === this._acctSeen) return;
+      this._acctSeen = now;
+      const a = this.account();
+      // another person (or nobody) now: the rights the last me() gave are not theirs; can() says no until me() is asked again
+      if (!a || !this._me || !this._me.account || this._me.account.id !== a.id) this._me = null;
+      for (const f of this._subs.account) { try { f(a); } catch (e) {} }
+    }
+    // ---- the pass and the account, kept in this browser ----
+    _pass() { const r = json(PASS_KEY); return r && typeof r.pass === "string" ? r.pass : ""; }
+    _keep(pass, account) {
+      if (pass !== undefined) store.set(PASS_KEY, pass ? JSON.stringify({ pass, at: Date.now() }) : "");
+      if (account !== undefined) store.set(ACCOUNT_KEY, account ? JSON.stringify(Object.assign(shortAcct(account), { at: Date.now() })) : "");
+      this._acctChanged();
+    }
+    _forget(why) {
+      if (!this._pass() && !this.account()) return;
+      this._me = null;
+      this._keep("", null);
+      this._note("this browser's sign-in ended on the PC" + (why ? ` (${why})` : ""), false);
+    }
+    // An answer speaks only about the pass its request carried. While it was on its way, another tab of this browser
+    // may have signed in or switched user: the browser then holds a new pass, and an answer about the old one ("pass
+    // unknown", "no account", an older account) must not wipe or overwrite the new sign-in. _current(sent) says whether
+    // the pass sent is still the one kept.
+    _current(sent) { return sent === this._pass(); }
+    _info(r, sent) { // every answer: the PC may say the pass is not valid any more
+      const i = (r.headers && r.headers.get("X-Relay-Info")) || "";
+      if (/pass-unknown/.test(i) && this._current(sent)) this._forget("the PC does not know it");
+    }
+    // the device's mark: kept when the PC gives one, in a yes and in a "Jon was asked" alike
+    _mark() { const r = json(MARK_KEY); return r && typeof r.mark === "string" ? r.mark : ""; }
+    _keepMark(d) { if (d && typeof d.mark === "string" && d.mark) store.set(MARK_KEY, JSON.stringify({ mark: d.mark, at: Date.now() })); }
+    async _getMark() { // a browser signed in since before there were marks
+      if (this._marking || this._mark() || !this._pass()) return;
+      this._marking = true;
+      try { const r = await this.api("mark", { method: "POST", json: {} }); if (r.ok && r.current && !this._mark()) this._keepMark(r.data); } finally { this._marking = false; }
+    }
+    account() { return shortAcct(json(ACCOUNT_KEY)); }
+    signedIn() { return !!this._pass(); }
+    can(flag) { return !!(this._me && this._me.can.includes(flag)); }
+    canUse(prog) { return prog === "files" || !!(this._me && this._me.programs.includes(prog)); }
+    headers(extra) {
+      const h = { "X-Relay-Client": this.app + "/" + VERSION };
+      const p = this._pass();
+      if (p) h["X-Relay-Pass"] = p;
+      return Object.assign(h, extra || {});
+    }
+    // ---- addresses ----
+    url(service, path) { return `${this.base}/svc/${service}/${String(path || "").replace(/^\/+/, "")}`; }
+    wsUrl(service, path) { return this.url(service, path).replace(/^http/, "ws"); }
+    wsProtocols() { const p = this._pass(); return p ? ["relay", "pass." + p] : ["relay"]; }
+    ws(service, path) { return new WebSocket(this.wsUrl(service, path), this.wsProtocols()); }
+    _off() { return { ok: false, status: 0, data: null, why: this.where.why || "the cloud is off", kind: "off" }; }
+    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known).
+    // timeout: until the answer begins; reading its body is the page's own (call() below counts to the end).
+    async fetch(service, path, opts) {
+      opts = Object.assign({}, opts || {});
+      const timeout = opts.timeout || 0; delete opts.timeout;
+      await this._ready();
+      if (!this.base) throw new TypeError(this.where.why || "the cloud is off");
+      const sent = this._pass();
+      opts.headers = this.headers(opts.headers);
+      let timer = 0, ac = null;
+      if (timeout && !opts.signal) { ac = new AbortController(); opts.signal = ac.signal; timer = setTimeout(() => ac.abort(), timeout); }
+      try {
+        const r = await fetch(this.url(service, path), opts);
+        this._info(r, sent);
+        return r;
+      } catch (err) {
+        if (ac || !(opts.signal && opts.signal.aborted)) this._recheck().catch(() => {});
+        throw err;
+      } finally { clearTimeout(timer); }
+    }
+    // _result: an answer read whole. A body that cannot be read (the page left, the connection dropped, a timeout
+    // while reading) or a 2xx body that is not whole JSON is NOT ok: kind "network" (or "timeout"). Only a real,
+    // whole answer from the PC may say anything about the sign-in (reader agent's find, 2026-11-12).
+    async _result(r) {
+      let text, cut = null;
+      try { text = await r.text(); } catch (err) { text = ""; cut = err; }
+      this.bytes += text.length;
+      let data = null, bad = false;
+      try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; bad = true; }
+      if (cut || (r.ok && bad)) {
+        const kind = cut ? netKind(cut) : "network";
+        const why = cut && kind === "timeout" ? "the PC's answer did not arrive in time" : "the PC's answer was cut off: try again";
+        return { ok: false, status: r.status, data: null, why, kind, cut: true };
+      }
+      if (r.ok) return { ok: true, status: r.status, data, why: "", kind: "" };
+      const why = (data && (data.why || data.error)) || httpWhy(r.status);
+      const kind = (data && data.kind) || kindOf(r.status);
+      if (r.status === 426) this._set("reload", { why });
+      return { ok: false, status: r.status, data, why, kind, signin: r.status === 401 };
+    }
+    _body(opts) {
+      opts = Object.assign({ cache: "no-store" }, opts || {});
+      if (opts.json !== undefined) {
+        opts.body = JSON.stringify(opts.json);
+        opts.headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+        delete opts.json;
+      }
+      return opts;
+    }
+    // call: a program's request with a JSON answer: { ok, status, data, why, kind }. timeout counts until the whole
+    // answer is here: one that stalls after its first bytes (a phone changing networks) ends too (2026-12-22, PR-12).
+    async call(service, path, opts) {
+      opts = this._body(opts);
+      const ms = opts.timeout || 0, given = opts.signal; delete opts.timeout;
+      let ac = null, timer = 0, late = false;
+      const off = () => ac.abort();
+      if (ms) {
+        ac = new AbortController();
+        timer = setTimeout(() => { late = true; ac.abort(); }, ms);
+        if (given) { if (given.aborted) ac.abort(); else given.addEventListener("abort", off, { once: true }); }
+        opts.signal = ac.signal;
+      }
+      try {
+        let r;
+        try { r = await this.fetch(service, path, opts); }
+        catch (err) {
+          if (late) this._recheck().catch(() => {});
+          return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off();
+        }
+        return await this._result(r);
+      } finally { clearTimeout(timer); if (given && ac) given.removeEventListener("abort", off); }
+    }
+    // api: the relay's own request /relay/<path>: { ok, status, data, why, kind, current }. current: this browser
+    // still holds the pass the request carried (false: its sign-in changed meanwhile, the answer is about the old one).
+    async api(path, opts) {
+      opts = this._body(opts);
+      const ms = opts.timeout || 15000; delete opts.timeout;
+      await this._ready();
+      if (!this.base) return this._off();
+      const sent = this._pass();
+      opts.headers = this.headers(opts.headers);
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms);
+      opts.signal = opts.signal || ac.signal;
+      try {
+        const r = await fetch(`${this.base}/relay/${String(path).replace(/^\/+/, "")}`, opts);
+        this._info(r, sent);
+        const res = await this._result(r);
+        res.current = this._current(sent);
+        return res;
+      } catch (err) {
+        this._recheck().catch(() => {});
+        return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
+      } finally { clearTimeout(timer); }
+    }
+    // link: an address for one file of a program that the browser reads by itself, in pieces: <video src>, <audio src>, a
+    // download (relay 3.7). path as in url(); name: what the file is called. { ok, url, until, why, kind }. It is this
+    // person's on this device, for 12 hours after its last use; when it has ended (the video's "error"), ask again.
+    async link(service, path, name) {
+      const r = await this.api("link", { method: "POST", json: { path: `/svc/${service}/${String(path || "").replace(/^\/+/, "")}`, name: name || "" } });
+      return r.ok ? { ok: true, url: this.base + r.data.url, until: r.data.until, why: "", kind: "" } : { ok: false, url: "", until: 0, why: r.why, kind: r.kind };
+    }
+    // ---- the light check ----
+    async ping(timeoutMs) {
+      timeoutMs = timeoutMs || 8000;
+      this._set("checking", { why: "checking the connection…" });
+      await this._ready();
+      if (!this.base) { const why = this.where.why || "the cloud is off"; this._set("off", { why }); return { ok: false, why, kind: "off" }; }
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs), t0 = performance.now();
+      try {
+        const sent = this._pass();
+        const r = await fetch(`${this.base}/relay/ping?t=${Date.now()}`, { headers: this.headers(), cache: "no-store", signal: ac.signal });
+        this._info(r, sent);
+        if (!r.ok) { const res = await this._result(r); this._set(r.status === 426 ? "reload" : "offline", { why: res.why }); return { ok: false, why: res.why, kind: res.kind, status: r.status }; }
+        const info = await r.json();
+        this.latency = Math.round(performance.now() - t0);
+        this.info = info;
+        const name = cleanName(info && info.name);
+        if (name) { this._pc = { base: this.base, name }; this._keepName(this.base, name); }
+        if ((info.min_client || 0) > VERSION) { const why = "this page is out of date: reload it"; this._set("reload", { why }); return { ok: false, why, info, kind: "reload" }; }
+        if (!this._current(sent)) { /* this browser's sign-in changed while the PC answered: the answer is about the old one */ }
+        else if (info.pass === "unknown") this._forget("the PC does not know it");
+        else if (info.account && this._pass()) this._keep(undefined, info.account);
+        if (!info.on) { const why = "PC Relay is switched off (it is switched on at the computer)"; this._set("off", { why, info }); return { ok: false, why, info, kind: "off" }; }
+        this._set("connected", { why: `connected (${this.latency} ms)`, info, latency: this.latency });
+        return { ok: true, info, latency: this.latency };
+      } catch (err) {
+        clearTimeout(timer);
+        if (await this._recheck()) return this.ping(timeoutMs);
+        const why = netWhy(err, timeoutMs);
+        this._set("offline", { why });
+        return { ok: false, why, kind: netKind(err) };
+      } finally { clearTimeout(timer); }
+    }
+    service(id) { return ((this.info && this.info.services) || []).find((s) => s.id === id) || null; }
+    _names() { const j = json(NAME_KEY); return j && !Array.isArray(j) ? j : {}; }
+    _keepName(base, name) {
+      const all = this._names();
+      if (all[base] && all[base].name === name) return;
+      all[base] = { name, at: Date.now() };
+      const keep = Object.entries(all).filter(([, e]) => e && typeof e === "object").sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).slice(0, 10);
+      store.set(NAME_KEY, JSON.stringify(Object.fromEntries(keep)));
+    }
+    pcName() {
+      if (this._pc && this._pc.base === this.base) return this._pc.name;
+      const e = this._names()[this.base];
+      return (e && cleanName(e.name)) || YOUR_PC;
+    }
+    // ---- accounts ----
+    async me() {
+      let r = await this.api("me");
+      if (r.ok && !r.current) r = await this.api("me"); // this browser's sign-in changed while the PC answered (another tab): ask again
+      if (!r.ok) return r;
+      // Only an answer that says so itself ({account: null}) ends the sign-in; anything else changes nothing.
+      if (!r.data || typeof r.data !== "object" || !("account" in r.data)) return { ok: false, status: r.status, data: r.data, why: "the PC's answer could not be read: try again", kind: "network", current: r.current };
+      const d = r.data;
+      const me = { account: shortAcct(d.account), can: d.can || [], programs: d.programs || [], network: d.network || "", limited: !!d.limited,
+        askPassword: !!d.ask_password, guests: d.guests || "store", waiting: d.people_waiting || 0 };
+      if (d.account && r.current && !d.local) this._getMark().catch(() => {});
+      this._me = me;
+      if (!r.current) { /* still changing: nothing kept or forgotten from an answer about an older sign-in */ }
+      else if (d.account && this._pass()) this._keep(undefined, d.account);
+      else if (!d.account && this.account() && !d.local) {
+        this._forget(""); // (it clears _me: the PC no longer knows this browser's account)
+        this._me = me;     // what the PC just said is true now: a plain visitor
+      }
+      return { ok: true, account: d.account || null, can: me.can, programs: me.programs, network: me.network, limited: me.limited, local: !!d.local,
+        askPassword: me.askPassword, guests: me.guests, waiting: me.waiting };
+    }
+    async accountsHere() {
+      const mark = this._mark();
+      let r = await this.api("accounts/here", mark ? { method: "POST", json: { mark } } : undefined);
+      if (r.status === 405) r = await this.api("accounts/here"); // (a relay before 3.6)
+      return r.ok ? { ok: true, accounts: (r.data && r.data.accounts) || [], network: r.data && r.data.network } : r;
+    }
+    _signed(r) {
+      this._keepMark(r.data);
+      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status, wait: (r.data && r.data.wait) || 0 };
+      const d = r.data || {};
+      if (d.asked) return { ok: false, kind: "asked", why: d.why || "", status: r.status, wait: 0 };
+      if (d.pass) this._keep(d.pass, d.account); else if (d.account) this._keep(undefined, d.account);
+      this._me = null;
+      return { ok: true, kind: "", why: "", account: d.account || null };
+    }
+    async signIn(name, password) {
+      return this._signed(await this.api("signin", { method: "POST", json: { name: String(name || ""), password: password == null ? "" : String(password), mark: this._mark() || undefined } }));
+    }
+    async signOut() {
+      const had = this._pass();
+      let onPC = false;
+      if (had) { const r = await this.api("signout", { method: "POST" }); onPC = !!(r.ok && r.data && r.data.signed_out); }
+      this._me = null;
+      this._keep("", null);
+      return { ok: true, onPC };
+    }
+    async guest() { return this._signed(await this.api("guest", { method: "POST" })); }
+    async setup(o) {
+      o = o || {};
+      const body = { name: String(o.name || ""), mark: this._mark() || undefined };
+      if (o.password) body.password = String(o.password);
+      return this._signed(await this.api("setup", { method: "POST", json: body }));
+    }
+    async update(o) {
+      o = o || {};
+      const body = {};
+      if (o.name !== undefined) body.name = String(o.name);
+      if (o.password !== undefined) body.password = o.password === null ? null : String(o.password);
+      const r = await this.api("me", { method: "POST", json: body });
+      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status };
+      if (r.data && r.data.account && r.current) this._keep(undefined, r.data.account);
+      return { ok: true, kind: "", why: "", account: r.data && r.data.account };
+    }
+    seen() {
+      this.api("seen", { method: "POST", json: { app: this.app }, timeout: 8000 }).catch(() => {});
+    }
+    // ---- start a program, with progress ----
+    async open(service, onProgress, timeoutMs) {
+      timeoutMs = timeoutMs || 60000;
+      this._set("starting", { service, why: `starting ${service} on the PC…` });
+      await this._ready();
+      if (!this.base) { const why = this.where.why || "the cloud is off"; this._set("off", { why }); return { ok: false, why, kind: "off" }; }
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs);
+      try {
+        const sent = this._pass();
+        const r = await fetch(`${this.base}/relay/open/${service}`, { headers: this.headers(), cache: "no-store", signal: ac.signal });
+        this._info(r, sent);
+        if (!r.ok) { const res = await this._result(r); this._set(r.status === 426 ? "reload" : "offline", { service, why: res.why }); return { ok: false, why: res.why, kind: res.kind, status: r.status }; }
+        const rd = r.body.getReader(), dec = new TextDecoder();
+        let buf = "", last = null;
+        for (;;) {
+          const { value, done } = await rd.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let i;
+          while ((i = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, i); buf = buf.slice(i + 1);
+            if (!line.trim()) continue;
+            try { last = JSON.parse(line); } catch (e) { continue; }
+            if (onProgress) { try { onProgress(last); } catch (e) {} }
+            if (last.state === "starting") this._set("starting", { service, why: last.text || "starting…", seconds: last.seconds || 0 });
+          }
+        }
+        if (last && last.state === "ready") { this._set("ready", { service, why: last.warm ? "ready" : `ready (started in ${(last.ms / 1000).toFixed(1)} s)` }); return { ok: true, warm: !!last.warm, ms: last.ms || 0 }; }
+        const why = (last && last.error) || "the PC stopped answering while it was starting";
+        this._set("offline", { service, why });
+        return { ok: false, why, kind: "start" };
+      } catch (err) {
+        this._recheck().catch(() => {});
+        const why = netWhy(err, timeoutMs);
+        this._set("offline", { service, why });
+        return { ok: false, why, kind: netKind(err) };
+      } finally { clearTimeout(timer); }
+    }
+    // ---- keep checking (only while the page wants it) ----
+    watch(everyMs) {
+      everyMs = everyMs || 15000;
+      let stopped = false, timer = 0, fails = 0, busy = false;
+      const tick = async () => {
+        if (stopped || busy) return; // (an "online" event during a check must not start a second round of checks)
+        busy = true;
+        const r = await this.ping().finally(() => { busy = false; });
+        fails = r.ok ? 0 : fails + 1;
+        const wait = r.ok ? everyMs : Math.min(30000, 1000 * 2 ** Math.min(fails - 1, 5));
+        if (!stopped) timer = setTimeout(tick, wait * (0.9 + Math.random() * 0.2));
+      };
+      const online = () => { clearTimeout(timer); tick(); };
+      if (typeof addEventListener === "function") addEventListener("online", online);
+      tick();
+      return () => { stopped = true; clearTimeout(timer); if (typeof removeEventListener === "function") removeEventListener("online", online); };
+    }
+  }
+
+  root.RelayClient = { VERSION, YOUR_PC, create: (opts) => new Relay(opts || {}), httpWhy };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+// The account strip (CONTRACT 13): the picture or initial, the name ("guest 179"), and one button: Sign in (nobody),
+// Set up user (a guest) or Account (a user). The button takes this frame to the one account page
+// (../settings/account.html?from=apps), whose Back returns here. The account page takes this page's place in the
+// frame (no step in the history: closing the window from there left one behind). "r=2" asks for the account page of
+// Settings 2.0.45 or later, which goes back the same way. The name shows at once from this browser's memory
+// (relay-client), then the PC is asked once; with the cloud off the remembered name stays.
+(function () {
+  "use strict";
+  if (!window.RelayClient) return;
+  const R = RelayClient.create(window.APPS_MENU.front ? { app: "apps", addressFile: "relay.json" } : { app: "apps" });
+  const $ = (id) => document.getElementById(id);
+  const pic = $("who-pic"), nameEl = $("who-name"), btn = $("who-btn");
+  const PERSON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.4 4-7 8.2-7s7.6 2.6 8.2 7z"/></svg>';
+  let shown = null, base = "";
+  const label = (a) => !a ? "" : a.kind === "guest" && !/\d/.test(a.name) && a.number ? `guest ${a.number}` : a.name;
+  function hue(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
+  function draw(a) {
+    const key = JSON.stringify(a && [a.id, a.name, a.kind]);
+    if (key === shown && !draw.force) return;
+    shown = key; draw.force = false;
+    pic.textContent = "";
+    if (!a) {
+      pic.style.removeProperty("--hue");
+      pic.innerHTML = PERSON;
+      nameEl.textContent = "Not signed in";
+      nameEl.classList.add("none");
+      btn.textContent = "Sign in";
+    } else {
+      const n = label(a);
+      pic.style.setProperty("--hue", hue(a.id || n));
+      pic.textContent = (Array.from(n.trim())[0] || "?").toUpperCase();
+      nameEl.textContent = n;
+      nameEl.classList.remove("none");
+      btn.textContent = a.kind === "guest" ? "Set up user" : "Account";
+      picture(a);
+    }
+    btn.dataset.kind = a ? a.kind : "visitor";
+  }
+  // The picture, when the PC has one: shown over the initial once it has loaded; a 404 (none) leaves the initial.
+  function picture(a) {
+    if (!base || !a) return;
+    let v = "";
+    try { v = localStorage.getItem("relay-picture") || ""; } catch (e) {}
+    const img = new Image();
+    img.alt = "";
+    img.onload = () => { if (shown === JSON.stringify([a.id, a.name, a.kind])) { pic.querySelectorAll("img").forEach((x) => x.remove()); pic.append(img); } };
+    img.src = `${base}/svc/files/picture/${encodeURIComponent(a.id)}?v=${encodeURIComponent(v)}`;
+  }
+  async function refresh() {
+    try { const w = await R.address(); base = (w && w.url) || ""; } catch (e) { base = ""; }
+    const r = await R.me();
+    draw.force = true;
+    draw(r.ok ? r.account : R.account());
+  }
+  btn.addEventListener("click", () => {
+    if (window.APPS_MENU.front) { location.href = new URL("settings/#you", location.href).href; return; }   // (the start page: Settings, You)
+    const u = new URL("../settings/account.html?from=apps&r=2", location.href), app = new URLSearchParams(location.search).get("app");
+    if (app) u.searchParams.set("app", app);
+    location.replace(u.href);
+  });
+  draw(R.account());
+  R.on("account", (a) => { draw(a); refresh(); });
+  window.addEventListener("storage", (e) => { if (e.key === "relay-picture") { draw.force = true; draw(R.account()); } });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) refresh(); });
+  refresh();
+  window.APPS_MENU.account = { relay: R, refresh };
+})();
+</script>
+<script>
+/* versions.js 1.79: each program's version, the date it was last built and how long ago that was, under its line
+   on the Cool tools front page and in the Apps menu. ONE source: Projects\app-kit\versions.js (built into the menu;
+   published as https://jonnystokes.github.io/cooltools/apps/versions.js, which the front page loads).
+
+   Every program's build writes version.json beside its page: {"app", "version", "built"}, built = "2026-11-07 5:03 PM"
+   (Jon's 12-hour time on his PC, read as this device's local time; an ISO date is understood too). A link marked
+   data-ver="<selector>" gets a line inside that element:
+       Version 1.0.29 · updated Nov 7, 2026, 5:03 PM · 2 minutes and 30 seconds ago
+   A link with data-short gets a short one too ("V1.0.29 · 2 min ago", .vs) beside the whole one (.vl): the page's own CSS
+   shows one of the two (the start page: the short one, with "What is what?" the whole one).
+   No date: just the version. No file (or one that cannot be read): nothing.
+
+   "Ago" (Jon, 2026-11-07): the two biggest units, from years, months (calendar years and months), weeks, days,
+   hours, minutes, seconds, milliseconds; the first a whole count, the second rounded to the nearest whole and left
+   out when it rounds to zero ("3 days ago"); singular and plural. It stays current while the page is open: every
+   50 ms under a minute old (milliseconds show), every second under an hour, every 15 s under a day, every 5 minutes
+   under 30 days, every 30 minutes after; nothing while the page is hidden. */
+(function (root) {
+  "use strict";
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const DOT = String.fromCharCode(183);   // the middle dot between the parts
+  const NBSP = String.fromCharCode(160);
+  // On the page each part stays whole (a long line breaks only before a "·", never inside a date or time)
+  const nb = (s) => s.replace(/ /g, NBSP);
+  const sep = " " + DOT + NBSP;
+  const SEC = 1000, MIN = 60 * SEC, HOUR = 60 * MIN, DAY = 24 * HOUR, WEEK = 7 * DAY;
+
+  // "2026-11-07 5:03 PM" (the house form), "2026-11-07T17:03:05" (a wall-clock time), "2026-11-07T17:03:00-08:00" or
+  // "...Z" (a moment), "2026-11-07" (a day) -> { at: Date, time: true | false }, or null.
+  function parse(s) {
+    if (typeof s !== "string" || !(s = s.trim())) return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3})\d*)?)?\s*([AaPp]\.?[Mm]\.?)?\s*(Z|[+-]\d{2}:?\d{2})?)?$/.exec(s);
+    if (!m) return null;
+    let at;
+    if (m[4] === undefined) return okDate(new Date(+m[1], +m[2] - 1, +m[3]), false);
+    if (m[9] && !m[8]) return okDate(new Date(s.replace(" ", "T")), true);
+    let h = +m[4];
+    if (m[8]) { if (h < 1 || h > 12) return null; h = (h % 12) + (/^p/i.test(m[8]) ? 12 : 0); }
+    if (h > 23 || +m[5] > 59 || +(m[6] || 0) > 59) return null;
+    at = new Date(+m[1], +m[2] - 1, +m[3], h, +m[5], +(m[6] || 0), +((m[7] || "0").padEnd(3, "0")));
+    return okDate(at, true);
+  }
+  const okDate = (d, time) => (isNaN(d.getTime()) ? null : { at: d, time });
+
+  // "Nov 7, 2026, 5:03 PM" (or "Nov 7, 2026" for a day)
+  function format(p) {
+    const d = p.at, day = `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    if (!p.time) return day;
+    const h = d.getHours();
+    return `${day}, ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+  }
+  function when(s) { const p = parse(s); return p ? format(p) : ""; }
+
+  // ---- how long ago ------------------------------------------------------------------------------------------------
+  const plural = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"}`;
+  const both = (n1, u1, n2, u2) => (n2 ? `${plural(n1, u1)} and ${plural(n2, u2)}` : plural(n1, u1));
+  // a date n calendar months later (Jan 31 + 1 month = the last day of February)
+  function addMonths(d, n) {
+    const r = new Date(d.getTime()), day = r.getDate();
+    r.setDate(1);
+    r.setMonth(r.getMonth() + n);
+    r.setDate(Math.min(day, new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate()));
+    return r;
+  }
+  function monthsBetween(a, b) {
+    let m = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
+    while (m > 0 && addMonths(a, m) > b) m--;
+    return Math.max(0, m);
+  }
+  // under a calendar month: fixed units, the second rounded; a second unit that rounds up to a whole first unit
+  // carries (59 minutes 59.6 seconds = 1 hour)
+  const FIXED = [["week", WEEK], ["day", DAY], ["hour", HOUR], ["minute", MIN], ["second", SEC], ["millisecond", 1]];
+  function fixed(ms) {
+    for (let i = 0; i < FIXED.length; i++) {
+      const [u, size] = FIXED[i];
+      if (ms < size && i < FIXED.length - 1) continue;
+      const first = Math.floor(ms / size);
+      if (i === FIXED.length - 1) return plural(first, u);
+      const [u2, size2] = FIXED[i + 1];
+      const second = Math.round((ms - first * size) / size2);
+      if (second * size2 >= size) return fixed((first + 1) * size);
+      return both(first, u, second, u2);
+    }
+    return "";
+  }
+  // how long before b (default now) a was: "2 minutes and 30 seconds ago", "1 year and 3 months ago", "3 days ago"
+  function ago(a, b) {
+    b = b || new Date();
+    const ms = b - a;
+    if (!(ms >= 0)) return "just now";   // a device whose clock is a little behind the PC's
+    const m = monthsBetween(a, b);
+    if (m >= 12) {
+      let y = Math.floor(m / 12);
+      const mm = m - 12 * y, from = addMonths(a, m), to = addMonths(a, m + 1);
+      let r = Math.round(mm + (b - from) / (to - from));
+      if (r >= 12) { y += 1; r = 0; }
+      return both(y, "year", r, "month") + " ago";
+    }
+    if (m >= 1) return both(m, "month", Math.round((b - addMonths(a, m)) / WEEK), "week") + " ago";
+    return fixed(ms) + " ago";
+  }
+  // the biggest unit alone, for a narrow place: "2 min ago", "22 h ago", "3 days ago", "4 months ago"
+  function shortAgo(a, b) {
+    b = b || new Date();
+    const ms = b - a;
+    if (!(ms >= 45 * SEC)) return "just now";
+    if (ms < 59.5 * MIN) return Math.max(1, Math.round(ms / MIN)) + " min ago";
+    if (ms < 23.5 * HOUR) return Math.max(1, Math.round(ms / HOUR)) + " h ago";
+    const m = monthsBetween(a, b);
+    if (m >= 12) return plural(Math.round(m / 12), "year") + " ago";
+    return m >= 1 ? plural(m, "month") + " ago" : plural(Math.max(1, Math.round(ms / DAY)), "day") + " ago";
+  }
+  const tickFor = (ms) => (ms < MIN ? 50 : ms < HOUR ? SEC : ms < DAY ? 15 * SEC : ms < 30 * DAY ? 5 * MIN : 30 * MIN);
+
+  // ---- the lines ---------------------------------------------------------------------------------------------------
+  // { text, version, date, at }: text "Version 1.0.29 · updated Nov 7, 2026, 5:03 PM" ("" without a version); at =
+  // the build's moment when it has a time (for "ago")
+  function info(j) {
+    const none = { text: "", version: "", date: "", at: null };
+    if (!j || typeof j !== "object" || typeof j.version !== "string") return none;
+    const v = j.version.trim().replace(/^v(?=\d)/i, "").slice(0, 40);
+    if (!v) return none;
+    const p = parse(j.built || j.date || j.updated || "");
+    const date = p ? format(p) : "";
+    return { text: "Version " + v + (date ? ` ${DOT} updated ${date}` : ""), version: v, date, at: p && p.time ? p.at : null };
+  }
+  const line = (j) => info(j).text;
+
+  const live = [];   // { el, at }: the "ago" parts on this page
+  let timer = 0;
+  function tick() {
+    clearTimeout(timer);
+    if (!live.length || (typeof document !== "undefined" && document.hidden)) return;
+    const now = new Date();
+    let next = 30 * MIN;
+    for (const x of live) {
+      if (!x.el.isConnected) continue;
+      x.el.textContent = sep + nb(x.short ? shortAgo(x.at, now) : ago(x.at, now));
+      next = Math.min(next, tickFor(now - x.at));
+    }
+    timer = setTimeout(tick, next);
+  }
+  function fill(a, into) {
+    let url;
+    try { url = new URL("version.json", a.href); } catch (e) { return; }
+    fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      const v = info(j);
+      if (!v.text) return;
+      const box = (into && a.querySelector(into)) || a;
+      let s = box.querySelector(".ver");   // the line's place, kept by the page so nothing moves when it arrives
+      if (!s) { s = document.createElement("span"); s.className = "ver"; box.append(s); }
+      s.textContent = "";
+      const put = (box, text, short) => {
+        box.append(text);
+        if (!v.at) return;
+        const g = document.createElement("span");
+        g.className = "ago";
+        box.append(g);
+        live.push({ el: g, at: v.at, short });
+      };
+      const long = nb("Version " + v.version) + (v.date ? sep + nb("updated " + v.date) : "");
+      if (!a.hasAttribute("data-short")) put(s, long, false);
+      else {   // both: .vs the short one, .vl the whole one (the page shows one of them); the whole one also as a hint
+        const vs = document.createElement("span"), vl = document.createElement("span");
+        vs.className = "vs"; vl.className = "vl";
+        put(vs, "V" + v.version, true); put(vl, long, false);
+        s.append(vs, vl);
+        s.title = v.text;
+      }
+      tick();
+    }).catch(() => {});
+  }
+  function fillAll(scope) { for (const a of (scope || document).querySelectorAll("a[data-ver]")) fill(a, a.getAttribute("data-ver")); }
+  root.AppsVersions = { parse, when, ago, shortAgo, line, info, fill, fillAll };
+  if (typeof document !== "undefined") {
+    document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else tick(); });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => fillAll());
+    else fillAll();
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<!-- What only the start page has (front.html of the Apps kit): the live file every program has (the shell: the friendly "Please choose
+     a password", this device's mark; it shows no button here), and the bell.
+     Auto refresh (Jon, 2026-12-13): every 10 s each program's version.json is read again; when a version changes, its line is
+     updated, the page scrolls to it, it flashes and a small bell rings. The timer and the reading run in a worker so a
+     background tab keeps checking every 10 s (browsers slow a hidden page's own timers to once a minute).
+     A browser lets a page play sound only after one click on it: the bell button (bottom right) turns the bell on. -->
+<script src="apps/button.js" async></script>
+<button id="bell" type="button" title="Turn the bell for new versions on or off (a browser needs one click before a page may play sound)">bell off</button>
+<script>
+(function () {
+  "use strict";
+  const links = [...document.querySelectorAll(".group a.app[data-ver]")];
   const urls = links.map((a) => new URL("version.json", a.href).href);
   const seen = {};
   // Sound is ON every time the page opens (Jon 2026-12-17: "sound is always on by default"); the button only mutes
@@ -130,6 +1045,7 @@
   function changed(i) {
     const a = links[i];
     if (window.AppsVersions) AppsVersions.fill(a, a.getAttribute("data-ver"));
+    const fold = a.closest("details"); if (fold) fold.open = true;   // (Workshop and Archived are folded: the news opens them)
     if (Date.now() - hand > 8000) a.scrollIntoView({ behavior: document.hidden ? "auto" : "smooth", block: "center" });
     a.classList.remove("newver"); void a.offsetWidth; a.classList.add("newver");
     bell();

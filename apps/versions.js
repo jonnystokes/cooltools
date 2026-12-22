@@ -1,4 +1,4 @@
-/* versions.js 1.73: each program's version, the date it was last built and how long ago that was, under its line
+/* versions.js 1.79: each program's version, the date it was last built and how long ago that was, under its line
    on the Cool tools front page and in the Apps menu. ONE source: Projects\app-kit\versions.js (built into the menu;
    published as https://jonnystokes.github.io/cooltools/apps/versions.js, which the front page loads).
 
@@ -6,6 +6,8 @@
    (Jon's 12-hour time on his PC, read as this device's local time; an ISO date is understood too). A link marked
    data-ver="<selector>" gets a line inside that element:
        Version 1.0.29 · updated Nov 7, 2026, 5:03 PM · 2 minutes and 30 seconds ago
+   A link with data-short gets a short one too ("V1.0.29 · 2 min ago", .vs) beside the whole one (.vl): the page's own CSS
+   shows one of the two (the start page: the short one, with "What is what?" the whole one).
    No date: just the version. No file (or one that cannot be read): nothing.
 
    "Ago" (Jon, 2026-11-07): the two biggest units, from years, months (calendar years and months), weeks, days,
@@ -97,6 +99,17 @@
     if (m >= 1) return both(m, "month", Math.round((b - addMonths(a, m)) / WEEK), "week") + " ago";
     return fixed(ms) + " ago";
   }
+  // the biggest unit alone, for a narrow place: "2 min ago", "22 h ago", "3 days ago", "4 months ago"
+  function shortAgo(a, b) {
+    b = b || new Date();
+    const ms = b - a;
+    if (!(ms >= 45 * SEC)) return "just now";
+    if (ms < 59.5 * MIN) return Math.max(1, Math.round(ms / MIN)) + " min ago";
+    if (ms < 23.5 * HOUR) return Math.max(1, Math.round(ms / HOUR)) + " h ago";
+    const m = monthsBetween(a, b);
+    if (m >= 12) return plural(Math.round(m / 12), "year") + " ago";
+    return m >= 1 ? plural(m, "month") + " ago" : plural(Math.max(1, Math.round(ms / DAY)), "day") + " ago";
+  }
   const tickFor = (ms) => (ms < MIN ? 50 : ms < HOUR ? SEC : ms < DAY ? 15 * SEC : ms < 30 * DAY ? 5 * MIN : 30 * MIN);
 
   // ---- the lines ---------------------------------------------------------------------------------------------------
@@ -122,7 +135,7 @@
     let next = 30 * MIN;
     for (const x of live) {
       if (!x.el.isConnected) continue;
-      x.el.textContent = sep + nb(ago(x.at, now));
+      x.el.textContent = sep + nb(x.short ? shortAgo(x.at, now) : ago(x.at, now));
       next = Math.min(next, tickFor(now - x.at));
     }
     timer = setTimeout(tick, next);
@@ -137,18 +150,28 @@
       let s = box.querySelector(".ver");   // the line's place, kept by the page so nothing moves when it arrives
       if (!s) { s = document.createElement("span"); s.className = "ver"; box.append(s); }
       s.textContent = "";
-      s.append(nb("Version " + v.version) + (v.date ? sep + nb("updated " + v.date) : ""));
-      if (v.at) {
+      const put = (box, text, short) => {
+        box.append(text);
+        if (!v.at) return;
         const g = document.createElement("span");
         g.className = "ago";
-        s.append(g);
-        live.push({ el: g, at: v.at });
+        box.append(g);
+        live.push({ el: g, at: v.at, short });
+      };
+      const long = nb("Version " + v.version) + (v.date ? sep + nb("updated " + v.date) : "");
+      if (!a.hasAttribute("data-short")) put(s, long, false);
+      else {   // both: .vs the short one, .vl the whole one (the page shows one of them); the whole one also as a hint
+        const vs = document.createElement("span"), vl = document.createElement("span");
+        vs.className = "vs"; vl.className = "vl";
+        put(vs, "V" + v.version, true); put(vl, long, false);
+        s.append(vs, vl);
+        s.title = v.text;
       }
       tick();
     }).catch(() => {});
   }
   function fillAll(scope) { for (const a of (scope || document).querySelectorAll("a[data-ver]")) fill(a, a.getAttribute("data-ver")); }
-  root.AppsVersions = { parse, when, ago, line, info, fill, fillAll };
+  root.AppsVersions = { parse, when, ago, shortAgo, line, info, fill, fillAll };
   if (typeof document !== "undefined") {
     document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else tick(); });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => fillAll());

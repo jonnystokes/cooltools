@@ -144,72 +144,77 @@ dialog.confirm h2 { margin-bottom: 6px; }
 dialog.confirm p { color: var(--muted); overflow-wrap: anywhere; }
 dialog.confirm .btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 
+/* ---- acct.css ---- */
+/* acct.css: the views of account.js (sign in, set up user, a person's account), on the account page and as the section
+   "You" in Settings. Everything stays inside .acct. */
+.acct { display: flex; flex-direction: column; gap: 14px; }
+.acct .topline { display: flex; margin: -6px 0 -6px -10px; }
+.acct .backbtn { color: var(--accent); }
+.acct .title { font-size: 1.35em; text-align: center; }
+.acct .center { text-align: center; justify-content: center; }
+.acct .label { font-weight: 650; margin-bottom: 6px; }
+.acct .block { display: flex; flex-direction: column; }
+.acct .block + .block { padding-top: 14px; border-top: 1px solid var(--line); }
+.acct form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.acct .line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.acct .line > input { flex: 1 1 10em; }
+.acct .line.two > * { flex: 1 1 0; }
+.acct .line.outline { padding-top: 14px; border-top: 1px solid var(--line); }
+.acct input[type="text"], .acct input[type="password"] { min-height: 48px; font-size: 1.05em; width: 100%; }
+.acct .line > input[type="text"] { width: auto; }
+.acct .pwbox { position: relative; display: flex; }
+.acct .pwbox input { padding-right: 76px; }
+.acct .pwbox .showpw { position: absolute; right: 4px; top: 4px; min-height: 40px; height: 40px; padding: 0 12px; border-color: transparent; background: transparent; color: var(--accent); }
+
+/* who this is */
+.acct .who { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0 2px; }
+.acct .whoname { font-size: 1.4em; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.acct .whokind { color: var(--muted); font-size: 0.9em; margin-top: -6px; }
+
+/* the accounts used on this device: big buttons */
+.acct .pick { display: flex; flex-direction: column; gap: 8px; max-height: min(46vh, 340px); overflow-y: auto; padding: 2px; margin: -2px; }
+.acct .pick .person { justify-content: flex-start; gap: 12px; min-height: 60px; padding: 6px 12px; width: 100%; font-size: 1.05em; }
+.acct .pick .person .pname { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+.acct .pick .person svg.ico { color: var(--muted); }
+
+/* the walk-through's three steps */
+.acct .steps { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.acct .steps > span:not(.stepword) { width: 34px; height: 6px; border-radius: 3px; background: var(--line); }
+.acct .steps > span.on, .acct .steps > span.done { background: var(--accent); }
+.acct .steps > span.done { opacity: 0.45; }
+.acct .stepword { margin-left: 8px; color: var(--muted); font-size: 0.85em; }
+
+.acct .rows .row form { flex: 1 1 100%; }
+.acct .val { font-weight: 500; overflow-wrap: anywhere; }
+.acct .pickbox { display: flex; flex: 1 1 auto; }
+.acct .line.center .pickbox { flex: 0 1 auto; }
+.acct .line.center .pickbox button { width: auto; }
+/* Jon was asked: a calm page that waits */
+.acct .asked { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 18px 0 4px; }
+.acct .asked svg.ico { color: var(--accent); }
+.acct .asked #askedtext { font-size: 1.1em; }
+/* "Please choose a password": a card, not a row */
+.acct .rows .row.asking { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px; border: 2px solid var(--accent); border-radius: 14px; margin: 6px 0; }
+.acct .rows .row.asking form { flex: 0 0 auto; }
+.acct .rows .row.asking .rn { font-size: 1.15em; }
+.acct #devices .row.current .rh { color: var(--accent); font-weight: 600; }
+.acct .offbox { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 28px 0; }
+.acct .bigdot { width: 22px; height: 22px; border-radius: 50%; background: var(--off); }
+
 /* ---- account.css ---- */
-/* account.css: the account page. One narrow column of big things, the same in a tab, in the window kit's window and
+/* account.css: the page around the account views (their own look: acct.css, shared with the section You of Settings). One narrow column of big things, the same in a tab, in the window kit's window and
    in the Apps menu's frame (where the top bar goes: the window has its own title). */
 header.bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0 12px; height: 70px; padding: 0 16px; background: var(--bar); border-bottom: 1px solid var(--line); }
 header.bar apps-button { --apps-h: 36px; --apps-sep: var(--line); flex: none; }
 header.bar h1 { font-size: 1.15em; font-weight: 700; white-space: nowrap; }
 .framed header.bar, .door header.bar apps-button, .framed footer { display: none; }
 body.account { background: var(--card); zoom: var(--ct-size, 1); }
-main#acct { width: min(440px, 100%); margin: 0 auto; padding: 16px 16px 28px; display: flex; flex-direction: column; gap: 14px; }
+main.acct { width: min(440px, 100%); margin: 0 auto; padding: 16px 16px 28px; }
 footer { text-align: center; color: var(--muted); font-size: 0.8em; padding: 0 16px 20px; }
-.topline { display: flex; margin: -6px 0 -6px -10px; }
-.backbtn { color: var(--accent); }
-.title { font-size: 1.35em; text-align: center; }
-.center { text-align: center; justify-content: center; }
-.label { font-weight: 650; margin-bottom: 6px; }
-.block { display: flex; flex-direction: column; }
-.block + .block { padding-top: 14px; border-top: 1px solid var(--line); }
-form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
-.line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.line > input { flex: 1 1 10em; }
-.line.two > * { flex: 1 1 0; }
-.line.outline { padding-top: 14px; border-top: 1px solid var(--line); }
-input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em; width: 100%; }
-.line > input[type="text"] { width: auto; }
-.pwbox { position: relative; display: flex; }
-.pwbox input { padding-right: 76px; }
-.pwbox .showpw { position: absolute; right: 4px; top: 4px; min-height: 40px; height: 40px; padding: 0 12px; border-color: transparent; background: transparent; color: var(--accent); }
-
-/* who this is */
-.who { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0 2px; }
-.whoname { font-size: 1.4em; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
-.whokind { color: var(--muted); font-size: 0.9em; margin-top: -6px; }
-
-/* the accounts used on this device: big buttons */
-.pick { display: flex; flex-direction: column; gap: 8px; max-height: min(46vh, 340px); overflow-y: auto; padding: 2px; margin: -2px; }
-.pick .person { justify-content: flex-start; gap: 12px; min-height: 60px; padding: 6px 12px; width: 100%; font-size: 1.05em; }
-.pick .person .pname { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; }
-.pick .person svg.ico { color: var(--muted); }
-
-/* the walk-through's three steps */
-.steps { display: flex; align-items: center; justify-content: center; gap: 6px; }
-.steps > span:not(.stepword) { width: 34px; height: 6px; border-radius: 3px; background: var(--line); }
-.steps > span.on, .steps > span.done { background: var(--accent); }
-.steps > span.done { opacity: 0.45; }
-.stepword { margin-left: 8px; color: var(--muted); font-size: 0.85em; }
-
-.rows .row form { flex: 1 1 100%; }
-.val { font-weight: 500; overflow-wrap: anywhere; }
-.pickbox { display: flex; flex: 1 1 auto; }
-.line.center .pickbox { flex: 0 1 auto; }
-.line.center .pickbox button { width: auto; }
-/* Jon was asked: a calm page that waits */
-.asked { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 18px 0 4px; }
-.asked svg.ico { color: var(--accent); }
-.asked #askedtext { font-size: 1.1em; }
-/* "Please choose a password": a card, not a row */
-.rows .row.asking { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px; border: 2px solid var(--accent); border-radius: 14px; margin: 6px 0; }
-.rows .row.asking form { flex: 0 0 auto; }
-.rows .row.asking .rn { font-size: 1.15em; }
-#devices .row.current .rh { color: var(--accent); font-weight: 600; }
-.offbox { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 28px 0; }
-.bigdot { width: 22px; height: 22px; border-radius: 50%; background: var(--off); }
-@media (max-width: 380px) { main#acct { padding: 12px 12px 24px; } }
+@media (max-width: 380px) { main.acct { padding: 12px 12px 24px; } }
 
 </style>
-<script>/* app-kit look.js 1.73 */
+<script>/* app-kit look.js 1.79 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -315,7 +320,7 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
 <header class="bar">
   <apps-button app="settings" stack="560"></apps-button>
   <h1>Account</h1>
-  <div class="verbar" data-v="V2.0.62" data-at="1797948564761" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="V2.0.71" data-at="1797968446687" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -334,7 +339,7 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
 })();
 </script>
 </header>
-<main id="acct" aria-live="polite"></main>
+<main id="acct" class="acct" aria-live="polite"></main>
 <footer><span id="ver"></span></footer>
 <script>
 // ---- relay-client.js ----
@@ -377,6 +382,7 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
    R.on("account", fn);            // fn(account or null)
    R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
    await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
+   await R.link("home-link", "api/...", "clip.mp4");   // { ok, url }: for <video src>: read in pieces, no sign-in to send
    R.call, R.fetch, R.url, R.ws, R.open, R.pcName, R.address, R.watch     // as in relay-client 2
 */
 (function (root) {
@@ -660,6 +666,13 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
         return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
       } finally { clearTimeout(timer); }
     }
+    // link: an address for one file of a program that the browser reads by itself, in pieces: <video src>, <audio src>, a
+    // download (relay 3.7). path as in url(); name: what the file is called. { ok, url, until, why, kind }. It is this
+    // person's on this device, for 12 hours after its last use; when it has ended (the video's "error"), ask again.
+    async link(service, path, name) {
+      const r = await this.api("link", { method: "POST", json: { path: `/svc/${service}/${String(path || "").replace(/^\/+/, "")}`, name: name || "" } });
+      return r.ok ? { ok: true, url: this.base + r.data.url, until: r.data.until, why: "", kind: "" } : { ok: false, url: "", until: 0, why: r.why, kind: r.kind };
+    }
     // ---- the light check ----
     async ping(timeoutMs) {
       timeoutMs = timeoutMs || 8000;
@@ -834,7 +847,7 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps.js ----
-/* apps.js 1.73 (built 2026-12-22 6:09 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.79 (built 2026-12-22 11:40 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -1164,7 +1177,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.73, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.79, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1334,6 +1347,7 @@ if (!window.WindowKit) {
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
      Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
+     Shell.look()                     the part Look, for a page that shows it among its own (Settings, This device)
      Shell.refresh()                  something shown here changed (the state, a setting)
    Before this file has come the page's copy of the loader keeps the calls and hands them over (apps-loader.js). */
 (function (root) {
@@ -1878,10 +1892,20 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     l.b.append(h("div.shade", null, card));
     (phone() ? card : inp).focus({ preventScroll: true });
   }
+  // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
+  function used() {
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    const b = doc.querySelector("apps-button[app]"), id = O.app || (b && b.getAttribute("app")) || "";
+    if (framed || !id || !root.location.href.startsWith(SITE)) return;
+    const all = kept("ct-used");
+    all[id] = Date.now();
+    keep("ct-used", Object.fromEntries(Object.entries(all).filter(([, t]) => Number(t) > 0).sort((a, b) => b[1] - a[1]).slice(0, 40)));
+  }
+  if (root.location && root.location.href.startsWith(SITE)) { if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", used); else used(); }
   if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
 
   const api = {
-    VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
+    VERSION, look: lookPart, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
     account: openAccount, quiet, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
@@ -1890,7 +1914,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.73: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.79: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1927,7 +1951,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.73";
+  const VERSION = "1.79";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -2055,14 +2079,16 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     let ok = false, loadT = 0, slowT = 0, box = null;
     const st = { win, href };
     const why = () => (navigator.onLine === false ? "offline" : "noload");
-    const fail = (kind) => { if (!ok && current === st) show(kind); };
+    // (a device says "online" a moment before the net really works: then it tries a few times more by itself)
+    let more = 0;
+    const fail = (kind) => { if (ok || current !== st) return; show(kind); if (more > 0 && kind === "noload") { more--; setTimeout(() => { if (!ok && current === st) retry(); }, 1500); } };
     const arm = () => {
       clearTimeout(slowT);
       slowT = setTimeout(() => fail(why()), 20000);
       if (navigator.onLine === false) fail("offline");
     };
     const onLoad = () => { clearTimeout(loadT); loadT = setTimeout(() => fail(why()), 2500); };
-    const onOnline = () => { if (box && box.isConnected && !ok) retry(); };
+    const onOnline = () => { if (box && box.isConnected && !ok) { more = 4; retry(); } };
     function show(kind) {
       if (!box) {
         box = document.createElement("div");
@@ -2313,6 +2339,7 @@ const ICONS = {
   copy: "M8.5 8.5h11v11h-11zM5 15.5H4.5v-11h11V5",
   close: "M6 6l12 12M18 6 6 18",
   bell: "M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.6h4",
+  device: "M7.5 2.8h9a1.5 1.5 0 0 1 1.5 1.5v15.4a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19.7V4.3a1.5 1.5 0 0 1 1.5-1.5ZM10.5 18.3h3",
   wait: "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 7.5V12l3 2.2",
   eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
   ai: "M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 10h4v4h-4z",
@@ -2628,9 +2655,9 @@ S.every = (ms, fn, wanted) => {
     e.textContent = text;
   };
 
-  // ---- the More fold: closed until asked for; its line says what is inside ----
+  // ---- the fold "Advanced": closed until asked for; its line says what is inside ----
   S.more = (inside, ...kids) => {
-    const d = h("details.more", h("summary", h("span.mt", { text: "More" }), inside ? h("span.mh", { text: inside }) : null), h("div.morebody", ...kids));
+    const d = h("details.more", h("summary", h("span.mt", { text: "Advanced" }), inside ? h("span.mh", { text: inside }) : null), h("div.morebody", ...kids));
     return d;
   };
 
@@ -2751,6 +2778,8 @@ S.every = (ms, fn, wanted) => {
 // After every change the page tells the window it is in ({wk: 1, type: "account", account, changed}); other tabs of
 // this browser follow through relay-client's "account" event. A changed picture also sets localStorage
 // "relay-picture" (the time), which pages add to the picture's address so it is fetched again.
+// Since 2026-12-22 the same views are also the first section of Settings, "You" (S.acct.embed, you.js): there the page
+// around them asks the PC and says when somebody else is here.
 "use strict";
 (function () {
   const { h, clear } = S;
@@ -2760,7 +2789,7 @@ S.every = (ms, fn, wanted) => {
   const kit = typeof WindowKit !== "undefined" && WindowKit.child ? WindowKit.child : null;
   const post = (m) => { if (framed) { try { parent.postMessage(Object.assign({ wk: 1 }, m), "*"); } catch (e) {} } };
   const A = (S.acct = { view: "", account: null, sent: [], from: FROM, framed });
-  let root, R, back = null;   // back: what the Back button of the present view does (null: the page's own Back, or none)
+  let root, R, embedded = false, back = null;   // back: what the Back button of the present view does (null: the page's own Back, or none)
 
   // ---- telling the others, and leaving ----
   function tell(changed) {
@@ -2772,6 +2801,7 @@ S.every = (ms, fn, wanted) => {
   }
   // the visit is over (signed in, set up, signed out): back to the menu, close the window, or back to Settings
   function finish() {
+    if (embedded) return false;
     if (FROM === "apps") { leaveToApps(); return true; }
     if (framed) { if (kit) kit.close(); else post({ type: "close" }); A.closed = true; return true; }
     if (FROM === "settings" && A.account && S.pc.anyAdmin()) { location.replace("./"); return true; }
@@ -2786,7 +2816,7 @@ S.every = (ms, fn, wanted) => {
     const app = Q.get("app") || "";
     location.replace("../apps/" + (app ? "?app=" + encodeURIComponent(app.slice(0, 60)) : ""));
   }
-  addEventListener("pageshow", (e) => { if (e.persisted) { A.left = false; A.closed = false; start(true); } });
+  addEventListener("pageshow", (e) => { if (e.persisted && !embedded) { A.left = false; A.closed = false; start(true); } });
 
   // ---- the frame of every view ----
   function page(view, title, ...kids) {
@@ -3119,9 +3149,9 @@ S.every = (ms, fn, wanted) => {
       inp.focus(); inp.select();
     }
     // the password
-    const pwRow = S.row("Password", a.hasPassword ? "Set: you can sign in on any device" : "None: Jon has to say yes for each new device",
+    const pwRow = S.row("Password", a.hasPassword ? "Set: you can sign in on any device" : a.kind === "main" ? "None: then no page can sign in as you" : "None: Jon has to say yes for each new device",
       h("button#changepassword", { type: "button", text: a.hasPassword ? "Change" : "Set a password", on: { click: () => editPassword() } }),
-      a.hasPassword ? S.twice(h("button#removepassword", { type: "button", text: "Remove", title: "Then Jon has to say yes for each new device" }), "Tap again to remove", (e) => run(pwRow.querySelector("#removepassword"), say, () => setPassword(null))) : null);
+      a.hasPassword ? S.twice(h("button#removepassword", { type: "button", text: "Remove", title: a.kind === "main" ? "Then no page can sign in as you" : "Then Jon has to say yes for each new device" }), "Tap again to remove", (e) => run(pwRow.querySelector("#removepassword"), say, () => setPassword(null))) : null);
     pwRow.id = "pwrow";
     const mainAway = a.kind === "main" && !door;
     if (mainAway) S.pcOnly(pwRow);
@@ -3162,7 +3192,7 @@ S.every = (ms, fn, wanted) => {
     const sw = h("button#switch", { type: "button", text: "Switch user", on: { click: () => viewSignIn({ title: "Switch user", back: viewAccount, fresh: true }) } });
     page("account", "", head, h("div.line.center", pic, rm), picSay, rows, say,
       door ? h("p.muted.small.center#atpc", { text: "At the computer you are the main admin." }) : h("div.line.two.outline", sw, out),
-      !framed && !door && FROM !== "settings" && S.pc.anyAdmin() ? h("a.button.wide#tosettings", { href: "./" }, "Settings") : null);
+      !embedded && !framed && !door && FROM !== "settings" && S.pc.anyAdmin() ? h("a.button.wide#tosettings", { href: "./" }, "Settings") : null);
     if (a.kind === "main" && !door && !a.hasPassword) S.setHelp(pwRow, "None");
   }
 
@@ -3177,6 +3207,7 @@ S.every = (ms, fn, wanted) => {
     if (!r.ok) { clear(list); S.say(say, S.sentence(r.why), "bad"); return; }
     clear(list, r.data.devices.map((d) => {
       const out = h("button.small.devout", { type: "button", text: d.signedIn ? "Sign out" : "Forget" });
+      const ren = "called" in d ? h("button.small.devname", { type: "button", text: d.called ? "Rename" : "Name it", on: { click: () => name(d, row) } }) : null;
       const drop = () => run(out, say, async () => {
         if (d.current) return signOut();
         const x = await R.api("me/devices", { method: "POST", json: { device: d.device } });
@@ -3184,11 +3215,21 @@ S.every = (ms, fn, wanted) => {
         return x;
       });
       S.twice(out, d.signedIn ? "Tap again to sign out" : "Tap again to forget", drop);
-      const row = S.row(d.name || "A browser", (d.current ? "This device" : (d.signedIn ? "" : "Signed out, known · ") + "last used " + S.when(d.last)), out);
+      const row = S.row(d.called || d.name || "A browser", (d.called ? d.name + " · " : "") + (d.current ? "This device" : (d.signedIn ? "" : "Signed out, known · ") + "last used " + S.when(d.last)), ren, out);
       row.dataset.device = d.device;
       if (d.current) row.classList.add("current");
       return row;
     }));
+    // a name of one's own for a device ("The tablet in the kitchen")
+    function name(d, row) {
+      const inp = h("input#devicename", { type: "text", maxlength: "40", placeholder: "My tablet", value: d.called || "", autocomplete: "off", "aria-label": "A name for this device" });
+      const save = h("button.primary#devicesave", { type: "submit", text: "Save" });
+      const f = form(() => run(save, say, async () => { const x = await R.api("me/devices", { method: "POST", json: { device: d.device, name: inp.value.trim() } }); if (x.ok) viewDevices("Saved."); return x; }),
+        h("div.line", inp, save, h("button", { type: "button", text: "Cancel", on: { click: () => viewDevices() } })));
+      f.classList.add("editing");
+      clear(row, h("div.rl", h("div.rn", { text: d.name || "A browser" })), f);
+      inp.focus();
+    }
   }
 
   // ---- start ----
@@ -3208,6 +3249,17 @@ S.every = (ms, fn, wanted) => {
       else viewAccount();
     });
   }
+  // in Settings: the views in an element of that page. A.follow(): who is here now (the page has just asked the PC); the same
+  // person: what is on the screen stays, also a half-typed name.
+  A.embed = (el) => { embedded = true; root = el; R = S.pc.R; A.view = ""; A.follow(); };
+  A.follow = () => {
+    if (!embedded || A.busy) return;
+    const now = (S.pc.who && S.pc.who.account) || null, was = A.account;
+    if (A.view && (now && now.id) === (was && was.id) && (now && now.name) === (was && was.name)) return;
+    A.account = now;
+    if (now) viewAccount(); else viewSignIn({ fresh: true });
+  };
+  A.password = () => { if (A.view === "account") { const b = root.querySelector("#changepassword"); if (b && !b.disabled) { b.click(); b.scrollIntoView({ block: "center" }); } } };
   A.start = async function () {
     root = document.getElementById("acct");
     document.documentElement.classList.toggle("framed", framed);
@@ -3231,7 +3283,7 @@ S.every = (ms, fn, wanted) => {
 
 </script>
 <script>
-S.VERSION = "2.0.62"; S.BUILT = "2026-12-22 6:09 AM";
+S.VERSION = "2.0.71"; S.BUILT = "2026-12-22 11:40 AM";
 S.acct.start();
 </script>
 </body>

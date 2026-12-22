@@ -1,36 +1,49 @@
 {
- "_": "THE list of Jon's programs. build.py writes the Apps menu (cool-tools/apps/), the Cool tools front page and the cloud's hidden .relay-apps\\apps.json (the file manager and the files service read it there) from this file. A new program = one entry here, its drawing in icons/make_icons.py, then python build.py. 'path' is the program's folder on the site; 'about' is the front page's line, 'short' the Apps menu's; 'folder' its folder in a person's home (only when it saves); 'extensions' its own file kinds (the first is the one it saves); 'opens' other kinds it can open; 'listed': false keeps an entry out of the menu, the front page and Open with (a test entry that is in the list only so the files service knows its id, or a program that is not published yet). A group shows only while it has a listed program.",
+ "_": "THE list of Jon's programs. build.py writes the Apps menu (cool-tools/apps/), the Cool tools front page and the cloud's hidden .relay-apps\\apps.json (the file manager and the files service read it there) from this file. A new program = one entry here, its drawing in icons/make_icons.py, then python build.py. 'path' is the program's folder on the site; 'about' is the front page's line, 'short' the Apps menu's; 'folder' its folder in a person's home (only when it saves); 'extensions' its own file kinds (the first is the one it saves); 'opens' other kinds it can open; 'listed': false keeps an entry out of the menu, the front page and Open with (a test entry that is in the list only so the files service knows its id, or a program that is not published yet). A group shows only while it has a listed program; 'folded': true shows it closed.",
  "groups": [
   {
-   "id": "now",
-   "name": "Current Projects",
+   "id": "day",
+   "name": "Every day",
    "accent": "255, 210, 61"
   },
   {
+   "id": "ai",
+   "name": "Local AI",
+   "accent": "61, 252, 255"
+  },
+  {
    "id": "fun",
-   "name": "Fun Projects",
+   "name": "Fun",
    "accent": "255, 61, 242"
   },
   {
-   "id": "games",
-   "name": "Games",
-   "accent": "61, 142, 255"
-  },
-  {
-   "id": "test",
-   "name": "Testing",
-   "accent": "61, 252, 255"
+   "id": "workshop",
+   "name": "Workshop",
+   "accent": "61, 142, 255",
+   "folded": true
   },
   {
    "id": "archived",
    "name": "Archived",
-   "accent": "150, 160, 182"
+   "accent": "150, 160, 182",
+   "folded": true
   }
  ],
  "programs": [
   {
+   "id": "home-link",
+   "group": "day",
+   "name": "Home Link",
+   "path": "home-link/",
+   "short": "The PC and its AI, live",
+   "about": "Live graphs of Jon's desktop (processor, memory, graphics, disks, network) and the local AI: its models, sessions, memory saves and a live chat.",
+   "source": "Projects\\home-link-pc",
+   "extensions": [],
+   "opens": []
+  },
+  {
    "id": "reader",
-   "group": "now",
+   "group": "day",
    "name": "Book reader",
    "path": "reader/",
    "short": "Reads books aloud with AI voices",
@@ -47,19 +60,8 @@
    ]
   },
   {
-   "id": "voice-manager",
-   "group": "now",
-   "name": "Voice Manager",
-   "path": "voice-manager/",
-   "short": "Make voices and give them to the people of your books",
-   "about": "Make a voice from your own words, change it, hear it at once, and let several voices play a small scene. The people of your books get their voices here.",
-   "source": "Projects\\voice-manager",
-   "extensions": [],
-   "opens": []
-  },
-  {
    "id": "file-manager",
-   "group": "now",
+   "group": "day",
    "name": "Cloud File Manager",
    "path": "file-manager/",
    "short": "Your files and the Shared Folder",
@@ -69,19 +71,8 @@
    "opens": []
   },
   {
-   "id": "settings",
-   "group": "now",
-   "name": "Settings",
-   "path": "settings/",
-   "short": "Your account, and the PC's settings",
-   "about": "Your name, picture and password. For admins: the people, programs, files and activity of the PC.",
-   "source": "Projects\\settings",
-   "extensions": [],
-   "opens": []
-  },
-  {
    "id": "text-editor",
-   "group": "now",
+   "group": "day",
    "name": "Text editor",
    "path": "text-editor/",
    "short": "Write and change plain text files",
@@ -126,30 +117,8 @@
    ]
   },
   {
-   "id": "model-constellations",
-   "group": "now",
-   "name": "Model Constellations",
-   "path": "model-constellations/",
-   "short": "Charts of the local AI models, to pick one",
-   "about": "Interactive bubble charts of Jon's local AI models: live speed, size, context and reading vs writing, to help pick the right model.",
-   "source": "Projects\\model-constellations",
-   "extensions": [],
-   "opens": []
-  },
-  {
-   "id": "model-constellations-2",
-   "group": "now",
-   "name": "Model Constellations 2",
-   "path": "model-constellations-2/",
-   "short": "Which AI model for which job, in living charts",
-   "about": "Every local AI model seen from many sides: the best ones for each job, bubble charts that move and play music, and the tests still worth running.",
-   "source": "Projects\\model-constellations-2",
-   "extensions": [],
-   "opens": []
-  },
-  {
    "id": "table-reader",
-   "group": "now",
+   "group": "day",
    "name": "Table reader",
    "path": "table-reader/",
    "short": "View, sort, filter and edit tables",
@@ -172,6 +141,94 @@
    ]
   },
   {
+   "id": "voice-manager",
+   "group": "day",
+   "name": "Voice Manager",
+   "path": "voice-manager/",
+   "short": "Make voices, give them to your books",
+   "about": "Make a voice from your own words, change it, hear it at once, and let several voices play a small scene. The people of your books get their voices here.",
+   "source": "Projects\\voice-manager",
+   "extensions": [],
+   "opens": []
+  },
+  {
+   "id": "screen-peek",
+   "group": "day",
+   "name": "Screen Peek",
+   "path": "screen-peek/",
+   "short": "The PC's screen, live",
+   "about": "The screen of Jon's PC, live: opens and watches by itself. For those allowed to use it.",
+   "source": "Projects\\screen-peek",
+   "extensions": [],
+   "opens": []
+  },
+  {
+   "id": "settings",
+   "group": "day",
+   "name": "Settings",
+   "path": "settings/",
+   "short": "Your account, this device, the PC",
+   "about": "Your name, picture, password and devices; what this device keeps, and light or dark for all programs. For Jon also the PC, the people, the files and who did what.",
+   "source": "Projects\\settings",
+   "extensions": [],
+   "opens": []
+  },
+  {
+   "id": "model-constellations-2",
+   "group": "ai",
+   "name": "Model Constellations 2",
+   "path": "model-constellations-2/",
+   "short": "Which AI model for which job",
+   "about": "Every local AI model seen from many sides: the best ones for each job, bubble charts that move and play music, and the tests still worth running.",
+   "source": "Projects\\model-constellations-2",
+   "extensions": [],
+   "opens": []
+  },
+  {
+   "id": "benchmark-review",
+   "group": "ai",
+   "name": "Benchmark Review",
+   "path": "benchmark-review/",
+   "short": "Every benchmark question and answer",
+   "about": "Browse every local-model benchmark test: the questions, the answers, the grades and why, and add your own grades on Preliminary 2.",
+   "source": "Projects\\benchmark-review",
+   "extensions": [],
+   "opens": []
+  },
+  {
+   "id": "thaw",
+   "group": "fun",
+   "name": "Thaw",
+   "path": "thaw/",
+   "short": "Bring dead planets back to life",
+   "about": "A game with a real climate model. Wake a planet that is frozen solid or far too hot, then switch your machines off and see whether it stays alive on its own.",
+   "source": "Projects\\thaw",
+   "extensions": [],
+   "opens": []
+  },
+  {
+   "id": "woodhex",
+   "group": "fun",
+   "name": "Woodhex",
+   "path": "woodhex/",
+   "short": "Wooden triangle puzzles, with solvers to watch",
+   "about": "Fit wooden pieces into a hexagon and other boards. Every level is solvable. Watch six solving methods race, and let local AIs play it with a command.",
+   "source": "Projects\\woodhex",
+   "extensions": [],
+   "opens": []
+  },
+  {
+   "id": "mayhem",
+   "group": "fun",
+   "name": "Mirror, Signal, Mayhem",
+   "path": "mayhem/",
+   "short": "Learn to drive in Oregon. Then cause mayhem.",
+   "about": "A 3D driving game that teaches the 2026-2027 Oregon Driver Manual: signs, lanes, turns, parking, weather and defensive driving, with cops when you speed. Silly, true and fun. Prototype: one town to drive freely for now; the roads, lessons and voices are still being built.",
+   "source": "Projects\\mayhem",
+   "extensions": [],
+   "opens": []
+  },
+  {
    "id": "plan-cutter",
    "group": "fun",
    "name": "Plan Cutter",
@@ -186,30 +243,19 @@
    "opens": []
   },
   {
-   "id": "home-link",
-   "group": "now",
-   "name": "Home Link",
-   "path": "home-link/",
-   "short": "Jon's desktop and its AI, live",
-   "about": "Live graphs of Jon's desktop (processor, memory, graphics, disks, network) and the local AI: its models, sessions, memory saves and a live chat.",
-   "source": "Projects\\home-link-pc",
-   "extensions": [],
-   "opens": []
-  },
-  {
-   "id": "screen-peek",
-   "group": "test",
-   "name": "Screen Peek",
-   "path": "screen-peek/",
-   "short": "The screen of Jon's PC, live",
-   "about": "The screen of Jon's PC, live: opens and watches by itself. For those allowed to use it.",
-   "source": "Projects\\screen-peek",
+   "id": "feel-o-meter",
+   "group": "fun",
+   "name": "Feel-o-Meter",
+   "path": "feel-o-meter/",
+   "short": "Slide from bad to good: show how you feel",
+   "about": "One slider from bad to good, and a face that fills the screen: from a skull, through every kind of sick, up to star-struck.",
+   "source": "Projects\\feel-o-meter",
    "extensions": [],
    "opens": []
   },
   {
    "id": "simple-bench",
-   "group": "test",
+   "group": "workshop",
    "name": "Simple Bench",
    "path": "simple-bench/",
    "short": "A 10-second test of this device",
@@ -219,63 +265,8 @@
    "opens": []
   },
   {
-   "id": "benchmark-review",
-   "group": "test",
-   "name": "Benchmark Review",
-   "path": "benchmark-review/",
-   "short": "Read every benchmark question, answer and grade",
-   "about": "Browse every local-model benchmark test: the questions, the answers, the grades and why, and add your own grades on Preliminary 2.",
-   "source": "Projects\\benchmark-review",
-   "extensions": [],
-   "opens": []
-  },
-  {
-   "id": "browser-storage",
-   "group": "test",
-   "name": "Browser app cache manager",
-   "path": "browser-storage/",
-   "short": "See and delete what these tools stored",
-   "about": "See and delete what these tools have stored in your browser: books, settings, downloaded voice files.",
-   "source": "Projects\\browser-storage",
-   "extensions": [],
-   "opens": []
-  },
-  {
-   "id": "thaw",
-   "group": "games",
-   "name": "Thaw",
-   "path": "thaw/",
-   "short": "Bring dead planets back to life",
-   "about": "A game with a real climate model. Wake a planet that is frozen solid or far too hot, then switch your machines off and see whether it stays alive on its own.",
-   "source": "Projects\\thaw",
-   "extensions": [],
-   "opens": []
-  },
-  {
-   "id": "woodhex",
-   "group": "games",
-   "name": "Woodhex",
-   "path": "woodhex/",
-   "short": "Wooden triangle puzzles, with solvers to watch",
-   "about": "Fit wooden pieces into a hexagon and other boards. Every level is solvable. Watch six solving methods race, and let local AIs play it with a command.",
-   "source": "Projects\\woodhex",
-   "extensions": [],
-   "opens": []
-  },
-  {
-   "id": "mayhem",
-   "group": "games",
-   "name": "Mirror, Signal, Mayhem (prototype)",
-   "path": "mayhem/",
-   "short": "Learn to drive in Oregon. Then cause mayhem. (Prototype)",
-   "about": "A 3D driving game that teaches the 2026-2027 Oregon Driver Manual: signs, lanes, turns, parking, weather and defensive driving, with cops when you speed. Silly, true and fun. Prototype: one town to drive freely for now; the roads, lessons and voices are still being built.",
-   "source": "Projects\\mayhem",
-   "extensions": [],
-   "opens": []
-  },
-  {
    "id": "mayhem-lab",
-   "group": "test",
+   "group": "workshop",
    "name": "Mayhem Lab",
    "path": "mayhem-lab/",
    "short": "Test the driving game's horns, voices and sounds",
@@ -286,7 +277,7 @@
   },
   {
    "id": "mayhem-keytest",
-   "group": "test",
+   "group": "workshop",
    "name": "Mayhem Key Tester",
    "path": "mayhem-keytest/",
    "short": "See which keys the driving game can really use",
@@ -296,19 +287,8 @@
    "opens": []
   },
   {
-   "id": "feel-o-meter",
-   "group": "test",
-   "name": "Feel-o-Meter",
-   "path": "feel-o-meter/",
-   "short": "Slide from bad to good: show how you feel",
-   "about": "One slider from bad to good, and a face that fills the screen: from a skull, through every kind of sick, up to star-struck.",
-   "source": "Projects\\feel-o-meter",
-   "extensions": [],
-   "opens": []
-  },
-  {
    "id": "banding-test",
-   "group": "test",
+   "group": "workshop",
    "name": "Gradient Banding Test",
    "path": "banding-test/",
    "short": "A moving dark gradient to test video codecs",
@@ -329,8 +309,31 @@
    "opens": []
   },
   {
+   "id": "model-constellations",
+   "group": "archived",
+   "name": "Model Constellations",
+   "path": "model-constellations/",
+   "short": "The first charts of the AI models",
+   "about": "Interactive bubble charts of Jon's local AI models: live speed, size, context and reading vs writing, to help pick the right model.",
+   "source": "Projects\\model-constellations",
+   "extensions": [],
+   "opens": []
+  },
+  {
+   "id": "browser-storage",
+   "group": "workshop",
+   "name": "Browser app cache manager",
+   "path": "browser-storage/",
+   "short": "Now in Settings, This device",
+   "about": "See and delete what these tools have stored in your browser: books, settings, downloaded voice files.",
+   "source": "Projects\\browser-storage",
+   "extensions": [],
+   "opens": [],
+   "listed": false
+  },
+  {
    "id": "kit-demo",
-   "group": "test",
+   "group": "workshop",
    "name": "Cloud kit demo",
    "path": "kit-demo/",
    "listed": false,
@@ -345,7 +348,7 @@
   },
   {
    "id": "starter",
-   "group": "test",
+   "group": "workshop",
    "name": "Starter",
    "path": "starter/",
    "listed": false,
