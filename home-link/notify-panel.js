@@ -46,7 +46,7 @@ const NotifyPanel = {
       { kind: "amount", label: "Longer work is", min: 0, max: 30, step: 1, unit: "minutes or more", get: () => N.d.longer, set: (v) => N.set({ longer: v }), def: 2 },
       { kind: "choice", label: "Keep the list for", options: [["7", "7 days"], ["30", "30 days"], ["90", "90 days"], ["365", "1 year"]], get: () => String(N.d.keep_days), set: (v) => N.set({ keep_days: +v }), def: "30" },
       sw("Password warnings come through a mute", "Somebody is guessing at a password", () => N.d.warnings !== false, (v) => N.set({ warnings: v }), { def: true }),
-      { kind: "custom", label: "Your devices", el: N.devices() }, { kind: "custom", label: "Each kind", el: N.table() },
+      { kind: "custom", label: "Your devices", el: N.devices(), css: NotifyPanel.CSS }, { kind: "custom", label: "Each kind", el: N.table(), css: NotifyPanel.CSS },   // css: the shell's rows stand where a page's styles do not reach
       ...(N.d.popups_off ? [{ kind: "note", text: "Windows itself shows no pop-ups on that PC (its notifications are switched off): only the sound comes." }] : []),
     ]);
     const tick = (yes, label, fn) => { const c = el("input"); c.type = "checkbox"; c.checked = !!yes; c.setAttribute("aria-label", label); c.onchange = () => fn(c.checked); return c; };
