@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1126 and 2026-12-22 10:50 AM appear. -->
+     Book reader V1.0.1145 and 2026-12-22 11:40 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1126</title>
+<title>Book reader V1.0.1145</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1126";
-  window.APP_BUILT = "2026-12-22 10:50 AM";
-  window.APP_NOTE = "Showtime: the AI's leaving of the graphics card is checked, and said when it fails";
+  window.APP_VERSION = "Book reader V1.0.1145";
+  window.APP_BUILT = "2026-12-22 11:40 AM";
+  window.APP_NOTE = "A story to try the voices with one press; Showtime from here; the narrator acts too; how much of the chapter is left; an Update can be undone";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -334,6 +334,9 @@ html.bigbar .top { position: relative; }
    frame by the device's theme, while the page inside already follows the reader's (the frame inherits color-scheme). */
 html .wk-win { background: var(--bg); color: var(--fg); border-color: var(--line); }
 .libempty, .libfoot { color: var(--muted); }
+.shcard { display: flex; flex-direction: column; gap: 0.45em; padding: 0.8em; border: 1px solid var(--line); border-radius: 10px; }
+.shtitle { font-weight: 700; }
+.shgo { align-self: flex-start; border-color: var(--accent); font-weight: 600; }
 .libfoot { font-size: 0.9em; }
 .liblist { display: flex; flex-direction: column; gap: 8px; }
 .librow { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
@@ -682,7 +685,7 @@ html.cdock .ctop apps-button { display: none; }
 .nrbtn { min-height: var(--tap); padding: 0 1em; border: 2px solid var(--warn); border-radius: 10px; background: var(--bg); color: inherit; font-weight: 600; text-align: left; cursor: pointer; }
 .nrbtn:hover { background: color-mix(in srgb, var(--warn) 12%, var(--bg)); }
 .nrnone { color: var(--made); font-weight: 700; }
-.nr-where { order: 1; } .nr-problem { order: 2; } .nr-voice { order: 3; } .nr-ready { order: 4; } .nr-speed { order: 5; } .nr-sleep { order: 5; } .nr-ai { order: 4; } .nraib { margin-top: 0.5em; border-color: var(--line); } .nr-sleep .sseg { flex-wrap: wrap; } .nr-none { order: 6; }
+.nr-where { order: 1; } .nr-problem { order: 2; } .nr-voice { order: 3; } .nr-ready { order: 4; } .nr-speed { order: 5; } .nr-sleep { order: 5; } .nr-left { order: 3; } .nr-cast { order: 3; } .shnow { margin-top: 0.6em; } .nr-ai { order: 4; } .nraib { margin-top: 0.5em; border-color: var(--line); } .nr-sleep .sseg { flex-wrap: wrap; } .nr-none { order: 6; }
 .nrsheet[data-problem="1"] .nr-ready { order: 3; }
 .nrsheet[data-problem="1"] .nr-voice { order: 4; }
 .nrtech { order: 20; margin-top: 1em; border: 1px solid var(--line); border-radius: 10px; }
@@ -1219,7 +1222,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 @media (prefers-reduced-motion: reduce) { .stai > i.now { animation: none; } }
 </style>
 
-<script>/* app-kit look.js 1.73 */
+<script>/* app-kit look.js 1.78 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -1338,7 +1341,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <button class="icon find" id="find" type="button" title="Search the book (Ctrl+F)" aria-label="Search the book"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
-  <div class="verbar" data-v="Book reader V1.0.1126" data-at="1797965451434" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1145" data-at="1797968412756" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1690,8 +1693,9 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
     // "engine:voice". acting: how much of the moods, whispers and shouts in the text is played, 0 to 1. castThoughts:
     // thoughts ('like this') in the person's own voice, softly. castMarks: "Show what happens"
     // (stage.js). castAI: the AI on the PC reads ahead (castai.js),
+    // castNarrator: "auto" (on the PC the troupe's Narrator, who acts), "same" (the reading voice) or a voice's id.
     // castModel: which one ("" = the best one tried). castStart: "jump" (it starts at once) or "show" (Showtime: when everybody is ready).
-    castMode: "off", castStart: "jump", castMan: "auto", castWoman: "auto", acting: 0.7, castThoughts: true, castMarks: true, castAI: true, castModel: "",
+    castMode: "off", castStart: "jump", castMan: "auto", castWoman: "auto", castNarrator: "auto", acting: 0.7, castThoughts: true, castMarks: true, castAI: true, castModel: "",
     // Read ahead (Jon, 2026-11-08: "don't limit me ... Default: 300 seconds. Have a number field and a unit field"): how much
     // sound is made ahead of the reading, on this device and with the PC alike, in seconds; no upper limit. The unit is only
     // how the number is shown (300 s, 5000 min). When the device has no room for more sound, the player holds there and
@@ -1803,6 +1807,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
     readAheadUnit: (v) => v === "s" || v === "min" || v === "h",
     theme: (v) => v === "auto" || v === "light" || v === "dark",
     castMode: (v) => v === "off" || v === "solo" || v === "pair" || v === "all",
+    castNarrator: (v) => v === "auto" || v === "same" || /^mine:\d+$/.test(v),
     castModel: (v) => typeof v === "string" && v.length < 200,
     castStart: (v) => v === "jump" || v === "show",
     acting: (v) => v >= 0 && v <= 1,
@@ -5496,7 +5501,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     async function work() {
       if (!o.ask || !job.lines.length) return;
       const known = job.people.filter((x) => here.has(x.id));
-      const talk = [{ role: "system", content: DIRECT.rules(o.rules) }];
+      const talk = [{ role: "system", content: DIRECT.rules(o.rules) }].concat(o.before || []);      // before: the talk about earlier chapters, when it is kept (tools/stretch.mjs)
       const open = DIRECT.start({ title: o.title, cast: o.people ? known.map((x) => x.name) : [], sofar: o.sofar, hints: o.hints, text: num.text });
       let first = true;
       // One question: asked, its answer read; what is missing is asked for once more.
@@ -6230,6 +6235,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     // The player's spot of quick reads in tabs long gone (br1-reading-quick-<tab>): cleared, this tab's own kept.
     for (const k of ls.keys()) if (k.startsWith(readKey(QUICK)) && k !== readKey(QUICK + tab)) ls.set(k, null);
     log("book", books.length ? `${books.length} book${books.length === 1 ? "" : "s"} in storage: ${books.map((b) => `"${b.title}" (${b.chapters.toLocaleString("en-US")})`).join(", ")}${row ? (hold ? `; "${row.title}" is the kept book (not opened: this page came for one file)` : `; open: "${row.title}"`) : "; none open"}` : "no books in storage");
+    readUndos().catch((e) => log("error", "looking at the Updates that can be undone", e));
     orphanT = setTimeout(() => clearOrphans().catch((e) => log("error", "clearing text that belongs to no book", e)), 4000);
     return !!current;
   }
@@ -6325,7 +6331,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     await tx(["books", "index", "text"], "readwrite", (b, ix, t) => {
       const q = b.get(id);                          // (its generations as they are now: another tab may have updated it)
       q.onsuccess = () => {
-        b.delete(id); ix.delete(id);
+        b.delete(id); ix.delete(id); ix.delete(UNDO + id);      // (the text its undo kept: clearOrphans, at the next start)
         for (const gen of new Set((row.gens || []).concat((q.result && q.result.gens) || []))) t.delete(genRange(gen));
       };
     });
@@ -7001,8 +7007,17 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
             if (lost > 0 || clash) { t.transaction.abort(); return; }
             if (was) { row.added = was.added; if (was.title !== replacing.title && row.title === replacing.title) row.title = was.title; if (was.pos) row.pos = was.pos; }   // (renamed in another tab meanwhile: its name stays)
             b.put(row); ix.put({ id, list }); im.delete(gen);
-            if (add) for (const k of went) t.delete(k);
-            else for (const og of new Set(((replacing && replacing.gens) || []).concat((was && was.gens) || []))) t.delete(genRange(og));
+            // An Update can be undone for a day (undoUpdate): the book as it was stays, its text too, unless it was itself changed meanwhile.
+            if (replacing && was && gensOf(was) === gensOf(replacing)) {
+              const u = ix.get(UNDO + id);
+              u.onsuccess = () => {
+                clearUndo(t, u.result, [list, oldList]);                 // (the Update before that one: gone for good)
+                ix.put({ id: UNDO + id, row: was, list: oldList, pos: posOf(id) || null, at: now });
+              };
+            } else {
+              if (add) for (const k of went) t.delete(k);
+              else for (const og of new Set(((replacing && replacing.gens) || []).concat((was && was.gens) || []))) t.delete(genRange(og));
+            }
           };
         });
       } catch (e) {
@@ -7013,6 +7028,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       title = row.title;
       books = books.filter((b) => b.id !== id).concat([row]);
       sortBooks();
+      if (replacing) await readUndos().catch(() => {});
       tellOthers();
       // The place in it, by the chapter's identity (bug 59): a replaced book keeps its reader on the same chapter even
       // when the new files come in another order; a book of a name deleted before gets that book's place back (Q7).
@@ -7035,6 +7051,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
           if (numberedNow) { for (let i = 0; i < list.length && list[i].c <= pl.c; i++) n = i; }
           else n = Math.max(0, Math.min(list.length - 1, oldList.findIndex((e) => e.c === pl.c)));
           storePos(id, { c: list[n].c, p: 0, top: 0, at: Date.now(), pct: Math.round(100 * n / list.length), t: list[n].title || "", near: true });
+          await tx(["index"], "readwrite", (s) => { const u = s.get(UNDO + id); u.onsuccess = () => { if (u.result) { u.result.near = list[n].c; s.put(u.result); } }; });      // (undone, the place goes back too)
           place = { kept: false, was: t || `chapter ${pl.c}`, now: numberedNow ? `Chapter ${list[n].c}` : `"${list[n].title}"` };
           log("book", `"${title}": the chapter of the place ("${t}", ${pl.c}) is not in the new files: the place goes to the nearest one, ${place.now}`);
         }
@@ -7060,6 +7077,49 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       navigator.storage.persist().then((ok) => log("storage", `persistent storage ${ok ? "granted" : "not granted"}`), (e) => log("storage", "persist() failed", e));
     }
     return summary;
+  }
+  // ---- Undo the last Update (2026-12-22) ----
+  // The book before its last Update stays for a day as "undo:<id>" in the index store (clearOrphans keeps what a list names).
+  const UNDO = "undo:", UNDO_MS = 86400000;
+  let undos = new Map();                     // id -> { at, had }
+  // The text only an undo still names: whole generations, or single chapters an Update had put new ones in place of.
+  function clearUndo(t, u, lists) {
+    if (!u) return;
+    const stay = new Set(lists.flat().map((e) => e.g + " " + e.c)), gens = new Set(lists.flat().map((e) => e.g)), gone = new Set();
+    for (const e of u.list || []) { if (!gens.has(e.g)) { if (!gone.has(e.g)) { gone.add(e.g); t.delete(genRange(e.g)); } } else if (!stay.has(e.g + " " + e.c)) t.delete([e.g, e.c]); }
+  }
+  const forgetUndo = (id) => tx(["index", "text"], "readwrite", (ix, t) => { const u = ix.get(UNDO + id), now = ix.get(id); now.onsuccess = () => { clearUndo(t, u.result, [(now.result && now.result.list) || []]); ix.delete(UNDO + id); }; });
+  async function readUndos() {
+    const all = (await tx(["index"], "readonly", (s) => s.getAll(IDBKeyRange.bound(UNDO, UNDO + "\uffff")))) || [], old = [];
+    undos = new Map();
+    for (const u of all) { const id = u.id.slice(UNDO.length); if (Date.now() - u.at > UNDO_MS || !books.some((b) => b.id === id)) old.push(id); else undos.set(id, { at: u.at, had: (u.list || []).length }); }
+    for (const id of old) await forgetUndo(id);
+    if (old.length) { log("book", `the undo of ${old.length} Update${old.length === 1 ? "" : "s"} is over a day old: gone`); }
+    return undos;
+  }
+  // Room is needed: the books before their Updates go now.
+  async function dropUndos() { if (!undos.size) return 0; const n = undos.size; for (const id of undos.keys()) await forgetUndo(id); undos = new Map(); log("book", `the undo of ${n} Update${n === 1 ? "" : "s"} given up: the room is needed`); return n; }
+  async function undoUpdate(id) {
+    let out = null, list = null, pos = null, near = null;
+    await tx(["books", "index", "text"], "readwrite", (b, ix, t) => {
+      const u = ix.get(UNDO + id), q = b.get(id);
+      q.onsuccess = () => {
+        if (!u.result || !q.result) return;
+        const now = q.result, was = u.result.row, stay = new Set(was.gens || []);
+        out = Object.assign({}, was, { title: now.title, updated: Date.now() }); list = u.result.list; pos = u.result.pos; near = u.result.near;
+        for (const x of now.gens || []) if (!stay.has(x)) t.delete(genRange(x));
+        b.put(out); ix.put({ id, list }); ix.delete(UNDO + id);
+      };
+    });
+    if (!out) throw new Error("there is nothing left to undo");
+    undos.delete(id);
+    books = books.filter((b) => b.id !== id).concat([out]); sortBooks(); keep(); tellOthers();
+    // The place: the same chapter when the old book has it (read on since the Update), else where it was before.
+    const p = posOf(id), k = p ? findIn(list, p.c, p.t || "", out.kind === "numbered") : -1;
+    if (p && k >= 0 && !(near === p.c && (p.p || 0) === 0)) storePos(id, Object.assign({}, p, { c: list[k].c, t: list[k].title || p.t })); else if (pos) storePos(id, pos);
+    if (current && current.id === id) use(out, list);
+    log("book", `the last Update of "${out.title}" undone: ${list.length} chapters again`);
+    return { id, title: out.title, chapters: list.length };
   }
   const stopImport = () => { stopAsked = true; if (running) running.stop(); };
 
@@ -7199,6 +7259,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     readTemp, openTemp, rest, isQuick,
     // Several tabs (2026-12-22): on(fn): fn("others", { open }) and fn("full") (above, "Several tabs of the reader"); refresh()
     // looks now; likeStored for an Update of a named book (library.js); mark: what tells two books of one name apart (follow.js).
+    undoUpdate, dropUndos, undoOf: (id) => undos.get(id) || null,
     on: (fn) => { told = fn; }, refresh, likeStored, clearOrphans, lossOf,
     markOf: (row) => (row && row.mark) || (row && current && current.id === row.id ? markOf(natural) : ""),
     get quick() { return !!(current && current.temp); },
@@ -8354,6 +8415,8 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       for (const b of books) list.appendChild(row(b));
       box.appendChild(list);
     }
+    const show = globalThis.SHOW && !BOOK.quick ? SHOW.card() : null;      // the short story to try the voices, until it is in the Library (show.js)
+    if (show) box.appendChild(show);
     const foot = h("div", "libfoot", "");
     box.appendChild(foot);
     if (navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then((e) => { foot.textContent = `Browser storage: ${MB(e.usage || 0)} used of ${MB(e.quota || 0)}.`; }, () => {});
@@ -8434,6 +8497,8 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
         render();
       });
       lg.append(h("span", null, "Language"), s); opts.append(lg);
+      const u = BOOK.undoOf(b.id);
+      if (u) opts.append(btn("libbtn libundo", `Undo the last Update (${new Date(u.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}; it had ${fmt(u.had)} chapter${u.had === 1 ? "" : "s"})`, () => undo(b.id), "The book as it was before its last Update; possible for a day"));
       if (!b.grid) { r.appendChild(opts); return r; }
       const l = h("label", "libopt");
       const c = h("input"); c.type = "checkbox"; c.checked = !!b.across;
@@ -8448,6 +8513,17 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       r.appendChild(opts);
     }
     return r;
+  }
+  async function undo(id) {
+    if (st.busy) return;
+    st.busy = true;
+    try {
+      if (BOOK.current === id && globalThis.PLAYER && PLAYER.state !== "stopped") PLAYER.stop();
+      const r = await BOOK.undoUpdate(id);
+      if (BOOK.current === id) await READER.openBook(id, { quiet: true });
+      say(`The last Update of "${r.title}" is undone: ${fmt(r.chapters)} chapter${r.chapters === 1 ? "" : "s"}, as before.`);
+    } catch (e) { say(`The Update could not be undone: ${e.message}`, true); log("error", "undoing an Update", e); }
+    finally { st.busy = false; render(); if (globalThis.STORED) STORED.stale(); }
   }
   async function openBook(id) {
     if (BOOK.current === id) { st.win.close(); return; }
@@ -8485,7 +8561,8 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
   // stored book that it would replace, and room for it. Anything else is asked in the preview, as ever.
   async function room(books) {
     const need = books.reduce((n, s) => n + s.bytes, 0) * 2;        // as the preview's own line reckons it
-    try { const e = await navigator.storage.estimate(); return need <= (e.quota || 0) - (e.usage || 0); } catch (e) { return true; }
+    const fits = async () => { const e = await navigator.storage.estimate(); return need <= (e.quota || 0) - (e.usage || 0); };
+    try { return (await fits()) || ((await BOOK.dropUndos()) > 0 && (await fits())); } catch (e) { return true; }
   }
   // The plan of a choice, with what was asked of it kept (opts: note, place, replace, cloud), so another way of reading the
   // same choice (the preview's switches, replan) is still the same Update (BR-22).
@@ -8699,7 +8776,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
         if (s.kind === "split" || s.kind === "epub") notes.push(`"${r.title}": ${r.how}`);
         if (s.kind === "epub" && r.info && r.info.length) notes.push(more(r.info, 3));
         if (r.join) notes.push(`"${r.title}": wrapped lines joined`);
-        if (r.replaced) notes.push(`"${r.title}" was updated in your Library: ${r.had === r.chapters ? `${fmt(r.chapters)} chapters, as before` : `it had ${fmt(r.had)} chapters, now ${fmt(r.chapters)}`}${r.place ? (r.place.kept ? "; your place in it is kept" : `; the chapter you were in (${r.place.was}) is not in it, so you are at the nearest one: ${r.place.now}`) : ""}`);
+        if (r.replaced) notes.push(`"${r.title}" was updated in your Library: ${r.had === r.chapters ? `${fmt(r.chapters)} chapters, as before` : `it had ${fmt(r.had)} chapters, now ${fmt(r.chapters)}`}${r.place ? (r.place.kept ? "; your place in it is kept" : `; the chapter you were in (${r.place.was}) is not in it, so you are at the nearest one: ${r.place.now}`) : ""}. Options, "Undo the last Update" brings it back for a day`);
         else if (r.answer === "both") notes.push(`"${r.title}" is a book of its own beside "${s.existingTitle}"`);
         if (r.leftOut && r.leftOut.length) notes.push(leftText(r.leftOut).slice(0, -1));
         if (p.place && !r.replaced) BOOK.putPos(r.id, p.place);    // Add to Library: the place reached in the quick read
@@ -9033,13 +9110,27 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     piper: { man: "en_US-ryan-medium en_GB-alan-medium en_US-joe-medium en_US-john-medium en_US-norman-medium en_US-bryce-medium", woman: "en_US-amy-medium en_US-lessac-medium en_GB-cori-medium en_US-kristin-medium en_GB-alba-medium" },
     pocket: { man: "pocket:marius pocket:jean pocket:javert pocket:charles pocket:paul pocket:george pocket:michael", woman: "pocket:alba pocket:fantine pocket:cosette pocket:eponine pocket:azelma pocket:anna pocket:vera pocket:mary" },
   };
+  // The voices that act (made on the PC: they whisper, cry and shout; the Voice Manager's troupe and his own ones).
+  const actors = () => g.VOICES.now.filter((v) => /^mine:/.test(v.id) && /^nano:/.test(v.base || ""));
+  // Who tells the story when the people have voices (castNarrator): "auto" = on the PC the troupe's own Narrator, who acts as the
+  // others do, so one model makes every voice (two do not fit on a card of 4 GB); "same" = the reading voice; else a voice's id.
+  // null = the reading voice. { id, voice: "nano:v1", shape, name }
+  function teller() {
+    if (!on() || !SETTINGS.get("useMyPC") || !g.CLOUDVOICE) return null;
+    const want = SETTINGS.get("castNarrator");
+    if (want === "same") return null;
+    const x = want === "auto" ? actors().find((v) => /^narrator$/i.test(v.name || "")) : null, id = want === "auto" ? (x ? x.id : "") : want, r = id && g.VOICES.resolve(id);
+    return r && /^nano:/.test(r.voice) ? { id, voice: r.voice, shape: r.shape || null, name: r.name || nameOf(id) } : null;
+  }
   // What makes the reading voice now: { id: the engine, voice }. With the PC: the voice it makes there.
   function reading() {
+    const t = teller();
+    if (t) return { id: "nano", voice: t.id, pc: true };
     if (SETTINGS.get("useMyPC") && g.CLOUDVOICE) { const c = CLOUDVOICE.choice(); return { id: c.engine, voice: c.id, pc: true }; }
     const p = ENGINE.parse(SETTINGS.get("voice"));
     return { id: p.engine, voice: p.voice };
   }
-  const kin = (R) => g.VOICES.now.filter((v) => v.id.startsWith(R.id + ":") || (R.id === "pocket" && v.group === "mine"));
+  const kin = (R) => R.id === "nano" ? actors() : g.VOICES.now.filter((v) => v.id.startsWith(R.id + ":") || (R.id === "pocket" && v.group === "mine"));
   // The voices of the reading engine for a man or a woman, best first, without the reading voice ("engine:id").
   function pool(sex, R) {
     if (alone(R)) return [];
@@ -9081,7 +9172,8 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     const x = byId.get(who), R = x && reading();
     if (!x || x.not || !(x.sex || ((x.voices || {})[R.id]) || (R.pc && (x.voices || {}).pc))) return null;                     // man or woman not known: the narrator
     const v = mode() === "pair" ? shared(x.sex, R) : own(x, R);
-    return v ? Object.assign({ voice: v, pace: x.pace || 1, gain: x.gain || 1 }, x.shape && v === (x.voices || {}).pc ? { shape: x.shape } : {}) : null;
+    const speed = v && /^nano:/.test((g.VOICES.resolve(v) || {}).voice || "") ? Number(SETTINGS.get("pace")) || 1 : 1;      // (a voice that acts has no Talking speed of its own: it is played faster or slower)
+    return v ? Object.assign({ voice: v, pace: (x.pace || 1) * speed, gain: x.gain || 1 }, x.shape && v === (x.voices || {}).pc ? { shape: x.shape } : {}) : null;
   }
 
   // Until which chapter the person has read (its number): nobody who comes later is shown anywhere (no spoilers).
@@ -9129,7 +9221,16 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     return b;
   }
 
+  // The list of the acting voices is asked for as soon as it is needed, so that the first Play knows its narrator.
+  // (Known only while a reading goes on already: the first time on a device. Then it goes on with that narrator.)
+  async function askActors() {
+    if (!on() || !SETTINGS.get("useMyPC") || actors().length || !g.CLOUD || !CLOUD.on) return;
+    await g.VOICES.list().catch(() => {});
+    if (teller() && g.PLAYER && PLAYER.state === "playing") PLAYER.settingsChanged(["cast", "pcVoice"]);
+  }
   SETTINGS.onChange((names) => {
+    if (names.includes("castMode") || names.includes("useMyPC")) askActors();
+    if (names.includes("castNarrator") && on() && g.PLAYER) PLAYER.settingsChanged(["cast", "pcVoice"]);
     if (names.includes("castMode") || names.includes("castThoughts")) switched();
     else if (["castMan", "castWoman", "acting"].some((n) => names.includes(n)) && on() && g.PLAYER) PLAYER.settingsChanged(["cast"]);
   });
@@ -9142,7 +9243,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
   }
   READER.onChange((what, v) => { if (what === "book") { if (v) open().catch((e) => log("error", "the cast", e)); else { book = ""; rec = null; full = false; use([]); } } });
 
-  g.CAST = { lines, voiceOf, change, join, learn, settle, changed, keep: save, lay: layNotes, notesAt: (key) => notes.get(key) || null, get record() { return rec; }, merge, nobody, forget, open, pool, reading, alone, nameOf, summary, met, readTo, note, correct, keyOf, textHash, paraHash, notesOf: (r) => notes.get(keyOf(r)) || null, on: (fn) => { listeners.push(fn); }, rescan: () => { if (rec) rec.at = 0; full = false; return open(); },
+  g.CAST = { teller, actors, askActors, lines, voiceOf, change, join, learn, settle, changed, keep: save, lay: layNotes, notesAt: (key) => notes.get(key) || null, get record() { return rec; }, merge, nobody, forget, open, pool, reading, alone, nameOf, summary, met, readTo, note, correct, keyOf, textHash, paraHash, notesOf: (r) => notes.get(keyOf(r)) || null, on: (fn) => { listeners.push(fn); }, rescan: () => { if (rec) rec.at = 0; full = false; return open(); },
     get people() { return people; }, person: (id) => byId.get(id) || null, get ready() { return full; }, get mode() { return mode(); }, get active() { return on(); }, get looking() { return !!scanning; }, MAIN };
 })();
 </script>
@@ -9186,6 +9287,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
    R.on("account", fn);            // fn(account or null)
    R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
    await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
+   await R.link("home-link", "api/...", "clip.mp4");   // { ok, url }: for <video src>: read in pieces, no sign-in to send
    R.call, R.fetch, R.url, R.ws, R.open, R.pcName, R.address, R.watch     // as in relay-client 2
 */
 (function (root) {
@@ -9468,6 +9570,13 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
         this._recheck().catch(() => {});
         return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
       } finally { clearTimeout(timer); }
+    }
+    // link: an address for one file of a program that the browser reads by itself, in pieces: <video src>, <audio src>, a
+    // download (relay 3.7). path as in url(); name: what the file is called. { ok, url, until, why, kind }. It is this
+    // person's on this device, for 12 hours after its last use; when it has ended (the video's "error"), ask again.
+    async link(service, path, name) {
+      const r = await this.api("link", { method: "POST", json: { path: `/svc/${service}/${String(path || "").replace(/^\/+/, "")}`, name: name || "" } });
+      return r.ok ? { ok: true, url: this.base + r.data.url, until: r.data.until, why: "", kind: "" } : { ok: false, url: "", until: 0, why: r.why, kind: r.kind };
     }
     // ---- the light check ----
     async ping(timeoutMs) {
@@ -9970,7 +10079,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* apps-button.js 1.73, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.78, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -10140,6 +10249,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
      Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
+     Shell.look()                     the part Look, for a page that shows it among its own (Settings, This device)
      Shell.refresh()                  something shown here changed (the state, a setting)
    Before this file has come the page's copy of the loader keeps the calls and hands them over (apps-loader.js). */
 (function (root) {
@@ -10684,10 +10794,20 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     l.b.append(h("div.shade", null, card));
     (phone() ? card : inp).focus({ preventScroll: true });
   }
+  // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
+  function used() {
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    const b = doc.querySelector("apps-button[app]"), id = O.app || (b && b.getAttribute("app")) || "";
+    if (framed || !id || !root.location.href.startsWith(SITE)) return;
+    const all = kept("ct-used");
+    all[id] = Date.now();
+    keep("ct-used", Object.fromEntries(Object.entries(all).filter(([, t]) => Number(t) > 0).sort((a, b) => b[1] - a[1]).slice(0, 40)));
+  }
+  if (root.location && root.location.href.startsWith(SITE)) { if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", used); else used(); }
   if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
 
   const api = {
-    VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
+    VERSION, look: lookPart, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
     account: openAccount, quiet, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
@@ -10696,7 +10816,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.73: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.78: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -10733,7 +10853,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.73";
+  const VERSION = "1.78";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -10861,14 +10981,16 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     let ok = false, loadT = 0, slowT = 0, box = null;
     const st = { win, href };
     const why = () => (navigator.onLine === false ? "offline" : "noload");
-    const fail = (kind) => { if (!ok && current === st) show(kind); };
+    // (a device says "online" a moment before the net really works: then it tries a few times more by itself)
+    let more = 0;
+    const fail = (kind) => { if (ok || current !== st) return; show(kind); if (more > 0 && kind === "noload") { more--; setTimeout(() => { if (!ok && current === st) retry(); }, 1500); } };
     const arm = () => {
       clearTimeout(slowT);
       slowT = setTimeout(() => fail(why()), 20000);
       if (navigator.onLine === false) fail("offline");
     };
     const onLoad = () => { clearTimeout(loadT); loadT = setTimeout(() => fail(why()), 2500); };
-    const onOnline = () => { if (box && box.isConnected && !ok) retry(); };
+    const onOnline = () => { if (box && box.isConnected && !ok) { more = 4; retry(); } };
     function show(kind) {
       if (!box) {
         box = document.createElement("div");
@@ -11401,7 +11523,8 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       this.state = { cloud: "checking", why: "", account: this.R.account(), saving: false, kept: 0, savedAt: 0, device: true, problem: "", signIn: false, unsaved: false, notice: "" };
       Object.assign(this.state, wordsFor(this.state));
       this.files = { open: (o) => this._fileOpen(o), load: (id, o) => this._fileLoad(id, o), info: (id) => this.start().then(() => this._fileInfo(id)), save: (ref, what, o) => this._fileSave(ref, what, o),
-        saveAs: (what, o) => this._fileSaveAs(what, o), create: (at, what, o) => this._fileCreate(at, what, o), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder),
+        saveAs: (what, o) => this._fileSaveAs(what, o), create: (at, what, o) => this._fileCreate(at, what, o),
+        versions: (ref) => this._fileVersions(ref), version: (v, o) => this._fileLoad(v, Object.assign({}, o, { version: true })), bringBack: (ref, v) => this._fileBack(ref, v), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder),
         number: (ref) => this._fileNumber(ref), notes: { list: (ref, o) => this._noteList(ref, o), get: (ref, key, o) => this._noteGet(ref, key, o), set: (ref, key, data, o) => this._noteSet(ref, key, data, o), remove: (ref, key, o) => this._noteRemove(ref, key, o) } };
       this.data = { get: (k) => this._dataGet(k), set: (k, v) => this._dataSet(k, v), update: (k, fn) => this._dataUpdate(k, fn) };
     }
@@ -12217,6 +12340,23 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     // wants the other version: ref is it), or the PC's own word.
 
     // info: a file by its id, as it is at this moment (an id from before a rename or a move gives the file with its new one).
+    // versions: the earlier versions of a file, the newest first: what each save over it replaced. modified: when it was written;
+    // replaced: until when it was the file; by: who saved over it; auto: written by a program saving by itself.
+    async _fileVersions(ref) {
+      await this.start();
+      const r = await this.R.call("files", `item/${q((ref && (ref.num || ref.id)) || ref)}/versions`, { timeout: 30000, cache: "no-store" });
+      if (!r.ok) return this._fileFail(r);
+      return { ok: true, ref: refOf({ item: r.data.item, writable: true }, !!this._owner()), bytes: r.data.bytes || 0,
+        versions: (r.data.versions || []).map((v) => ({ id: v.tid, name: v.name, size: v.size, modified: v.modified, replaced: v.replaced, by: v.by_name || "", auto: !!v.auto })) };
+    }
+    // bringBack: that version is the file again; what is there now becomes an earlier version. ref.version is what the program has
+    // open: when the file is another one by now nothing is done (kind "changed").
+    async _fileBack(ref, v) {
+      await this.start();
+      const r = await this.R.call("files", "version/back", { method: "POST", json: { tid: (v && v.id) || v, base: (ref && ref.version) || "" }, timeout: 60000 });
+      if (!r.ok) return r.kind === "changed" ? { ok: false, kind: "changed", why: sentence(r.why), data: r.data } : this._fileFail(r);
+      return Object.assign(this._fileSaved(r.data.item, false), { replaced: r.data.replaced || "" });
+    }
     async _fileInfo(id) {
       const r = await this.R.call("files", "item/" + q(id), { timeout: 15000, cache: "no-store" });
       if (!r.ok) return this._fileFail(r);
@@ -12233,11 +12373,11 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     async _fileLoad(id, o) {
       o = o || {};
       id = typeof id === "object" && id ? id.id : String(id || "").replace(/^#?open=/, "").split("/")[0];
-      if (!/^[0-9a-f]{20}$/.test(id)) return { ok: false, kind: "gone", why: W.fileGone };
+      if (!(o.version ? /^\d{8}-\d{6}-[0-9a-f]{6}$/ : /^[0-9a-f]{20}$/).test(id)) return { ok: false, kind: "gone", why: W.fileGone };
       await this.start();
-      const get = () => this.R.fetch("files", "file/" + id, { cache: "no-store", signal: o.signal });
+      const get = () => this.R.fetch("files", (o.version ? "version/" : "file/") + id, { cache: "no-store", signal: o.signal }); // (an earlier version: versions())
       let res, info;
-      try { [res, info] = await Promise.all([get(), this._fileInfo(id)]); }
+      try { [res, info] = await Promise.all([get(), o.version ? { ok: false } : this._fileInfo(id)]); }
       catch (e) {
         if (o.signal && o.signal.aborted) return { ok: false, kind: "stopped", why: "" };
         this._down("");
@@ -12246,7 +12386,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       if (!res.ok) { const j = await res.json().catch(() => null); return this._fileFail({ status: res.status, kind: (j && (j.kind || j.code)) || "", why: (j && j.why) || `the PC answered ${res.status}` }); }
       const name = nameIn(res.headers.get("Content-Disposition")) || W.untitled, size = Number(res.headers.get("Content-Length")) || 0;
       const ref = Object.assign({ id, name, path: name, parent: "", folder: null, where: "", mtime: 0, writable: null }, info.ok ? info.ref : {}, { size, version: versionOf(res.headers.get("ETag")) });
-      this._recent(ref.id, ref.name);
+      if (!o.version) this._recent(ref.id, ref.name);
       let first = res;
       const stream = async () => {
         const r = first || (await get());
@@ -12299,7 +12439,8 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     }
     // save: into the file it came from. what: text, bytes, a Blob, or { size, pieces } for something made piece by piece:
     // pieces gives an iterable of Uint8Arrays (a function, so that it can be asked again), size is their exact sum.
-    // o: { onProgress(fraction), signal, empty: true (it is meant to be empty), ask }. { ok, ref (its new version), kept }.
+    // o: { onProgress(fraction), signal, empty: true (it is meant to be empty), auto: true (the program saves by itself, nobody
+    // pressed Save), ask }. { ok, ref (its new version), kept }.
     // Changed elsewhere meanwhile: the person is asked, Keep both first (kept: true, and ref is the new file beside it).
     async _fileSave(ref, what, o) {
       o = o || {};
@@ -12448,6 +12589,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
         if (o.conflict) p.conflict = o.conflict;
         if (o.base) p.base = o.base;
         if (o.empty) p.empty = 1;
+        if (o.auto) p.auto = 1; // saved by itself: of a run of these only one in ten minutes is kept as an earlier version
         const body = have ? (isBlob(piece) ? piece.slice(have) : piece.subarray(have)) : piece;
         const r = await this.R.call("files", "upload?" + new URLSearchParams(p), { method: "PUT", body: new Blob([body]), timeout: 300000, signal: o.signal });
         const d = r.data || {};
@@ -13446,7 +13588,8 @@ button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{backg
     const i = where(v);
     if (i < 0) { lacking(row, v); return false; }
     const c = BOOK.info(i).c;                               // this copy's number for that chapter
-    const wasAt = placeNow();
+    const wasAt = placeNow(), old = BOOK.pos();
+    if (wasAt && old && globalThis.BOOKMARKS) BOOKMARKS.before(old);          // the way back, at the top of the Index (the line itself stays short, with no button: Jon, Q3)
     st.books[row.id] = { c, p: v.p, at: v.at, who: me(), up: sig({ c, p: v.p, at: v.at }), seen: sig(v), base: `${c}:${v.p}` };
     save();
     head(row, { c });
@@ -20753,6 +20896,8 @@ function zhG2PLib() {
   // The voice playing (or the next Play's): this device's own, or with the PC on the PC's own voice (CLOUDVOICE.voiceNow:
   // the one it makes, else what its settings and its speed check say).
   function voiceWords(pc) {
+    const t = pc && globalThis.CAST && CAST.teller();
+    if (t) return { name: t.name, kind: "The narrator: acts, as the others do" };
     const id = pc && C() ? C().voiceNow() : String(SETTINGS.get("voice") || ""), v = ENGINE.parse(id), E = ENGINE.get(v.engine), device = deviceKind();
     if (!E) return { name: id, kind: "" };
     const vo = (E.voices || []).find((x) => x.id === v.voice);
@@ -20810,6 +20955,7 @@ function zhG2PLib() {
     S.ready = row("ready", "Ready");
     S.readyMain = el("div", "nrmain"); S.readyBar = el("div", "nrbar"); S.readyFill = el("span"); S.readyBar.appendChild(S.readyFill); S.readySub = el("div", "nrsub");
     S.ready.v.append(S.readyMain, S.readyBar, S.readySub);
+    S.left = row("left", "Chapter"); S.leftMain = el("div", "nrmain"); S.leftSub = el("div", "nrsub"); S.left.v.append(S.leftMain, S.leftSub);      // (timeleft.js)
     S.voice = row("voice", "Voice");
     S.voiceMain = el("div", "nrmain"); S.voiceSub = el("div", "nrsub"); S.voiceLangs = el("div", "nrsub nrlangs");   // nrlangs: the voices of other languages this reading (2026-12-20)
     S.voice.v.append(S.voiceMain, S.voiceSub, S.voiceLangs);
@@ -20822,6 +20968,7 @@ function zhG2PLib() {
       S.aiBtn.addEventListener("click", () => { if (CASTAI.state.busy || CASTAI.state.wait) CASTAI.stop(); else CASTAI.want(); setTimeout(drawWindow, 50); });
       S.ai.v.append(S.aiMain, S.aiSub, S.aiBtn);
     }
+    if (globalThis.SHOW && globalThis.CAST) { S.cast = row("cast", "Who speaks"); S.castRow = SHOW.row(); S.cast.v.appendChild(S.castRow.el); }      // (show.js: the narrator alone or everyone; Showtime once)
     if (globalThis.SLEEP) { S.sleep = row("sleep", "Sleep timer"); S.sleep.v.appendChild(SLEEP.row()); }
     S.none = row("none", "Problems");
     S.none.v.appendChild(el("div", "nrmain nrnone", "None"));
@@ -20847,6 +20994,8 @@ function zhG2PLib() {
     if (S.root.dataset.problem !== (p ? "1" : "")) S.root.dataset.problem = p ? "1" : "";
     setMade(S.whereMain, where.name);
     setText(S.whereSub, whereSub(where, s, d));
+    const lw = globalThis.TIMELEFT ? TIMELEFT.words() : null; show(S.left.r, !!lw); if (lw) { setText(S.leftMain, lw.main); setText(S.leftSub, lw.sub); }
+    if (S.castRow) S.castRow.draw();
     if (S.ai) { const on = CAST.active && SETTINGS.get("castAI"); show(S.ai.r, on); if (on) { const w = CASTAI.words(), busy = CASTAI.state.busy || !!CASTAI.state.wait; setText(S.aiMain, w.main); setText(S.aiSub, w.sub); show(S.aiSub, !!w.sub); setText(S.aiBtn, busy ? "Stop it" : "Read ahead now"); show(S.aiBtn, CASTAI.may() && (busy || !/^Has read to/.test(w.main))); } }
     // The problem: its reason, and what can be done (Try now, Sign in, Use this phone's voice).
     show(S.problem.r, !!p);
@@ -21616,7 +21765,9 @@ function zhG2PLib() {
 //   OUTLOOK.sum(lines, { rate, slack, margin (seconds, instead of slack), played, wake }) -> { wait_s, because, margin_s, lines: [{ id, state, heard_in, done_in }] }      (pure: made-up numbers in, numbers out)
 //     lines, in reading order: { id, sec (its sound), state: "ready" | "making" | "planned", work (seconds of work still to do), lane (who makes it: lanes work side by side, each one line
 //     after another), later (seconds until it may begin: the director has not marked it yet), wake (seconds its voice needs to load, once for each lane), load (the voice's own loading, once each voice), voice }
-//   OUTLOOK.guess(lane, sec) -> seconds of work · OUTLOOK.learn(lane, sec, work): a line was made · OUTLOOK.woke(lane, s): a voice was loaded · OUTLOOK.judge(guessed, real): the wait that was guessed and the real one, kept to look at (learned.waits)
+//   OUTLOOK.making(lines, since): lines that are being made give work: the whole of it; the time that went by (since(lane): seconds since this lane began or last gave a line) is taken off once, from
+//     the first of them on, for a lane makes one after another even when six were asked for at once
+//   OUTLOOK.guess(lane, sec) -> seconds of work · OUTLOOK.learn(lane, sec, work): a line was made · OUTLOOK.woke(lane, s): a voice was loaded · OUTLOOK.expect(lane, s): this once it will be there sooner (it only waits in the PC's memory) · OUTLOOK.judge(guessed, real): the wait that was guessed and the real one, kept to look at (learned.waits)
 //   OUTLOOK.slack() -> 0.15: the share by which the work took longer than guessed, in nine of ten of the last stretches of 20 s of work · OUTLOOK.margin(work) -> the same in seconds for this much work
 // What was learned stays on this device (localStorage "vk-outlook"), so the second story is guessed better than the first.
 (function () {
@@ -21642,20 +21793,26 @@ function zhG2PLib() {
       out.push({ id: l.id, state: heard + l.sec / rate <= 0 ? "heard" : l.state, heard_in: r1(Math.max(0, heard)), done_in: r1(done) });
       heard += l.sec / rate;
     }
-    const margin = because ? (o.margin != null ? o.margin : slack ? Math.max(0.5, sure - gap) : 0) : 0;
+    const margin = because ? (o.margin != null ? o.margin : slack ? Math.max(1.5, sure - gap) : 0) : 0;
     return { wait_s: because ? Math.max(0, r1(gap + margin)) : 0, because: because && gap + margin > 0 ? because : "", margin_s: r1(margin), work_s: r1(work), sound_s: r1(heard + (o.played || 0)), lines: out };
+  }
+  function making(lines, since) {
+    const left = new Map();
+    for (const l of lines) { if (l.state !== "making") continue; const k = l.lane || ""; if (!left.has(k)) left.set(k, Math.max(0, Number(since(k)) || 0)); const use = Math.min(left.get(k), (l.work || 0) * 0.9); l.work -= use; left.set(k, left.get(k) - use); }
+    return lines;
   }
   function guess(lane, sec) { const p = load().per[lane]; return sec * (p ? p.v : START[lane] != null ? START[lane] : 0.5); }
   let block = { g: 0, r: 0 };
   function learn(lane, sec, work) { if (!(sec > 0.3) || !(work > 0)) return; const P = load().per, x = work / sec; if (P[lane]) { block.g += guess(lane, sec); block.r += work; if (block.g > 20) { const w = L.wrong; w.push(Math.round(block.r / block.g * 100) / 100); if (w.length > 20) w.shift(); block = { g: 0, r: 0 }; } }
     const p = P[lane] || (P[lane] = { v: x, n: 0 }); p.n++; p.v += (x - p.v) * Math.max(0.12, 1 / p.n); p.v = Math.round(p.v * 1000) / 1000; save(); }
-  const wake = (lane) => { const w = load().wake[lane]; return w != null ? w : WAKE[lane] != null ? WAKE[lane] : 5; };
-  function woke(lane, s) { if (!(s >= 0)) return; const W = load().wake; W[lane] = Math.round((W[lane] == null ? s : W[lane] * 0.6 + s * 0.4) * 10) / 10; save(); }
+  const soon = {}, expect = (lane, s) => { soon[lane] = s; };
+  const wake = (lane) => { const w = load().wake[lane]; return soon[lane] != null ? soon[lane] : w != null ? w : WAKE[lane] != null ? WAKE[lane] : 5; };
+  function woke(lane, s) { if (soon[lane] != null) { delete soon[lane]; return; } if (!(s >= 0)) return; const W = load().wake; W[lane] = Math.round((W[lane] == null ? s : W[lane] * 0.6 + s * 0.4) * 10) / 10; save(); }
   // The wait that was guessed and the real one, in seconds: only to look at.
   function judge(guessed, real) { if (!(guessed > 3) || !(real > 0)) return; const l = load(), w = l.waits || (l.waits = []); w.push([Math.round(guessed), Math.round(real)]); if (w.length > 20) w.shift(); save(); }
   function slack() { const w = load().wrong.slice().sort((a, b) => a - b), x = w.length >= 3 ? w[Math.min(w.length - 1, Math.floor(w.length * 0.9))] : 1.15; return Math.min(1, Math.max(0.05, x - 1)); }
   const margin = (work) => Math.max(0.5, Math.min(60, work * slack()));
-  globalThis.OUTLOOK = { sum, guess, learn, wake, woke, judge, slack, margin, get learned() { return load(); }, forget() { L = null; try { localStorage.removeItem("vk-outlook"); } catch (e) {} } };
+  globalThis.OUTLOOK = { sum, making, guess, learn, wake, woke, expect, judge, slack, margin, get learned() { return load(); }, forget() { L = null; try { localStorage.removeItem("vk-outlook"); } catch (e) {} } };
 })();
 </script>
 <script>
@@ -22740,7 +22897,7 @@ function zhG2PLib() {
     if (r.peak != null && !(m.peak >= r.peak)) m.peak = r.peak;
     if (r.seed != null) m.seed = r.seed;
     stats.chunks++; stats.chars += c.chars; stats.synthMs += ms; stats.sound += dur;
-    if (globalThis.OUTLOOK) { const E = m.route && m.route.kind === "alt" ? m.route.alt.engine : engine; OUTLOOK.learn(laneOf(m.route || MAIN), dur, r.pc && r.pc.gen > 0 ? r.pc.gen / 1000 : ms / 1000 / Math.max(1, jobsOn(E))); }
+    if (globalThis.OUTLOOK) { const E = m.route && m.route.kind === "alt" ? m.route.alt.engine : engine; const lane = laneOf(m.route || MAIN); gave.set(lane, performance.now()); OUTLOOK.learn(lane, dur, r.pc && r.pc.gen > 0 ? r.pc.gen / 1000 : ms / 1000 / Math.max(1, jobsOn(E))); }
     speedLog.push({ a: job.t0, b: job.t0 + ms, dur });
     stats.spans.push([job.t0, job.t0 + ms]);
     if (r.pc) {                                    // Use my PC: where this piece's time went
@@ -22837,7 +22994,7 @@ function zhG2PLib() {
   // From the line being read on: what is ready, being made, planned, and the wait that is needed (null: nothing is read). later(piece): seconds until the director has marked it.
   function outlook(o) {
     if (state === "stopped" || live || !playhead || !globalThis.OUTLOOK) return null;
-    o = o || {}; const later = o.later || (H && H.later ? (p) => hostCall("later", p) : null), lines = [], upto = o.upto || 1800, rate = Number(get("speed")) || 1, now = performance.now();
+    o = o || {}; const later = o.later || (H && H.later ? (p) => hostCall("later", p) : null), lines = [], began = new Map(), upto = o.upto || 1800, rate = Number(get("speed")) || 1, now = performance.now();
     let ch = playhead.ch, list = lists.get(ch), k = list ? QUEUE.indexOf(list, playhead.id) : -1, sec = 0, work = 0; if (k < 0) return null;
     const e = STREAM.isOpen ? STREAM.entryAt(STREAM.time()) : null, played = e && e.id === playhead.id ? Math.max(0, STREAM.time() - e.start) / rate : 0;
     for (; list && sec < upto && lines.length < 1500; k++) {
@@ -22846,14 +23003,15 @@ function zhG2PLib() {
       const m = made.get(p.id), rec = making.get(p.id), kept0 = m && m.complete ? null : soundKey && kept(p) ? SOUNDSTORE.peek(soundKey, D().id, sp(p)) : null, r = routeP(p);
       const ready = !!(m && m.complete) || !!kept0 || r.kind === "device" || r.kind === "skip", len = m && m.complete ? m.dur : kept0 ? kept0.dur : r.baked ? r.baked.line.dur : estimateSec(p);
       const lane = ready ? "" : r.baked ? "baked" : laneOf(r), E = r.kind === "alt" ? r.alt.engine : engine, up = r.kind === "alt" ? r.alt.ready : engineLoaded; let w = 0;
-      if (!ready) { w = r.baked ? 0.05 : OUTLOOK.guess(lane, len) * (m ? 1 - m.done / Math.max(1, m.chunks.length) : 1); if (rec && rec.jobs.size) w = Math.max(w * 0.1, w - (now - Math.min(...[...rec.jobs.values()].map((j) => j.t0))) / 1000); work += w; }
+      if (!ready) { w = r.baked ? 0.05 : OUTLOOK.guess(lane, len) * (m ? 1 - m.done / Math.max(1, m.chunks.length) : 1); if (rec && rec.jobs.size) began.set(lane, Math.min(began.has(lane) ? began.get(lane) : Infinity, ...[...rec.jobs.values()].map((j) => j.t0))); work += w; }
       lines.push({ id: p.id, sec: len, state: ready ? "ready" : rec ? "making" : "planned", work: w, lane, wake: ready || r.baked || up ? 0 : OUTLOOK.wake(lane), later: later && !ready ? Number(later(p)) || 0 : 0, voice: r.cast || "" });
       sec += len;
     }
+    OUTLOOK.making(lines, (k) => (began.has(k) ? (now - Math.max(began.get(k), gave.get(k) || 0)) / 1000 : 0));
     return Object.assign(OUTLOOK.sum(lines, { rate, played, slack: OUTLOOK.slack() }), { curtain: !!curtain, playing: state === "playing" && !curtain });
   }
   // The host hears of every change, at most four times a second; a closed curtain opens by itself when nothing can run dry any more.
-  let outT = 0, curtain = null;
+  let outT = 0, curtain = null; const gave = new Map();        // (gave: when a lane last gave a line)
   function tellOutlook() { if (outT || !(H && (H.outlook || curtain))) return; outT = setTimeout(() => { outT = 0; const x = outlook(); if (!x) return; if (curtain && !curtain.first) curtain.first = { at: performance.now(), wait: x.wait_s }; if (curtain && state === "playing" && x.wait_s <= 0 && STREAM.ahead() > 0.5) raise("everything is ready"); else if (H && H.outlook) hostCall("outlook", x); }, 240); }
   function raise(why) {
     if (!curtain) return; const c = curtain; curtain = null; if (c.first && !c.early) OUTLOOK.judge(c.first.wait, (performance.now() - c.first.at) / 1000);
@@ -24370,7 +24528,10 @@ function zhG2PLib() {
     // pcChip, pcSteps: Jon's plan 2026-11-08, 3.3); this device's voice settings stay as set. One not in this build is a
     // failure with the reason (no fallbacks).
     pick() {
-      if (SETTINGS.get("useMyPC") && ENGINE.get("cloud")) return { engine: ENGINE.get("cloud"), voice: "pc" };
+      if (SETTINGS.get("useMyPC") && ENGINE.get("cloud")) {
+        const t = CAST.teller();                                         // the narrator who acts (cast.js); Talking speed: played faster or slower, that voice has none of its own
+        return t ? { engine: ENGINE.get("cloud"), voice: "pc", opts: { voice: "pc", pcVoice: t.voice, pcChip: null, pcSteps: null, pace: 1 }, shape: Object.assign({}, t.shape || {}, { speed: ((t.shape || {}).speed || 1) * (Number(SETTINGS.get("pace")) || 1) }) } : { engine: ENGINE.get("cloud"), voice: "pc" };
+      }
       const want = ENGINE.parse(SETTINGS.get("voice"));
       const e = ENGINE.get(want.engine);
       if (!e) throw Object.assign(new Error(`The voice "${SETTINGS.get("voice")}" is not in this build. Choose one in Settings → Voice.`), { cannot: true });
@@ -24419,13 +24580,14 @@ function zhG2PLib() {
     edge: (d) => READER.say(d < 0 ? "This is the start of the book." : "This is the end of the book."),
     say: (text) => READER.say(text),
     marks: HIGHLIGHT,
-    update: (s) => { PLAYBAR.update(s); if (s === "playing" && globalThis.CASTAI) CASTAI.playing(); if (s === "stopped" && globalThis.STAGE) { STAGE.stopped(); CAST.settle(); } },
+    update: (s) => { if (globalThis.TIMELEFT) TIMELEFT.tick(); PLAYBAR.update(s); if (s === "playing" && globalThis.CASTAI) CASTAI.playing(); if (s === "stopped" && globalThis.STAGE) { STAGE.stopped(); CAST.settle(); } },
     refresh: () => PLAYBAR.refresh(),
-    tick: () => { if (globalThis.SLEEP) SLEEP.tick(); if (document.visibilityState !== "hidden") PLAYBAR.refresh(); },   // job 3, C3: nothing drawn while hidden (playbar.js draws on the way back)
+    tick: () => { if (globalThis.SLEEP) SLEEP.tick(); if (globalThis.TIMELEFT) TIMELEFT.tick(); if (document.visibilityState !== "hidden") PLAYBAR.refresh(); },   // job 3, C3: nothing drawn while hidden (playbar.js draws on the way back)
     rebuild(textToo) { if (textToo) READER.rebuildPieces(); HIGHLIGHT.refresh(READER.pieces, () => null); },
     voiceLabel() {
       const pc = SETTINGS.get("useMyPC") && globalThis.CLOUDVOICE;
-      return pc ? `${CLOUDVOICE.voiceLabel(CLOUDVOICE.choice().voice)} on ${CLOUDVOICE.pcName()}` : ENGINE.voiceLabel ? ENGINE.voiceLabel(SETTINGS.get("voice")) : SETTINGS.get("voice");
+      const t = pc && CAST.teller();
+      return t ? `${t.name} on ${CLOUDVOICE.pcName()}` : pc ? `${CLOUDVOICE.voiceLabel(CLOUDVOICE.choice().voice)} on ${CLOUDVOICE.pcName()}` : ENGINE.voiceLabel ? ENGINE.voiceLabel(SETTINGS.get("voice")) : SETTINGS.get("voice");
     },
     beforePlay() {
       if (!voiceDecided()) { firstVoice(); return false; }
@@ -24433,7 +24595,7 @@ function zhG2PLib() {
       // Showtime: the AI reads the chapter first, behind the curtain, then the voices get ready (stage.js); "Start now" is always there.
       const ch = READER.chapter;
       if (CASTAI.may() && !STAGE.skipped(ch)) { STAGE.directed(ch); return false; }
-      PLAYER.curtain(true);
+      PLAYER.curtain(true); STAGE.begun();
       return true;
     },
     get listener() { return LISTENER; },
@@ -24516,7 +24678,7 @@ function zhG2PLib() {
   const LISTEN_KEYS = ["listenerOn", "listener", "listenMode", "reroll"];
   const OWNS = {
     Reading: ["volume", "textSize", "uiSize", "theme", "readTitle", "continueChapters", "wordHighlight", "screenAwake", "backgroundPlay", "keepAlive", "keepAliveIdle"],
-    Voice: ["useMyPC", "pcVoice", "pcChip", "pcSteps", "pcPickedAt", "voice", "pace", "speed", "langVoice", "castMode", "castStart", "castMan", "castWoman", "acting", "castThoughts", "castMarks", "castAI", "castModel", "runOn", "precision", "steps", "readAhead", "readAheadUnit", "holdOnScroll"].concat(LISTEN_KEYS),
+    Voice: ["useMyPC", "pcVoice", "pcChip", "pcSteps", "pcPickedAt", "voice", "pace", "speed", "langVoice", "castMode", "castStart", "castMan", "castWoman", "castNarrator", "acting", "castThoughts", "castMarks", "castAI", "castModel", "runOn", "precision", "steps", "readAhead", "readAheadUnit", "holdOnScroll"].concat(LISTEN_KEYS),
     Text: ["skipWatermarks", "watermarkRules", "spelling", "capsAsWords", "numbersToWords", "joinShort"],
     Storage: ["offline"],
     Debug: ["detailedMarks", "logTypesOff"].concat(LISTEN_KEYS),
@@ -24529,7 +24691,7 @@ function zhG2PLib() {
     backgroundPlay: "Keep reading with the screen off", keepAlive: "Quiet tone that keeps the sound open", keepAliveIdle: "Quiet tone while stopped or paused", screenAwake: "Keep the screen on while reading",
     offline: "Never download", holdOnScroll: "Pause making sound while I scroll",
     listenerOn: "Mistake check", listener: "Listener model", listenMode: "When to check", reroll: "Re-roll faulty chunks",
-    castMode: "Narrator Experimental", castStart: "How it starts", castMan: "The men's voice", castWoman: "The women's voice", acting: "How much acting", castThoughts: "Thoughts in the person's own voice", castMarks: "Show what happens", castAI: "An AI reads ahead", castModel: "Which AI reads ahead",
+    castMode: "Narrator Experimental", castStart: "How it starts", castMan: "The men's voice", castWoman: "The women's voice", castNarrator: "The narrator's voice", acting: "How much acting", castThoughts: "Thoughts in the person's own voice", castMarks: "Show what happens", castAI: "An AI reads ahead", castModel: "Which AI reads ahead",
     detailedMarks: "Detailed marks", logTypesOff: "Log types", langVoice: "Other languages",
     get useMyPC() { return `Make the voice on ${pcName()}`; }, get pcVoice() { return `Voice on ${pcName()}`; }, pcChip: "Speed check pick", pcSteps: "Steps on the PC", pcPickedAt: "Speed check pick",
   };
@@ -24537,7 +24699,7 @@ function zhG2PLib() {
   // own voice (pcVoice, pcChip, pcSteps) too: nothing is checked or downloaded on this device for it, and a row of the
   // speed check is used the moment it is tapped (plan 5: "Tap a row to use it").
   const LIVE = ["theme", "textSize", "uiSize", "speed", "pace", "volume", "readTitle", "continueChapters", "wordHighlight", "holdOnScroll", "keepAlive", "keepAliveIdle", "screenAwake", "detailedMarks", "logTypesOff", "readAhead", "readAheadUnit", "pcVoice", "pcChip", "pcSteps", "pcPickedAt",
-    "castMode", "castStart", "castMan", "castWoman", "acting", "castThoughts", "castMarks", "castAI", "castModel",   // Narrator Experimental (cast.js): nothing to download on its own
+    "castMode", "castStart", "castMan", "castWoman", "castNarrator", "acting", "castThoughts", "castMarks", "castAI", "castModel",   // Narrator Experimental (cast.js): nothing to download on its own
     "langVoice"];   // Other languages (2026-12-20): saved at once like the kit's; the voice downloads at its first piece, its size said on the row
   const HEAVY = new Set(Object.values(OWNS).flat().filter((n) => !LIVE.includes(n)));
   const APPLY_NOTE = "The marked changes apply when you press Apply.";
@@ -24887,6 +25049,12 @@ function zhG2PLib() {
         const all = CAST.pool(sex, R), auto = all[0];
         body.appendChild(select(name, label, "", [{ id: "auto", label: auto ? `Automatic: ${CAST.nameOf(auto)}` : "None here: the narrator" }].concat(all.map((v) => ({ id: v, label: CAST.nameOf(v) })))));
       }
+    }
+    const act = value("useMyPC") ? CAST.actors() : [];
+    if (act.length) {
+      const own = act.find((v) => /^narrator$/i.test(v.name || "")), main = globalThis.CLOUDVOICE ? CLOUDVOICE.voiceLabel(CLOUDVOICE.choice().voice) : "";
+      body.appendChild(select("castNarrator", "The narrator's voice", "Automatic: one who acts, as the others do. Your reading voice beside them makes the PC slower.",
+        [{ id: "auto", label: own ? "Automatic: the troupe's narrator" : "Automatic: your reading voice" }, { id: "same", label: `Your reading voice${main ? `: ${main}` : ""}` }].concat(act.filter((v) => v !== own).map((v) => ({ id: v.id, label: v.name })))));
     }
     body.appendChild(slider("acting", "How much acting", "Whispers, shouts and moods, as far as the text says so.", { min: 0, max: 1, step: 0.1, show: (v) => (v ? `${Math.round(v * 100)}%` : "Off"), onRelease: true }));
     if (CASTAI.offered()) body.appendChild(toggle("castAI", "An AI reads ahead", "It understands the story: who speaks and how. It works on your PC and needs a minute or two for each chapter; the reading starts at once."));
@@ -26053,6 +26221,7 @@ function zhG2PLib() {
       if (got) CAST.changed();
       st.ok = Date.now();
       await place(true);
+      await CAST.askActors();
       await casting();
       if (!st.keys) { const n = await call(`casts/${enc(id)}/notes`); if (n.ok && here()) { st.keys = new Set(n.data.notes || []); chapter(READER.chapter); } }
     } catch (e) { log("error", "the cast on the PC", e); }
@@ -26186,7 +26355,8 @@ function zhG2PLib() {
       why = `Home Link did not unload it (${(s && s.data && (s.data.why || s.data.error)) || (s && s.status) || "no answer"})`;
     }
     st.full = why ? `The director is still on the graphics card: ${why}. The voice is slower until it has gone.` : "";
-    if (st.full) { log("error", st.full); if (g.PLAYER && PLAYER.say) PLAYER.say(st.full); } else log("voice", `the director left the graphics card in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+    if (st.full) { log("error", st.full); if (g.PLAYER && PLAYER.say) PLAYER.say(st.full); } else { if (g.OUTLOOK && OUTLOOK.expect && CAST.teller()) OUTLOOK.expect("pc nano", 2);      // (the acting voice waits in the PC's memory: the countdown must not reckon with a cold start)
+      log("voice", `the director left the graphics card in ${((performance.now() - t0) / 1000).toFixed(1)} s`); }
     tell();
   }
   // The voice leaves the card before the director comes: it waits in the PC's memory and is back in about a second; one that did not run
@@ -26485,12 +26655,13 @@ function zhG2PLib() {
   function stopped() { x = null; for (const [k, s] of states) if (s === "making") states.delete(k); restyle(); row(); if (cur && !cur.directing) openCurtain(); }
   const dry = [];                          // each stop of this visit: { who, needs_s, work_per_s, limit, text }
   function ranDry(p) { dry.push(Object.assign({ at: Date.now(), book: BOOK.title, chapter: BOOK.label(READER.chapter) }, p)); if (dry.length > 100) dry.shift(); log("playback", `the reading ran dry (${dry.length} this visit): ${p.text}`); }
-  const wantsCurtain = () => CAST.active && SETTINGS.get("castStart") === "show";
+  let show = false;                        // Showtime once (show.js), whatever the setting says: until that curtain has closed, or another book is opened
+  const wantsCurtain = () => CAST.active && (show || SETTINGS.get("castStart") === "show");
 
   CAST.on((what) => { if (what === "people" || what === "lines") build(); });
-  READER.onChange((what) => { if (what === "chapter" || what === "book") { if (what === "book") states = new Map(); build(); } });
+  READER.onChange((what) => { if (what === "chapter" || what === "book") { if (what === "book") { states = new Map(); show = false; } build(); } });
   SETTINGS.onChange((names) => { if (names.some((n) => ["castMarks", "castMode", "acting"].includes(n))) setTimeout(build, 0); });
-  g.STAGE = { take, build, stopped, directed, skipped, ranDry, get dry() { return dry.slice(); }, manner, signOf, stateOf: (p) => stateOf(p), wantsCurtain, get outlook() { return x; }, get curtainUp() { return !cur; }, get directing() { return !!(cur && cur.directing); } };
+  g.STAGE = { take, build, stopped, directed, skipped, ranDry, get dry() { return dry.slice(); }, manner, signOf, stateOf: (p) => stateOf(p), wantsCurtain, once: () => { show = true; }, begun: () => { show = false; }, get outlook() { return x; }, get curtainUp() { return !cur; }, get directing() { return !!(cur && cur.directing); } };
 })();
 </script>
 <script>
@@ -26739,6 +26910,223 @@ function zhG2PLib() {
 })();
 </script>
 <script>
+// show.js: the short ways to the voices (2026-12-22), for somebody who has never opened the Settings:
+//   the story    in the Open window, until it is in the Library: a short funny story made to try the voices, one press adds it,
+//                gives everybody a voice and plays it as Showtime
+//   the row      in the Now reading sheet: the narrator alone, or a voice for everyone; and "Showtime from here", once
+//   SHOW.story() · SHOW.now() · SHOW.card() -> element or null · SHOW.row() -> { el, draw() }
+(function () {
+  const g = globalThis, TITLE = "The Night the Moon Got Stuck";
+  const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const button = (cls, text, fn) => { const b = h("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; };
+  const until = async (ok, ms) => { const t0 = Date.now(); while (!ok()) { if (Date.now() - t0 > ms) return false; await new Promise((r) => setTimeout(r, 60)); } return true; };
+  const everyone = () => ["all", "pair"].includes(SETTINGS.get("castMode"));
+  let busy = false;
+  const having = () => BOOK.books.find((b) => b.title === TITLE);
+  // Showtime once, from where the reading is: the setting "How it starts" stays as it is.
+  async function now() {
+    if (busy || !BOOK.count) return;
+    busy = true;
+    try {
+      if (PLAYER.state !== "stopped") PLAYER.stop();
+      if (!everyone()) SETTINGS.update({ castMode: "all" });
+      await Promise.race([CAST.askActors(), new Promise((r) => setTimeout(r, 4000))]);
+      if (!(await until(() => CAST.ready, 20000))) log("book", "Showtime: the people of the book are not found yet; it begins with those known");
+      FLOAT.close("status"); FLOAT.close("library");
+      STAGE.once();
+      PLAYER.play();
+    } catch (e) { log("error", "Showtime", e); READER.say(`Showtime did not begin: ${e.message}`); }
+    finally { busy = false; }
+  }
+  async function story() {
+    if (busy) return;
+    try {
+      const b = having();
+      if (b) { if (BOOK.current !== b.id) await READER.openBook(b.id); }
+      else {
+        await LIBRARY.pick([new File([TEXT], TITLE + ".txt", { type: "text/plain" })], { direct: true });
+        if (!(await until(() => !LIBRARY.busy && having() && BOOK.current === having().id && READER.state === "book", 20000))) return;      // (the Open window says why)
+      }
+      await READER.go(0, { p: 0 });
+      await now();
+    } catch (e) { log("error", "the story to try the voices", e); LIBRARY.say(`The story could not be opened: ${e.message}`, true); }
+  }
+  function card() {
+    if (having() || !BOOK.books) return null;
+    const box = h("div", "shcard");
+    box.append(h("div", "shtitle", TITLE), h("div", "libsub", "A short funny story to try the voices: eight people speak in it, about 6 minutes."), button("libbtn shgo", "\u{1F3AD} Showtime", story),
+      h("div", "libsub", "It gives everybody in a book a voice of their own. Now reading, or Settings, Voice, changes that back."));
+    return box;
+  }
+  function row() {
+    const el = h("div"), seg = h("div", "sseg shseg"), sub = h("div", "nrsub"), go = button("nrbtn shnow", "\u{1F3AD} Showtime from here", now), why = h("div", "nrsub", "Everybody gets ready first, then it begins.");
+    let key = "";
+    el.append(seg, sub, go, why);
+    function draw() {
+      const m = SETTINGS.get("castMode"), alone = CAST.alone(CAST.reading()) || "", k = [m, alone, CAST.active ? CAST.summary() : "", BOOK.count > 0].join("|");
+      if (k === key) return;
+      key = k;
+      const list = [["off", "Narrator"], ...(m === "solo" ? [["solo", "Solo"]] : m === "pair" ? [["pair", "Man and woman"]] : []), ["all", "Everyone"]];
+      seg.replaceChildren(...list.map(([id, text]) => { const b = button("", text, () => { SETTINGS.update({ castMode: id }); draw(); }); b.dataset.m = id; b.setAttribute("aria-pressed", String(id === m)); b.disabled = id === "all" && !!alone; return b; }));
+      sub.textContent = alone || (m === "off" ? "The narrator reads everything." : m === "solo" ? "One voice, with whispers, shouts and moods." : CAST.summary().replace(/^(\d+) met/, "$1 people met"));
+      go.hidden = why.hidden = !!alone || !BOOK.count;
+    }
+    draw();
+    return { el, draw };
+  }
+  const TEXT = `The Night the Moon Got Stuck
+
+At exactly nine minutes past midnight, the moon fell out of the sky and landed on the roof of the village bakery.
+
+"WHO PARKED THAT THERE?" roared old Captain Barnaby Rust, leaning out of his window in a nightcap.
+
+"It isn't parked, it's STUCK!" squealed Pip, who was eight years old and already running down the street in her rubber boots.
+
+By the time the church bell had stopped shaking, the whole village stood in the square and stared. The moon was round and enormous, and it had a chimney poking into its left cheek.
+
+"Nobody panic!" shrieked Mayor Plume, panicking. "I have a plan! The plan is... somebody else, have a plan!"
+
+"Wonderful," said Zizz, the bakery's little tin robot. "The roof is cracking. The ovens are on. In eleven minutes, everything explodes. I will put the kettle on."
+
+"Explodes?" whispered Tobias, the baker's boy. He was fifteen, and he was afraid of nearly everything, including toast. "Did he say explodes?"
+
+Then came a sound that nobody had ever heard before. It was deep and slow, and it rolled over the rooftops like thunder under a blanket.
+
+The moon was crying.
+
+"I only wanted to smell the bread," the moon sobbed. "Every night I smell it. Every night, for four hundred years. So I leaned down... just a little... and I slipped."
+
+"Oh, you poor big thing," said Grandma Olive softly. She pushed through the crowd with her walking stick and patted the bakery wall. "Don't you worry, my dear. We'll have you home before breakfast."
+
+"Home?" laughed Captain Rust. "Madam, that is the MOON! You can't just throw it back like a fish!"
+
+"Watch me," said Grandma Olive.
+
+She whistled. At the end of the lane, the doors of her garden shed burst open, and out rolled something long and red, with flames painted down both sides.
+
+Pip gasped. "Grandma... is that a ROCKET?"
+
+"It was a hobby, sweetheart," said Grandma Olive. "Before the knitting."
+
+"Ten minutes," said Zizz.
+
+What happened next was not a plan. It was a stampede. The mayor ordered everyone to find a rope, and then he fell over it. Captain Rust climbed the drainpipe, singing. And a very large white cat strolled across the roof and sat down on the moon's nose.
+
+"This is MY roof!" cried the Duchess, who had never said a word in her life until that night. "Nine years I have slept here! Nine! And now there is a MOON on it! I am ruined! Ruined!"
+
+"The cat can talk?" yelped the mayor.
+
+"Everyone can talk, darling," sighed the Duchess. "Most of you shouldn't."
+
+"Nine minutes," said Zizz. "Also, the roof is on fire. Only a little."
+
+"TIE THE ROPE!" bellowed Captain Rust from the top of the chimney. "Round his middle! Tighter! TIGHTER! Now heave, you landlubbers, HEAVE!"
+
+They heaved. The rope groaned. The roof groaned. The moon giggled.
+
+"Stop, stop!" he gurgled, shaking so hard that the roof tiles flew like pancakes. "That tickles!"
+
+And then, with a terrible crack, the hook came loose. It swung high above the square, right beside the moon's ear, where only somebody small and quick could reach it. Somebody who knew the way up through the attic.
+
+Everybody looked at Tobias.
+
+"No," he whispered. "No, no, no. I can't. I'm scared of ladders. I'm scared of heights. I'm a little bit scared of all of you."
+
+Pip took his hand. "I'm scared too," she said quietly. "My knees are all wobbly. But we could be scared together. I think that's how brave works."
+
+Tobias looked at the fire. He looked at the moon, who was trying very hard not to cry again. He took one deep breath.
+
+"Hold my bread," he said.
+
+And up he went, through the attic, through the smoke, and out onto the cracking roof.
+
+"Four minutes," said Zizz. "Three. I have stopped counting. It was upsetting me."
+
+"I'VE GOT IT!" screamed Tobias, and his voice cracked, and he didn't care. "I've got the rope! GO, GRANDMA, GO!"
+
+Grandma Olive pulled down her goggles and grinned like a girl of nine. "Hold on to your teeth, everybody!" she cried. "WAHOOO!"
+
+The rocket roared. The square filled with smoke and sparks and flying doughnuts. The moon rose an inch, then a foot, then a house, and then, with a POP like the biggest cork in the world, he shot up into the dark, trailing rope, roof tiles, and one furious cat.
+
+"I REGRET EVERYTHING!" howled the Duchess, getting smaller and smaller.
+
+Then it was quiet. Somewhere, a doughnut fell off a lamppost.
+
+"Did it work?" asked Mayor Plume, in a very small voice.
+
+Silver light poured over the village. High above, the moon settled into his old place and gave a long, happy sigh.
+
+"Thank you," he called, deep and soft and far away. "Thank you, little ones. And Tobias? Leave the window open when you bake."
+
+Tobias wiped his eyes. "Every night," he whispered. "I promise."
+
+Captain Rust blew his nose so loudly that a dog barked. "I'm not crying," he growled. "It's the smoke."
+
+"There is no more smoke," said Zizz. "I have switched off the ovens. Anyone could have done that, by the way."
+
+"LOOK OUT!" shrieked Pip. "She's coming back!"
+
+The rocket came down sideways, straight through the mayor's prize roses, and stopped one inch from his slippers. Out climbed Grandma Olive, black with soot and laughing so hard that she could barely stand, with the Duchess wrapped around her neck like a scarf.
+
+"Again," breathed the Duchess, her eyes enormous. "I want to go AGAIN!"
+
+"My roses," whimpered the mayor.
+
+"Me first! Me first!" yelled Pip.
+
+But little Zizz, who had never once been surprised in his life, was staring at the edge of the sky, where the morning was turning gold. It was turning gold rather quickly.
+
+"Oh dear," he said. "I believe the sun has just smelled the bread."
+`;
+  g.SHOW = { story, now, card, row, TITLE };
+})();
+</script>
+<script>
+// timeleft.js: how much of the chapter is left to hear (2026-12-22): in the Now reading sheet, and as the bar on the lock screen
+// (the Media Session's position; it cannot be dragged). Counted from the sound that is made and a guess for the rest, looked at
+// every ten seconds and at a new chapter; between that the clock counts.
+//   TIMELEFT.now() -> { ch, left, total } in seconds (null: nothing is read) · TIMELEFT.words() -> { main, sub } or null · TIMELEFT.tick()
+(function () {
+  const g = globalThis, EVERY = 10000;
+  let got = null, shown = "";
+  const chapterOf = (id) => String(id).split(":")[0];
+  function look() {
+    const P = g.PLAYER, h = P && P.playhead;
+    if (!h || P.state === "stopped" || !P.outlook) return (got = null);
+    const x = P.outlook({ upto: 36000, later: () => 0 }), lines = (x && x.lines) || [];
+    if (!lines.length) return (got = null);                       // (a voice that speaks for itself: nothing is known of its time)
+    const mine = chapterOf(h.id), next = lines.find((l) => chapterOf(l.id) !== mine), left = Math.max(1, next ? next.heard_in : x.sound_s);
+    let total = got && got.ch === h.ch ? Math.max(got.total, left) : 0;
+    if (!total) {
+      // What was read before the place where the reading began: by its letters, as long as the rest says each.
+      const list = h.ch === READER.chapter ? READER.pieces : [], k = list.findIndex((p) => p.id === h.id), size = (a) => a.reduce((n, p) => n + String(p.speech || p.text || "").length, 0), after = k >= 0 ? size(list.slice(k)) : 0;
+      total = left + (after ? (left * size(list.slice(0, k))) / after : 0);
+    }
+    return (got = { ch: h.ch, left, total, at: performance.now(), playing: P.state === "playing" });
+  }
+  function now() {
+    if (!got) return null;
+    const left = Math.max(0, got.left - (got.playing ? (performance.now() - got.at) / 1000 : 0));
+    return { ch: got.ch, left, total: Math.max(got.total, left) };
+  }
+  const about = (s) => (s < 60 ? "Less than a minute" : `About ${Math.round(s / 60)} min`);
+  function words() { const x = now(); return x ? { main: `${about(x.left)} left`, sub: `of about ${Math.max(1, Math.round(x.total / 60))} min` } : null; }
+  function tick() {
+    const P = g.PLAYER, h = P && P.playhead;
+    if (!h || P.state === "stopped") { if (got) { got = null; show(); } return; }
+    if (!got || got.ch !== h.ch || got.playing !== (P.state === "playing") || performance.now() - got.at > EVERY) { look(); show(); }
+  }
+  // The lock screen: set again only when the count was looked at anew; the system draws on from there by itself.
+  function show() {
+    const ms = navigator.mediaSession, x = now();
+    if (!ms || typeof ms.setPositionState !== "function") return;
+    try { if (x) ms.setPositionState({ duration: x.total, position: Math.min(x.total, x.total - x.left), playbackRate: 1 }); else ms.setPositionState(); shown = x ? `${Math.round(x.total - x.left)}/${Math.round(x.total)}` : ""; }
+    catch (e) { log("media", `the lock screen's bar: ${e.message}`); }
+  }
+  g.TIMELEFT = { now, words, tick, look, get shown() { return shown; } };
+})();
+</script>
+<script>
 // bookmarks.js: bookmarks with a word of your own (2026-12-22). A book has one reading place, which moves; a bookmark stays. Set
 // with "Bookmark here" in the Index (the paragraph marked as the place) or Shift + B; listed at the top of the Index: a tap goes there, the
 // pencil changes the words, the bin takes it away (with Undo). A small ribbon marks the paragraph. Kept in this browser
@@ -26787,6 +27175,20 @@ function zhG2PLib() {
     READER.say(`Bookmark set: ${BOOK.label(i)} ¶ ${p + 1}. It is at the top of the Index.`, 4000);
     return m;
   }
+  // Where he was before another device's place moved the book (follow.js): one for each book, on this device, for a week.
+  const WAS = () => KEY + book + "-was";
+  function was() { try { const w = JSON.parse(localStorage.getItem(WAS()) || "null"), here = BOOK.pos(); return book && w && Date.now() - w.at < 7 * DAY && BOOK.indexOf(w.c) >= 0 && !(here && here.c === w.c && (here.p || 0) === w.p) ? w : null; } catch (e) { return null; } }
+  function before(pos) { if (!book) return; try { if (pos) localStorage.setItem(WAS(), JSON.stringify({ c: pos.c, p: pos.p || 0, top: pos.top || 0, at: Date.now() })); else localStorage.removeItem(WAS()); } catch (e) {} for (const f of listeners) f(); }
+  function wasRow() {
+    const w = was();
+    if (!w) return null;
+    const i = BOOK.indexOf(w.c), r = h("div", "bmrow"), go = h("button", "bmgo"), x = h("button", "bmi", "✕");
+    go.type = x.type = "button"; x.title = "Take this away";
+    go.append(h("span", "bmt", "↩ Where you were before"), h("span", "bms", `${BOOK.label(i)} · ¶ ${w.p + 1} · until ${new Date(w.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}, then your place came from another device`));
+    go.addEventListener("click", () => { before(null); READER.go(i, { p: w.p, top: w.top }); }); x.addEventListener("click", () => before(null));
+    r.append(go, x);
+    return r;
+  }
   const change = (id, set) => { list = list.map((m) => (m.id === id ? Object.assign({}, m, set, { at: Date.now() }) : m)); keep(); soon(); };
   const remove = (id) => { change(id, { gone: true }); READER.say("Bookmark taken away.", 7000, { label: "Undo", run: () => change(id, { gone: false }) }); };
   function ribbons() { const e = BOOK.info(READER.chapter), here = new Set(e ? list.filter((m) => !m.gone && m.c === e.c && (BOOK.numbered || m.t === (e.title || ""))).map((m) => m.p) : []); for (const p of READER.paragraphs()) p.classList.toggle("ribbon", here.has(Number(p.dataset.i))); }
@@ -26796,6 +27198,7 @@ function zhG2PLib() {
     const box = h("div", "bmbox"), all = shown(), b = h("button", "bmadd", "＋ Bookmark here"); b.type = "button"; b.title = "Marks the paragraph where you are (Shift + B)";
     b.addEventListener("click", () => { const m = add(); if (m) { editing = m.id; for (const f of listeners) f(); } });
     box.append(b);
+    const w = wasRow(); if (w) box.append(w);
     for (const m of all) {
       const r = h("div", "bmrow"), go = h("button", "bmgo"), t = h("span", "bmt", m.note || `“${m.q}${m.q.length >= 80 ? "…" : ""}”`), s = h("span", "bms", m.i < 0 ? "not in this copy of the book" : `${BOOK.label(m.i)} · ¶ ${m.p + 1}`);
       go.type = "button"; go.append(t, s); go.disabled = m.i < 0; go.addEventListener("click", () => READER.pick(m.i, { p: m.p, top: m.p }));
@@ -26819,8 +27222,8 @@ function zhG2PLib() {
     if (kit()) { kit().on("account", sync); kit().on("data", (key) => { if (BOOK.row && !BOOK.quick && key === cloudKey()) sync(); }); }
     document.addEventListener("keydown", (e) => { if (e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && e.key.toLowerCase() === "b" && !/^(?:INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "") && READER.state === "book") { e.preventDefault(); add(); } });
   }
-  const forget = (id) => { try { localStorage.removeItem(KEY + id); } catch (e) {} };
-  g.BOOKMARKS = { start, add, change, remove, block, merge, sync, forget, onChange: (f) => { listeners.push(f); }, get list() { return shown(); } };
+  const forget = (id) => { try { localStorage.removeItem(KEY + id); localStorage.removeItem(KEY + id + "-was"); } catch (e) {} };
+  g.BOOKMARKS = { start, before, was, add, change, remove, block, merge, sync, forget, onChange: (f) => { listeners.push(f); }, get list() { return shown(); } };
 })();
 </script>
 <script>
@@ -26856,7 +27259,7 @@ function zhG2PLib() {
   const put = (name) => (v) => { S.set(name, v); SETTINGSWIN.ui.apply([name]); if (SETTINGSWIN.isOpen) SETTINGSWIN.ui.rerender(); };
   const yes = (name, label, help) => ({ kind: "switch", label, help, get: () => !!S.get(name), set: put(name), def: S.DEFAULTS[name] });
   const pc = () => S.get("useMyPC") && g.CLOUDVOICE, times = (v) => `${Number(v).toFixed(2).replace(/0$/, "")}×`;
-  const voice = () => { try { return pc() ? `${CLOUDVOICE.voiceLabel(CLOUDVOICE.choice().voice)} on ${CLOUDVOICE.pcName()}` : ENGINE.voiceLabel(S.get("voice")); } catch (e) { return "Choose…"; } };
+  const voice = () => { try { const t = pc() && CAST.teller(); return t ? `${t.name} on ${CLOUDVOICE.pcName()}` : pc() ? `${CLOUDVOICE.voiceLabel(CLOUDVOICE.choice().voice)} on ${CLOUDVOICE.pcName()}` : ENGINE.voiceLabel(S.get("voice")); } catch (e) { return "Choose…"; } };
   function setup() {
     if (!g.Shell) return;
     const book = () => READER.state === "book";
