@@ -1,4 +1,4 @@
-/* sw.js 1.93: Cool tools as an app that also opens without internet (Jon's go of 2026-12-22). Source:
+/* sw.js 1.96: Cool tools as an app that also opens without internet (Jon's go of 2026-12-22). Source:
    Projects\app-kit\sw.js; the kit's build publishes it as <site>/sw.js, and the live Apps button's file (shell.js) registers it
    on every page of the site.
 
@@ -56,15 +56,24 @@ async function answer(e) {
   at.hash = at.search = "";   // one copy of each, whatever stands behind the "?"
   if (at.pathname.endsWith("/index.html")) at.pathname = at.pathname.slice(0, -10);
   const store = await caches.open(STORE);
+  const old = async () => (await store.match(at.href)) || (icon ? store.match(at.href.replace(/-\d+\.png$/i, "-96.png")) : undefined);
   // (a page's answer may be "it moved": the browser follows that itself, so it is handed on as it is)
   const net = fetch(req.url, page ? { cache: "no-cache", redirect: "manual", credentials: "same-origin" } : { cache: icon ? "default" : "no-cache", credentials: "same-origin" }).then((res) => {
     if (res.ok && res.type === "basic" && !res.redirected && !(Number(res.headers.get("content-length")) > BIG)) { const copy = res.clone(); e.waitUntil(store.put(at.href, copy).catch(() => {})); }
     return res;
   });
   e.waitUntil(net.then(() => {}, () => {}));   // (a slow answer is still kept for next time)
-  const old = async () => (await store.match(at.href)) || (icon ? store.match(at.href.replace(/-\d+\.png$/i, "-96.png")) : undefined);
+  // On a slow line an answer begins at once and the page itself takes long (17 seconds for the largest, measured 2026-12-22). So
+  // where there is a copy, WAIT counts for the WHOLE page; without one it is shown as it comes in.
+  const whole = async () => {
+    const res = await net;
+    if (!page || !res.ok || res.type !== "basic" || !(await old())) return res;
+    const body = await res.clone().blob();
+    const head = new Headers(res.headers); head.delete("content-encoding"); head.delete("content-length");   // (it is unpacked already)
+    return new Response(body, { status: res.status, headers: head });
+  };
   try {
-    const first = await Promise.race([net, new Promise((f) => setTimeout(() => f(null), WAIT))]);
+    const first = await Promise.race([whole(), new Promise((f) => setTimeout(() => f(null), WAIT))]);
     if (first) return first;
     return (await old()) || (await net);
   } catch (err) {
