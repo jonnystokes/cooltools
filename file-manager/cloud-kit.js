@@ -162,6 +162,8 @@
     const m = /filename\*=UTF-8''([^;]+)/i.exec(disposition || "") || /filename="([^"]*)"/i.exec(disposition || "");
     try { return m ? decodeURIComponent(m[1]) : ""; } catch (e) { return m ? m[1] : ""; }
   }
+  // a page that follows "Size of everything" by zooming its body: places come from the screen, left and top count in the page's size
+  const zoomed = () => document.body.currentCSSZoom || parseFloat(getComputedStyle(document.body).zoom) || 1;
   // light or dark: what the page really looks like, however it themes itself
   function isDark() {
     try {
@@ -1581,11 +1583,11 @@ button:disabled{cursor:default;opacity:.55;background:none}
       document.body.appendChild(host);
       const place = () => { // under the button; above it when there is no room below; always inside the window
         const a = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
-        const w = box.offsetWidth, h = box.offsetHeight, vw = root.innerWidth, vh = root.innerHeight;
+        const z = zoomed(), w = box.offsetWidth * z, h = box.offsetHeight * z, vw = root.innerWidth, vh = root.innerHeight;
         let x = a ? a.left : (vw - w) / 2, y = a ? a.bottom + 6 : Math.max(12, vh * 0.2);
         if (a && y + h > vh - 8 && a.top - h - 6 >= 8) y = a.top - h - 6;
-        box.style.left = Math.round(Math.max(8, Math.min(x, vw - w - 8))) + "px";
-        box.style.top = Math.round(Math.max(8, Math.min(y, vh - h - 8))) + "px";
+        box.style.left = Math.round(Math.max(8, Math.min(x, vw - w - 8)) / z) + "px";
+        box.style.top = Math.round(Math.max(8, Math.min(y, vh - h - 8)) / z) + "px";
       };
       place();
       document.addEventListener("pointerdown", outside, true);
@@ -1719,9 +1721,9 @@ button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{backg
       if (show) {
         n.textContent = this._note;
         n.className = "n" + (isDark() ? " dark" : "");
-        const r = this.getBoundingClientRect(), vw = root.innerWidth;
-        n.style.top = Math.round(r.bottom + 6) + "px";
-        n.style.left = Math.round(Math.max(8, Math.min(r.left, vw - Math.min(320, vw - 16) - 8))) + "px";
+        const r = this.getBoundingClientRect(), vw = root.innerWidth, z = zoomed();
+        n.style.top = Math.round((r.bottom + 6) / z) + "px";
+        n.style.left = Math.round(Math.max(8, Math.min(r.left, vw - Math.min(320 * z, vw - 16) - 8)) / z) + "px";
       }
     }
   }

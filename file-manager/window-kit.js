@@ -123,6 +123,9 @@
     };
     function layout() {
       const sheet = isSheet();
+      // a page that follows "Size of everything" by zooming its body: the window stays as it is (the page inside follows by itself)
+      const z = document.body.currentCSSZoom || parseFloat(getComputedStyle(document.body).zoom) || 1;
+      el.style.zoom = z === 1 ? "" : String(1 / z);
       el.classList.toggle("wk-sheet", sheet);
       el.classList.toggle("wk-maxed", maxed && !sheet);
       maxBtn.innerHTML = maxed ? ICON.restore : ICON.max;

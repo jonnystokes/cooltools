@@ -52,11 +52,15 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 kbd { font: 600 11px/1 var(--font); padding: 3px 6px; border-radius: 5px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); }
 
-.app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; min-height: 0; }
+/* "Size of everything" (Settings, the same for all programs): these grow and shrink; the windows of the kits on this page
+   (the account page, the Apps menu) follow it by themselves. What is as wide or high as the screen is divided by it. */
+.app, .menu, .scrim, .viewer { zoom: var(--ct-size, 1); }
+.app { height: calc(100vh / var(--ct-size, 1)); height: calc(100dvh / var(--ct-size, 1)); display: flex; flex-direction: column; min-height: 0; }
 
-/* the header: the Apps button, the name, the path, search, the account chip */
+/* the header: the Apps button, the name, the path, search, More, Settings and the circle */
 .top { background: var(--surface); border-bottom: 1px solid var(--line); padding: 0 16px; padding-top: env(safe-area-inset-top); flex: none; }
 .top-row { display: flex; align-items: center; gap: 12px; height: 60px; min-width: 0; }
+shell-end { --shell-bar: var(--surface); }
 apps-button { --apps-sep: var(--line); --apps-h: 40px; }  /* the Apps button's plain divider: the same line as the header's own */
 /* the version, when it was made and how long ago: always in view (WEB-APP-CONVENTIONS.md section 4; view.js fills it) */
 .verbar { padding: 0 0 4px; margin-top: -5px; font-size: 11.5px; line-height: 1.3; color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
@@ -75,22 +79,13 @@ apps-button { --apps-sep: var(--line); --apps-h: 40px; }  /* the Apps button's p
 .crumb.drop-on { background: var(--accent-soft); color: var(--accent); outline: 2px dashed var(--accent); }
 .crumb-sep { width: 14px; height: 14px; color: var(--faint); }
 .crumbs-row { display: none; }
-.search { position: relative; display: flex; align-items: center; width: min(300px, 30vw); }
+.search { position: relative; display: flex; align-items: center; width: min(300px, 30vw / var(--ct-size, 1)); }
 .search svg { position: absolute; left: 11px; width: 18px; height: 18px; color: var(--faint); pointer-events: none; }
 .search input { width: 100%; height: 40px; padding: 0 34px 0 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); outline: none; }
 .search input:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
 .search input::-webkit-search-cancel-button { cursor: pointer; }
 .search .hint-key { position: absolute; right: 10px; pointer-events: none; }
 .search input:focus ~ .hint-key, .search input:not(:placeholder-shown) ~ .hint-key { display: none; }
-/* the account chip: who this browser is (the picture or the initial, and the name), or Sign in */
-.account { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 6px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; max-width: 220px; font-weight: 600; flex: none; }
-.account:hover { border-color: var(--accent); }
-.account.visitor { padding: 0 16px 0 12px; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.account.visitor:hover { filter: brightness(1.08); }
-.account svg { width: 18px; height: 18px; }
-.account .acc-text { overflow: hidden; text-overflow: ellipsis; }
-.avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft-2); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 14px; overflow: hidden; flex: none; }
-.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* buttons: big, plain, few */
 .iconbtn { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--muted); flex: none; }
@@ -99,7 +94,7 @@ apps-button { --apps-sep: var(--line); --apps-h: 40px; }  /* the Apps button's p
 .iconbtn:disabled:hover { background: none; color: var(--muted); }
 .busy svg { animation: spin .9s linear infinite; }  /* Refresh while it works */
 @keyframes spin { to { transform: rotate(360deg); } }
-.top .search-btn, .top .refresh-btn { display: none; }  /* a phone's (phone.css); a computer has the search box and the toolbar's Refresh */
+.top .search-btn { display: none; }  /* a phone's (phone.css); a computer has the search box */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 600; white-space: nowrap; flex: none; }
 .btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .btn svg { width: 20px; height: 20px; }
@@ -145,16 +140,9 @@ apps-button { --apps-sep: var(--line); --apps-h: 40px; }  /* the Apps button's p
 .loadbar::after { content: ""; position: absolute; top: 0; left: -40%; width: 40%; height: 100%; background: var(--accent); animation: load 1s ease-in-out infinite; }
 @keyframes load { to { left: 100%; } }
 
-/* the status line: what is here, and the connection; both short, neither ever runs off the screen */
+/* the status line: what is here */
 .status { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 16px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 13px; flex: none; min-height: 32px; min-width: 0; }
 .status-left { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.status-right { display: flex; gap: 12px; align-items: center; white-space: nowrap; flex: none; }
-.conn { display: inline-flex; align-items: center; gap: 6px; }
-.conn::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--faint); }
-.conn.on::before { background: #22c55e; }     /* green: fine */
-.conn.wait::before { background: #f59e0b; }   /* amber: on its way */
-.conn.off::before { background: var(--faint); }   /* grey: off */
-.conn.bad::before { background: var(--danger); }  /* red: a fault */
 /* Save as (pick.js, a program's Save): the name box between Back and Save here */
 .toolbar .save-name { flex: 1 1 16em; min-width: 9em; height: 40px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 15px; }
 .toolbar .save-name:focus { outline: none; border-color: var(--accent); }
@@ -249,7 +237,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 /* ui.css: menus, dialogs, toasts, the transfers panel. */
 /* the see-through layer under an open menu (ui.js): it takes the first press off the menu, so that press only closes it */
 .menu-shield { position: fixed; inset: 0; z-index: 2147483600; background: transparent; touch-action: none; -webkit-tap-highlight-color: transparent; }
-.menu { position: fixed; z-index: 2147483601; min-width: 230px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); overflow: auto; padding: 6px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+.menu { position: fixed; z-index: 2147483601; min-width: 230px; max-width: calc(100vw / var(--ct-size, 1) - 16px); max-height: calc(100dvh / var(--ct-size, 1) - 16px); overflow: auto; padding: 6px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
 .menu .mi { display: flex; align-items: center; gap: 11px; width: 100%; height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: none; text-align: left; white-space: nowrap; }
 .menu .mi:hover:not(:disabled), .menu .mi:focus-visible { background: var(--line-2); outline: none; }
 .menu .mi svg { width: 19px; height: 19px; color: var(--muted); }
@@ -266,7 +254,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 
 .scrim { position: fixed; inset: 0; z-index: 60; background: rgba(8, 12, 22, .42); display: grid; place-items: center; padding: 16px; animation: fade .12s ease-out; }
 @keyframes fade { from { opacity: 0; } }
-.dialog { width: min(460px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--raised); border-radius: 16px; box-shadow: var(--shadow-lg); padding: 20px; border: 1px solid var(--line); animation: pop .14s ease-out; }
+.dialog { width: min(460px, 100%); max-height: calc(100dvh / var(--ct-size, 1) - 32px); overflow: auto; background: var(--raised); border-radius: 16px; box-shadow: var(--shadow-lg); padding: 20px; border: 1px solid var(--line); animation: pop .14s ease-out; }
 @keyframes pop { from { transform: translateY(8px) scale(.98); opacity: 0; } }
 .dialog h2 { margin: 0 0 8px; font-size: 18px; font-weight: 650; overflow-wrap: anywhere; }
 .dialog .d-body { color: var(--muted); }
@@ -281,11 +269,8 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 .dialog .d-msg.info { color: var(--muted); }
 .dialog .d-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 .dialog .d-check { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--text); font-size: 13.5px; }
-.dialog table.keys { width: 100%; border-collapse: collapse; font-size: 13.5px; color: var(--text); }
-.dialog table.keys td { padding: 5px 4px; border-bottom: 1px solid var(--line-2); vertical-align: top; overflow-wrap: anywhere; }
-.dialog table.keys td:first-child { width: 42%; }
 
-.toasts { position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%); z-index: 70; display: flex; flex-direction: column; gap: 8px; align-items: center; width: min(560px, calc(100vw - 24px)); pointer-events: none; }
+.toasts { position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%); z-index: 70; display: flex; flex-direction: column; gap: 8px; align-items: center; width: min(560px, calc(100vw / var(--ct-size, 1) - 24px)); pointer-events: none; }
 .toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px 11px 16px; border-radius: 12px; background: #1f2633; color: #f1f4fa; box-shadow: var(--shadow-lg); animation: pop .16s ease-out; }
 @media (prefers-color-scheme: dark) { .toast { background: #e8ecf6; color: #121826; } }
 .toast.bad { background: var(--danger); color: #fff; }
@@ -296,7 +281,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 .toast .t-x { border: 0; background: none; color: inherit; opacity: .8; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; padding: 0; flex: none; }
 .toast .t-x svg { width: 16px; height: 16px; }
 
-.transfers { position: fixed; right: 16px; bottom: 44px; z-index: 40; width: min(400px, calc(100vw - 24px)); max-height: min(60vh, 480px); display: flex; flex-direction: column; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.transfers { position: fixed; right: 16px; bottom: 44px; z-index: 40; width: min(400px, calc(100vw / var(--ct-size, 1) - 24px)); max-height: min(60vh / var(--ct-size, 1), 480px); display: flex; flex-direction: column; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); overflow: hidden; }
 .transfers .tr-head { display: flex; align-items: center; gap: 8px; padding: 10px 8px 10px 14px; border-bottom: 1px solid var(--line); cursor: pointer; }
 .transfers.collapsed .tr-head { border-bottom: 0; }
 .transfers .tr-title { flex: 1; font-weight: 650; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -332,8 +317,10 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   .top { padding: 0 8px 0 4px; padding-top: env(safe-area-inset-top); }
   .top-row { height: 54px; gap: 4px; }
   apps-button { --apps-h: 42px; }  /* the stacked Apps button (stack="720") */
-  .top .refresh-btn, .top .search-btn { display: inline-grid; }
+  .top .search-btn { display: inline-grid; }
   .brand { flex: 1; min-width: 0; font-size: 15.5px; padding-left: 2px; }
+  .brand { container-type: inline-size; }
+  @container (max-width: 76px) { .brand-name { display: none; } }  /* no room for a word (a big "Size of everything"): the path and the list say where one is */
   .brand-mark { display: none; }
   .brand-name { white-space: normal; line-height: 1.15; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }  /* two short lines, never cut off */
   .top-row > .crumbs { display: none; }
@@ -346,9 +333,6 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   .app.searching .search { display: flex; position: absolute; left: 8px; right: 8px; top: calc(7px + env(safe-area-inset-top)); width: auto; z-index: 20; }
   .app.searching .search input { height: 40px; font-size: 16px; box-shadow: var(--shadow-lg); }
   .search .hint-key { display: none; }
-  .account { height: 38px; padding: 0 4px; max-width: 130px; }
-  .account.signed .acc-text { display: none; }  /* the picture or the initial alone: the line above the list has the name */
-  .account.visitor { padding: 0 12px 0 9px; font-size: 14px; }
 
   .toolbar { padding: 6px 8px; gap: 6px; min-height: 0; }
   .toolbar .btn { flex-direction: column; gap: 1px; height: 54px; min-width: 62px; padding: 0 9px; font-size: 12.5px; border-radius: 12px; }
@@ -387,7 +371,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   @keyframes rise { from { transform: translateY(30px); opacity: .4; } }
   .dialog .d-actions .btn { flex: 1; height: 46px; }
   .dialog input[type=text], .dialog input[type=password] { height: 48px; font-size: 16px; }
-  .menu { left: 8px !important; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); top: auto !important; border-radius: 16px; padding: 8px; max-height: 80dvh; }
+  .menu { left: 8px !important; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); top: auto !important; border-radius: 16px; padding: 8px; max-height: calc(80dvh / var(--ct-size, 1)); }
   .menu .mi { height: 48px; font-size: 15.5px; }
   .menu .mi .k { display: none; }
 }
@@ -476,7 +460,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   .viewbar { padding: 4px 8px 4px 4px; }
   .vbtn { height: 40px; min-width: 42px; }
   .viewline .whose-end { display: none; }
-  .list:not(.gallery) .row, .list.trash-view .row, .list.search-view:not(.gallery) .row, .list:not(.gallery) .row.recent { grid-template-columns: 38px max(34px, min(45vw, calc(var(--row) - 8px))) minmax(0, 1fr) 44px; }
+  .list:not(.gallery) .row, .list.trash-view .row, .list.search-view:not(.gallery) .row, .list:not(.gallery) .row.recent { grid-template-columns: 38px max(34px, min(45vw / var(--ct-size, 1), var(--row) - 8px)) minmax(0, 1fr) 44px; }
   .list.trash-view .row { grid-template-columns: 38px 30px minmax(0, 1fr) 44px; }
   .list:not(.gallery) .row > .thumb { grid-row: 1 / 3; grid-column: 2; }
   .grid { gap: 8px; padding: 8px 8px 20px; }
@@ -491,6 +475,107 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 }
 
 </style>
+<script>/* app-kit look.js 1.69 */
+(function (root) {
+  "use strict";
+  if (root.CTLook || !root.document) return;
+  const KEY = "ct-look", doc = root.document, html = doc.documentElement, subs = new Set();
+  const real = root.matchMedia ? root.matchMedia.bind(root) : null;
+  const device = real ? real("(prefers-color-scheme: dark)") : { matches: false };
+  const SIZES = [70, 150];
+  let now = read();
+  function read() {
+    let j = null;
+    try { j = JSON.parse(root.localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const light = j && (j.light === "light" || j.light === "dark") ? j.light : "auto", n = j && Number(j.size);
+    return { light, size: n >= SIZES[0] && n <= SIZES[1] ? Math.round(n) : 100 };
+  }
+  const meta = () => { const m = doc.querySelector('meta[name="color-scheme"]'), w = m ? m.content.toLowerCase().split(/[\s,]+/) : []; return { dark: w.includes("dark"), light: w.includes("light") }; };
+  const only = () => { const m = meta(); return m.dark && !m.light ? "dark" : m.light && !m.dark ? "light" : ""; };
+  const late = !!doc.body, own = () => late && html.hasAttribute("data-theme"), light = () => (own() ? "auto" : now.light);
+  const isDark = () => { const o = only(); return o ? o === "dark" : light() === "auto" ? !!device.matches : now.light === "dark"; };
+
+  const lists = [];
+  if (real) {
+    root.matchMedia = function (q) {
+      const m = /^\s*\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)\s*$/i.exec(String(q));
+      if (!m) return real(q);
+      const want = m[1].toLowerCase() === "dark", fns = new Set();
+      const list = {
+        media: String(q), onchange: null, get matches() { return isDark() === want; },
+        addEventListener(t, fn) { if (t === "change" && fn) fns.add(fn); }, removeEventListener(t, fn) { fns.delete(fn); },
+        addListener(fn) { if (fn) fns.add(fn); }, removeListener(fn) { fns.delete(fn); }, dispatchEvent() { return true; },
+        _tell() { const e = { matches: list.matches, media: list.media, type: "change" }; for (const fn of [...fns, list.onchange]) if (fn) try { typeof fn === "function" ? fn.call(list, e) : fn.handleEvent(e); } catch (x) { console.error(x); } },
+      };
+      lists.push(list);
+      return list;
+    };
+  }
+
+  const was = new Map();   // rule -> its own words
+  const YES = "(min-width: 0px)", NO = "(max-width: 0px)", ASK = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi;
+  function rules(list, dark) {
+    for (const r of list) {
+      if (r.media && r.cssRules) {
+        const words = was.has(r) ? was.get(r) : r.media.mediaText;
+        if (/prefers-color-scheme/i.test(words)) {
+          was.set(r, words);
+          const text = light() === "auto" ? words : words.replace(ASK, (_, w) => ((w.toLowerCase() === "dark") === dark ? YES : NO));
+          if (r.media.mediaText !== text) r.media.mediaText = text;
+        }
+      }
+      if (r.cssRules && r.cssRules.length) rules(r.cssRules, dark);
+    }
+  }
+  function sheets(where, dark) { for (const s of [...where.styleSheets, ...(where.adoptedStyleSheets || [])]) { let l = null; try { l = s.cssRules; } catch (e) {} if (l) rules(l, dark); } }
+  function apply() {
+    const dark = isDark();
+    html.dataset.look = dark ? "dark" : "light";
+    html.style.setProperty("--ct-size", String(now.size / 100));
+    if (only()) return;
+    html.style.removeProperty("color-scheme");
+    if (light() !== "auto" || was.size) sheets(doc, dark);
+    if (light() !== "auto") {
+      const m = meta(), cs = root.getComputedStyle(html).colorScheme || "";
+      if ((m.dark && m.light && cs === "normal") || (/\blight\b/.test(cs) && /\bdark\b/.test(cs))) html.style.setProperty("color-scheme", now.light);
+    }
+  }
+  let told = "";
+  function changed() {
+    apply();
+    const key = JSON.stringify([isDark(), now]);
+    if (key === told) return;
+    const darkWas = told ? JSON.parse(told)[0] : null;
+    told = key;
+    if (darkWas !== isDark()) for (const l of lists) l._tell();
+    for (const fn of subs) try { fn(api.get()); } catch (e) { console.error(e); }
+  }
+  const api = root.CTLook = {
+    KEY, SIZES,
+    get: () => ({ light: now.light, size: now.size, dark: isDark() }),
+    get dark() { return isDark(); },
+    get size() { return now.size / 100; },
+    set(o) {
+      const next = Object.assign({}, now, o || {});
+      try { if (next.light === "auto" && next.size === 100) root.localStorage.removeItem(KEY); else root.localStorage.setItem(KEY, JSON.stringify({ light: next.light, size: next.size })); } catch (e) {}
+      now = { light: next.light === "light" || next.light === "dark" ? next.light : "auto", size: Math.max(SIZES[0], Math.min(SIZES[1], Math.round(Number(next.size) || 100))) };
+      changed();
+    },
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    apply,
+  };
+  apply();
+  told = JSON.stringify([isDark(), now]);
+  root.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) { now = read(); changed(); } });   // another tab
+  if (device.addEventListener) device.addEventListener("change", changed);
+  doc.addEventListener("visibilitychange", () => { if (!doc.hidden) changed(); });   // (a page in the background hears of a change late or never)
+  if (root.MutationObserver) new MutationObserver((list) => {
+    if (light() === "auto") return;
+    for (const m of list) for (const n of m.addedNodes) if (n.nodeName === "STYLE" || n.nodeName === "LINK") { if (n.nodeName === "LINK") n.addEventListener("load", apply); apply(); return; }
+  }).observe(doc.head || html, { childList: true, subtree: true });
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", () => { if (light() !== "auto") apply(); });
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -525,7 +610,6 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   <symbol id="i-open" viewBox="0 0 24 24"><path d="M13.5 4.5h6v6M19.5 4.5l-8.5 8.5M17.5 13.5v4A2.5 2.5 0 0 1 15 20H7a2.5 2.5 0 0 1-2.5-2.5v-8A2.5 2.5 0 0 1 7 7h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v3.7h-3.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-select" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.3l2.7 2.7L16 9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.75" y="6.75" width="18.5" height="10.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10.5h1M10 10.5h1M13.5 10.5h1M17 10.5h.5M7.5 14h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M8.3 15.7a5.2 5.2 0 0 1 0-7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.5 18.5a9.2 9.2 0 0 1 0-13M18.5 5.5a9.2 9.2 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></symbol>
   <symbol id="i-shared" viewBox="0 0 24 24"><path d="M3.75 6.5A1.75 1.75 0 0 1 5.5 4.75h3.6c.4 0 .8.16 1.1.45l1.6 1.55h6.7a1.75 1.75 0 0 1 1.75 1.75v9a1.75 1.75 0 0 1-1.75 1.75h-13a1.75 1.75 0 0 1-1.75-1.75z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9.4" cy="11.6" r="1.6"/><circle cx="14.6" cy="11.6" r="1.6"/><path d="M6.6 16.8c.3-1.7 1.4-2.6 2.8-2.6s2.5.9 2.8 2.6zM11.8 16.8c.3-1.7 1.4-2.6 2.8-2.6s2.5.9 2.8 2.6z"/></symbol>
@@ -539,7 +623,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1"/></symbol>
 </svg>
-<div id="app" class="app" data-build="V2.0.101">
+<div id="app" class="app" data-build="V2.0.107">
   <header class="top">
     <div class="top-row">
       <!-- The Apps button (Projectspp-kit, WEB-APP-CONVENTIONS.md): top left, before everything, its separator built in;
@@ -548,10 +632,9 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
       <div class="brand"><svg class="brand-mark"><use href="#i-signal"/></svg><span class="brand-name">Cloud File Manager</span></div>
       <nav class="crumbs" aria-label="Folder path"></nav>
       <div class="search"><svg><use href="#i-search"/></svg><input type="search" id="q" placeholder="Search" aria-label="Search" autocomplete="off" spellcheck="false"><kbd class="hint-key">/</kbd></div>
-      <button class="iconbtn refresh-btn" type="button" data-act="refresh" aria-label="Refresh" title="Refresh"><svg><use href="#i-refresh"/></svg></button>
       <button class="iconbtn search-btn" type="button" data-act="search" aria-label="Search" title="Search"><svg><use href="#i-search"/></svg></button>
-      <!-- The account chip: who this browser is, or Sign in. It opens the shared account page (../settings/account.html). -->
-      <button class="account" type="button" data-act="account" aria-haspopup="dialog"></button>
+      <!-- More, Settings and the person's circle, the same in every program (app-kit\SHELL.md; app.js shell()) -->
+      <shell-end></shell-end>
     </div>
     <div class="verbar" title="This page's version, when it was made and how long ago"></div>
     <div class="crumbs-row"><nav class="crumbs crumbs-phone" aria-label="Folder path"></nav></div>
@@ -571,14 +654,13 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   </main>
   <footer class="status">
     <span class="status-left"></span>
-    <span class="status-right"><span class="conn"></span></span>
   </footer>
   <section class="transfers" hidden aria-label="Uploads and downloads"></section>
   <div class="toasts" aria-live="polite"></div>
 </div>
 <input type="file" id="pick-files" multiple hidden>
 <input type="file" id="pick-folder" webkitdirectory multiple hidden>
-<script>window.FM_BUILD = { version: "V2.0.101", built: "2026-12-22 4:58 AM", at: 1797944331296, note: "Repairs of the system review: big folders open at once, uploads that go on by themselves, Undo to the right folder, the list after a sleep; two folders put together; the chooser opens with a double-click; guests look and download" };</script>
+<script>window.FM_BUILD = { version: "V2.0.107", built: "2026-12-22 5:21 AM", at: 1797945688344, note: "the bar and the menus every program shares: More, Settings and the circle at the right; Back, Upload, New; light or dark and the size of everything; one's own words when the PC is away" };</script>
 <script>
 // ---- relay-client.js ----
 /* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
@@ -1202,6 +1284,9 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
     };
     function layout() {
       const sheet = isSheet();
+      // a page that follows "Size of everything" by zooming its body: the window stays as it is (the page inside follows by itself)
+      const z = document.body.currentCSSZoom || parseFloat(getComputedStyle(document.body).zoom) || 1;
+      el.style.zoom = z === 1 ? "" : String(1 / z);
       el.classList.toggle("wk-sheet", sheet);
       el.classList.toggle("wk-maxed", maxed && !sheet);
       maxBtn.innerHTML = maxed ? ICON.restore : ICON.max;
@@ -1401,7 +1486,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps-button.js ----
-/* apps-button.js 1.66, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.69, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -2024,6 +2109,82 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (L()) L().on(() => refresh());
   root.addEventListener("online", refresh); root.addEventListener("offline", refresh);
 
+  // ---- at each visit, on the live site: this device's mark, and "Please choose a password" ----------------------------
+  // Jon's rules of 2026-12-22 (PC Relay 3.6): somebody without a password signs in only on a device the PC knows, by a
+  // mark the browser keeps (localStorage "relay-mark", never deleted). A page with a new relay client fetches it by itself;
+  // for all others this does, once. And who has no password is asked for one, in a friendly way: at most once a day
+  // ("ct-askpw": { id, until }), never while somebody types or a window is open; "Later" is always there.
+  const kept = (k) => { try { return JSON.parse(root.localStorage.getItem(k) || "null") || {}; } catch (e) { return {}; } };
+  const keep = (k, v) => { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const HOUR = 3600000, MIN = 5;
+  let pcAt = "";
+  async function ask(path, json) {   // one request to the PC, as this browser's person: { status, d } or null
+    const pass = kept("relay-pass").pass, app = O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");
+    try {
+      if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
+      if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + "/relay/" + path, { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+        headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
+      let d = {};
+      try { d = await r.json(); } catch (e) {}
+      return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
+    } catch (e) { return null; }
+  }
+  async function visit() {
+    const a = account();
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    if (framed || !a || !kept("relay-pass").pass || !root.location.href.startsWith(SITE) || /\/account\.html/.test(root.location.pathname)) return;
+    if (!kept("relay-mark").mark && !(kept("ct-nomark").until > Date.now())) {
+      const r = await ask("mark", {});
+      if (r && r.ok && r.d.mark) { if (!kept("relay-mark").mark) keep("relay-mark", { mark: r.d.mark, at: Date.now() }); }
+      else if (r) keep("ct-nomark", { until: Date.now() + HOUR });   // (a relay before 3.6 does not know the request)
+    }
+    const last = kept("ct-askpw");
+    if ((a.kind !== "user" && a.kind !== "admin") || (last.id === a.id && last.until > Date.now())) return;
+    const r = await ask("me");
+    if (!r || !r.ok || !r.d.min_password) return;   // the PC is away, or an older relay: the next visit
+    if (!r.d.ask_password) { keep("ct-askpw", { id: a.id, until: Date.now() + 6 * HOUR }); return; }
+    const calm = () => { let e = doc.activeElement; while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement; return !doc.hidden && !win && !open && !(root.WindowKit && root.WindowKit.windows.length) && !(e && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.isContentEditable) && (e.value || e.textContent)) && !doc.querySelector("dialog[open]"); };
+    for (let i = 0; i < 120; i++) { if (calm()) return passwordCard(a); await new Promise((f) => setTimeout(f, 5000)); }
+  }
+  const CARD = `
+:host{position:fixed;inset:0;z-index:2147483000}
+.shade{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:14px;background:rgba(8,12,22,.55);overflow:auto}
+.card{width:min(460px,100%);padding:24px;border-radius:18px;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45);font-size:18px;outline:none}
+.card h2{margin:0 0 10px;font-size:25px;line-height:1.2}.card p{margin:0 0 14px}.card .n{font-size:16px;color:var(--mut)}
+.pw{position:relative;margin:0 0 12px}.pw input{width:100%;height:56px;padding:0 92px 0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px}
+.pw input:focus{border-color:var(--acc);outline:none}.pw button{position:absolute;right:6px;top:8px;height:40px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--acc);font-weight:650;font-size:17px}
+.say{min-height:1.4em;margin:0 0 8px!important;color:var(--bad,#d23b3b);font-weight:600}.say:empty{min-height:0;margin:0!important}
+.two{display:flex;gap:10px}.two .b{flex:1;min-height:54px;font-size:18px}`;
+  function passwordCard(a) {
+    const l = layer(CARD, "ask"), back = doc.activeElement;
+    const later = () => { keep("ct-askpw", { id: a.id, until: Date.now() + 20 * HOUR }); done(); };
+    const done = () => { l.host.remove(); if (back && back.focus && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {} };
+    const inp = h("input", { type: "password", "aria-label": "Your new password", autocomplete: "new-password", autocapitalize: "none", spellcheck: "false", maxlength: "200" });
+    const show = h("button", { type: "button", text: "Show", on: { click: () => { const on = inp.type === "password"; inp.type = on ? "text" : "password"; show.textContent = on ? "Hide" : "Show"; inp.focus(); } } });
+    const say = h("p.say", { role: "status" }), save = h("button.b.main", { type: "submit", text: "Save" });
+    const form = h("form", null, h("div.pw", null, inp, show), h("p.n", { text: "5 letters or numbers, or more. Jon can see this password, so take one you don't use anywhere else." }), say,
+      h("div.two", null, h("button.b", { type: "button", text: "Later", on: { click: later } }), save));
+    const card = h("div.card", { role: "dialog", "aria-modal": "true", "aria-label": "Please choose a password", tabindex: "-1" }, h("h2", { text: "Please choose a password" }),
+      h("p", { text: `Hello ${a.name}! With a password you can sign in on any phone or computer, and nobody else can use your name.` }), form);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (inp.value.length < MIN) { say.textContent = inp.value ? "That is too short: take 5 letters or numbers, or more." : "Type a password first."; inp.focus(); return; }
+      save.disabled = true; say.textContent = "";
+      const r = await ask("me", { password: inp.value });
+      save.disabled = false;
+      if (!r || !r.ok) { say.textContent = (r && r.d.why) || `${pcName()} did not answer. Try again, or press Later.`; return; }
+      keep("ct-askpw", { id: a.id, until: Date.now() + 24 * HOUR });
+      card.replaceChildren(h("h2", { text: "Thank you!" }), h("p", { text: "From now on you sign in with your name and this password." }), h("div.two", null, h("button.b.main", { type: "button", text: "Good", on: { click: done } })));
+      card.querySelector("button").focus();
+    });
+    // (its keys are not the page's: a letter typed here is no command there; Escape = Later)
+    for (const t of ["keydown", "keypress", "keyup"]) card.addEventListener(t, (e) => { e.stopPropagation(); if (t === "keydown" && e.key === "Escape") { e.preventDefault(); if (card.contains(form)) later(); else done(); } });
+    l.b.append(h("div.shade", null, card));
+    (phone() ? card : inp).focus({ preventScroll: true });
+  }
+  if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
+
   const api = {
     VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
     account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
@@ -2034,7 +2195,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.66: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.69: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -2071,7 +2232,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.66";
+  const VERSION = "1.69";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -2492,10 +2653,11 @@ FM.badName = (n) => {
 FM.dotExt = (name) => { const e = FM.ext(name); return e ? "." + e : ""; };
 // Whose files: "maria's files", "James' files".
 FM.owned = (name) => `${name}${/s$/i.test(name) ? "'" : "'s"} files`;
-FM.initial = (name) => { const m = /[\p{L}\p{N}]/u.exec(String(name || "")); return m ? m[0].toUpperCase() : "?"; };
+
 FM.uid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
 FM.sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 FM.cmpName = (a, b) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" });
+FM.scale = () => (window.CTLook && CTLook.size) || 1; // "Size of everything" (Settings, all programs): 1 = 100%
 FM.isPhone = () => matchMedia("(max-width: 720px)").matches;
 FM.store = {
   get(k, d) { try { const v = localStorage.getItem("fm-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -3064,11 +3226,11 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     menuAt = performance.now();
     raiseShield(() => held);
     document.body.append(el);
-    const r = el.getBoundingClientRect();
+    const r = el.getBoundingClientRect(), z = r.width / (el.offsetWidth || r.width) || 1; // places are the screen's, left and top the menu's own (ct-size)
     let x = at.x, y = at.y;
     if (at.anchor) { const a = at.anchor.getBoundingClientRect(); x = at.alignRight ? a.right - r.width : a.left; y = a.bottom + 4; if (y + r.height > innerHeight - 8) y = a.top - r.height - 4; }
-    el.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + "px";
-    el.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + "px";
+    el.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) / z + "px";
+    el.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) / z + "px";
     menuEl = el;
     el.addEventListener("contextmenu", (e) => e.preventDefault()); // a right-click or a held finger on the menu: never the browser's own menu over it
     const first = el.querySelector(".mi:not(:disabled)");
@@ -3393,10 +3555,10 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   const shows = (it) => /^(jpe?g|jpe|jfif|png|apng|gif|webp|bmp|svg|avif|ico)$/.test(FM.ext(it.name));
   const isPicture = (it) => !!it && !it.dir && !it.tid && !it.locked && !!it.id && (FM.kind(it) === "image" || shows(it));
   const can = (it) => !!it && !it.dir && !it.tid && !it.locked && !!it.id && (isPicture(it) || ["video", "pdf"].includes(FM.kind(it)));
-  const hidden = (it) => /^xxx/i.test(it.name) && !FM.S.showPrivate; // More > Show private pictures (this device remembers it)
+  const hidden = (it) => /^xxx/i.test(it.name) && !FM.S.showPrivate; // Settings > Advanced > Show private pictures (this device remembers it)
   function sizeFor(it, px) {
     if (FM.ext(it.name) === "svg") return FULL;
-    const want = px * Math.min(3, devicePixelRatio || 1);
+    const want = px * FM.scale() * Math.min(3, devicePixelRatio || 1);
     const i = SIZES.findIndex((s) => s >= want * 0.9);
     return i >= 0 ? i : shows(it) && it.size < FULL_MAX ? FULL : SIZES.length - 1;
   }
@@ -3718,6 +3880,11 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
   function failEl() {
     const e = S.error;
+    if (e.away) { // the PC does not answer: the words every program uses for it
+      const box = h("div.fail.away"), R = FM.api.client;
+      Shell.away(box, { kind: R.status.state === "off" ? "off" : "", info: R.status.info, waits: true, retry: () => FM.app.retry() });
+      return box;
+    }
     const card = h("div.fail-card", null, h("div.fail-title", { text: e.title }), h("div.fail-why", { text: e.why }));
     card.append(h("button.btn.primary", { type: "button", data: { act: "retry" } }, icon("refresh"), "Try again"));
     if (e.retryAt) card.append(h("div.fail-retry", { text: `Trying again by itself at ${new Date(e.retryAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" })}.` }));
@@ -3851,8 +4018,10 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       const max = Math.round(rowMax());
       S.rowh = Math.round(Math.max(34, Math.min(max, Math.min(rowNow(), max) * (d > 0 ? 1.25 : 0.8)))); FM.store.set("rowh", S.rowh);
     }
+    const at = first && shown.box && list.scrollTop > 0 ? shown.items.findIndex((x) => key(x) === first.dataset.id) : -1;
     sizes(); redrawRows(); renderViewbar();
-    if (first && first.isConnected && list.scrollTop > 0) list.scrollTop += first.getBoundingClientRect().top - top - (gallery() ? 12 : 36); // what was at the top stays there
+    if (at >= 0) { measure(); list.scrollTop = Math.floor(at / shown.cols) * shown.lineH; drawRows(); } // a long list: far down, the row itself may be out of the drawn part by now
+    else if (first && first.isConnected && list.scrollTop > 0) list.scrollTop += (first.getBoundingClientRect().top - top) / FM.scale() - (gallery() ? 12 : 36); // what was at the top stays there
     FM.thumbs.resized();
   }
   const redrawRows = () => { if (shown.box) { shown.to = -1; drawRows(); } }; // another height, or another number across
@@ -3866,8 +4035,10 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     $('.vzoom [data-act="zoomin"]').disabled = gallery() ? across() <= 1 : rowNow() >= Math.round(rowMax());
     $('.vzoom [data-act="zoomout"]').disabled = gallery() ? S.tile <= 64 : rowNow() <= 34;
   }
-  // a window made bigger or smaller, a phone turned
-  addEventListener("resize", () => { if (!$(".list") || !S.folder) return; sizes(); redrawRows(); renderViewbar(); FM.thumbs.resized(); });
+  // a window made bigger or smaller, a phone turned, another "Size of everything"
+  const resized = () => { if (!$(".list") || !S.folder) return; sizes(); redrawRows(); renderViewbar(); FM.thumbs.resized(); };
+  addEventListener("resize", resized);
+  if (window.CTLook) CTLook.on(resized);
 
   function crumbsEls() {
     const out = [];
@@ -3881,34 +4052,6 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     return out;
   }
 
-  // The account chip: who this browser is (the picture or the initial, and the name), or "Sign in". A click opens the
-  // shared account page (ops.js account). Drawn again only when the person, the name or the picture changed.
-  let chipFor = "";
-  const picStamp = () => { try { return localStorage.getItem("relay-picture") || "0"; } catch (e) { return "0"; } };
-  function renderChip() {
-    const acc = $(".account"), a = S.me.account;
-    const stamp = a ? `${a.id}|${a.name}|${picStamp()}|${FM.api.base ? 1 : 0}` : "visitor";
-    if (stamp === chipFor) return;
-    chipFor = stamp;
-    if (!a) {
-      acc.className = "account visitor";
-      acc.replaceChildren(icon("person"), h("span.acc-text", { text: "Sign in" }));
-      acc.title = "Sign in, or set up a user";
-    } else {
-      const av = h("span.avatar", { text: FM.initial(a.name) });
-      if (FM.api.base) { // the picture, if this account has one: the initial stays until it has loaded (and if there is none)
-        const img = h("img", { alt: "", draggable: false });
-        img.addEventListener("load", () => { if (chipFor === stamp) av.replaceChildren(img); });
-        img.src = FM.api.pictureUrl(a.id) + "?v=" + encodeURIComponent(picStamp());
-      }
-      acc.className = "account signed";
-      acc.replaceChildren(av, h("span.acc-text", { text: a.name }));
-      acc.title = `Account: ${a.name}`;
-    }
-    acc.setAttribute("aria-label", acc.title);
-  }
-  FM.redrawChip = () => { chipFor = ""; renderChip(); };
-
   function renderHeader() {
     for (const n of document.querySelectorAll(".crumbs")) { n.replaceChildren(...crumbsEls()); n.scrollLeft = n.scrollWidth; }
     const atRoot = S.view === "folder" && S.crumbs.length <= 1;
@@ -3919,8 +4062,6 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     $(".app").classList.toggle("at-root", atRoot);
     $(".app").classList.toggle("choosing", !!S.pick);              // in a program's window: only what choosing needs
     $(".app").classList.toggle("saving", !!(S.pick && S.pick.save));
-    $(".refresh-btn").classList.toggle("busy", !!S.refreshing);
-    renderChip();
   }
 
   // ---- the buttons: one row, few at a time ----------------------------------------------------------------------------
@@ -3929,11 +4070,13 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       { type: "button", data: { act }, disabled: !!opts.disabled, title: opts.title || label + (opts.key ? ` (${opts.key})` : ""), "aria-label": label ? null : opts.title }, icon(ic), label ? h("span.btn-text", { text: label }) : null);
   }
   // Back (the folder before, or up when there is none; app.js) and Refresh (this folder again from the PC; it turns
-  // while it works)
+  // while it works; a phone has it under More). Everything that is not about these files is in the shell's More and
+  // Settings, at the right end of the bar (app.js).
   const backTarget = () => (FM.app && FM.app.backTarget ? FM.app.backTarget() : null);
   function backBtn() { const t = backTarget(); return tb("prev", "back", "Back", { disabled: !t, title: t ? t.text : "Back: this is the top" }); }
   const refreshBtn = () => tb("refresh", "refresh", "", { busy: S.refreshing, title: "Refresh" });
-  const tail = () => [h("span.grow"), refreshBtn()]; // a computer's right end (a phone has Refresh in the header)
+  const tail = () => [h("span.grow"), refreshBtn()]; // a computer's right end
+  const signInBtn = () => (S.me.account ? null : tb("account", "person", "Sign in", { title: "Sign in, or set up a user" })); // where a visitor would look for Upload
   // What the ticked rows allow: the buttons shown are exactly the ones that would work.
   function allow(sel) {
     const n = sel.length, one = n === 1 ? sel[0] : null;
@@ -3966,8 +4109,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       : null);
     const countEnd = () => (phone ? null : h("button.chip", { type: "button", data: { act: "unselect" }, title: "Untick all (Escape)" }, h("span", { text: `${n} selected` }), icon("close")));
     if (S.error && !S.pick) {
-      // the files cannot be listed (the cloud is off): nothing to do to them; More still has Debug, which says why
-      kids.push(backBtn(), tb("morebtn", "dots", "More"));
+      kids.push(backBtn()); // the files cannot be listed (the cloud is off): nothing to do to them
       if (!phone) kids.push(...tail());
     } else if (S.pick) {
       // A program is choosing: one flow for a file or a folder. Tick it, then Use selected.
@@ -3979,6 +4121,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
         if (document.activeElement !== box) box.value = FM.pick.saveName();
         kids.push(backBtn(), box, tb("savehere", "check", "Save here", { primary: true, disabled: S.view !== "folder" || !S.writable, title: S.writable ? "Save with this name in this folder (Enter)" : "You may not save in this folder" }));
         if (S.view === "folder" && S.writable) kids.push(tb("newfolder", "newfolder", "New folder", { key: "N" }));
+        kids.push(signInBtn());
         if (!phone) kids.push(...tail());
       } else {
         const ch = FM.pickChoice();
@@ -3990,6 +4133,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
         }
         // New file (2026-11-13): after the checkbox, which stays right beside Use selected
         if (S.view === "folder" && S.writable && S.pick.files !== false) kids.push(tb("newfile", "newfile", "New file", { title: "A new, empty file here: type its name and ending" }));
+        kids.push(signInBtn());
         if (!phone) kids.push(...tail());
       }
     } else if (S.view === "trash") {
@@ -4008,12 +4152,12 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       if (a.open) kids.push(tb("open", "open", "Open", { title: n > 1 ? `Open ${n}, each in its own new tab` : "Open (Enter)" }));
       if (a.download) kids.push(tb("download", "download", "Download", { key: "D" }));
       if (a.del) kids.push(tb("delete", "trash", "Delete", { danger: true, key: "Delete" }));
-      kids.push(tb("morebtn", "dots", "More"));
+      if (FM.app.changesFor(sel, a).length) kids.push(tb("morebtn", "dots", "More", { title: "Rename, move, copy…" }));
       if (!phone) kids.push(h("span.grow"), countEnd(), refreshBtn());
     } else {
       kids.push(backBtn());
-      if (S.view === "folder" && S.writable) kids.push(tb("upload", "upload", "Upload", { key: "U", title: "Upload files (U); or drop them here" }), tb("newfolder", "newfolder", "New folder", { key: "N" }), tb("newfile", "newfile", "New file", { title: "A new, empty file here: type its name and ending" }));
-      kids.push(tb("morebtn", "dots", "More"));
+      if (S.view === "folder" && S.writable) kids.push(tb("upload", "upload", "Upload", { key: "U", title: "Upload files (U); or drop them here" }), tb("newmenu", "plus", "New", { title: "A new folder or file, or a whole folder from this device" }));
+      kids.push(signInBtn());
       if (!phone) kids.push(...tail());
     }
     bar.replaceChildren(...kids.filter(Boolean));
@@ -4046,12 +4190,6 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (sel.length) left = `${sel.length} selected (${FM.size(sel.reduce((a, i) => a + (i.size || 0), 0))}) · ` + left;
     if (S.error) left = ""; // nothing is listed
     $(".status-left").textContent = left;
-    // the connection, in a dot and a few words (the cloud kit's indicator says the same in every program): green is
-    // fine, amber is on its way, grey is off, red is a fault
-    const conn = $(".conn"), st = ["on", "off", "bad"].includes(S.conn.state) ? S.conn.state : "wait";
-    conn.className = "conn " + st;
-    conn.textContent = st === "on" ? "Connected" : st === "off" ? "Cloud File Manager is off." : st === "bad" ? "Not working" : "Connecting…";
-    conn.title = S.conn.why || "";
   }
 
   // One-line notices, never more than they must be: something is picked up, the PC is low on space, the PC's own trouble.
@@ -4916,9 +5054,9 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     ["+ and -", "Bigger and smaller (or Ctrl and the wheel)"], ["Escape", "Close, or untick everything"], ["?", "This list"],
   ];
   function help() {
-    const t = FM.h("table.keys");
-    for (const [k, v] of KEYS) t.append(FM.h("tr", null, FM.h("td", null, FM.h("b", { text: k })), FM.h("td", { text: v })));
-    FM.ui.dialog({ title: "Keyboard and mouse", body: [t], actions: [{ text: "Close", value: true, primary: true }] });
+    const t = FM.h("dl", { style: "grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); row-gap: 9px" });
+    for (const [k, v] of KEYS) t.append(FM.h("dt", { text: k, style: "color: inherit; font-weight: 600" }), FM.h("dd", { text: v }));
+    Shell.window("Keys", t); // beside the list, open while the keys are tried
   }
   // Shift+moves tick like text is selected: the rows from where the cursor was when Shift began to where it is now
   // (going back unticks them again); rows ticked before stay ticked. A run goes on while nothing else changed the ticks.
@@ -4949,6 +5087,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const k = e.key, ctrl = e.ctrlKey || e.metaKey;
     if (k === "Escape") {
       if (FM.ui.closeTop()) { e.preventDefault(); return; }
+      if (document.querySelector(".shell-panel")) return; // Settings or Keys is open: the shell closes it
       if (typing && e.target.id === "q") { e.preventDefault(); FM.app.closeSearch(); return; }
       if (S.picking) { e.preventDefault(); FM.pick.stop(); return; }
       if (S.sel.size) { e.preventDefault(); S.sel.clear(); FM.view.render(); return; }
@@ -5259,7 +5398,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   const who = () => (S.me.account ? S.me.account.id : "");
   const hereName = () => (S.crumbs.length <= 1 ? FM.topName() : S.folder ? S.folder.name : "");
 
-  function setConn(state, why) { S.conn = { state, why }; FM.view.renderStatus(); }
+  function setConn(state, why) { S.conn = { state, why }; FM.view.renderStatus(); Shell.refresh(); }
   function scheduleRetry(fn) {
     clearTimeout(retryTimer);
     if (S.error) S.error.retryAt = Date.now() + retryWait;
@@ -5315,7 +5454,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       // to the PC's log: the first failure of a run of them (it tries again by itself; each try is not a new one)
       if (!S.error || S.error.why !== e.message) FM.report("list", e, { items: [{ id, name: (S.items.find((i) => i.id === id) || S.folder || {}).name }] });
       const off = e.net || e.status === 502 || e.status === 503; // not reachable, or the PC says it is switched off or busy
-      S.error = { why: e.message, title: off ? "Cloud File Manager is off" : "The files could not be listed" };
+      S.error = { why: e.message, away: !!e.net || FM.api.client.status.state === "off", title: off ? "Cloud File Manager is off" : "The files could not be listed" };
       setConn(off ? "off" : "bad", e.message.replace(/\.$/, ""));
       scheduleRetry(() => load(id, o));
       FM.view.render();
@@ -5437,7 +5576,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   function accountChanged() {
     S.me.account = FM.api.account();
     if (!relaunch) { seq++; S.items = []; S.folder = null; S.crumbs = []; S.writable = false; S.sel.clear(); S.clip = null; S.error = null; S.loading = true; S.view = S.view === "trash" ? "folder" : S.view; }
-    FM.view.render(); // the chip at once, and nothing of the person before left on the screen
+    FM.view.render(); // nothing of the person before left on the screen
     clearTimeout(acctTimer);
     acctTimer = setTimeout(applyAccount, 80);
   }
@@ -5564,7 +5703,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   // What a row's menu (…, right-click, a long press) or a drag acts on: every ticked row when this one is ticked, else
   // this row alone (it is not ticked for it).
   const forRow = (id) => (S.sel.has(id) ? FM.selected() : [FM.byId(id)].filter(Boolean));
-  // the changes this person may make to these rows (the rarer ones: they are also under the More button)
+  // the changes this person may make to these rows (in the row's menu, and under More when rows are ticked)
   function changeItems(sel, a) {
     const out = [];
     if (a.rename) out.push({ icon: "rename", text: "Rename", key: "F2", act: () => FM.ops.rename(a.one) });
@@ -5572,6 +5711,12 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (a.copy) out.push({ icon: "copy", text: "Copy", key: "Ctrl+C", act: () => FM.ops.pickUp(sel, "copy") });
     if (a.mark === "private") out.push({ icon: "lock", text: "Make private", act: () => FM.ops.setPrivate(a.one, true) });
     if (a.mark === "public") out.push({ icon: "unlock", text: "Make public", act: () => FM.ops.setPrivate(a.one, false) });
+    return out;
+  }
+  // what stands under More beside Open, Download and Delete, for the ticked rows
+  function changesFor(sel, a) {
+    const out = changeItems(sel, a);
+    if (S.view === "search" && a.one) out.push({ icon: "folder", text: "Show in its folder", act: () => reveal(a.one) });
     return out;
   }
   function itemMenu(at, list) {
@@ -5602,28 +5747,9 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (a.del) items.push("-", { icon: "trash", text: "Delete", key: "Delete", danger: true, act: () => FM.ops.del(sel) });
     FM.ui.menu(items, at);
   }
-  // The More button: the rarer things. For the ticked rows first (rename, move, copy, private), then the page's own.
-  function moreItems() {
-    const sel = FM.selected(), a = FM.allow(sel), items = [], phone = FM.isPhone();
-    if (S.error) return [{ icon: "info", text: "Debug", act: debug }]; // nothing is listed: only the reason why
-    if (sel.length && S.view !== "trash" && !S.pick) {
-      const ch = changeItems(sel, a);
-      if (S.view === "search" && a.one) ch.push({ icon: "folder", text: "Show in its folder", act: () => reveal(a.one) });
-      if (ch.length) items.push({ head: a.one ? a.one.name : `${sel.length} selected` }, ...ch, "-");
-    }
-    if (!sel.length && S.view === "folder" && S.writable && !S.pick) items.push({ icon: "upload", text: "Upload a folder", key: "Shift+U", act: () => FM.upload.choose(true) });
-    if (S.items.some(FM.tickable) && !S.pick) items.push({ icon: "select", text: "Select All", key: "Ctrl+A", act: selectAll });
-    if (phone && S.view !== "trash") {
-      const by = (k, dir) => () => { S.sort = { key: k, dir }; FM.store.set("sort", S.sort); FM.view.render(); };
-      const on = (k, dir) => S.sort.key === k && S.sort.dir === dir;
-      items.push("-", { head: "Sort by" }, { icon: "text", text: "Name", on: on("name", 1), act: by("name", 1) }, { icon: "restore", text: "Newest first", on: on("mtime", -1), act: by("mtime", -1) }, { icon: "archive", text: "Biggest first", on: on("size", -1), act: by("size", -1) });
-    }
-    items.push("-", { icon: S.showPrivate ? "check" : "lock", text: "Show private pictures (xxx)", on: !!S.showPrivate, act: () => { S.showPrivate = !S.showPrivate; FM.store.set("show-private", S.showPrivate); FM.view.render(); } }, "-");
-    if (S.me.account && S.view !== "trash" && !S.pick) items.push({ icon: "trash", text: S.trashBytes ? `Trash (${FM.size(S.trashBytes)})` : "Trash", act: () => showTrash() });
-    if (!phone) items.push({ icon: "keyboard", text: "Keyboard shortcuts", key: "?", act: FM.keys.help });
-    items.push({ icon: "info", text: "Debug", act: debug });
-    return items;
-  }
+  // New: what can be made here (and a whole folder from this device: the one upload the Upload button cannot do)
+  const newMenu = (anchor) => FM.ui.menu([{ icon: "newfolder", text: "New folder", key: "N", act: FM.ops.newFolder }, { icon: "newfile", text: "New file", act: FM.ops.newFile },
+    "-", { icon: "upload", text: "Upload a folder", key: "Shift+U", act: () => FM.upload.choose(true) }], { anchor });
   // The View button: how the files are shown, and in what order.
   function viewMenu(anchor) {
     const by = (k, dir) => ({ on: S.sort.key === k && S.sort.dir === dir, act: () => { S.sort = { key: k, dir }; FM.store.set("sort", S.sort); FM.view.render(); } });
@@ -5632,47 +5758,82 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       "-", { head: "Sort by" }, { icon: "text", text: "Name", ...by("name", 1) }, { icon: "restore", text: "Newest first", ...by("mtime", -1) }, { icon: "restore", text: "Oldest first", ...by("mtime", 1) }, { icon: "archive", text: "Biggest first", ...by("size", -1) },
       "-", { icon: "refresh", text: "Normal size", act: FM.view.resetSize }], { anchor, alignRight: true });
   }
-  const moreMenu = (anchor) => FM.ui.menu(moreItems(), { anchor });
+  function moreMenu(anchor) {
+    const sel = FM.selected(), a = FM.allow(sel), items = changesFor(sel, a);
+    if (items.length) FM.ui.menu([{ head: a.one ? a.one.name : `${sel.length} selected` }, ...items], { anchor });
+  }
   // a right-click on the list's empty space: what can be done in this folder
   function spaceMenu(at) {
     if (S.view !== "folder" || S.pick) return;
     const items = [];
-    if (S.writable) items.push({ icon: "upload", text: "Upload", key: "U", act: () => FM.upload.choose(false) }, { icon: "newfolder", text: "New folder", key: "N", act: FM.ops.newFolder }, { icon: "newfile", text: "New file", act: FM.ops.newFile });
+    if (S.writable) items.push({ icon: "upload", text: "Upload", key: "U", act: () => FM.upload.choose(false) }, { icon: "upload", text: "Upload a folder", key: "Shift+U", act: () => FM.upload.choose(true) }, { icon: "newfolder", text: "New folder", key: "N", act: FM.ops.newFolder }, { icon: "newfile", text: "New file", act: FM.ops.newFile });
     if (S.clip && S.writable) items.push({ icon: "paste", text: "Paste here", key: "Ctrl+V", act: FM.ops.paste });
-    items.push("-", { icon: "refresh", text: "Refresh", key: "R", act: refreshList }, ...moreItems());
+    items.push("-");
+    if (S.items.some(FM.tickable)) items.push({ icon: "select", text: "Select All", key: "Ctrl+A", act: selectAll });
+    items.push({ icon: "refresh", text: "Refresh", key: "R", act: refreshList });
     FM.ui.menu(items, at);
   }
   const reveal = (it) => go(it.parent || "root", { select: [it.id] });
 
-  // Debug: the technical detail, in one place (the More button). Nothing here is needed to use the page.
+  // ---- the right end of the bar: More, Settings and the circle, the same in every program (app-kit\SHELL.md) -----------------
+  // More = things to do that are not about one file; Settings = things that stay chosen, with Debug as the last thing
+  // under Advanced; the circle = who this browser is, with the connection as its dot and in its words. How the list looks
+  // (details or gallery, the order, the size) stays with the list: the View button. Inside another program's window only
+  // the circle is left.
+  function more() {
+    const phone = FM.isPhone();
+    return [
+      !S.error && S.items.some(FM.tickable) ? { text: "Select All", key: "Ctrl+A", run: selectAll } : null,
+      phone || S.error ? { text: "Refresh", run: retry } : null,
+      S.me.account && S.view !== "trash" && !S.error ? { text: S.trashBytes ? `Trash (${FM.size(S.trashBytes)})` : "Trash", run: () => showTrash() } : null,
+      phone ? null : { text: "Keys", key: "?", run: FM.keys.help },
+    ];
+  }
+  const settings = () => [
+    !S.me.account && !S.showPrivate ? null : { title: "Pictures", advanced: true, rows: [
+      { kind: "switch", label: "Show private pictures (xxx)", help: "Pictures whose name starts with xxx. Off: a grey box until it is clicked.", get: () => !!S.showPrivate, def: false,
+        set: (v) => { S.showPrivate = v; FM.store.set("show-private", v); FM.view.render(); } },
+    ] },
+  ];
+  // The technical detail, in one place. Nothing here is needed to use the page.
   function debug() {
-    const c = FM.api.client, w = FM.api.where, a = S.me.account, B = window.FM_BUILD || {};
+    const c = FM.api.client, w = FM.api.where, a = S.me.account;
     const rights = [S.writable ? "change this folder" : "", S.rights.shared ? "change the Shared Folder" : "", S.rights.private ? "see private things" : "", S.rights.everyone ? "everyone's files" : ""].filter(Boolean);
-    const rows = [
-      ["This page", `${B.version || "?"}, built ${B.built || "?"}`],
+    const facts = [
+      ["Built", (window.FM_BUILD || {}).built || "not known"],
       ["Files program", S.version || "not known yet"],
       ["PC Relay", c.info ? `${c.info.version || "?"} · ${c.pcName()}` : "not known yet"],
       ["Address", w.url ? `${w.url} (${w.from === "file" ? "from relay.json" : w.from})` : w.why || "not read yet"],
       ["Connection", `${S.conn.state}${S.conn.why ? ": " + S.conn.why : ""}${c.latency ? ` · ${c.latency} ms` : ""}`],
       ["Live updates", live ? "on" : "off"],
-      ["Account", a ? `${a.name} · ${a.kind} · ${a.id}` : "none (a visitor)"],
+      ["Account", a ? `${a.kind} · ${a.id}` : "none (a visitor)"],
       ["Rights", rights.join(", ") || "look and download"],
       ["Programs", FM.apps.failed ? `not read: ${FM.apps.failed}` : FM.apps.list.map((p) => p.id).join(", ") || "none"],
       ["Reports waiting", String(FM.reports.waiting.length)],
     ];
-    const t = FM.h("table.keys");
-    for (const [k, v] of rows) t.append(FM.h("tr", null, FM.h("td", null, FM.h("b", { text: k })), FM.h("td", { text: v })));
-    FM.ui.dialog({ title: "Debug", body: [t], actions: [{ text: "Close", value: true, primary: true }] });
+    return [FM.h("dl", null, ...facts.flatMap(([k, v]) => [FM.h("dt", { text: k }), FM.h("dd", { text: v })]))];
+  }
+  function state() {
+    const s = S.conn.state, why = FM.sentence(S.conn.why || "");
+    if (s === "on") return { tone: "ok", words: "Connected to " + FM.api.client.pcName() };
+    return s === "off" ? { tone: "off", words: why } : s === "bad" ? { tone: "bad", words: why } : { tone: "busy", words: "Connecting…" };
+  }
+  function shell() {
+    Shell.setup({ app: "file-manager", name: "Cloud File Manager", version: (window.FM_BUILD || {}).version, relay: FM.api.client, state, account: () => FM.ops.account(), size: true, more: FM.embedded ? null : more, settings: FM.embedded ? false : settings, debug });
+    // the browser's own bar on a phone, in the colour chosen here
+    const bar = () => { for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = CTLook.dark ? "#0c0f17" : "#f6f7fb"; };
+    if (window.CTLook) { CTLook.on(bar); bar(); }
   }
 
   // ---- actions by name (the buttons) ---------------------------------------------------------------------------------------
+  const retry = () => (relaunch ? relaunch() : S.error ? reload() : refreshList());
   const ACTS = {
-    up, prev: back, refresh: refreshList, retry: () => (relaunch ? relaunch() : reload()), account: () => FM.ops.account(),
+    up, prev: back, refresh: refreshList, retry, account: () => FM.ops.account(),
     newfolder: FM.ops.newFolder, newfile: FM.ops.newFile, upload: () => FM.upload.choose(false),
     download: () => FM.ops.download(FM.selected()), open: () => { const s = FM.selected(); if (s.length === 1 && FM.thumbs.isPicture(s[0])) activate(s[0]); else FM.ops.openMany(s); }, delete: () => FM.ops.del(FM.selected()),
     paste: FM.ops.paste, clipcancel: () => { S.clip = null; FM.view.render(); },
     restore: () => FM.ops.restore(FM.selected()), purge: () => FM.ops.purge(FM.selected()), empty: FM.ops.emptyTrash,
-    morebtn: (b) => moreMenu(b), viewmenu: (b) => viewMenu(b), zoomin: () => FM.view.zoom(1), zoomout: () => FM.view.zoom(-1), search: openSearch, selectall: selectAll, unselect: () => { S.sel.clear(); FM.view.render(); },
+    morebtn: (b) => moreMenu(b), newmenu: (b) => newMenu(b), viewmenu: (b) => viewMenu(b), zoomin: () => FM.view.zoom(1), zoomout: () => FM.view.zoom(-1), search: openSearch, selectall: selectAll, unselect: () => { S.sel.clear(); FM.view.render(); },
     use: () => FM.pick.use(), pickstop: () => FM.pick.stop(), savehere: () => FM.pick.saveHere(),
   };
 
@@ -5846,8 +6007,6 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     addEventListener("hashchange", () => { if (!FM.embedded && !(history.state && history.state.fm) && /^#(open|f)=/.test(location.hash)) location.reload(); });
     addEventListener("online", () => { if (S.error) { retryWait = 2000; reload(); } });
     document.addEventListener("visibilitychange", () => { seenLoop(); if (!document.hidden) { if (S.error) reload(); else if (events) events.restart(); } });
-    // the account page says a new picture this way (relay-client's account event covers every other change)
-    addEventListener("storage", (e) => { if (e.key === "relay-picture") FM.redrawChip(); });
     let wasPhone = FM.isPhone();
     addEventListener("resize", () => { const p = FM.isPhone(); if (p !== wasPhone) { wasPhone = p; FM.view.render(); } });
   }
@@ -5876,6 +6035,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     }
     S.me.account = FM.api.account(); // who this browser is, at once (the PC's answers follow)
     wire();
+    shell();
     FM.api.onAccount(accountChanged);
     const op = !FM.embedded && /^#open=([0-9a-f]+)(?:\/(.*))?$/.exec(location.hash);
     if (op) { let name = ""; try { name = decodeURIComponent(op[2] || ""); } catch (e) {} return openLink(op[1], name); }
@@ -5888,7 +6048,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   // shares the browser's account, so it asks the PC for the file's 4-hour ticket and goes there. A file a tab shows
   // (FM.tabShows) is shown in this tab; any other comes down through the page as Download does, then the tab closes
   // (as a link's download closes its tab). What fails is said here with a way on: Sign in, Try again, or the Cloud
-  // File Manager itself. The header (the Apps button, the account) stays reachable.
+  // File Manager itself. The header (the Apps button, the circle) stays reachable.
   function launchCard(title, text, buttons = []) {
     let el = document.querySelector(".launch");
     if (!el) { el = FM.h("div.fail.launch", { role: "status" }); $(".main").append(el); }
@@ -5962,7 +6122,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     listen();
     seenLoop();
   }
-  FM.app = { go, up, back, backTarget, goPath, load, reload, refreshList, activate, openAll, openSearch, closeSearch, runSearch, showTrash, tick, selectAll, moreMenu, debug,
+  FM.app = { go, up, back, backTarget, goPath, load, reload, refreshList, activate, openAll, openSearch, closeSearch, runSearch, showTrash, tick, selectAll, changesFor, retry, more,
     resetTrail: () => { trail.length = 0; }, get events() { return events; } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
