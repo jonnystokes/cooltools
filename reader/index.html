@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1186 and 2026-12-22 2:10 PM appear. -->
+     Book reader V1.0.1192 and 2026-12-22 2:15 PM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1186</title>
+<title>Book reader V1.0.1192</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1186";
-  window.APP_BUILT = "2026-12-22 2:10 PM";
-  window.APP_NOTE = "What the director finds counts while the chapter is being read, without a break; Continue on the start page";
+  window.APP_VERSION = "Book reader V1.0.1192";
+  window.APP_BUILT = "2026-12-22 2:15 PM";
+  window.APP_NOTE = "What the AIs found out about a person stands in the cast, up to where you have read; Showtime's countdown knows both speeds; kit 2.6.2";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1163,6 +1163,10 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 .cfield > input[type="text"], .cfield > select, .cfield > input[type="range"], .cfind { flex: 1 1 11em; min-width: 0; min-height: var(--tap); padding: 0 0.6em; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; }
 .cfield > input[type="range"] { padding: 0; border: 0; accent-color: var(--accent); }
 .cfind { width: 100%; }
+.cknown { display: flex; flex-direction: column; gap: 0.2em; }
+.cknown[hidden] { display: none; }
+.cfact { display: flex; justify-content: space-between; gap: 0.8em; min-height: calc(0.8 * var(--tap)); padding: 0.3em 0.6em; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cfact .csub { flex: none; }
 .ctell { display: flex; flex-direction: column; gap: 0.4em; align-items: flex-start; margin: 0.8em 0.2em 0.4em; }
 .ctell > textarea { width: 100%; box-sizing: border-box; padding: 0.5em 0.6em; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; resize: vertical; }
 .ctell .libact:disabled { opacity: 0.5; }
@@ -1352,7 +1356,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
   <span class="herechip" id="herechip"></span>
-  <div class="verbar" data-v="Book reader V1.0.1186" data-at="1797977416393" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1192" data-at="1797977739826" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -13145,6 +13149,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
         const body = have ? (isBlob(piece) ? piece.slice(have) : piece.subarray(have)) : piece;
         const r = await this._piece("upload?" + new URLSearchParams(p), new Blob([body]), uid, total, o);
         const d = r.data || {};
+        if (r.ok && d.done && o.onProgress) o.onProgress(1);
         if (r.ok && d.done) return d.item ? { ok: true, item: d.item } : { ok: false, kind: "refused", why: W.notInCloud };
         if (r.ok && d.received != null) { since = 0; wait = 500; if (await got(d.received)) continue; return { ok: false, kind: "refused", why: W.lost }; }
         if (stop()) return halt();
@@ -13171,7 +13176,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       const timer = setInterval(async () => {
         if (busy) return;
         busy = true;
-        const s = await this.R.call("files", "upload?look=1&uid=" + uid, { timeout: 8000, cache: "no-store" });
+        const s = await this.R.call("files", "upload?look=1&uid=" + uid, { timeout: 20000, cache: "no-store" });
         busy = false;
         if (s.ok && s.data && s.data.done) { done = s; return stop(); }
         const n = s.ok && s.data ? s.data.received || 0 : s.status === 404 ? 0 : -1;
@@ -26691,6 +26696,19 @@ function zhG2PLib() {
     if (st.open === x.id) r.append(edit(x, v, mode));
     return r;
   }
+  // "Known so far": what the AIs on the PC found out about the person, each with its place; a tap goes there. Only up to where he has read.
+  const facts = new Map();                 // "<book>|<name>|<chapter read to>" -> list (asked once)
+  function known(x) {
+    const box = h("div", "cknown"), key = [BOOK.current, x.name, CAST.readTo()].join("|");
+    const draw = (l) => {
+      box.hidden = !l.length; if (!l.length) return;
+      box.replaceChildren(h("div", "clab", "Known so far"), ...l.slice(-40).map((f) => { const b = btn("cfact", "", () => { FLOAT.close("cast"); READER.pick(BOOK.numbered ? BOOK.indexOf(f.c) : f.c - 1, { p: Math.max(0, (f.p || 1) - 1), top: Math.max(0, (f.p || 1) - 1) }); }, f.quote || ""); b.append(h("span", null, `${f.kind}: ${f.what || f.change || ""}`), h("span", "csub", `ch ${f.c}${f.until ? ` to ${f.until}` : ""}`)); return b; }));
+    };
+    box.hidden = true;
+    if (facts.has(key)) draw(facts.get(key));
+    else if (globalThis.BOOKPC) BOOKPC.facts(x.name).then((l) => { facts.set(key, l); if (box.isConnected || l.length) draw(l); }, () => {});
+    return box;
+  }
   function field(label, ctl) { const l = h("label", "cfield"); l.append(h("span", "clab", label), ctl); return l; }
   function edit(x, v, mode) {
     const box = h("div", "cedit");
@@ -26720,6 +26738,7 @@ function zhG2PLib() {
       s.addEventListener("change", () => { if (s.value) { const into = s.value; CAST.merge(x.id, into); st.open = into; render(); } });
       box.append(field("Same person as", s));
     }
+    box.append(known(x));
     const acts = h("div", "libacts");
     acts.append(btn("libact", x.not ? "A person after all" : "Not a person", () => { if (x.not) CAST.change(x.id, { not: false }); else CAST.nobody(x.id); render(); }));
     box.append(acts);
@@ -27014,8 +27033,11 @@ function zhG2PLib() {
   const st = { ch: -1, doing: "", done: 0, of: 0, left_s: 0, why: "", wait: "", model: "", ctl: null, busy: false, card: false, there: false, full: "", waits: [], lines: null, want: "", t0: 0 };
   const hooks = { send: null, pool: null, call: null, card: undefined };     // the tests: a made-up AI, a made-up card, a made-up Home Link
   // What was learned about the times on this PC (seconds): loading the model, one spoken line, the voice coming back.
-  const KEY = (g.APP_KEY || "br1") + "-director2", T = Object.assign({ load: 20, start: 25, line: 0.65, voice: 4 }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } })());
-  const learn = (k, v) => { if (!(v > 0)) return; T[k] = Math.round((T[k] * 0.5 + v * 0.5) * 100) / 100; try { localStorage.setItem(KEY, JSON.stringify(T)); } catch (e) {} };
+  const KEY = (g.APP_KEY || "br1") + "-director2", T = Object.assign({ load: 20, start: 25, line: 0.65, voice: 4, loadP: 20, startP: 55, lineP: 2.2 }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } })());
+  // On the graphics card and beside the voice on the processor are two different speeds (about 1 to 3), each learned for itself (…P): with one number for both,
+  // Showtime's countdown was three times too long after a chapter had been read beside the voice.
+  const way = (k) => (st.card || !shared() || k === "voice" ? k : k + "P");
+  const learn = (k0, v) => { const k = way(k0); if (!(v > 0)) return; T[k] = Math.round((T[k] * 0.5 + v * 0.5) * 100) / 100; try { localStorage.setItem(KEY, JSON.stringify(T)); } catch (e) {} };
   const tell = () => { for (const f of listeners) { try { f(st); } catch (e) { log("error", "the reading AI's listener", e); } } };
   const R = () => (g.CLOUD && CLOUD.relay) || null;
   const offered = () => !!hooks.send || !!(g.CLOUD && CLOUD.on && CLOUD.canUse("home-link"));
@@ -27075,9 +27097,9 @@ function zhG2PLib() {
       on(what, j) {
         if (!mine()) { ctl.abort(); return; }
         st.of = j.lines.length; st.lines = j.lines;
-        if (what === "rules") st.left_s = Math.round(T.load * (loaded ? 0 : 1) + T.start + st.of * T.line);
+        if (what === "rules") st.left_s = Math.round(T[way("load")] * (loaded ? 0 : 1) + T[way("start")] + st.of * T[way("line")]);
         else if (what === "cast") { CAST.learn(j.people); first = secs(); learn("start", first - loaded); st.doing = "marking"; if (g.CASTSYNC) CASTSYNC.casting(j.people.map((x) => x.id)).catch(() => {}); }
-        else if (what === "lines") { st.done = j.lines.filter((l) => l.by === "AI").length; if (first && st.done > lines0) { learn("line", (secs() - first) / st.done); lines0 = st.done; } st.left_s = Math.max(1, Math.round((st.of - st.done) * T.line)); }
+        else if (what === "lines") { st.done = j.lines.filter((l) => l.by === "AI").length; if (first && st.done > lines0) { learn("line", (secs() - first) / st.done); lines0 = st.done; } st.left_s = Math.max(1, Math.round((st.of - st.done) * T[way("line")])); }
         if (what !== "done" && what !== "error") work({ name: NAMES[model] || model, kind: "director", doing: `reading ${BOOK.label(i).toLowerCase()} ahead: who speaks and how`, for_whom: "Jon", done: st.done, of: st.of, left: st.left_s, for: 60 });
         tell();
       } });
@@ -27886,7 +27908,14 @@ But little Zizz, who had never once been surprised in his life, was staring at t
     SETTINGS.onChange((names) => { if (names.includes("bookOnPC")) soon("switched on"); });
     soon("the start");
   }
-  g.BOOKPC = { start, sync, hooks, get may() { return may(); }, get state() { return Object.assign({}, st); } };
+  // What programs and AIs on the PC found out about a person of the book on the page ("pc book 12b facts"): nothing from beyond the chapter he has read to
+  // comes here, neither by the PC's count nor by this device's. [] when there is nothing, or the PC is away.
+  async function facts(name) {
+    if (!may() || !BOOK.row.idref) return [];
+    const ref = BOOK.row.idref, r = await call(`books/${ref}/facts?later=no&who=${encodeURIComponent(name)}`, { method: "GET", timeout: 8000 }).catch(() => null), lim = CAST.readTo();
+    return r && r.ok && r.data && BOOK.row && BOOK.row.idref === ref ? (r.data.facts || []).filter((f) => (BOOK.numbered ? f.c : (BOOK.info(f.c - 1) || {}).c) <= lim) : [];
+  }
+  g.BOOKPC = { facts, start, sync, hooks, get may() { return may(); }, get state() { return Object.assign({}, st); } };
 })();
 </script>
 <script>
