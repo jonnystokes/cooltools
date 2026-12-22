@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1078 and 2026-12-22 5:56 AM appear. -->
+     Book reader V1.0.1089 and 2026-12-22 8:49 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1078</title>
+<title>Book reader V1.0.1089</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1078";
-  window.APP_BUILT = "2026-12-22 5:56 AM";
-  window.APP_NOTE = "Sleep timer (with a moon above the play bar), bookmarks with words of your own, the page keeps its paragraph when it is turned or the text gets bigger (BR-14), the Index is quick with 4,000 chapters (BR-19)";
+  window.APP_VERSION = "Book reader V1.0.1089";
+  window.APP_BUILT = "2026-12-22 8:49 AM";
+  window.APP_NOTE = "The menus all programs share (More, the gear, the circle), light or dark and the size of everything for all programs, one row on a phone (BR-20); the voices that act, a few seconds back after a break, finished sound counted while stopped (BR-24)";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -97,23 +97,20 @@ button:disabled { opacity: 0.4; cursor: default; }
    scheme since the Apps kit 1.11). The contents panel's top row has a stand-in in the same place (contents.css),
    like its ☰ Index. */
 .top apps-button, .ctop apps-button { --apps-h: var(--tap-big); }
-/* The cloud kit's indicator (<cloud-status>, file-manager\kit\cloud-kit.js: a dot and a few words, the same in every
-   program; its look is the kit's alone, in a shadow root), last in the bar. With little room its sentences stack, inside
-   the bar's own height. On a phone (640 px and narrower) only its dot shows, so the bar keeps its two rows and the text
-   keeps its room (its words are in its tip and the log, never on the message line: Q5, 2026-11-14). The dot sits at the
-   end of the first row on every phone, and the Search button just before it: with both on the second row (the Search
-   button joined the bar on 2026-11-13) that row had no room at 390 px and less, and they made a third row. */
-.top cloud-status { flex: 0 1 auto; max-width: 15em; }
-@media (max-width: 640px) {
-  .top cloud-status { max-width: 1.7em; overflow: hidden; white-space: nowrap; order: 1; }
-  .top #find { order: 1; }
-  .top .nav, .top #key, .top #gear { order: 2; }
-}
-/* 350 px and narrower (a 320 px phone): the first row has room for the dot only, and the second row cannot hold the
-   chapter controls, Search, ? and the gear together: the gear (and ? when needed) wraps to a short third row. */
-@media (max-width: 350px) {
-  .top #find { order: 2; }
-}
+/* The right end (<shell-end>: More, the gear, the circle with the cloud dot; app-kit\SHELL.md), in the reader's own colours. */
+:root { --shell-accent: var(--accent); --shell-accent-text: var(--bg); --shell-bg: var(--bg); --shell-fg: var(--fg); --shell-muted: var(--muted); --shell-line: var(--line); --shell-soft: color-mix(in srgb, var(--fg) 8%, transparent); --shell-bar: var(--bar); --shell-h: var(--tap); }
+.top shell-end { flex: none; margin-left: auto; }
+/* A phone: one row (shellbar.js puts ‹ number › Go into the Index and Search into More). With very large buttons the bar goes
+   away with the text, so that there is room to read (BR-20). */
+@media (max-width: 640px) { .top { flex-wrap: nowrap; row-gap: 0; } .top .verbar { flex-basis: 100%; } .top:has(.verbar) { flex-wrap: wrap; } .top #find { display: none; } .top { gap: 5px; } }
+@media (max-width: 385px) { .top { gap: 2px; padding-left: 8px; padding-right: 8px; --shell-h: calc(0.88 * var(--tap)); } .top #open { padding: 0 0.45em; } }
+html.bigbar .top { position: relative; }
+.cnavrow { flex: none; display: flex; justify-content: center; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.cnavrow .nav { display: flex; align-items: center; gap: 8px; }
+.cnavrow button { min-height: var(--tap); min-width: var(--tap); padding: 0 0.8em; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; line-height: 1; }
+.cnavrow .chgo { border: 2px solid var(--go); background: var(--go-tint); color: var(--go-mark); } .cnavrow .chgo:disabled { border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.cnavrow .chgo svg { width: 1.6em; height: 1.6em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.cnavrow #num { width: 6.5ch; min-height: var(--tap); padding: 0 0.3em; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); text-align: center; }
 .top .icon { min-width: var(--tap); padding: 0; font-size: 1.1em; }
 /* Search the book (search.js, 2026-11-13): a magnifier, drawn in the text colour like ? and the gear. */
 .top .icon.find svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; vertical-align: middle; }
@@ -1212,10 +1209,111 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 @media (prefers-reduced-motion: reduce) { .sthalf, .stcard { transition: none; } .stwho.making > i, .stone.making > i, .stone.new { animation: none; } }
 </style>
 
+<script>/* app-kit look.js 1.73 */
+(function (root) {
+  "use strict";
+  if (root.CTLook || !root.document) return;
+  const KEY = "ct-look", doc = root.document, html = doc.documentElement, subs = new Set();
+  const real = root.matchMedia ? root.matchMedia.bind(root) : null;
+  const device = real ? real("(prefers-color-scheme: dark)") : { matches: false };
+  const SIZES = [70, 150];
+  let now = read();
+  function read() {
+    let j = null;
+    try { j = JSON.parse(root.localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const light = j && (j.light === "light" || j.light === "dark") ? j.light : "auto", n = j && Number(j.size);
+    return { light, size: n >= SIZES[0] && n <= SIZES[1] ? Math.round(n) : 100 };
+  }
+  const meta = () => { const m = doc.querySelector('meta[name="color-scheme"]'), w = m ? m.content.toLowerCase().split(/[\s,]+/) : []; return { dark: w.includes("dark"), light: w.includes("light") }; };
+  const only = () => { const m = meta(); return m.dark && !m.light ? "dark" : m.light && !m.dark ? "light" : ""; };
+  const late = !!doc.body, own = () => late && html.hasAttribute("data-theme"), light = () => (own() ? "auto" : now.light);
+  const isDark = () => { const o = only(); return o ? o === "dark" : light() === "auto" ? !!device.matches : now.light === "dark"; };
+
+  const lists = [];
+  if (real) {
+    root.matchMedia = function (q) {
+      const m = /^\s*\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)\s*$/i.exec(String(q));
+      if (!m) return real(q);
+      const want = m[1].toLowerCase() === "dark", fns = new Set();
+      const list = {
+        media: String(q), onchange: null, get matches() { return isDark() === want; },
+        addEventListener(t, fn) { if (t === "change" && fn) fns.add(fn); }, removeEventListener(t, fn) { fns.delete(fn); },
+        addListener(fn) { if (fn) fns.add(fn); }, removeListener(fn) { fns.delete(fn); }, dispatchEvent() { return true; },
+        _tell() { const e = { matches: list.matches, media: list.media, type: "change" }; for (const fn of [...fns, list.onchange]) if (fn) try { typeof fn === "function" ? fn.call(list, e) : fn.handleEvent(e); } catch (x) { console.error(x); } },
+      };
+      lists.push(list);
+      return list;
+    };
+  }
+
+  const was = new Map();   // rule -> its own words
+  const YES = "(min-width: 0px)", NO = "(max-width: 0px)", ASK = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi;
+  function rules(list, dark) {
+    for (const r of list) {
+      if (r.media && r.cssRules) {
+        const words = was.has(r) ? was.get(r) : r.media.mediaText;
+        if (/prefers-color-scheme/i.test(words)) {
+          was.set(r, words);
+          const text = light() === "auto" ? words : words.replace(ASK, (_, w) => ((w.toLowerCase() === "dark") === dark ? YES : NO));
+          if (r.media.mediaText !== text) r.media.mediaText = text;
+        }
+      }
+      if (r.cssRules && r.cssRules.length) rules(r.cssRules, dark);
+    }
+  }
+  function sheets(where, dark) { for (const s of [...where.styleSheets, ...(where.adoptedStyleSheets || [])]) { let l = null; try { l = s.cssRules; } catch (e) {} if (l) rules(l, dark); } }
+  function apply() {
+    const dark = isDark();
+    html.dataset.look = dark ? "dark" : "light";
+    html.style.setProperty("--ct-size", String(now.size / 100));
+    if (only()) return;
+    html.style.removeProperty("color-scheme");
+    if (light() !== "auto" || was.size) sheets(doc, dark);
+    if (light() !== "auto") {
+      const m = meta(), cs = root.getComputedStyle(html).colorScheme || "";
+      if ((m.dark && m.light && cs === "normal") || (/\blight\b/.test(cs) && /\bdark\b/.test(cs))) html.style.setProperty("color-scheme", now.light);
+    }
+  }
+  let told = "";
+  function changed() {
+    apply();
+    const key = JSON.stringify([isDark(), now]);
+    if (key === told) return;
+    const darkWas = told ? JSON.parse(told)[0] : null;
+    told = key;
+    if (darkWas !== isDark()) for (const l of lists) l._tell();
+    for (const fn of subs) try { fn(api.get()); } catch (e) { console.error(e); }
+  }
+  const api = root.CTLook = {
+    KEY, SIZES,
+    get: () => ({ light: now.light, size: now.size, dark: isDark() }),
+    get dark() { return isDark(); },
+    get size() { return now.size / 100; },
+    set(o) {
+      const next = Object.assign({}, now, o || {});
+      try { if (next.light === "auto" && next.size === 100) root.localStorage.removeItem(KEY); else root.localStorage.setItem(KEY, JSON.stringify({ light: next.light, size: next.size })); } catch (e) {}
+      now = { light: next.light === "light" || next.light === "dark" ? next.light : "auto", size: Math.max(SIZES[0], Math.min(SIZES[1], Math.round(Number(next.size) || 100))) };
+      changed();
+    },
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    apply,
+  };
+  apply();
+  told = JSON.stringify([isDark(), now]);
+  root.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) { now = read(); changed(); } });   // another tab
+  if (device.addEventListener) device.addEventListener("change", changed);
+  doc.addEventListener("visibilitychange", () => { if (!doc.hidden) changed(); });   // (a page in the background hears of a change late or never)
+  if (root.MutationObserver) new MutationObserver((list) => {
+    if (light() === "auto") return;
+    for (const m of list) for (const n of m.addedNodes) if (n.nodeName === "STYLE" || n.nodeName === "LINK") { if (n.nodeName === "LINK") n.addEventListener("load", apply); apply(); return; }
+  }).observe(doc.head || html, { childList: true, subtree: true });
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", () => { if (light() !== "auto") apply(); });
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
 </head>
 <body>
 <header class="top" id="top">
-  <apps-button id="apps" app="reader"></apps-button>
+  <apps-button id="apps" app="reader" stack="640"></apps-button>
   <button class="icon idx" id="toc" type="button" title="Index: sections, chapters and headings" aria-label="Index" aria-pressed="false"><span class="idxi">&#9776;</span><span class="idxt">Index</span></button>
   <button id="open" type="button" title="Open: your books, or a file or folder from the Cloud File Manager or this device" aria-label="Open a book">Open</button>
   <span class="chname" id="chname" role="button" tabindex="0" title="Tap to show the full chapter name"></span>
@@ -1228,12 +1326,9 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
     <button id="next" class="chgo" type="button" title="Next chapter" aria-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </nav>
   <button class="icon find" id="find" type="button" title="Search the book (Ctrl+F)" aria-label="Search the book"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
-  <button class="icon" id="key" type="button" title="Key: what the colours mean" aria-label="Key">?</button>
-  <button class="icon" id="gear" type="button" title="Settings" aria-label="Settings">&#9881;</button>
-  <!-- The cloud kit's indicator (file-manager\kit\cloud-kit.js): a dot and a few words, the same in every program. On a
-       phone only the dot shows (base.css): its words are said once on the message line when they change (cloud.js). -->
-  <cloud-status id="cloudstat"></cloud-status>
-  <div class="verbar" data-v="Book reader V1.0.1078" data-at="1797947786931" title="This page's version, when it was made and how long ago"></div>
+  <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
+  <shell-end id="shellend"></shell-end>
+  <div class="verbar" data-v="Book reader V1.0.1089" data-at="1797958158279" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1256,7 +1351,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 <div class="cback" id="cback" hidden></div>
 <aside class="contents" id="contents" aria-label="Contents" aria-hidden="true" hidden>
   <div class="ctop">
-    <apps-button id="capps" app="reader"></apps-button>
+    <apps-button id="capps" app="reader" stack="640"></apps-button>
     <button class="icon idx" id="ctoc" type="button" title="Index: tap to close" aria-label="Index" aria-pressed="true"><span class="idxi">&#9776;</span><span class="idxt">Index</span></button>
     <input type="search" id="csearch" placeholder="Search sections, chapters, headings" aria-label="Search the contents" autocomplete="off">
   </div>
@@ -6754,8 +6849,9 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const theme = SETTINGS.get("theme");
     root.dataset.theme = theme === "dark" || theme === "light" ? theme : "auto";   // Automatic (Jon's F1, 2026-11-08): no theme forced, the colours follow the device (base.css: color-scheme light dark)
     root.style.setProperty("--text", Math.round(TEXT_PX * pct("textSize") * 10) / 10 + "px");
-    root.style.setProperty("--ui", Math.round(UI_PX * pct("uiSize") * 10) / 10 + "px");
+    root.style.setProperty("--ui", Math.round(UI_PX * pct("uiSize") * (globalThis.CTLook ? CTLook.size : 1) * 10) / 10 + "px");      // (the size of everything: one choice for all programs, shellbar.js)
     if (typeof fitName === "function") fitName();
+    fitBar();
     // The play bar grows with the UI size (and wraps on a narrow screen): the body keeps its height clear.
     requestAnimationFrame(() => { const play = $("play"); if (play) root.style.setProperty("--play-h", play.offsetHeight + "px"); });
   }
@@ -6908,7 +7004,11 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // first"); a tap on the title moves there, or to paragraph 0 when the title is not read.
   const paragraphs = () => text.querySelectorAll("p[data-i]");
   const titleRead = () => !!(pieces[0] && pieces[0].title);
-  const barHeight = () => $("top").getBoundingClientRect().bottom;
+  // Where the top bar ends on the screen. A bar that takes more than a fifth of it (large buttons, a phone on its side) goes
+  // away with the text instead of staying (BR-20): then nothing is kept clear for it.
+  const barHeight = () => Math.max(0, $("top").getBoundingClientRect().bottom), stays = () => !document.documentElement.classList.contains("bigbar");
+  function fitBar() { document.documentElement.classList.toggle("bigbar", $("top").offsetHeight > 0.2 * innerHeight); }
+  addEventListener("resize", fitBar);
   function markPara() {
     for (const p of paragraphs()) p.classList.toggle("current", Number(p.dataset.i) === para);
     title.classList.toggle("current", para === -1);
@@ -6925,7 +7025,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   function scrollToPara(i, top) {
     const p = paragraphs()[i];
     if (!p || i < 0 || (i === 0 && top)) { scrollTo(0, 0); return; }
-    scrollTo(0, scrollY + p.getBoundingClientRect().top - barHeight() - 8);
+    scrollTo(0, scrollY + p.getBoundingClientRect().top - (stays() ? barHeight() : 0) - 8);
   }
   // The paragraph at the top of the screen (0 while at the top).
   function topPara() {
@@ -7035,7 +7135,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // Open, ? and ⚙ (and the Index panel's own ☰) let go of the focus, so Space stays Play / Pause instead of pressing the
   // button again (another chapter, the panel shut again). Enter or Space on a button reached with the keyboard (no
   // click count) keeps it. The Apps button gives the focus back to the page itself (the Apps kit).
-  for (const id of ["prev", "next", "go", "toc", "open", "key", "gear", "ctoc"]) {
+  for (const id of ["prev", "next", "go", "toc", "open", "ctoc"]) {
     const b = $(id);
     if (b) b.addEventListener("click", (e) => { if (e.detail > 0) b.blur(); });
   }
@@ -9310,7 +9410,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* apps-button.js 1.72, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.73, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -10036,7 +10136,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.72: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.73: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -10073,7 +10173,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.72";
+  const VERSION = "1.73";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -12226,8 +12326,6 @@ button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{backg
   // message line any more; the words stay in the indicator's tip and the log.
   function tell() { told = wordsNow(); }
   kit.on("state", (s) => {
-    const el = document.getElementById("cloudstat");
-    if (el && el.dataset.tone !== s.tone) el.dataset.tone = s.tone;
     const words = wordsNow();
     if (words !== logged) { logged = words; if (words && !quiet()) log("app", `cloud: ${words}${s.why ? ` (${s.why})` : ""}`); }
     tell();
@@ -15902,7 +16000,7 @@ button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{backg
   // the ways the PC runs each ("gpu" = the graphics card through WebGPU; Piper has none there); the voice the check
   // times for each kind (a voice's speed does not depend on which speaker it is).
   const KINDS = ["natural", "light", "experimental"];
-  const KIND_OF = { kokoro: "natural", piper: "light", supertonic: "experimental" };
+  const KIND_OF = { kokoro: "natural", piper: "light", supertonic: "experimental", nano: "natural" };      // (nano: the voices of the Voice Manager that act)
   const KIND_NAME = { natural: "Natural", light: "Light", experimental: "Experimental" };
   const RUN_ONS = { natural: ["cuda", "gpu", "cpu"], light: ["cuda", "cpu"], experimental: ["cuda", "gpu", "cpu"] };
   const TIMED = { natural: "kokoro:af_heart", light: "piper:en_US-amy-medium", experimental: "supertonic:M3" };
@@ -16255,6 +16353,7 @@ button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{backg
     st.pieces++; st.x = h.x || st.x; st.lastMs = h.ms;
     mark(h.id, null);
     const r = { audio: out, sampleRate: h.sampleRate || 24000, peak: h.peak };
+    if (h.acted) r.acted = h.acted;                    // what the voice did by itself (mood, loud, sound): the player does not do it a second time
     // Where the time went (player.js logs it per piece and sums it in the summary): the PC's queue, making
     // and packing (its own clock), the frame's arrival after its "sending" note (the transfer), the rest.
     const t = st.times.get(h.id), now = performance.now();
@@ -16408,7 +16507,7 @@ button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{backg
         st.chosen = c;
         E.sampleRate = piper ? (/-x?_?low$/.test(c.id) ? 16000 : 22050) : sup ? 44100 : 24000;
         E.maxChars = piper ? 400 : sup ? 180 : 300;
-        const key = piper ? `piper ${c.runOn} ${c.id}` : sup ? `supertonic ${c.runOn}` : c.engine === "kokorozh" ? "kokorozh cpu" : `kokoro ${c.runOn} fp32`;
+        const key = piper ? `piper ${c.runOn} ${c.id}` : sup ? `supertonic ${c.runOn}` : c.engine === "kokorozh" ? "kokorozh cpu" : c.engine === "nano" ? "nano cuda" : `kokoro ${c.runOn} fp32`;
         if (st.key === key && st.hello && (st.hello.models || []).includes(key) && !st.loading) { st.status = ""; return; }
         st.key = key;
         st.prep = { type: "prepare", engine: c.engine, voice: c.id, runOn: c.runOn, precision: "fp32" };
@@ -16428,7 +16527,7 @@ button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{backg
       const over = (opts && opts.over) || null, o = Object.assign({}, st.opts || {}, over || {});
       const id = piece.id || `p${++st.seq}`;
       const ahead = globalThis.STREAM && STREAM.ahead ? Number(STREAM.ahead()) || 0 : null;
-      const msg = JSON.stringify({ type: "synth", id, text: piece.speech, engine: o.engine || "kokoro", voice: o.voice, runOn: o.runOn, precision: o.precision, pace: (opts && opts.pace) || o.pace, steps: over ? undefined : o.steps, speed: SETTINGS.get("speed"), ahead_s: ahead });
+      const msg = JSON.stringify({ type: "synth", id, text: piece.speech, engine: o.engine || "kokoro", voice: o.voice, runOn: o.runOn, precision: o.precision, pace: (opts && opts.pace) || o.pace, steps: over ? undefined : o.steps, speed: SETTINGS.get("speed"), ahead_s: ahead, mood: (opts && opts.mood) || undefined, loud: (opts && opts.loud) || undefined, sound: (opts && opts.sound) || undefined });
       return new Promise((resolve, reject) => {
         const w = { resolve, reject, msg, sent: false };
         st.waiters.set(id, w);
@@ -19372,8 +19471,6 @@ function zhG2PLib() {
     box.appendChild(mode);
     w.body.replaceChildren(box);
   }
-  const keyBtn = document.getElementById("key");
-  if (keyBtn) { keyBtn.title = "Key: what the marks on the page mean"; keyBtn.addEventListener("click", key); }
 
   g.HIGHLIGHT = Object.assign(pure, { speak, word, made, unmade, refresh, key, settingsChanged, detailed, canHighlightAPI: canHL });
 })();
@@ -21377,6 +21474,13 @@ function zhG2PLib() {
   SOUNDSTORE.inUse = (url) => STREAM.entries.some((e) => e.url === url);
   // Seconds of sound ready from the playhead: the stream's, then the pieces after it already made or stored, in
   // order, up to the first one missing (a tap into stored sound counts it at once, while it goes into the stream).
+  // Stopped: the finished sound that is kept from the place on where Play would start (BR-24: it said 0 beside green marks).
+  function readyStopped() {
+    if (live || !soundKey) return 0; const l = lists.get(shownCh()), para = Number(hostCall("para")) || 0; if (!l) return 0;
+    let k = l.findIndex((p) => p.parts.some((x) => x.para >= para)), s = 0; if (k < 0) return 0;
+    for (; k < l.length; k++) { const p = l[k]; if (p.pause) { s += PAUSE_SEC; continue; } const m = made.get(p.id), r = m && m.complete ? m : kept(p) ? SOUNDSTORE.peek(soundKey, D().id, sp(p)) : null; if (!r) break; s += r.dur; }
+    return s;
+  }
   function readyNow() {
     if (live) return null;
     let s = STREAM.ahead();
@@ -21579,7 +21683,7 @@ function zhG2PLib() {
   // The voice of a piece is its route, as for another language: the reading voice's engine with another voice name (free: Kokoro, Supertonic and Pocket
   // take a voice with every piece; the PC: `over`), else another engine beside it (alts). All sound goes into the one stream, in reading order.
   const castRoutes = new Map();      // "engine:voice" -> route
-  const PC_KINDS = { kokoro: "cuda", piper: "cuda", supertonic: "cuda", kokorozh: "cpu" };
+  const PC_KINDS = { nano: "cuda", kokoro: "cuda", piper: "cuda", supertonic: "cuda", kokorozh: "cpu" };
   const level = () => { const v = H && H.actingLevel ? Number(hostCall("actingLevel")) : 1; return v >= 0 && v <= 1 ? v : 1; };
   // A voice of the Voice Manager ("mine:12") is another voice with its own pitch, speed, effects and moods: VOICES.resolve says which (null: not known here).
   const known = (v) => { if (!/^mine:/.test(v.voice)) return v; const r = globalThis.VOICES && VOICES.resolve ? VOICES.resolve(v.voice) : null; return r ? Object.assign({}, r, v, { voice: r.voice, name: v.name || r.name, moods: Object.assign({}, r.moods, v.moods) }) : v; };
@@ -21626,7 +21730,9 @@ function zhG2PLib() {
     return a.shapeKey || a.mood || a.loud || a.sound || Math.abs(a.tempo - 1) > 0.005 || Math.abs(a.gain - 1) > 0.005 ? a : null;
   }
   const actKey = (a) => (a ? ` #act ${a.mood}|${a.loud}|${a.sound}|${a.tempo.toFixed(2)}|${a.gain.toFixed(2)}|${a.level.toFixed(2)}${a.shapeKey ? "|" + a.shapeKey : ""}` : "");
-  const PACED = new Set(["kokoro", "kokorozh", "supertonic", "piper", "piperzh", "cloud"]);        // these take the speed themselves; for the others the finished sound is made faster or slower, the pitch kept
+  const PACED = new Set(["kokoro", "kokorozh", "supertonic", "piper", "piperzh", "cloud"]);
+  const madeBy = (r, E) => (r && r.over ? r.over.engine : E && E.id === "cloud" ? ((globalThis.CLOUDVOICE && CLOUDVOICE.info && CLOUDVOICE.info.chosen) || {}).engine || "" : E ? E.id : ""), paced = (r, E) => !!E && PACED.has(E.id) && madeBy(r, E) !== "nano";   // (the voice that acts has no speed of its own)
+  // these take the speed themselves; for the others the finished sound is made faster or slower, the pitch kept
   // The PC could not make a Chinese piece: this device makes the Chinese parts from now on (the reading goes on).
   function pcFailed(rec, e) {
     const r = rec.route, why = firstLine((e && e.message) || e).slice(0, 200);
@@ -21662,7 +21768,7 @@ function zhG2PLib() {
     const E = r.kind === "alt" ? r.alt.engine : engine;
     let o = r.kind === "alt" ? Object.assign({}, r.alt.opts, { pace: get("pace") }, r.over ? { over: r.over } : {}) : r.kind === "pc" ? Object.assign({}, engineOpts, { over: r.over }) : engineOpts;
     if (r.cast && !r.gone) o = Object.assign({}, o, r.over ? { over: r.over } : { voice: r.voice });
-    if (a) o = Object.assign({}, o, { mood: a.mood, loud: a.loud, sound: a.sound, acting: a.level }, E && PACED.has(E.id) ? { pace: (Number(o && o.pace) || 1) * a.tempo } : {});
+    if (a) o = Object.assign({}, o, { mood: a.mood, loud: a.loud, sound: a.sound, acting: a.level }, paced(r, E) ? { pace: (Number(o && o.pace) || 1) * a.tempo } : {});
     return o;
   }
   // The voice that says a piece, in words, when it is not the reading voice ("" for the reading voice's own): the kit's bars.
@@ -21765,7 +21871,7 @@ function zhG2PLib() {
     const act = actOf(m.piece), E = m.route && m.route.kind === "alt" ? m.route.alt.engine : engine;
     let words0 = r.words;
     if (act && globalThis.ACT) {
-      const did = r.acted || [], tempo = E && PACED.has(E.id) ? 1 : act.tempo, n0 = r.audio.length;
+      const did = r.acted || [], tempo = paced(m.route, E) ? 1 : act.tempo, n0 = r.audio.length;
       let audio = ACT.apply(r.audio, r.sampleRate, { loud: did.includes("loud") ? "" : act.loud, tempo: 1, level: act.level });
       if (Math.abs(tempo - 1) >= 0.02) audio = ACT.stretch(audio, tempo, r.sampleRate);        // (already scaled by "How much acting")
       if (Math.abs(act.gain - 1) > 0.005) audio = ACT.gain(audio, act.gain);
@@ -21881,7 +21987,9 @@ function zhG2PLib() {
   // made, else the first missing chunk of the next piece to make (opened here). peek = only say
   // whether there is one.
   const jobsInFlight = () => { let n = 0; for (const r of making.values()) n += r.jobs.size; return n; };
+  let onHold = false;                // hold(true): no new sound is asked for (the card is needed by the director); what is made plays on
   function nextJob(peek) {
+    if (onHold) return null;
     for (const rec of making.values()) {
       const E = rec.E || engine;
       if (makerOf(rec.route || MAIN) !== E || !free(E)) continue;    // its voice busy (each voice its own copies), or not up
@@ -22933,7 +23041,7 @@ function zhG2PLib() {
     const ck = LIS().jobs().map((j) => label(j.name, j.i, j.chunks));
     return {
       verb: live ? "saying" : "making", making: group(mk, 6), checking: group(ck, 6), counts: { making: mk.length, checking: ck.length },
-      ready: state === "stopped" ? 0 : live ? null : readyNow(), idle: state === "stopped",
+      ready: state === "stopped" ? readyStopped() : live ? null : readyNow(), idle: state === "stopped",
       speed: state === "stopped" || live || (!engineLoaded && !stats.alt) ? null : speedNow(),
     };
   }
@@ -23112,9 +23220,12 @@ function zhG2PLib() {
     pump();
     feed();
   }
+  let pausedAt = 0;
   function resume() {
     if (state !== "paused") return;
     hiddenPause = false;
+    const rest = pausedAt ? (Date.now() - pausedAt) / 1000 : 0; pausedAt = 0;      // after a long break the host may want a few pieces said again: its back(seconds) says how many
+    const back = rest > 1 && !live && !curtain && !(devCut && devCut.e) && H && H.back ? Math.max(0, Math.min(20, Math.round(Number(hostCall("back", rest)) || 0))) : 0;
     setState("playing");
     status("");
     if (setup === gen) return;                 // still setting up: play() starts the sound when it is ready (P1)
@@ -23125,6 +23236,10 @@ function zhG2PLib() {
       return;
     }
     if (curtain) { pump(); feed(); tellOutlook(); return; }
+    if (back && playhead && lists.get(playhead.ch)) {
+      const l = lists.get(playhead.ch), k0 = QUEUE.indexOf(l, playhead.id); let k = k0, n = back; while (k > 0 && n > 0) { k--; if (!l[k].pause) n--; }
+      if (k0 > 0 && k < k0) { jump(playhead.ch, k, `after a break of ${Math.round(rest / 60)} min`, 0); STREAM.play(); pump(); feed(); return; }
+    }
     if (devCut && devCut.e) { const c = devCut; sayDevice(c.e, c.back); pump(); feed(); return; }   // the device's piece a pause cut: again from two words before, then the stream
     STREAM.play();
     pump();
@@ -23144,7 +23259,7 @@ function zhG2PLib() {
     if (state !== "playing") return;
     // Play waiting for the PC (Use my PC, trying again): Pause cancels the waiting, like Stop (Jon, 2026-10-25).
     if (setup === gen && engine && engine.waiting) { log("playback", "pause while waiting for the PC: the waiting is cancelled"); stop(`Stopped waiting for ${pcName()}. Press Play to try again.`); return; }
-    setState("paused");
+    setState("paused"); pausedAt = Date.now();
     if (live) hush(true); else { STREAM.pause(); devStop(true); }
   }
   function toggle() { if (state === "playing") pause(); else play(); }
@@ -23488,6 +23603,7 @@ function zhG2PLib() {
     get sentence() { return nowSaid; },             // what the notification title shows (E6)
     // When may it start, will it run dry (outlook.js): outlook({ later, upto }) now; the host's outlook(x) hears of every change. curtain(true) before Play: the sound waits
     // until nothing can run dry any more (Showtime); curtain(false): start now.
+    hold(on) { on = !!on; if (on === onHold) return onHold; onHold = on; log("pieces", on ? "no new sound is asked for now (held by the page)" : "sound is asked for again"); if (!on && state !== "stopped") { pump(true); feed(); } tellOutlook(); return onHold; }, get onHold() { return onHold; },
     outlook, curtain(on) { if (on) { curtain = { first: null, early: false }; return true; } if (curtain) { curtain.early = true; raise("started by hand"); } return false; },
     get curtainDown() { return !!curtain; },
   };
@@ -24041,8 +24157,7 @@ function zhG2PLib() {
   function readingTab(body) {
     body.appendChild(slider("volume", "Volume", "", { min: 0, max: 100, step: 5, show: (v) => `${Math.round(v * 100)}%`, toValue: (x) => x / 100, fromValue: (v) => Math.round(v * 100) }));
     body.appendChild(slider("textSize", "Text size", "The book's text.", { min: 50, max: 250, step: 5, show: (v) => `${v}%` }));
-    body.appendChild(slider("uiSize", "Button size", "Buttons, bars and menus.", { min: 50, max: 250, step: 5, show: (v) => `${v}%` }));
-    body.appendChild(choice("theme", "Theme", "", [{ id: "light", label: "Light" }, { id: "dark", label: "Dark" }, { id: "auto", label: "Automatic" }], { segment: true }));
+    body.appendChild(h("div", "snote", "Light or dark and the size of everything count for all programs on this device: the gear in the top bar."));
     body.appendChild(toggle("readTitle", "Read chapter titles", ""));
     body.appendChild(toggle("continueChapters", "Keep reading into the next chapter", ""));
     body.appendChild(toggle("wordHighlight", "Highlight the word being read", "Uses a little more battery."));
@@ -25050,8 +25165,6 @@ function zhG2PLib() {
     build(win.body);
     return win;
   }
-  const gear = document.getElementById("gear");
-  if (gear) gear.addEventListener("click", open);
   // The device's browser voices arrive late; a page going offline or online changes what Apply needs.
   if (globalThis.speechSynthesis) { try { speechSynthesis.addEventListener("voiceschanged", () => { if (el && tab === "Voice") rerender(); }); } catch (e) {} }
   for (const ev of ["online", "offline"]) window.addEventListener(ev, () => { marks(); refreshNeed(); rerenderIf("Storage"); });
@@ -25896,6 +26009,79 @@ function zhG2PLib() {
   }
   const forget = (id) => { try { localStorage.removeItem(KEY + id); } catch (e) {} };
   g.BOOKMARKS = { start, add, change, remove, block, merge, sync, forget, onChange: (f) => { listeners.push(f); }, get list() { return shown(); } };
+})();
+</script>
+<script>
+// shellbar.js: the right end of the bar that all Cool tools programs share (Projects\app-kit\SHELL.md, Jon's go of 2026-12-22):
+// ⋯ More (things to do), the gear (what stays chosen: the first things here, the rest in this reader's own window), the person's
+// circle with the cloud dot. Light or dark and the size of everything are one choice for all programs on a device since then:
+// this device's old Theme and Button size are handed over once (localStorage br1-look-shared). Text size stays the reader's.
+// On a phone the bar is one row: the chapter box with ‹ › and Go moves into the Index, Search into More.
+(function () {
+  const g = globalThis, S = SETTINGS, KEY = (g.APP_KEY || "br1") + "-look-shared", look = () => g.CTLook || null;
+  // ---- The look, handed over once -------------------------------------------------------------------------------------------
+  function hand() {
+    let done = "1";
+    try { done = localStorage.getItem(KEY); localStorage.setItem(KEY, "1"); } catch (e) {}
+    if (done || !look()) return;
+    const theme = S.get("theme"), ui = Number(S.get("uiSize")) || 100, now = look().get(), to = {};
+    if (theme === "dark" && now.light === "auto") to.light = "dark";       // (Light was often only the old standard, so it is not carried into the other programs)
+    if (ui !== 100 && now.size === 100) to.size = Math.max(70, Math.min(150, ui));
+    if (Object.keys(to).length) look().set(to);
+    const own = {};
+    if (theme !== "auto") own.theme = "auto";
+    if (ui !== 100) own.uiSize = 100;
+    if (Object.keys(own).length) { S.update(own, { quiet: true }); log("settings", `the look is shared by all programs now: handed over ${JSON.stringify(to)}`); READER.applyLook(); }
+  }
+  // ---- One row on a phone ------------------------------------------------------------------------------------------------------
+  const nav = document.querySelector("#top .nav"), find = document.getElementById("find"), room = document.createElement("div"), thin = matchMedia("(max-width: 640px)");
+  room.className = "cnavrow"; room.hidden = true;
+  document.querySelector("#contents .ctop").after(room);
+  function place() { if (thin.matches) { room.appendChild(nav); room.hidden = false; } else { find.before(nav); room.hidden = true; } }
+  thin.addEventListener("change", place); place();
+  // ---- More and the settings ----------------------------------------------------------------------------------------------------
+  const deep = (tab) => { if (g.Shell) Shell.settings(); SETTINGSWIN.open(); SETTINGSWIN.show(tab); };
+  const put = (name) => (v) => { S.set(name, v); SETTINGSWIN.ui.apply([name]); if (SETTINGSWIN.isOpen) SETTINGSWIN.ui.rerender(); };
+  const yes = (name, label, help) => ({ kind: "switch", label, help, get: () => !!S.get(name), set: put(name), def: S.DEFAULTS[name] });
+  const pc = () => S.get("useMyPC") && g.CLOUDVOICE, times = (v) => `${Number(v).toFixed(2).replace(/0$/, "")}×`;
+  const voice = () => { try { return pc() ? `${CLOUDVOICE.voiceLabel(CLOUDVOICE.choice().voice)} on ${CLOUDVOICE.pcName()}` : ENGINE.voiceLabel(S.get("voice")); } catch (e) { return "Choose…"; } };
+  function setup() {
+    if (!g.Shell) return;
+    const book = () => READER.state === "book";
+    Shell.setup({
+      app: "reader", name: "Book reader", version: (String(g.APP_VERSION).match(/V\d[\d.]*/) || [""])[0], cloud: CLOUD.kit, size: true,
+      more: () => [
+        { text: "Search the book", key: "Ctrl+F", off: book() ? false : "No book is open", run: () => SEARCH.open() },
+        { text: "Bookmark here", sub: "They stand at the top of the Index", key: "Shift+B", off: book() ? false : "No book is open", run: () => BOOKMARKS.add() },
+        CAST.active ? { text: "The cast", sub: CAST.summary(), run: () => CASTWIN.open() } : null,
+        { text: "Now reading", sub: "Where, voice, speed, sleep timer", run: () => PLAYBAR.open() },
+        "-",
+        { text: "What the marks mean", run: () => HIGHLIGHT.key() },
+      ],
+      lookRows: [{ kind: "amount", label: "Text size", help: "The book's text, here only.", min: 50, max: 250, step: 5, unit: "%", get: () => S.get("textSize"), set: put("textSize"), def: 100 }],
+      sound: () => ({ rows: [
+        { kind: "pick", label: "Voice", value: voice, run: () => deep("Voice") },
+        { kind: "choice", label: "Narrator Experimental", help: "The people in the book speak with voices of their own.", options: [["off", "Off"], ["solo", "Solo"], ["pair", "Man, woman"], ["all", "Everyone"]], get: () => S.get("castMode"), set: put("castMode"), def: "off" },
+        { kind: "amount", label: "Playback speed", min: 0.5, max: 3, step: 0.05, show: times, get: () => S.get("speed"), set: put("speed"), def: 1 },
+        { kind: "amount", label: "Volume", min: 0, max: 100, step: 5, unit: "%", get: () => Math.round(S.get("volume") * 100), set: (v) => put("volume")(v / 100), def: 100 },
+        { kind: "pick", label: "More about the voice", value: "Showtime, Bake, languages…", run: () => deep("Voice") },
+      ] }),
+      settings: () => [
+        { title: "Reading", rows: [yes("readTitle", "Read chapter titles"), yes("continueChapters", "Keep reading into the next chapter"), yes("wordHighlight", "Highlight the word being read"),
+          { kind: "pick", label: "How the text is read", value: "Junk, numbers, words…", run: () => deep("Text") }] },
+        { title: "Screen and phone", advanced: true, rows: [{ kind: "pick", label: "Screen off, lock screen", value: "Open", run: () => deep("Reading") }] },
+        { title: "Storage", advanced: true, rows: [{ kind: "pick", label: "What is kept here", help: "Books, voices, finished sound, offline packages.", value: "Open", run: () => deep("Storage") }] },
+      ],
+      debug: () => [{ kind: "button", about: "The log, the detailed marks, the mistake check", text: "Open", run: () => deep("Debug") }],
+    });
+  }
+  function start() {
+    hand();
+    if (look()) look().on(() => READER.applyLook());
+    setup();
+    S.onChange(() => { if (g.Shell && Shell.refresh) Shell.refresh(); });
+  }
+  g.SHELLBAR = { start, hand };
 })();
 </script>
 <script>
@@ -28246,6 +28432,7 @@ function zhG2PLib() {
     if (linked) OPENER.link().catch((e) => log("error", "opening the file this page came for failed", e));
     else OPENER.oldLink();
     CAST.open().catch((e) => log("error", "the cast", e));     // the people of the book on the page, when Narrator Experimental is on (cast.js)
+    SHELLBAR.start();                       // More, the settings and the circle, the same as in every program (shellbar.js)
     BOOKMARKS.start();                      // bookmarks, at the top of the Index (bookmarks.js)
     BAKEVIEW.start();                       // the Bake button, which chapters are baked (bakeview.js)
     CASTSYNC.start();                       // the same people and voices on every device, and in the Voice Manager (castsync.js)
