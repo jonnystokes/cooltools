@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="built" data-version="V1.0.14">
+<html lang="en" data-build="built" data-version="V1.0.16">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -9,15 +9,6 @@
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABXUlEQVR42oVTP0vCURQ9vx8OLpKr0FIWSOBYLX0Bib6A+ilKoUEc0qmCPkTo4pAgDU4tTq0tBjVJk5IQRdM9p+H3R7H307u8x73vvHfOue96AHD8el0W1ZCxQMqTETRCpnAlaIJI0CiaxjK2305vul4I7gRFYQM4zof7SkpUQySeDy6xGsVREy8nV3DFbv8CMjZSIW3nIZo7H9QImQp+pNkVIhMvCKV4fqQ56ZW1DEj4kTFJrzhjPkQpMwdNSEWuFkdNp9v5QW2pI0I1O0UrN0Fa25ARqahVLrfzgxrez24Xic8+9HGHzvcRerMf0Ag/6vNGCTH4EE+/+zEjP6K91sQVsKhYlh9pTmTgAnPxS30aleR2NTt1ggMGBCn5NI2dDOZDtHITN5gCg0vG3t5jvUxjZ7lVNKKUmSMtQ2+29X+4QgaiKh4A7Dycl2Vs0FSg0Vs7mZRkHItqf9Xvu3+BmMtS5k8LxAAAAABJRU5ErkJggg==">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADwklEQVR42r2XT4gbVRzHPzNksrrmsLYgZLe1u9RNb1YpWtGLFLyIUdf2Yil7VpCIUHvoTREKYRWpBy+eunsQ0VZYEBFPvSkqeCh2o93FJtsqJVnaptsk076vh/mTyWQ2M26r75LJmzfv837v9/39fu9ZRNrBlWoRUZFURipJcmRAEhghCfm/+P2DfUIi9l9IcmWoSVrG6PTvL1avBkwreHimVj0m8amMCoQT3xc4MkB/bFtGb14qLyyFC/DhZ2Rk/cfw4FeI+dVXPlyyDq5Ui0Dtf7C8P8Yb35ZUyvk+D+HnHnuDqfwE8dbobvDSr59Q3vk47+99te87vwlx8rev+PrKL3z37HF2P7hjaI76ZpPnvz8VLKSAUSXnCy5ccRIcYNfYw0hicmxiCO750mLKH5MEB9g9vnNgN5DKtq/2/raPaN5HpIxJed+HI0PJjoda6sejFilv4nQjQoMdOy64kS11gT4gZVDAlBF2XO1pAFJ2IN2Ng26wh0ItZftG8iGDERENyN+BaJynfTxShMoqZEVcEEsy6RpIEyHpGgiNJtBABoWHUXAPLlCPPKbvSiPseHptdDYSv63fbiGJxmYLJZgpRP1WE0lcvtUcnqC3DitHOb/vInlMKHxr/w/v6T7l9niSCf9P57t8MfMHRcflSs/huQuzdO5ayIhcHP7yI08wNTbhh5xvm6Cx2eLc+s9MPjDB3OSBgXeB+L7880ca7SaHH32KXQ/t8Pq7DV63PqfouFy7M8aR2p4QLolc3PIPSnNYCdleiLP1n5ibPEBl9oUtFf7xhW9ZePqoN0dvHVY/A9elZcapXj/EWmetv1saSETeBFZiqfGKjTKoXFIEXgH3Gi0zzqmNQ/x9pzAAxxAkIjInorQwlNGW8MBV0ciz44K7lzAEmM53M8M9EcbUPnoFozdgj+OpPfB5HE4M7okwFmrbdkFvnde0CM7WcImh41xuKM6344KIz6+6Dh/dyAbvF6NIkslSSEbBD6/MbAkP+0KjvVrgRjNc+okjGd4y47zVeJK1jpMZLiPXlqFG5vMA/TqQEGp/uYVIek6AiygcpJotaTmax+ubzUT4Zb/Q1G82kenC6ttDoXbb7SKJTbebCA/7+2eCZWv2mxNFSTUZFbIUFiTyGM7vu4gFHKnNsNZxhjJckuAG4EZtoGQB7F0+fkzSGYSVBg+e8x5loLD8C7gk5m+eWFyyAS6VF5YQ8/51KRUuQfeutV14O4AP3I4Bps++U8SoIqksg389H4bHD7IZ4C6Sdz0Xp2+8uxhez/8Blf02jbllQrUAAAAASUVORK5CYII=">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
-<script>
-  // Theme before first paint, so nothing flashes.
-  (function () {
-    var t = null;
-    try { t = JSON.parse(localStorage.getItem("plancutter.settings") || "{}").theme; } catch (e) {}
-    if (t !== "dark" && t !== "light") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", t);
-  })();
-</script>
 <style>
 /* ---- base.css ---- */
 /* Plan Cutter: theme tokens, resets, controls */
@@ -146,7 +137,8 @@ input.ws-name:hover { border-color: var(--line); }
 input.ws-name:focus { border-color: var(--accent); background: var(--canvas); outline: none; }
 /* the cloud kit's indicator (its words and colours are the kit's) and its choosers in the app's own colours */
 :root { --cloud-bg: var(--panel); --cloud-fg: var(--fg); --cloud-line: var(--line); }
-.top-right cloud-status { margin: 0 6px 0 2px; color: var(--muted); flex: 0 1 auto; min-width: 0; }
+.top-right shell-end { margin-left: 4px; flex: none; --shell-h: 36px; --shell-accent: var(--accent); --shell-bar: var(--panel); }
+.topbar .verbar { flex: 0 0 100%; color: var(--muted); }
 .only-narrow { display: none; }
 
 .screen-layout { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; min-height: 0; min-width: 0; }
@@ -518,12 +510,114 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
 }
 
 </style>
+<script>/* app-kit look.js 1.79 */
+(function (root) {
+  "use strict";
+  if (root.CTLook || !root.document) return;
+  const KEY = "ct-look", doc = root.document, html = doc.documentElement, subs = new Set();
+  const real = root.matchMedia ? root.matchMedia.bind(root) : null;
+  const device = real ? real("(prefers-color-scheme: dark)") : { matches: false };
+  const SIZES = [70, 150];
+  let now = read();
+  function read() {
+    let j = null;
+    try { j = JSON.parse(root.localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const light = j && (j.light === "light" || j.light === "dark") ? j.light : "auto", n = j && Number(j.size);
+    return { light, size: n >= SIZES[0] && n <= SIZES[1] ? Math.round(n) : 100 };
+  }
+  const meta = () => { const m = doc.querySelector('meta[name="color-scheme"]'), w = m ? m.content.toLowerCase().split(/[\s,]+/) : []; return { dark: w.includes("dark"), light: w.includes("light") }; };
+  const only = () => { const m = meta(); return m.dark && !m.light ? "dark" : m.light && !m.dark ? "light" : ""; };
+  const late = !!doc.body, own = () => late && html.hasAttribute("data-theme"), light = () => (own() ? "auto" : now.light);
+  const isDark = () => { const o = only(); return o ? o === "dark" : light() === "auto" ? !!device.matches : now.light === "dark"; };
+
+  const lists = [];
+  if (real) {
+    root.matchMedia = function (q) {
+      const m = /^\s*\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)\s*$/i.exec(String(q));
+      if (!m) return real(q);
+      const want = m[1].toLowerCase() === "dark", fns = new Set();
+      const list = {
+        media: String(q), onchange: null, get matches() { return isDark() === want; },
+        addEventListener(t, fn) { if (t === "change" && fn) fns.add(fn); }, removeEventListener(t, fn) { fns.delete(fn); },
+        addListener(fn) { if (fn) fns.add(fn); }, removeListener(fn) { fns.delete(fn); }, dispatchEvent() { return true; },
+        _tell() { const e = { matches: list.matches, media: list.media, type: "change" }; for (const fn of [...fns, list.onchange]) if (fn) try { typeof fn === "function" ? fn.call(list, e) : fn.handleEvent(e); } catch (x) { console.error(x); } },
+      };
+      lists.push(list);
+      return list;
+    };
+  }
+
+  const was = new Map();   // rule -> its own words
+  const YES = "(min-width: 0px)", NO = "(max-width: 0px)", ASK = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi;
+  function rules(list, dark) {
+    for (const r of list) {
+      if (r.media && r.cssRules) {
+        const words = was.has(r) ? was.get(r) : r.media.mediaText;
+        if (/prefers-color-scheme/i.test(words)) {
+          was.set(r, words);
+          const text = light() === "auto" ? words : words.replace(ASK, (_, w) => ((w.toLowerCase() === "dark") === dark ? YES : NO));
+          if (r.media.mediaText !== text) r.media.mediaText = text;
+        }
+      }
+      if (r.cssRules && r.cssRules.length) rules(r.cssRules, dark);
+    }
+  }
+  function sheets(where, dark) { for (const s of [...where.styleSheets, ...(where.adoptedStyleSheets || [])]) { let l = null; try { l = s.cssRules; } catch (e) {} if (l) rules(l, dark); } }
+  function apply() {
+    const dark = isDark();
+    html.dataset.look = dark ? "dark" : "light";
+    html.style.setProperty("--ct-size", String(now.size / 100));
+    if (only()) return;
+    html.style.removeProperty("color-scheme");
+    if (light() !== "auto" || was.size) sheets(doc, dark);
+    if (light() !== "auto") {
+      const m = meta(), cs = root.getComputedStyle(html).colorScheme || "";
+      if ((m.dark && m.light && cs === "normal") || (/\blight\b/.test(cs) && /\bdark\b/.test(cs))) html.style.setProperty("color-scheme", now.light);
+    }
+  }
+  let told = "";
+  function changed() {
+    apply();
+    const key = JSON.stringify([isDark(), now]);
+    if (key === told) return;
+    const darkWas = told ? JSON.parse(told)[0] : null;
+    told = key;
+    if (darkWas !== isDark()) for (const l of lists) l._tell();
+    for (const fn of subs) try { fn(api.get()); } catch (e) { console.error(e); }
+  }
+  const api = root.CTLook = {
+    KEY, SIZES,
+    get: () => ({ light: now.light, size: now.size, dark: isDark() }),
+    get dark() { return isDark(); },
+    get size() { return now.size / 100; },
+    set(o) {
+      const next = Object.assign({}, now, o || {});
+      try { if (next.light === "auto" && next.size === 100) root.localStorage.removeItem(KEY); else root.localStorage.setItem(KEY, JSON.stringify({ light: next.light, size: next.size })); } catch (e) {}
+      now = { light: next.light === "light" || next.light === "dark" ? next.light : "auto", size: Math.max(SIZES[0], Math.min(SIZES[1], Math.round(Number(next.size) || 100))) };
+      changed();
+    },
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    apply,
+  };
+  apply();
+  told = JSON.stringify([isDark(), now]);
+  root.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) { now = read(); changed(); } });   // another tab
+  if (device.addEventListener) device.addEventListener("change", changed);
+  doc.addEventListener("visibilitychange", () => { if (!doc.hidden) changed(); });   // (a page in the background hears of a change late or never)
+  if (root.MutationObserver) new MutationObserver((list) => {
+    if (light() === "auto") return;
+    for (const m of list) for (const n of m.addedNodes) if (n.nodeName === "STYLE" || n.nodeName === "LINK") { if (n.nodeName === "LINK") n.addEventListener("load", apply); apply(); return; }
+  }).observe(doc.head || html, { childList: true, subtree: true });
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", () => { if (light() !== "auto") apply(); });
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>document.documentElement.setAttribute("data-theme", CTLook.dark ? "dark" : "light");   // light or dark is one choice for all programs (app-kit\SHELL.md); before the first picture</script>
 </head>
 <body>
 <div id="app" class="app" data-screen="layout">
 
   <!-- Top: the Apps button (Projects\app-kit: the way out to Jon's other programs, always first), name, modes, menus,
-       undo/redo, settings -->
+       undo/redo, and the shared right end: Settings and the person's circle with the state of the cloud (app-kit\SHELL.md) -->
   <header id="topbar" class="topbar">
     <apps-button app="plan-cutter" stack="759"></apps-button>
     <div class="brand" title="Plan Cutter"><span class="brand-mark">▰</span><span class="brand-name">Plan Cutter</span></div>
@@ -538,13 +632,30 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
       <nav id="menubar" class="menubar" aria-label="Menus"></nav>
       <div class="top-right">
         <input id="ws-name" class="ws-name" title="The workspace's name: click it to rename" aria-label="Workspace name" maxlength="64" autocomplete="off" spellcheck="false">
-        <cloud-status></cloud-status>
         <button type="button" class="icon-btn" data-cmd="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
         <button type="button" class="icon-btn" data-cmd="redo" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
-        <button type="button" class="icon-btn" data-act="settings" title="Settings" aria-label="Settings">⚙</button>
         <button type="button" class="icon-btn only-narrow" data-act="menu" title="Menu" aria-label="Menu">☰</button>
+        <shell-end></shell-end>
       </div>
     </div>
+    <div class="verbar" data-v="V1.0.16" data-at="1797968820156" title="This page's version, when it was made and how long ago"></div>
+<style>
+  .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  @media print { .verbar { display: none; } }
+</style>
+<script>
+(function () {
+  const el = document.querySelector(".verbar"), at = +el.dataset.at, v = (el.dataset.v.match(/V\d[\d.]*/) || [el.dataset.v])[0];
+  function draw() {
+    const d = new Date(at), s = Math.max(0, Math.round((Date.now() - at) / 1000));
+    const [n, word, short] = s < 60 ? [s, "second", "s"] : s < 3600 ? [Math.floor(s / 60), "minute", "min"] : s < 86400 ? [Math.floor(s / 3600), "hour", "h"] : [Math.floor(s / 86400), "day", "d"];
+    const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), day = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const t = innerWidth <= 720 ? `${v} · ${s < 86400 ? time : day} · ${n} ${short} ago` : `${v} · updated ${day}, ${time} · ${n} ${word}${n === 1 ? "" : "s"} ago`;
+    if (el.textContent !== t) el.textContent = t;
+  }
+  draw(); setInterval(draw, 1000); addEventListener("resize", draw);
+})();
+</script>
   </header>
 
   <!-- Layout screen -->
@@ -605,7 +716,9 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
      instead (tests, the relay's own window on the local door).
    - Kept in this browser (localStorage, shared by every page of the site): "relay-pass" ({pass, device, at}) and
      "relay-account" ({id, name, kind, number, at}), so the name shows at once, even with the cloud off. Another tab's
-     sign-in, sign-out or change arrives as an "account" event.
+     sign-in, sign-out or change arrives as an "account" event. And "relay-mark" ({mark, at}; relay 3.6): the PC knows this
+     device by it. It stays after signing out (never delete it): somebody without a password signs in only on a device they
+     have used before. me() gets one for a browser that is signed in without; signIn() and setup() send it.
    - The pass goes in the X-Relay-Pass header (HTTP) or the WebSocket subprotocol "pass.<p>"; never in a URL.
    - When the PC says the pass is not valid any more (X-Relay-Info: pass-unknown, or the ping's pass "unknown"), the
      pass and the account are forgotten and "account" fires with null. me() forgets them only on a whole answer that
@@ -616,25 +729,27 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
    const R = RelayClient.create({ app: "plan-cutter", log });
    await R.ping();                 // { ok, latency, info }
    R.account();                    // at once, from this browser: { id, name, kind, number } or null
-   await R.me();                   // from the PC: { ok, account, can, programs, network, limited }
+   await R.me();                   // from the PC: { ok, account, can, programs, network, limited, askPassword, guests, waiting }
    R.can("files.shared.change");  R.canUse("voice");      // from the last me()
    await R.accountsHere();         // { ok, accounts: [{ id, name, kind, number, picture, hasPassword }] }
-   await R.signIn(name, password); // { ok, kind, why, account }
+   await R.signIn(name, password); // { ok, kind, why, account, wait }   wait: seconds until the next try counts (kind
+                                   //   "wrong-password", "wait"); kind "asked": Jon was asked about this device
    await R.signOut();              // { ok }
    await R.guest();                // { ok, account }  (a guest for this browser; itself when it has an account)
-   await R.setup({ name, password });   // { ok, kind, why, account }
+   await R.setup({ name, password });   // { ok, kind, why, account }   kind "asked": the account waits for Jon's yes
    await R.update({ name, password });  // { ok, kind, why, account }   (password: null removes it)
    R.seen();                       // "this app is open" (call once a minute while the page is visible)
    R.on("account", fn);            // fn(account or null)
    R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
    await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
+   await R.link("home-link", "api/...", "clip.mp4");   // { ok, url }: for <video src>: read in pieces, no sign-in to send
    R.call, R.fetch, R.url, R.ws, R.open, R.pcName, R.address, R.watch     // as in relay-client 2
 */
 (function (root) {
   "use strict";
   const VERSION = 3;
   const RECHECK_MS = 60000, ADDRESS_MS = 6000;
-  const PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
+  const MARK_KEY = "relay-mark", PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
   const trim = (u) => String(u || "").trim().replace(/\/+$/, "");
   const goodAddress = (a) =>
     /^https:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*(:\d{1,5})?$/i.test(a) ||
@@ -793,6 +908,14 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
       const i = (r.headers && r.headers.get("X-Relay-Info")) || "";
       if (/pass-unknown/.test(i) && this._current(sent)) this._forget("the PC does not know it");
     }
+    // the device's mark: kept when the PC gives one, in a yes and in a "Jon was asked" alike
+    _mark() { const r = json(MARK_KEY); return r && typeof r.mark === "string" ? r.mark : ""; }
+    _keepMark(d) { if (d && typeof d.mark === "string" && d.mark) store.set(MARK_KEY, JSON.stringify({ mark: d.mark, at: Date.now() })); }
+    async _getMark() { // a browser signed in since before there were marks
+      if (this._marking || this._mark() || !this._pass()) return;
+      this._marking = true;
+      try { const r = await this.api("mark", { method: "POST", json: {} }); if (r.ok && r.current && !this._mark()) this._keepMark(r.data); } finally { this._marking = false; }
+    }
     account() { return shortAcct(json(ACCOUNT_KEY)); }
     signedIn() { return !!this._pass(); }
     can(flag) { return !!(this._me && this._me.can.includes(flag)); }
@@ -809,7 +932,8 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
     wsProtocols() { const p = this._pass(); return p ? ["relay", "pass." + p] : ["relay"]; }
     ws(service, path) { return new WebSocket(this.wsUrl(service, path), this.wsProtocols()); }
     _off() { return { ok: false, status: 0, data: null, why: this.where.why || "the cloud is off", kind: "off" }; }
-    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known)
+    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known).
+    // timeout: until the answer begins; reading its body is the page's own (call() below counts to the end).
     async fetch(service, path, opts) {
       opts = Object.assign({}, opts || {});
       const timeout = opts.timeout || 0; delete opts.timeout;
@@ -857,14 +981,28 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
       }
       return opts;
     }
-    // call: a program's request with a JSON answer: { ok, status, data, why, kind }
+    // call: a program's request with a JSON answer: { ok, status, data, why, kind }. timeout counts until the whole
+    // answer is here: one that stalls after its first bytes (a phone changing networks) ends too (2026-12-22, PR-12).
     async call(service, path, opts) {
       opts = this._body(opts);
-      const ms = opts.timeout || 0;
-      let r;
-      try { r = await this.fetch(service, path, opts); }
-      catch (err) { return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off(); }
-      return this._result(r);
+      const ms = opts.timeout || 0, given = opts.signal; delete opts.timeout;
+      let ac = null, timer = 0, late = false;
+      const off = () => ac.abort();
+      if (ms) {
+        ac = new AbortController();
+        timer = setTimeout(() => { late = true; ac.abort(); }, ms);
+        if (given) { if (given.aborted) ac.abort(); else given.addEventListener("abort", off, { once: true }); }
+        opts.signal = ac.signal;
+      }
+      try {
+        let r;
+        try { r = await this.fetch(service, path, opts); }
+        catch (err) {
+          if (late) this._recheck().catch(() => {});
+          return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off();
+        }
+        return await this._result(r);
+      } finally { clearTimeout(timer); if (given && ac) given.removeEventListener("abort", off); }
     }
     // api: the relay's own request /relay/<path>: { ok, status, data, why, kind, current }. current: this browser
     // still holds the pass the request carried (false: its sign-in changed meanwhile, the answer is about the old one).
@@ -887,6 +1025,13 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
         this._recheck().catch(() => {});
         return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
       } finally { clearTimeout(timer); }
+    }
+    // link: an address for one file of a program that the browser reads by itself, in pieces: <video src>, <audio src>, a
+    // download (relay 3.7). path as in url(); name: what the file is called. { ok, url, until, why, kind }. It is this
+    // person's on this device, for 12 hours after its last use; when it has ended (the video's "error"), ask again.
+    async link(service, path, name) {
+      const r = await this.api("link", { method: "POST", json: { path: `/svc/${service}/${String(path || "").replace(/^\/+/, "")}`, name: name || "" } });
+      return r.ok ? { ok: true, url: this.base + r.data.url, until: r.data.until, why: "", kind: "" } : { ok: false, url: "", until: 0, why: r.why, kind: r.kind };
     }
     // ---- the light check ----
     async ping(timeoutMs) {
@@ -942,7 +1087,9 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
       // Only an answer that says so itself ({account: null}) ends the sign-in; anything else changes nothing.
       if (!r.data || typeof r.data !== "object" || !("account" in r.data)) return { ok: false, status: r.status, data: r.data, why: "the PC's answer could not be read: try again", kind: "network", current: r.current };
       const d = r.data;
-      const me = { account: shortAcct(d.account), can: d.can || [], programs: d.programs || [], network: d.network || "", limited: !!d.limited };
+      const me = { account: shortAcct(d.account), can: d.can || [], programs: d.programs || [], network: d.network || "", limited: !!d.limited,
+        askPassword: !!d.ask_password, guests: d.guests || "store", waiting: d.people_waiting || 0 };
+      if (d.account && r.current && !d.local) this._getMark().catch(() => {});
       this._me = me;
       if (!r.current) { /* still changing: nothing kept or forgotten from an answer about an older sign-in */ }
       else if (d.account && this._pass()) this._keep(undefined, d.account);
@@ -950,21 +1097,26 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
         this._forget(""); // (it clears _me: the PC no longer knows this browser's account)
         this._me = me;     // what the PC just said is true now: a plain visitor
       }
-      return { ok: true, account: d.account || null, can: me.can, programs: me.programs, network: me.network, limited: me.limited, local: !!d.local };
+      return { ok: true, account: d.account || null, can: me.can, programs: me.programs, network: me.network, limited: me.limited, local: !!d.local,
+        askPassword: me.askPassword, guests: me.guests, waiting: me.waiting };
     }
     async accountsHere() {
-      const r = await this.api("accounts/here");
+      const mark = this._mark();
+      let r = await this.api("accounts/here", mark ? { method: "POST", json: { mark } } : undefined);
+      if (r.status === 405) r = await this.api("accounts/here"); // (a relay before 3.6)
       return r.ok ? { ok: true, accounts: (r.data && r.data.accounts) || [], network: r.data && r.data.network } : r;
     }
     _signed(r) {
-      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status };
+      this._keepMark(r.data);
+      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status, wait: (r.data && r.data.wait) || 0 };
       const d = r.data || {};
+      if (d.asked) return { ok: false, kind: "asked", why: d.why || "", status: r.status, wait: 0 };
       if (d.pass) this._keep(d.pass, d.account); else if (d.account) this._keep(undefined, d.account);
       this._me = null;
       return { ok: true, kind: "", why: "", account: d.account || null };
     }
     async signIn(name, password) {
-      return this._signed(await this.api("signin", { method: "POST", json: { name: String(name || ""), password: password == null ? "" : String(password) } }));
+      return this._signed(await this.api("signin", { method: "POST", json: { name: String(name || ""), password: password == null ? "" : String(password), mark: this._mark() || undefined } }));
     }
     async signOut() {
       const had = this._pass();
@@ -977,7 +1129,7 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
     async guest() { return this._signed(await this.api("guest", { method: "POST" })); }
     async setup(o) {
       o = o || {};
-      const body = { name: String(o.name || "") };
+      const body = { name: String(o.name || ""), mark: this._mark() || undefined };
       if (o.password) body.password = String(o.password);
       return this._signed(await this.api("setup", { method: "POST", json: body }));
     }
@@ -1035,10 +1187,11 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
     // ---- keep checking (only while the page wants it) ----
     watch(everyMs) {
       everyMs = everyMs || 15000;
-      let stopped = false, timer = 0, fails = 0;
+      let stopped = false, timer = 0, fails = 0, busy = false;
       const tick = async () => {
-        if (stopped) return;
-        const r = await this.ping();
+        if (stopped || busy) return; // (an "online" event during a check must not start a second round of checks)
+        busy = true;
+        const r = await this.ping().finally(() => { busy = false; });
         fails = r.ok ? 0 : fails + 1;
         const wait = r.ok ? everyMs : Math.min(30000, 1000 * 2 ** Math.min(fails - 1, 5));
         if (!stopped) timer = setTimeout(tick, wait * (0.9 + Math.random() * 0.2));
@@ -1055,7 +1208,7 @@ textarea.script { font: 12.5px/1.4 var(--mono); min-height: 90px; }
 </script>
 <script>
 // ---- app-kit/dist/apps.js (copied in by build.py; never edit this copy) ----
-/* apps.js 1.33 (built 2026-11-13 5:34 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.79 (built 2026-12-22 11:40 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -1070,6 +1223,8 @@ if (!window.WindowKit) {
    chooser starts in its folder and shows its recent files) and `keep` ({ label }: one checkbox beside Use selected);
    its answer carries `ids` (each file's id in the cloud), `folderId` and `keep`. Nothing about the window changed.
    Version 3 (2026-11-12): pick takes `start`, the folder the chooser opens in ("Shared Folder/Reader files").
+   Version 4 (2026-11-14): pick takes `save` ({ name, fixed }: Save as, a folder and a name instead of files); the
+   answer is then { kind: "save", folderId, folder, path, name, replace }. Without `save` nothing changed.
    The window: drag by its title bar, resize from every edge and corner, maximise (button or double-click the
    title), close (button or Escape); its size and place are remembered per name. On a phone it is a full-screen
    sheet, and the phone's Back button closes it. Every message is checked: it must come from the window's own
@@ -1079,7 +1234,7 @@ if (!window.WindowKit) {
    origin, local file pages), and refuses to run inside any other site (location.ancestorOrigins). */
 (function (root) {
   "use strict";
-  const VERSION = 3;
+  const VERSION = 5;
   const MIN_W = 320, MIN_H = 220, MARGIN = 8, HEAD = 40;
   const SHEET = "(max-width: 640px), (max-height: 480px) and (pointer: coarse)";
   const KEY = "wk-win:";
@@ -1182,6 +1337,9 @@ if (!window.WindowKit) {
     };
     function layout() {
       const sheet = isSheet();
+      // a page that follows "Size of everything" by zooming its body: the window stays as it is (the page inside follows by itself)
+      const z = document.body.currentCSSZoom || parseFloat(getComputedStyle(document.body).zoom) || 1;
+      el.style.zoom = z === 1 ? "" : String(1 / z);
       el.classList.toggle("wk-sheet", sheet);
       el.classList.toggle("wk-maxed", maxed && !sheet);
       maxBtn.innerHTML = maxed ? ICON.restore : ICON.max;
@@ -1255,6 +1413,8 @@ if (!window.WindowKit) {
     if (m.type === "ready") win._ready(m);
     else if (m.type === "escape") { if (win.ask()) win.close(); }
     else if (m.type === "close") win.close();
+    else if (m.type === "maximize") win.maximize();
+    else if (m.type === "restore") win.restore();
     else if (m.type === "title" && typeof m.text === "string") win.title(m.text.slice(0, 200));
     else if (m.type === "busy") win.busy = typeof m.why === "string" ? m.why.slice(0, 200) : "";
     win._emit(m.type, m);
@@ -1280,13 +1440,18 @@ if (!window.WindowKit) {
   // comes before the program's own folder, and when it is not there the chooser says so and opens where it would
   // have without it), title, name, onProgress, signal. In the answer, ids[i] is the cloud id of files[i] for kind
   // "files"; for a folder ("folder", "zip") folderId is the folder's id and ids holds "" for each file.
+  // save ({ name, fixed }, version 4): Save as. The chooser asks for a folder and a name (`name` offered; `fixed`: the
+  // person typed it, so it is not made free in each folder) and the answer is { kind: "save", folderId, folder, path,
+  // name, replace } (replace: a file of that name is there and the person said Replace). Only the Cloud File Manager
+  // reads it; accept, multiple, files, folder and keep are ignored then.
   function pick(url, o) {
     o = o || {};
+    const save = o.save && typeof o.save.name === "string" ? { name: o.save.name.slice(0, 200), fixed: !!o.save.fixed } : null;
     return new Promise((resolve, reject) => {
       let done = false, port = null, win = null;
       const end = (fn, v) => { if (done) return; done = true; clearTimeout(timer); if (port) port.close(); if (win) win.close(); fn(v); };
       const timer = setTimeout(() => end(reject, new Error("The file manager did not open within 30 s (no network, or its page could not load).")), 30000);
-      win = open(url, { name: o.name || "file-manager-pick", title: o.title || heading(o), width: o.width, height: o.height, onClose: () => end(resolve, null) });
+      win = open(url, { name: o.name || "file-manager-pick", title: o.title || heading(o, save), width: o.width, height: o.height, onClose: () => end(resolve, null) });
       win.on("ready", () => {
         clearTimeout(timer);
         if (port) port.close();
@@ -1295,13 +1460,15 @@ if (!window.WindowKit) {
         port.onmessage = (e) => {
           const d = e.data || {};
           if (d.type === "progress") { if (o.onProgress) try { o.onProgress(d); } catch (x) {} }
-          else if (d.type === "picked") end(resolve, result(d));
+          else if (d.type === "picked") { if (!save || d.kind === "save") end(resolve, save ? saved(d) : result(d)); }
           else if (d.type === "cancel") end(resolve, null);
           else if (d.type === "error") end(reject, new Error(d.why || "The file manager could not give the files."));
         };
-        win.post({ wk: 1, type: "pick", version: VERSION, accept: accepts(o.accept), multiple: !!o.multiple, files: o.files !== false, folder: o.folder || false,
-          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60),
-          keep: o.keep && o.keep.label ? { label: String(o.keep.label).slice(0, 80) } : null, start: String(o.start || "").slice(0, 400) }, [ch.port2]);
+        const req = { wk: 1, type: "pick", version: VERSION, accept: accepts(o.accept), multiple: !!o.multiple, files: o.files !== false, folder: o.folder || false,
+          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60), refs: !!o.refs, want: o.want === undefined ? null : o.want,
+          keep: o.keep && o.keep.label ? { label: String(o.keep.label).slice(0, 80) } : null, start: String(o.start || "").slice(0, 400) };
+        if (save) Object.assign(req, { accept: [], multiple: false, files: false, folder: false, keep: null, save });
+        win.post(req, [ch.port2]);
       });
       if (o.signal) o.signal.addEventListener("abort", () => end(resolve, null), { once: true });
     });
@@ -1309,12 +1476,19 @@ if (!window.WindowKit) {
   const accepts = (a) => [].concat(a || []).map((x) => String(x).trim().toLowerCase()).filter(Boolean).map((x) => (x === "*" || x.startsWith(".") ? x : "." + x));
   // The window's first title, one short heading: "Book reader: choose a file or folder" (the file manager sets the
   // same words again once it has the request, with the program's name from the one list).
-  function heading(o) {
+  function heading(o, save) {
     const w = o.files === false ? "a folder" : o.folder ? "a file or folder" : o.multiple ? "files" : "a file";
     const who = String(o.host || "").trim().slice(0, 80);
+    if (save) return who ? `${who}: save as` : "Save as";
     return who ? `${who}: choose ${w}` : `Choose ${w}`;
   }
+  function saved(d) {
+    const s = (v) => (typeof v === "string" ? v : "");
+    return { kind: "save", folderId: s(d.folderId), folder: s(d.folder), path: s(d.path), name: s(d.name), replace: !!d.replace };
+  }
   function result(d) {
+    if (d.kind === "item") return { kind: "item", item: d.item || null, items: Array.isArray(d.items) ? d.items : d.item ? [d.item] : [], keep: !!d.keep }; // another program's chooser (want): a voice, a card
+    if (d.kind === "refs") return { kind: "refs", items: Array.isArray(d.items) ? d.items : [], keep: !!d.keep }; // refs: what was chosen, not its content
     const files = Array.isArray(d.files) ? d.files : [];
     const paths = Array.isArray(d.paths) ? d.paths : files.map((f) => f.name);
     const ids = files.map((f, i) => (Array.isArray(d.ids) && typeof d.ids[i] === "string" ? d.ids[i] : ""));
@@ -1341,6 +1515,8 @@ if (!window.WindowKit) {
     ready(info) { autoEscape = true; if (inWindow && !ancestors()) root.parent.postMessage(Object.assign({ wk: 1, type: "ready", version: VERSION }, info || {}), "*"); },
     title(text) { if (inWindow) root.parent.postMessage({ wk: 1, type: "title", text: String(text) }, "*"); },
     close() { if (inWindow) root.parent.postMessage({ wk: 1, type: "close" }, "*"); },
+    maximize() { if (inWindow) root.parent.postMessage({ wk: 1, type: "maximize" }, "*"); }, // as big as the page around it
+    restore() { if (inWindow) root.parent.postMessage({ wk: 1, type: "restore" }, "*"); },
     escape() { if (inWindow) root.parent.postMessage({ wk: 1, type: "escape" }, "*"); },
     busy(why) { if (inWindow) root.parent.postMessage({ wk: 1, type: "busy", why: why || "" }, "*"); }, // "" = nothing running
     onPick(fn) { pickHandler = fn; },
@@ -1355,10 +1531,14 @@ if (!window.WindowKit) {
   // Escape the page inside did not use: the window closes (the page's own listeners run first, on document).
   root.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.defaultPrevented && autoEscape && inWindow) child.escape(); });
 
+  // A phone's sheet is a step of its own in the history (Back closes it). When someone leaves through the sheet to another
+  // program that step stays behind, and coming back here Back did nothing at first: the page goes over it (kit 5, FM-34).
+  try { if (history.state && history.state.wkSheet) history.back(); } catch (e) {}
+
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.33, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.79, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1369,9 +1549,140 @@ if (!window.WindowKit) {
    test page, PC Relay's own window), when the live file cannot be loaded (offline: an error comes at once), or when it
    has not come after 4 seconds. Whichever runs first serves; the other sees window.AppsKit and stands aside.
    While the live button loads, the place of <apps-button> is kept, so the bar does not jump.
-   The live button runs on the page's own window kit (window-kit.js 3, in the page): it must keep working with it. */
+   The live button runs on the page's own window kit (window-kit.js 3, in the page): it must keep working with it.
+   Since 2026-12-22 two more things come with the button, in the same file: the look all programs share (look.js, at once,
+   so a page is light or dark before it is seen) and the shell (shell.js: More, Settings, the circle, menus, "Can't reach
+   Jon's desktop"). A page may call Shell.setup(...) right away: until the live file is there the calls are kept here. */
+/* look.js: the look all programs share on a device: light or dark, and the size of everything (Jon's go of 2026-12-22,
+   "one way for all"). ONE source: Projects\app-kit\look.js. It travels in two ways, and the first one there serves:
+     - app-kit\dist\look-head.html, which a program's build pastes at the END of its <head>, after its styles
+       (at its LOOK mark): then the page is right from the first picture on;
+     - inside the Apps button's files (dist\apps.js, dist\apps-button.js, the live apps/button.js): then a page that was
+       not built again follows too, a moment after it has loaded.
+   Kept in this browser: localStorage "ct-look" = {"light": "auto" | "light" | "dark", "size": 100}. Nothing kept: the
+   device's own choice and 100%.
+
+   A page needs no change to follow light or dark: when a person chose one, the page's own "prefers-color-scheme" rules
+   and window.matchMedia answer as if the device had chosen it. For a page that wants to know: <html data-look="dark">
+   (always there, "light" or "dark"), CTLook.dark, CTLook.on(fn).
+   The size is only offered: --ct-size on <html> (1 = 100%) and CTLook.size; a page decides what it does with it
+   (most: zoom, or a factor in its own sizes) and tells the shell that it does (shell.js, size: true).
+
+     CTLook.get()  { light, size }     CTLook.set({ light: "dark" })     CTLook.on(fn)  fn({ light, size, dark })
+     CTLook.dark   true or false       CTLook.size   1.15                CTLook.apply() after adding styles by hand   */
 (function (root) {
   "use strict";
+  if (root.CTLook || !root.document) return;
+  const KEY = "ct-look", doc = root.document, html = doc.documentElement, subs = new Set();
+  const real = root.matchMedia ? root.matchMedia.bind(root) : null;
+  const device = real ? real("(prefers-color-scheme: dark)") : { matches: false };
+  const SIZES = [70, 150];
+  let now = read();
+  function read() {
+    let j = null;
+    try { j = JSON.parse(root.localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const light = j && (j.light === "light" || j.light === "dark") ? j.light : "auto", n = j && Number(j.size);
+    return { light, size: n >= SIZES[0] && n <= SIZES[1] ? Math.round(n) : 100 };
+  }
+  // A page that has only one look (<meta name="color-scheme" content="dark">: the games) keeps it, whatever was chosen.
+  const meta = () => { const m = doc.querySelector('meta[name="color-scheme"]'), w = m ? m.content.toLowerCase().split(/[\s,]+/) : []; return { dark: w.includes("dark"), light: w.includes("light") }; };
+  const only = () => { const m = meta(); return m.dark && !m.light ? "dark" : m.light && !m.dark ? "light" : ""; };
+  // A page with its own light/dark choice (<html data-theme>) that was not built with this file in its head: it asked the
+  // device before this file came, so half of it would follow and half not. It keeps its own look until its next build.
+  const late = !!doc.body, own = () => late && html.hasAttribute("data-theme"), light = () => (own() ? "auto" : now.light);
+  const isDark = () => { const o = only(); return o ? o === "dark" : light() === "auto" ? !!device.matches : now.light === "dark"; };
+
+  // ---- window.matchMedia answers for the look, not for the device (only the plain question; everything else is the
+  // browser's own answer) ----
+  const lists = [];
+  if (real) {
+    root.matchMedia = function (q) {
+      const m = /^\s*\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)\s*$/i.exec(String(q));
+      if (!m) return real(q);
+      const want = m[1].toLowerCase() === "dark", fns = new Set();
+      const list = {
+        media: String(q), onchange: null, get matches() { return isDark() === want; },
+        addEventListener(t, fn) { if (t === "change" && fn) fns.add(fn); }, removeEventListener(t, fn) { fns.delete(fn); },
+        addListener(fn) { if (fn) fns.add(fn); }, removeListener(fn) { fns.delete(fn); }, dispatchEvent() { return true; },
+        _tell() { const e = { matches: list.matches, media: list.media, type: "change" }; for (const fn of [...fns, list.onchange]) if (fn) try { typeof fn === "function" ? fn.call(list, e) : fn.handleEvent(e); } catch (x) { console.error(x); } },
+      };
+      lists.push(list);
+      return list;
+    };
+  }
+
+  // ---- the page's own "@media (prefers-color-scheme: ...)" rules: their question is replaced by a yes or a no ----
+  const was = new Map();   // rule -> its own words
+  const YES = "(min-width: 0px)", NO = "(max-width: 0px)", ASK = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi;
+  function rules(list, dark) {
+    for (const r of list) {
+      if (r.media && r.cssRules) {
+        const words = was.has(r) ? was.get(r) : r.media.mediaText;
+        if (/prefers-color-scheme/i.test(words)) {
+          was.set(r, words);
+          const text = light() === "auto" ? words : words.replace(ASK, (_, w) => ((w.toLowerCase() === "dark") === dark ? YES : NO));
+          if (r.media.mediaText !== text) r.media.mediaText = text;
+        }
+      }
+      if (r.cssRules && r.cssRules.length) rules(r.cssRules, dark);
+    }
+  }
+  function sheets(where, dark) { for (const s of [...where.styleSheets, ...(where.adoptedStyleSheets || [])]) { let l = null; try { l = s.cssRules; } catch (e) {} if (l) rules(l, dark); } }
+  function apply() {
+    const dark = isDark();
+    html.dataset.look = dark ? "dark" : "light";
+    html.style.setProperty("--ct-size", String(now.size / 100));
+    if (only()) return;
+    html.style.removeProperty("color-scheme");
+    if (light() !== "auto" || was.size) sheets(doc, dark);
+    // color-scheme (the browser's own parts, and light-dark() in a page's colours): only where the page says it has both
+    if (light() !== "auto") {
+      const m = meta(), cs = root.getComputedStyle(html).colorScheme || "";
+      if ((m.dark && m.light && cs === "normal") || (/\blight\b/.test(cs) && /\bdark\b/.test(cs))) html.style.setProperty("color-scheme", now.light);
+    }
+  }
+  let told = "";
+  function changed() {
+    apply();
+    const key = JSON.stringify([isDark(), now]);
+    if (key === told) return;
+    const darkWas = told ? JSON.parse(told)[0] : null;
+    told = key;
+    if (darkWas !== isDark()) for (const l of lists) l._tell();
+    for (const fn of subs) try { fn(api.get()); } catch (e) { console.error(e); }
+  }
+  const api = root.CTLook = {
+    KEY, SIZES,
+    get: () => ({ light: now.light, size: now.size, dark: isDark() }),
+    get dark() { return isDark(); },
+    get size() { return now.size / 100; },
+    set(o) {
+      const next = Object.assign({}, now, o || {});
+      try { if (next.light === "auto" && next.size === 100) root.localStorage.removeItem(KEY); else root.localStorage.setItem(KEY, JSON.stringify({ light: next.light, size: next.size })); } catch (e) {}
+      now = { light: next.light === "light" || next.light === "dark" ? next.light : "auto", size: Math.max(SIZES[0], Math.min(SIZES[1], Math.round(Number(next.size) || 100))) };
+      changed();
+    },
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    apply,
+  };
+  apply();
+  told = JSON.stringify([isDark(), now]);
+  root.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) { now = read(); changed(); } });   // another tab
+  if (device.addEventListener) device.addEventListener("change", changed);
+  doc.addEventListener("visibilitychange", () => { if (!doc.hidden) changed(); });   // (a page in the background hears of a change late or never)
+  // styles that come later (a window's, a part of the page made by script)
+  if (root.MutationObserver) new MutationObserver((list) => {
+    if (light() === "auto") return;
+    for (const m of list) for (const n of m.addedNodes) if (n.nodeName === "STYLE" || n.nodeName === "LINK") { if (n.nodeName === "LINK") n.addEventListener("load", apply); apply(); return; }
+  }).observe(doc.head || html, { childList: true, subtree: true });
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", () => { if (light() !== "auto") apply(); });
+})(typeof window !== "undefined" ? window : globalThis);
+(function (root) {
+  "use strict";
+  if (!root.Shell) {
+    const q = [], S = root.Shell = { q };
+    for (const n of ["setup", "refresh", "settings", "menu", "window", "away", "back", "gate", "account", "close", "closeMenu"]) S[n] = (...a) => { q.push([n, a]); };
+  }
   if (root.AppsKit || root.__appsKitLoading) return;
   root.__appsKitLoading = true;
   const SITE = "https://jonnystokes.github.io/cooltools/";
@@ -1381,7 +1692,590 @@ if (!window.WindowKit) {
   function builtIn() {
     if (ran || root.AppsKit) return;
     ran = true;
-/* apps-button.js 1.33: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* shell.js: the parts every program of Cool tools shows in the same way (Jon's go of 2026-12-22, "one way for all";
+   system-review\cool-tools-settings.md, section 6). ONE source: Projects\app-kit\shell.js. It is inside the Apps button's
+   files, so a page has it as soon as it has the button, and on the live site it is the LIVE one (apps/button.js): a
+   change here reaches every program when the Apps kit is published. So: only add, never change what a call means.
+   How to use it, with examples: Projects\app-kit\SHELL.md.
+
+     <shell-end></shell-end>          the last thing in the bar's first row: More (three dots), Settings (gear), the circle
+     Shell.setup({ app, name, relay | cloud | state, more, settings, sound, size, lookRows, debug, version, account })
+     Shell.menu(anchor, items)        a menu; a press beside it only closes it
+     Shell.settings(part?)            opens the settings (part: a title to scroll to)
+     Shell.window(title, element)     a small window of the program's own ("Keys")
+     Shell.away(box, { why, retry })  "Can't reach Jon's desktop", the same words everywhere;  Shell.back(box)
+     Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
+     Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
+     Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
+     Shell.look()                     the part Look, for a page that shows it among its own (Settings, This device)
+     Shell.refresh()                  something shown here changed (the state, a setting)
+   Before this file has come the page's copy of the loader keeps the calls and hands them over (apps-loader.js). */
+(function (root) {
+  "use strict";
+  const stub = root.Shell;
+  if (stub && stub.VERSION) return;
+  const VERSION = 1, doc = root.document, SITE = "https://jonnystokes.github.io/cooltools/";
+  if (!doc || !root.customElements) return;
+  const L = () => root.CTLook;
+  const phone = () => root.matchMedia("(max-width: 640px), (max-height: 480px) and (pointer: coarse)").matches;
+  let O = {}, relayOff = [];
+
+  // ---- small helpers -----------------------------------------------------------------------------------------------
+  function h(spec, props, ...kids) {   // h("div.row#id", { text, on: { click } }, ...children)
+    const m = /^([a-z0-9-]+)((?:[.#][\w-]+)*)$/i.exec(spec), e = doc.createElement(m[1]);
+    for (const part of m[2].match(/[.#][\w-]+/g) || []) part[0] === "." ? e.classList.add(part.slice(1)) : (e.id = part.slice(1));
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === "text") e.textContent = v; else if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
+      else if (["value", "checked", "disabled", "hidden"].includes(k)) e[k] = v; else e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat(3)) if (kid !== null && kid !== undefined && kid !== false) e.append(kid instanceof Node ? kid : String(kid));
+    return e;
+  }
+  const ICON = {
+    more: '<circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/>',
+    gear: '<path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm9 4.9v-2.6l-2.5-.5a6.8 6.8 0 0 0-.7-1.6l1.4-2.1-1.8-1.8-2.1 1.4a6.8 6.8 0 0 0-1.6-.7L13.3 3h-2.6l-.5 2.4a6.8 6.8 0 0 0-1.6.7L6.500 4.700 4.700 6.500l1.400 2.100a6.800 6.800 0 0 0-.7 1.600L3 10.700v2.600l2.400.5c.2.6.4 1.100.7 1.600l-1.400 2.100 1.800 1.800 2.100-1.400c.5.300 1 .5 1.600.7l.5 2.400h2.600l.5-2.400c.6-.2 1.100-.4 1.600-.7l2.100 1.400 1.800-1.800-1.400-2.100c.3-.5.5-1 .7-1.600Z" fill-rule="evenodd"/>',
+    person: '<circle cx="12" cy="8.300" r="4"/><path d="M4.200 20.500c.6-4.300 3.800-6.700 7.800-6.700s7.200 2.400 7.800 6.700z"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    tick: '<path d="M5 12.500 10 17.500 19 7" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>',
+    next: '<path d="M9.500 5 16 12l-6.500 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  };
+  function icon(name, size) { const s = h("span.i"); s.innerHTML = `<svg viewBox="0 0 24 24" width="${size || 22}" height="${size || 22}" fill="currentColor" aria-hidden="true">${ICON[name] || ""}</svg>`; return s; }
+
+  const CSS = `
+:host{all:initial;color:inherit;font:15px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.s{--bg:var(--shell-bg,#fff);--fg:var(--shell-fg,#171c28);--mut:var(--shell-muted,#586174);--line:var(--shell-line,#dce1ea);--soft:var(--shell-soft,#f1f3f8);--acc:var(--shell-accent,#2f5fd0);--accfg:var(--shell-accent-text,#fff);--off:#9aa3b2;--ok:#17a34a;--wait:#e08a00;--bad:#d13a34;color-scheme:light}
+.s.d{--bg:var(--shell-bg,#171b22);--fg:var(--shell-fg,#e7ecf3);--mut:var(--shell-muted,#a0a9b8);--line:var(--shell-line,#303845);--soft:var(--shell-soft,#222834);--acc:var(--shell-accent,#84a2ff);--accfg:var(--shell-accent-text,#0b1020);--off:#6f7887;--ok:#35b56a;--wait:#f2b33d;--bad:#f0645c;color-scheme:dark}
+*{box-sizing:border-box}button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+.i{display:grid;place-items:center;flex:none}.i svg{display:block}
+:is(button,select,input,summary,[tabindex]):focus-visible{outline:2px solid var(--acc,#2f5fd0);outline-offset:2px}
+.b{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.b:hover:not(:disabled){border-color:var(--acc)}.b.main{background:var(--acc);border-color:var(--acc);color:var(--accfg)}.b.small{min-height:36px;padding:0 12px;font-size:.92em}
+.b.armed{background:var(--wait);border-color:var(--wait);color:#171107}`;
+  const END = `
+:host{display:inline-flex;flex:none;margin-left:auto;vertical-align:middle}
+.end{display:inline-flex;align-items:center;gap:2px;color:inherit}
+.ib{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:var(--shell-h,40px);height:var(--shell-h,40px);border-radius:10px;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ib::after{content:"";position:absolute;inset:calc((var(--shell-h,40px) - 44px)/2) 0}
+.ib:hover,.ib[aria-expanded=true]{background:rgba(127,127,127,.18)}.ib:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.me{margin-left:4px}.av{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font:700 15px/1 "Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.av.none{background:rgba(127,127,127,.35);color:inherit}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dot{position:absolute;right:calc(50% - 18px);bottom:calc(50% - 18px);width:12px;height:12px;border-radius:50%;background:var(--off);box-shadow:0 0 0 2px var(--shell-bar,var(--ring,#fff))}
+.d{--ring:#171b22}.dot.ok,.dot.busy{background:var(--ok)}.dot.wait{background:var(--wait)}.dot.bad{background:var(--bad)}.dot.busy{animation:p 1s ease-in-out infinite alternate}@keyframes p{to{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.dot.busy{animation:none}}`;
+  const LAYER = `
+:host{position:fixed;inset:0;z-index:2147481600;pointer-events:none}
+.shield{position:fixed;inset:0;pointer-events:auto}
+.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw / var(--z,1) - 16px));max-height:calc(100vh / var(--z,1) - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
+.mi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.mi:hover,.mi:focus-visible{background:var(--soft)}.mi[aria-disabled=true]{opacity:.45;cursor:default}.mi .t{flex:1;min-width:0;overflow-wrap:anywhere}.mi .t small{display:block;color:var(--mut);font-size:.85em}.mi .k{color:var(--mut);font-size:.85em;white-space:nowrap}.mi .i{width:20px;color:var(--acc)}
+@media (pointer:coarse){.mi .k{display:none}}
+.sep{height:1px;margin:6px 8px;background:var(--line)}.mh{padding:8px 12px 4px;color:var(--mut);font-size:.82em;font-weight:650}
+.who{width:min(320px,calc(100vw / var(--z,1) - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who .n{font-size:1.15em;font-weight:700;overflow-wrap:anywhere}.who .st{display:flex;align-items:baseline;gap:8px;margin:12px 0 14px;color:var(--mut)}.who .st i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.who .st .ok,.who .st .busy{background:var(--ok)}.who .st .wait{background:var(--wait)}.who .st .bad{background:var(--bad)}.who .btns{display:grid;gap:8px}`;
+  const PANEL = `
+:host{position:fixed;inset:0;z-index:2147481500;pointer-events:none}
+.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw / var(--z,1) - 16px));max-height:calc(100vh / var(--z,1) - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
+.p.sheet{inset:0;width:auto;max-height:none;border:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+.ph{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 6px 0 18px;border-bottom:1px solid var(--line)}.p.sheet .ph{padding-top:env(safe-area-inset-top)}
+.ph h2{flex:1;margin:0;font-size:1.12em;font-weight:700}.x{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;cursor:pointer}.x:hover{background:var(--soft)}
+.pb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 22px}`;
+  const ROWS = `
+section{padding:14px 0 4px}section+section{border-top:1px solid var(--line)}
+h3{margin:0 0 2px;font-size:1em;font-weight:700}.sn{margin:0 0 4px;color:var(--mut);font-size:.87em}
+.r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px 0;min-height:48px}.r .l{flex:1 1 9em;min-width:0}.r .l b{font-weight:600}.r .l small{display:block;color:var(--mut);font-size:.87em;overflow-wrap:anywhere}.r .c{flex:0 1 auto;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;max-width:100%}
+.r.wide .c{flex:1 1 100%;justify-content:flex-start}.r.note{min-height:0;padding:4px 0;color:var(--mut);font-size:.9em}
+.sw{all:unset;box-sizing:border-box;position:relative;flex:none;width:52px;height:30px;border-radius:99px;background:var(--off);cursor:pointer;transition:background .15s}.sw::before{content:"";position:absolute;inset:-7px -4px}.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.35);transition:left .15s}.sw[aria-checked=true]{background:var(--ok)}.sw[aria-checked=true]::after{left:25px}.sw:disabled{opacity:.45;cursor:default}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:100%}.seg button{all:unset;box-sizing:border-box;min-height:40px;padding:0 13px;display:grid;place-items:center;cursor:pointer;font-weight:500;font-size:.95em}.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--acc);color:var(--accfg);font-weight:650}.seg button:focus-visible{outline:2px solid var(--fg);outline-offset:-3px}
+select,input[type=text]{min-height:42px;max-width:100%;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.am{display:flex;align-items:center;gap:10px;flex:1 1 100%}.r.amount .c{flex:1 1 12em}.am input{flex:1;min-width:90px;height:32px;margin:0;accent-color:var(--acc)}.am output{min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
+.pk{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:42px;padding:0 6px 0 13px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}.pk span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk:hover{border-color:var(--acc)}
+.norm{margin:4px 0 8px}details.adv{border-top:1px solid var(--line);margin-top:8px}details.adv>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:52px;font-weight:700;cursor:pointer;color:var(--acc)}details.adv>summary::-webkit-details-marker{display:none}details.adv>summary .i{transition:transform .12s}details.adv[open]>summary .i{transform:rotate(90deg)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-size:.9em}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}`;
+  const AWAY = `
+:host{display:block}.w{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:min(60vh,420px);padding:24px;text-align:center;color:var(--fg);background:transparent}
+.w i{width:22px;height:22px;border-radius:50%;background:var(--off)}.w h2{margin:4px 0 0;font-size:1.35em;font-weight:700}.w p{margin:0;max-width:30em;color:var(--mut)}.w .b{margin-top:8px}
+.line{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--fg)}.line i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.line span{flex:1;min-width:0}`;
+
+  const dark = () => (O.dark !== undefined ? !!O.dark : L() ? L().dark : root.matchMedia("(prefers-color-scheme: dark)").matches);
+  const themed = new Set();   // every ".s" box on the page: light or dark with the look
+  function box(cls) { const e = h("div.s" + (cls ? "." + cls : "")); e.classList.toggle("d", dark()); themed.add(e); return e; }
+  const paint = () => { for (const e of themed) { if (e.isConnected || e.keep) e.classList.toggle("d", dark()); else themed.delete(e); } };
+  function layer(css, name) {
+    const host = h("div", { class: "shell-" + name }), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + css }), b);
+    // (its keys are its own: a page that takes Space or Enter on document must not take them from a control in here)
+    host.addEventListener("keydown", (e) => { if (e.key !== "Escape") e.stopPropagation(); });
+    (doc.fullscreenElement || doc.body).append(host);
+    b.style.setProperty("--z", String(zoomAt(host)));
+    return { host, sr, b };
+  }
+  // A page that zooms its body ("Size of everything") zooms these layers too: what is measured on the screen
+  // (getBoundingClientRect, innerWidth, a pointer's place) is divided by it before it becomes a place in here.
+  const zoomAt = (e) => (e && e.currentCSSZoom) || parseFloat(root.getComputedStyle(doc.body).zoom) || 1;
+
+  // ---- who is at this browser, and how the PC is ----------------------------------------------------------------------
+  const hue = (s) => { let n = 0; for (const c of String(s)) n = (n * 31 + c.codePointAt(0)) % 360; return n; };
+  const KIND = { main: "Main admin", admin: "Admin", guest: "Guest" };
+  function account() {
+    const R = relay();
+    if (R && R.account) return R.account();
+    try { return JSON.parse(root.localStorage.getItem("relay-account") || "null"); } catch (e) { return null; }
+  }
+  const relay = () => O.relay || (O.cloud && O.cloud.R) || null;   // (R: the cloud kit's relay client)
+  const nameOf = (a) => (!a ? "" : a.kind === "guest" && !/\d/.test(a.name) && a.number ? "guest " + a.number : a.name);
+  function avatar(a, cls) {
+    const e = h("span.av" + (cls || ""));
+    if (!a) { e.classList.add("none"); e.append(icon("person", 20)); return e; }
+    e.style.setProperty("--hue", hue(a.id || a.name));
+    e.append(a.kind === "guest" ? "G" : (Array.from(String(nameOf(a)).trim())[0] || "?").toUpperCase());
+    const base = relay() && relay().base;
+    if (base && a.id) {
+      let v = ""; try { v = root.localStorage.getItem("relay-picture") || ""; } catch (x) {}
+      const img = new Image(); img.alt = ""; img.onload = () => { if (img.naturalWidth) e.append(img); };
+      img.src = `${base}/svc/files/picture/${encodeURIComponent(a.id)}?v=${encodeURIComponent(v)}`;
+    }
+    return e;
+  }
+  const pcName = () => { const R = relay(), n = R && R.pcName ? R.pcName() : ""; return n && n !== "your PC" ? n : "Jon's desktop"; };
+  // { tone: "ok" | "busy" | "wait" | "bad" | "off" | "", words }
+  function state() {
+    if (typeof O.state === "function") return O.state() || { tone: "", words: "" };
+    if (O.cloud && O.cloud.state) { const s = O.cloud.state; return { tone: s.tone || "off", words: (s.words || []).join(" ") }; }
+    const R = relay(), s = R && R.status ? R.status.state : "";
+    if (!R) return { tone: "", words: "" };
+    if (s === "connected" || s === "ready") return { tone: "ok", words: "Connected to " + pcName() };
+    if (s === "starting") return { tone: "busy", words: R.status.why || "Starting…" };
+    if (s === "off") return { tone: "off", words: away.words({ kind: "off", info: R.status.info }).head };
+    if (s === "offline") return { tone: "off", words: `Can't reach ${pcName()}.` };
+    if (s === "reload") return { tone: "wait", words: "This page is out of date: reload it." };
+    return R._me ? { tone: "ok", words: "Connected to " + pcName() } : { tone: "off", words: "Not connected yet" };
+  }
+  function openAccount() {
+    if (O.account) return O.account();
+    if (O.cloud && O.cloud.account) return O.cloud.account();
+    const live = root.location.href.startsWith(SITE) || /^https?:\/\/(127\.0\.0\.1|localhost)/.test(root.location.href);
+    const url = live ? new URL("../settings/account.html", root.location.href.split("#")[0]).href : SITE + "settings/account.html";
+    if (root.WindowKit) root.WindowKit.open(url, { title: "Account", name: "account", width: 440, height: 660 }); else root.open(url, "_blank", "noopener");
+  }
+  function whoCard(anchor) {
+    const a = account(), s = state();
+    const go = (words, main) => h("button.b" + (main ? ".main" : ""), { type: "button", text: words, on: { click: () => { closeMenu(); openAccount(); } } });
+    const card = h("div.who", null, h("div.top", null, avatar(a), h("div", null, h("div.n", { text: a ? nameOf(a) : "Not signed in" }), a && KIND[a.kind] ? h("div", { text: KIND[a.kind], style: "color:var(--mut);font-size:.9em" }) : null)),
+      s.words ? h("div.st", null, h("i." + (s.tone || "off")), h("span", { text: s.words })) : h("div", { style: "height:14px" }),
+      h("div.btns", null, !a ? go("Sign in", true) : a.kind === "guest" ? go("Set up user", true) : go("Account", true)));
+    popup(anchor, card);
+  }
+
+  // ---- menus --------------------------------------------------------------------------------------------------------
+  let open = null;   // { l, anchor }
+  function closeMenu(pressed) {
+    if (!open) return;
+    const m = open; open = null;
+    if (m.anchor && m.anchor.setAttribute) m.anchor.setAttribute("aria-expanded", "false");
+    if (m.stop) m.stop();
+    if (pressed) { m.panel.remove(); setTimeout(() => m.l.host.remove(), 1500); } else m.l.host.remove();
+    if (!pressed && m.back && m.back.focus) try { m.back.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function popup(anchor, content, at) {
+    const same = open && open.anchor === anchor;
+    closeMenu();
+    if (same) return null;
+    const l = layer(LAYER, "layer"), shield = h("div.shield"), panel = h("div.menu", { tabindex: "-1" }, content), eat = (e) => { e.preventDefault(); e.stopPropagation(); };
+    // the rule for every menu (Jon, 2026-11-12): a press beside it only closes it. The layer stays until that press's
+    // click has come and been stopped: a click goes to whatever is under the finger when it lifts.
+    shield.addEventListener("pointerdown", (e) => { eat(e); closeMenu(true); });
+    for (const t of ["pointerup", "mousedown", "touchstart"]) shield.addEventListener(t, eat, { passive: false });
+    shield.addEventListener("click", (e) => { eat(e); closeMenu(); l.host.remove(); });
+    shield.addEventListener("contextmenu", (e) => { eat(e); closeMenu(); l.host.remove(); });
+    l.b.append(shield, panel);
+    const place = () => {
+      const z = zoomAt(l.host), W = root.innerWidth / z, H = root.innerHeight / z, m = anchor && anchor.getBoundingClientRect && !at ? anchor.getBoundingClientRect() : null;
+      const r = at ? { left: at.x / z, right: at.x / z, top: at.y / z, bottom: at.y / z } : m ? { left: m.left / z, right: m.right / z, top: m.top / z, bottom: m.bottom / z } : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
+      const w = panel.offsetWidth, hh = panel.offsetHeight, right = r.left + r.right > W;
+      panel.style.left = Math.max(8, Math.min(right ? r.right - w : r.left, W - w - 8)) + "px";
+      panel.style.top = Math.max(8, r.bottom + 6 + hh <= H - 8 ? r.bottom + 6 : r.top - hh - 6 >= 8 ? r.top - hh - 6 : H - hh - 8) + "px";
+    };
+    const key = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMenu(); return; }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const all = [...panel.querySelectorAll(".mi:not([aria-disabled=true]), button.b")], i = all.indexOf(l.sr.activeElement);
+      if (all.length) { e.preventDefault(); e.stopPropagation(); all[(i + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length].focus(); }
+    };
+    root.addEventListener("keydown", key, true);
+    root.addEventListener("resize", closeSoon);
+    const back = doc.activeElement;
+    open = { l, panel, anchor, back: back && back !== doc.body ? back : null, stop() { root.removeEventListener("keydown", key, true); root.removeEventListener("resize", closeSoon); } };
+    if (anchor && anchor.setAttribute) anchor.setAttribute("aria-expanded", "true");
+    place();
+    const first = panel.querySelector(".mi:not([aria-disabled=true]), button.b");
+    (first || panel).focus({ preventScroll: true });
+    return panel;
+  }
+  const closeSoon = () => closeMenu();
+  // items: { text, sub, key, on (a tick), off (cannot be used now), run }, "-" (a line), { head: "words" }; null is left out
+  function menu(anchor, items, at) {
+    const kids = [];
+    for (const it of (typeof items === "function" ? items() : items) || []) {
+      if (!it) continue;
+      if (it === "-") { if (kids.length && !kids[kids.length - 1].classList.contains("sep")) kids.push(h("div.sep")); continue; }
+      if (it.head) { kids.push(h("div.mh", { text: it.head })); continue; }
+      const tick = it.on !== undefined;
+      kids.push(h("button.mi", { type: "button", role: tick ? "menuitemcheckbox" : "menuitem", "aria-checked": tick ? String(!!it.on) : null, "aria-disabled": it.off ? "true" : null, title: typeof it.off === "string" ? it.off : null,
+        on: { click: () => { if (it.off) return; closeMenu(); if (it.run) it.run(); } } },
+      tick ? (it.on ? icon("tick", 18) : h("span.i")) : null, h("span.t", null, it.text, typeof it.off === "string" ? h("small", { text: it.off }) : it.sub ? h("small", { text: it.sub }) : null), it.key ? h("span.k", { text: it.key }) : null));
+    }
+    while (kids.length && kids[kids.length - 1].classList.contains("sep")) kids.pop();
+    const list = h("div", { role: "menu" }, kids);
+    return popup(anchor, list, at);
+  }
+
+  // ---- windows of the page itself: the settings, "Keys" -------------------------------------------------------------
+  // On a computer at the right, under the bar, open until closed (so a change is seen while it is made); on a phone a
+  // sheet over everything, and the phone's Back closes it (a step in the history that never stays behind).
+  let win = null;
+  function openWindow(title, body, o) {
+    o = o || {};
+    if (win) win.close();
+    const l = layer(PANEL + ROWS, "panel"), back = doc.activeElement;
+    const p = h("div.p", { role: "dialog", "aria-label": title, tabindex: "-1" }, h("div.ph", null, h("h2", { text: title }), h("button.x", { type: "button", "aria-label": "Close", title: "Close (Escape)", on: { click: () => me.close() } }, icon("close"))), h("div.pb", null, body));
+    l.b.append(p);
+    let step = false;
+    const place = () => {
+      const sheet = phone();
+      p.classList.toggle("sheet", sheet);
+      if (sheet) { p.style.cssText = ""; if (!step) try { root.history.pushState(Object.assign({}, root.history.state, { shellSheet: 1 }), ""); step = true; } catch (e) {} return; }
+      const z = zoomAt(l.host), W = root.innerWidth / z, H = root.innerHeight / z, a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom / z + 8 : 60, H - 260);
+      l.b.style.setProperty("--z", String(z));
+      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? W - a.right / z - 40 : 8) + "px"; p.style.maxHeight = H - Math.max(8, top) - 8 + "px";
+    };
+    const pop = () => { if (step && !(root.history.state && root.history.state.shellSheet)) { step = false; me.close(); } };
+    const key = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !open && !(root.WindowKit && root.WindowKit.windows.length)) { e.preventDefault(); me.close(); } };
+    const me = win = {
+      el: p, title, place, close() {
+        if (win !== me) return;
+        win = null;
+        root.removeEventListener("resize", place); root.removeEventListener("popstate", pop); root.removeEventListener("keydown", key);
+        l.host.remove();
+        if (step && root.history.state && root.history.state.shellSheet) root.history.back();
+        if (o.anchor) o.anchor.setAttribute("aria-expanded", "false");
+        if (back && back.focus && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {}
+        if (o.onClose) o.onClose();
+      },
+    };
+    root.addEventListener("resize", place); root.addEventListener("popstate", pop); root.addEventListener("keydown", key);
+    if (o.anchor) o.anchor.setAttribute("aria-expanded", "true");
+    place();
+    p.focus({ preventScroll: true });
+    return me;
+  }
+
+  // ---- the settings ---------------------------------------------------------------------------------------------------
+  // A row: { kind, label, help, get(), set(v), when(), def }; kinds: switch, choice, amount, pick, button, text, note, custom.
+  let drawn = [];   // the rows on the screen: { sync() }
+  const val = (x, ...a) => (typeof x === "function" ? x(...a) : x);
+  function row(r) {
+    if (!r) return null;
+    if (r instanceof Node) return r;
+    if (typeof r === "string") r = { kind: "note", text: r };
+    const kind = r.kind || (r.options ? "choice" : r.max !== undefined ? "amount" : r.run ? "button" : r.el ? "custom" : "switch");
+    const small = h("small"), label = h("div.l", null, h("b", { text: val(r.label) || "" }), small), c = h("div.c");
+    const e = h("div.r." + kind + (r.wide ? ".wide" : ""), null, kind === "note" || (kind === "custom" && !r.label) ? null : label, c);
+    let sync = () => {};
+    const put = async (v) => { try { await r.set(v); } catch (x) { console.error(x); } refresh(); };
+    if (kind === "note") { e.replaceChildren(val(r.text)); sync = () => { e.textContent = val(r.text); }; }
+    else if (kind === "switch") {
+      const b = h("button.sw", { type: "button", role: "switch", "aria-label": val(r.label) });
+      b.addEventListener("click", () => put(b.getAttribute("aria-checked") !== "true"));
+      label.addEventListener("click", () => { if (!b.disabled) b.click(); });
+      c.append(b); sync = () => { b.setAttribute("aria-checked", String(!!r.get())); b.disabled = !!val(r.off); };
+    } else if (kind === "choice") {
+      const opts = val(r.options), short = !r.list && opts.length <= 4 && opts.reduce((n, o) => n + String(o[1]).length, 0) <= 38;
+      if (short) {
+        const seg = h("div.seg", { role: "group", "aria-label": val(r.label) }, opts.map(([v, words]) => { const b = h("button", { type: "button", text: words, on: { click: () => put(v) } }); b.v = v; return b; }));
+        c.append(seg); sync = () => { const now = r.get(); for (const b of seg.children) { b.setAttribute("aria-pressed", String(b.v === now)); b.disabled = !!val(r.off); } };
+      } else {
+        const s = h("select", { "aria-label": val(r.label) }, opts.map(([v, words], i) => h("option", { value: String(i), text: words })));
+        s.addEventListener("change", () => put(opts[Number(s.value)][0]));
+        c.append(s); sync = () => { s.value = String(opts.findIndex((o) => o[0] === r.get())); s.disabled = !!val(r.off); };
+      }
+    } else if (kind === "amount") {
+      const words = (v) => (r.show ? r.show(v) : v + (r.unit || "")), i = h("input", { type: "range", min: r.min, max: r.max, step: r.step || 1, "aria-label": val(r.label) }), o = h("output");
+      let mine = false;
+      i.addEventListener("input", () => { mine = true; o.textContent = words(Number(i.value)); if (r.live) r.set(Number(i.value)); });
+      i.addEventListener("change", () => { mine = false; put(Number(i.value)); });
+      c.append(h("div.am", null, i, o)); sync = () => { if (mine) return; i.value = r.get(); o.textContent = words(r.get()); i.disabled = !!val(r.off); };
+    } else if (kind === "pick") {
+      const t = h("span"), b = h("button.pk", { type: "button", on: { click: () => r.run(b) } }, t, icon("next", 18));
+      c.append(b); sync = () => { t.textContent = val(r.value) || "Choose…"; b.disabled = !!val(r.off); };
+    } else if (kind === "button") {
+      const b = h("button.b.small", { type: "button", text: val(r.text) || val(r.label) });
+      if (r.twice) twice(b, r.twice, () => { r.run(b); refresh(); }); else b.addEventListener("click", () => { r.run(b); refresh(); });
+      if (!r.text) label.querySelector("b").textContent = val(r.about) || "";
+      c.append(b); sync = () => { b.disabled = !!val(r.off); };
+    } else if (kind === "text") {
+      const i = h("input", { type: "text", "aria-label": val(r.label), placeholder: r.placeholder || "" });
+      i.addEventListener("change", () => put(i.value)); c.append(i); sync = () => { if (i.getRootNode().activeElement !== i) i.value = r.get() || ""; };
+    } else { const x = val(r.el); if (r.css) c.append(Object.assign(doc.createElement("style"), { textContent: r.css })); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
+    const all = () => { const help = val(r.help); small.textContent = help || ""; small.hidden = !help; e.hidden = r.when ? !r.when() : false; sync(); };
+    all();
+    drawn.push({ e, sync: all });
+    return e;
+  }
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function section(s) {
+    const rows = (val(s.rows) || []).filter(Boolean), e = h("section", { "data-part": s.title || "" }, s.title ? h("h3", { text: s.title }) : null, s.note ? h("p.sn", { text: s.note }) : null, rows.map(row));
+    const defs = rows.filter((r) => r.def !== undefined && r.set && r.get);
+    if (defs.length || s.reset) {
+      const b = h("button.b.small.norm", { type: "button", text: "Back to normal", on: { click: async () => { for (const r of defs) if (!same(r.get(), r.def)) await r.set(r.def); if (s.reset) await s.reset(); refresh(); } } });
+      e.append(b);
+      drawn.push({ e: b, sync: () => { b.hidden = !(s.changed ? s.changed() : defs.some((r) => (!r.when || r.when()) && !same(r.get(), r.def))); } });
+      drawn[drawn.length - 1].sync();
+    }
+    return e;
+  }
+  function lookPart() {
+    const rows = [];
+    if (O.light !== false && L()) rows.push({ kind: "choice", label: "Light or dark", options: [["auto", "Automatic"], ["light", "Light"], ["dark", "Dark"]], get: () => L().get().light, set: (v) => L().set({ light: v }), def: "auto" });
+    if (O.size && L()) rows.push({ kind: "amount", label: "Size of everything", min: L().SIZES[0], max: L().SIZES[1], step: 5, unit: "%", get: () => L().get().size, set: (v) => L().set({ size: v }), def: 100 });
+    const shared = rows.length;
+    rows.push(...(val(O.lookRows) || []));
+    return rows.length ? { title: "Look", note: shared ? (shared > 1 ? "Light or dark and the size count for all programs on this device." : "Light or dark counts for all programs on this device.") : "", rows } : null;
+  }
+  function debugPart() {
+    const facts = [["This program", `${O.name || doc.title} ${val(O.version) || (root.AppsKit && root.AppsKit.version ? root.AppsKit.version.own : "")}`.trim()], ["Apps kit", root.AppsKit ? root.AppsKit.VERSION : ""],
+      ["Signed in as", (() => { const a = account(); return a ? nameOf(a) + (KIND[a.kind] ? ` (${KIND[a.kind].toLowerCase()})` : "") : "nobody"; })()], ["State", state().words]].filter((f) => f[1]);
+    return { title: "Debug", rows: [h("dl", null, facts.map(([k, v]) => [h("dt", { text: k }), h("dd", { text: v })]))].concat(val(O.debug) || []) };
+  }
+  function body() {
+    drawn = [];
+    const own = (val(O.settings) || []).filter(Boolean), sound = O.sound ? (() => { const s = val(O.sound); return Array.isArray(s) ? { title: "Sound and voice", rows: s.filter((r) => !(r && r.advanced)), adv: s.filter((r) => r && r.advanced) } : s && s.rows ? Object.assign({ title: "Sound and voice" }, s) : null; })() : null;
+    const front = [lookPart(), sound, ...own.filter((s) => !s.advanced)].filter(Boolean), deep = [...(sound && sound.adv && sound.adv.length ? [{ title: "Sound and voice", rows: sound.adv }] : []), ...own.filter((s) => s.advanced), debugPart()];
+    return [front.map(section), h("details.adv", null, h("summary", null, icon("next", 18), "Advanced"), deep.map(section))];
+  }
+  function settings(part, anchor) {
+    if (win && win.isSettings && !part) { win.close(); return null; }
+    const a = anchor || gearOf(), w = openWindow("Settings", body(), { anchor: a });
+    w.isSettings = true;
+    if (part) { const e = [...w.el.querySelectorAll("[data-part]")].find((x) => x.dataset.part === part); if (e) { const d = e.closest("details"); if (d) d.open = true; e.scrollIntoView({ block: "start" }); } }
+    return w;
+  }
+  const gearOf = () => { for (const e of doc.querySelectorAll("shell-end")) if (e.offsetParent !== null || e.getClientRects().length) return e._gear; return null; };
+  function rowsElement(sections) {   // a page's own settings, in the page (the Settings program)
+    const host = h("div"), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + ROWS + ".s section:first-child{padding-top:0}" }), b);
+    b.append(...(Array.isArray(sections) && sections.length && (sections[0].rows || sections[0].title) ? sections : [{ rows: sections }]).map(section));
+    return host;
+  }
+
+  // ---- a second tap ----------------------------------------------------------------------------------------------------
+  function twice(btn, words, fn) {
+    const own = btn.textContent;
+    let until = 0, t = 0;
+    const calm = () => { until = 0; clearTimeout(t); btn.textContent = own; btn.classList.remove("armed"); };
+    btn.addEventListener("click", (e) => {
+      const now = Date.now();
+      if (now < until - 2500) return;   // (the second half of a double click)
+      if (now < until) { calm(); fn(e); return; }
+      until = now + 3000; btn.textContent = words; btn.classList.add("armed"); clearTimeout(t); t = setTimeout(calm, 3000);
+    });
+    return btn;
+  }
+
+  // ---- the PC is away, or may not be used -------------------------------------------------------------------------------
+  function away(where, o) {
+    o = o || {};
+    back(where);
+    const w = away.words(o), host = h("div", { class: "shell-away" }), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + AWAY }), b);
+    const btn = o.retry ? h("button.b" + (o.line ? ".small" : ""), { type: "button", text: "Try again", on: { click: async () => { btn.disabled = true; try { await o.retry(); } finally { btn.disabled = false; } } } }) : null;
+    // line: true = something is on the screen already and stays: one line above it
+    b.append(o.line ? h("div.line", { role: "status" }, h("i"), h("span", { text: w.head }), btn) : h("div.w", { role: "status" }, h("i"), h("h2", { text: w.head }), h("p", { text: w.text }), btn));
+    o.line ? where.prepend(host) : where.append(host);
+    return host;
+  }
+  // o: what relay-client answered ({ why, kind, info, status }), or nothing
+  away.words = (o) => {
+    o = o || {};
+    const pc = pcName(), self = o.retry === undefined && !o.waits ? "" : " Trying again by itself.";
+    if (o.kind === "offline" || root.navigator.onLine === false) return { head: "No internet here.", text: "This device is offline." + self };
+    if (o.kind === "off" && o.info && o.info.on === false) return { head: `PC Relay is switched off on ${pc}.`, text: "It is switched on at the computer." + self };
+    if (o.kind === "reload") return { head: "This page is out of date.", text: "Reload it." };
+    return { head: `Can't reach ${pc}.`, text: "It may be off or asleep, or there is no internet here." + self };
+  };
+  function back(where) { for (const e of [...where.children]) if (e.classList.contains("shell-away")) e.remove(); }
+  // need: "signin" (nobody is signed in), "right" (this person may not), "offer" (the PC does not offer it)
+  function gate(where, o) {
+    back(where);
+    const a = account(), what = o.program || O.name || "this", pc = pcName(), main = a && a.kind === "main";
+    const T = o.need === "signin" ? { head: `Sign in to use ${what}.`, text: "", btn: "Sign in" }
+      : o.need === "right" && !main ? { head: `${nameOf(a) || "You"} may not use ${what}.`, text: "Jon can allow it in Settings.", btn: "Switch user" }
+      : { head: `${what} is not running on ${pc}.`, text: main ? "It is not in PC Relay's list of programs, or it is switched off there (Settings, Programs)." : "Try again later.", btn: "" };
+    const host = h("div", { class: "shell-away" }), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + AWAY }), b);
+    b.append(h("div.w", { role: "status" }, h("h2", { text: T.head }), T.text ? h("p", { text: T.text }) : null, T.btn ? h("button.b.main", { type: "button", text: T.btn, on: { click: openAccount } }) : o.retry ? h("button.b", { type: "button", text: "Try again", on: { click: o.retry } }) : null));
+    where.append(host);
+    return host;
+  }
+
+  // ---- <shell-end> -----------------------------------------------------------------------------------------------------
+  const ends = new Set();
+  class End extends HTMLElement {
+    constructor() {
+      super();
+      const sr = this.attachShadow({ mode: "open" });
+      this._b = box("end"); this._b.keep = true;
+      this._more = h("button.ib.more", { type: "button", "aria-label": "More", title: "More", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => menu(this._more, O.more) } }, icon("more"));
+      this._gear = h("button.ib.gear", { type: "button", "aria-label": "Settings", title: "Settings", "aria-haspopup": "dialog", "aria-expanded": "false", on: { click: () => settings("", this._gear) } }, icon("gear"));
+      this._me = h("button.ib.me", { type: "button", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => whoCard(this._me) } });
+      this._b.append(this._more, this._gear, this._me);
+      sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + END }), this._b);
+      for (const t of ["keydown", "keypress", "keyup"]) sr.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
+    }
+    connectedCallback() { ends.add(this); this.draw(); }
+    disconnectedCallback() { ends.delete(this); }
+    draw() {
+      const a = account(), s = state(), items = O.more ? (typeof O.more === "function" ? null : O.more) : [];
+      this._more.hidden = !O.more || (items && !items.length);
+      this._gear.hidden = O.settings === false;
+      this._me.hidden = O.person === false;
+      const who = JSON.stringify([a, relay() && relay().base, (() => { try { return root.localStorage.getItem("relay-picture"); } catch (e) { return ""; } })()]);
+      if (who !== this._who) { this._who = who; for (const x of this._me.querySelectorAll(".av")) x.remove(); this._me.prepend(avatar(a)); }
+      let dot = this._me.querySelector(".dot");
+      if (!s.tone) { if (dot) dot.remove(); } else { if (!dot) this._me.append(dot = h("span.dot")); dot.className = "dot " + s.tone; }
+      const words = (a ? nameOf(a) : "Not signed in") + (s.words ? " · " + s.words : "");
+      this._me.title = words; this._me.setAttribute("aria-label", "You: " + words);
+    }
+  }
+
+  function refresh() {
+    paint();
+    if (win && !phone()) win.place();
+    for (const e of ends) e.draw();
+    drawn = drawn.filter((r) => r.e.isConnected || !r.e.parentNode);
+    for (const r of drawn) try { r.sync(); } catch (e) { console.error(e); }
+  }
+  function setup(o) {
+    O = Object.assign({}, O, o || {});
+    for (const off of relayOff) try { off(); } catch (e) {}
+    relayOff = [];
+    const R = relay();
+    if (R && R.on) relayOff.push(R.on("account", refresh), R.on("status", refresh));
+    if (O.cloud && O.cloud.on) { const off = O.cloud.on("state", refresh); if (typeof off === "function") relayOff.push(off); }
+    refresh();
+  }
+  root.addEventListener("storage", (e) => { if (e.key === "relay-picture" || e.key === "relay-account" || e.key === null) refresh(); });
+  if (L()) L().on(() => refresh());
+  root.addEventListener("online", refresh); root.addEventListener("offline", refresh);
+
+  // ---- at each visit, on the live site: this device's mark, and "Please choose a password" ----------------------------
+  // Jon's rules of 2026-12-22 (PC Relay 3.6): somebody without a password signs in only on a device the PC knows, by a
+  // mark the browser keeps (localStorage "relay-mark", never deleted). A page with a new relay client fetches it by itself;
+  // for all others this does, once. And who has no password is asked for one, in a friendly way: at most once a day
+  // ("ct-askpw": { id, until }), never while somebody types or a window is open; "Later" is always there.
+  const kept = (k) => { try { return JSON.parse(root.localStorage.getItem(k) || "null") || {}; } catch (e) { return {}; } };
+  const keep = (k, v) => { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const HOUR = 3600000, MIN = 5;
+  let pcAt = "";
+  async function ask(path, json) {   // one request to the PC, as this browser's person: { status, d } or null
+    const pass = kept("relay-pass").pass, app = O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");
+    try {
+      if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
+      if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + (path[0] === "/" ? path : "/relay/" + path), { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+        headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
+      let d = {};
+      try { d = await r.json(); } catch (e) {}
+      return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
+    } catch (e) { return null; }
+  }
+  // Has the main admin muted notifications here or everywhere (the bell in Home Link; Settings, Notifications)? A page that
+  // rings by itself asks this first. No answer, another person, no Home Link: not muted.
+  async function quiet() {
+    const a = account();
+    if (!a || a.kind !== "main") return false;
+    const r = await Promise.race([ask("/svc/home-link/api/notify"), new Promise((f) => setTimeout(() => f(null), 2500))]);
+    const m = (r && r.ok && r.d.mute) || {}, on = (k) => !!k && (m[k] === true || m[k] > Date.now() / 1000);
+    return on("all") || on(r && r.d && r.d.here);
+  }
+  async function visit() {
+    const a = account();
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    if (framed || !a || !kept("relay-pass").pass || !root.location.href.startsWith(SITE) || /\/account\.html/.test(root.location.pathname)) return;
+    if (!kept("relay-mark").mark && !(kept("ct-nomark").until > Date.now())) {
+      const r = await ask("mark", {});
+      if (r && r.ok && r.d.mark) { if (!kept("relay-mark").mark) keep("relay-mark", { mark: r.d.mark, at: Date.now() }); }
+      else if (r) keep("ct-nomark", { until: Date.now() + HOUR });   // (a relay before 3.6 does not know the request)
+    }
+    const last = kept("ct-askpw");
+    if ((a.kind !== "user" && a.kind !== "admin") || (last.id === a.id && last.until > Date.now())) return;
+    const r = await ask("me");
+    if (!r || !r.ok || !r.d.min_password) return;   // the PC is away, or an older relay: the next visit
+    if (!r.d.ask_password) { keep("ct-askpw", { id: a.id, until: Date.now() + 6 * HOUR }); return; }
+    const calm = () => { let e = doc.activeElement; while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement; return !doc.hidden && !win && !open && !(root.WindowKit && root.WindowKit.windows.length) && !(e && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.isContentEditable) && (e.value || e.textContent)) && !doc.querySelector("dialog[open]"); };
+    for (let i = 0; i < 120; i++) { if (calm()) return passwordCard(a); await new Promise((f) => setTimeout(f, 5000)); }
+  }
+  const CARD = `
+:host{position:fixed;inset:0;z-index:2147483000}
+.shade{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:14px;background:rgba(8,12,22,.55);overflow:auto}
+.card{width:min(460px,100%);padding:24px;border-radius:18px;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45);font-size:18px;outline:none}
+.card h2{margin:0 0 10px;font-size:25px;line-height:1.2}.card p{margin:0 0 14px}.card .n{font-size:16px;color:var(--mut)}
+.pw{position:relative;margin:0 0 12px}.pw input{width:100%;height:56px;padding:0 92px 0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px}
+.pw input:focus{border-color:var(--acc);outline:none}.pw button{position:absolute;right:6px;top:8px;height:40px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--acc);font-weight:650;font-size:17px}
+.say{min-height:1.4em;margin:0 0 8px!important;color:var(--bad,#d23b3b);font-weight:600}.say:empty{min-height:0;margin:0!important}
+.two{display:flex;gap:10px}.two .b{flex:1;min-height:54px;font-size:18px}`;
+  function passwordCard(a) {
+    const l = layer(CARD, "ask"), back = doc.activeElement;
+    const later = () => { keep("ct-askpw", { id: a.id, until: Date.now() + 20 * HOUR }); done(); };
+    const done = () => { l.host.remove(); if (back && back.focus && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {} };
+    const inp = h("input", { type: "password", "aria-label": "Your new password", autocomplete: "new-password", autocapitalize: "none", spellcheck: "false", maxlength: "200" });
+    const show = h("button", { type: "button", text: "Show", on: { click: () => { const on = inp.type === "password"; inp.type = on ? "text" : "password"; show.textContent = on ? "Hide" : "Show"; inp.focus(); } } });
+    const say = h("p.say", { role: "status" }), save = h("button.b.main", { type: "submit", text: "Save" });
+    const form = h("form", null, h("div.pw", null, inp, show), h("p.n", { text: "5 letters or numbers, or more. Jon can see this password, so take one you don't use anywhere else." }), say,
+      h("div.two", null, h("button.b", { type: "button", text: "Later", on: { click: later } }), save));
+    const card = h("div.card", { role: "dialog", "aria-modal": "true", "aria-label": "Please choose a password", tabindex: "-1" }, h("h2", { text: "Please choose a password" }),
+      h("p", { text: `Hello ${a.name}! With a password you can sign in on any phone or computer, and nobody else can use your name.` }), form);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (inp.value.length < MIN) { say.textContent = inp.value ? "That is too short: take 5 letters or numbers, or more." : "Type a password first."; inp.focus(); return; }
+      save.disabled = true; say.textContent = "";
+      const r = await ask("me", { password: inp.value });
+      save.disabled = false;
+      if (!r || !r.ok) { say.textContent = (r && r.d.why) || `${pcName()} did not answer. Try again, or press Later.`; return; }
+      keep("ct-askpw", { id: a.id, until: Date.now() + 24 * HOUR });
+      card.replaceChildren(h("h2", { text: "Thank you!" }), h("p", { text: "From now on you sign in with your name and this password." }), h("div.two", null, h("button.b.main", { type: "button", text: "Good", on: { click: done } })));
+      card.querySelector("button").focus();
+    });
+    // (its keys are not the page's: a letter typed here is no command there; Escape = Later)
+    for (const t of ["keydown", "keypress", "keyup"]) card.addEventListener(t, (e) => { e.stopPropagation(); if (t === "keydown" && e.key === "Escape") { e.preventDefault(); if (card.contains(form)) later(); else done(); } });
+    l.b.append(h("div.shade", null, card));
+    (phone() ? card : inp).focus({ preventScroll: true });
+  }
+  // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
+  function used() {
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    const b = doc.querySelector("apps-button[app]"), id = O.app || (b && b.getAttribute("app")) || "";
+    if (framed || !id || !root.location.href.startsWith(SITE)) return;
+    const all = kept("ct-used");
+    all[id] = Date.now();
+    keep("ct-used", Object.fromEntries(Object.entries(all).filter(([, t]) => Number(t) > 0).sort((a, b) => b[1] - a[1]).slice(0, 40)));
+  }
+  if (root.location && root.location.href.startsWith(SITE)) { if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", used); else used(); }
+  if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
+
+  const api = {
+    VERSION, look: lookPart, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
+    account: openAccount, quiet, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+  };
+  const waiting = (stub && stub.q) || [];
+  root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
+  delete root.Shell.q;
+  if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
+  for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
+})(typeof window !== "undefined" ? window : globalThis);
+/* apps-button.js 1.79: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1392,8 +2286,13 @@ if (!window.WindowKit) {
    made to clash with any page, because it is the way out of this program into another. Then a plain divider (Jon,
    2026-11-07: only the button stands out): 1 px in the bar's own text colour, faint, so it blends with each app's bar.
    A click opens the Apps menu (the launcher, cool-tools/apps/) in a floating window (the window kit; a full-screen
-   sheet on a phone); a second click closes it. The menu marks the program named by app="...". When the menu cannot
-   load (this device offline, the site down), the window says so in plain words, with Try again.
+   sheet on a phone); a second click closes it, and so does a press beside it, which presses nothing under it (Jon's
+   rule for menus, 2026-11-12). The menu marks the program named by app="...". When the menu cannot load (this device
+   offline, the site down), the window says so in plain words, with Try again.
+
+   The version (2026-12-22, on the live site only): a page that shows no version line of its own gets one in its bar
+   from this button ("V1.0.29 · updated Dec 11, 2026, 2:05 PM · 12 minutes ago"), and every page is told when a newer
+   version was published while it stood open: the line becomes "New version ...: tap to reload" (never by itself).
 
    Attributes:
      app="<id>"         this program's id in app-kit\programs.json: the menu marks it "You are here"
@@ -1409,11 +2308,11 @@ if (!window.WindowKit) {
    Focus: when the menu closes, the focus goes back to the page, not to the button, so the page's own keys work at
    once (Space would press the button again); the button stays in the Tab order.
    Script: AppsKit.open({ app }), AppsKit.close(), AppsKit.window (the open menu's window, or null),
-   AppsKit.launcher (the menu's address), AppsKit.VERSION. */
+   AppsKit.launcher (the menu's address), AppsKit.VERSION, AppsKit.version (on the live site: .own, .look() asks now). */
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.33";
+  const VERSION = "1.79";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -1424,6 +2323,7 @@ if (!window.WindowKit) {
     const site = SITES.find((s) => href.startsWith(s)) || SITES[0];
     return site + "apps/";
   })();
+  const LIVE = (() => { try { return SITES.some((s) => root.location.href.startsWith(s)); } catch (e) { return false; } })();
   const W = 460, H = 780;        // the menu window's first size (less on a short screen); the window kit remembers
                                  // what the person makes it
   const NAME = "apps";           // its key in the window kit (localStorage wk-win:apps); the same in every program
@@ -1499,7 +2399,28 @@ if (!window.WindowKit) {
     if (btn) btn.setAttribute("aria-expanded", "true");
     current = watch(win, href);
     current.arm();
+    shield(win);
     return win;
+  }
+  // A press beside the menu only closes it: a see-through layer lies over the page, just under the window (the window
+  // kit's windows start at 2147482001). It stays until that press's click has come and been stopped, because a tap's
+  // click goes to whatever is under the finger when it lifts. While the account page is in the window (a name or a
+  // password may be half typed) the layer is away.
+  function shield(win) {
+    const el = document.createElement("div");
+    el.className = "apps-shield";
+    el.style.cssText = "position:fixed;inset:0;z-index:2147482000;background:transparent;margin:0;padding:0;border:0";
+    let pressed = false, t = 0;
+    const gone = () => { clearTimeout(t); el.remove(); };
+    const eat = (e) => { e.preventDefault(); e.stopPropagation(); };
+    el.addEventListener("pointerdown", (e) => { eat(e); if (pressed) return; pressed = true; win.close(); t = setTimeout(gone, 1500); });
+    el.addEventListener("pointerup", eat);
+    el.addEventListener("pointercancel", gone);
+    el.addEventListener("click", (e) => { eat(e); gone(); });
+    el.addEventListener("contextmenu", (e) => { eat(e); gone(); });
+    if (win.on) win.on("title", (m) => { el.style.display = m && m.text && m.text !== "Apps" ? "none" : ""; });
+    win.closed.then(() => { if (!pressed) gone(); });
+    document.body.appendChild(el);
   }
   function close() { if (current) current.win.close(); }
   // The window kit gives the focus back to what had it when the menu opened, which is this button (the click put it
@@ -1519,14 +2440,16 @@ if (!window.WindowKit) {
     let ok = false, loadT = 0, slowT = 0, box = null;
     const st = { win, href };
     const why = () => (navigator.onLine === false ? "offline" : "noload");
-    const fail = (kind) => { if (!ok && current === st) show(kind); };
+    // (a device says "online" a moment before the net really works: then it tries a few times more by itself)
+    let more = 0;
+    const fail = (kind) => { if (ok || current !== st) return; show(kind); if (more > 0 && kind === "noload") { more--; setTimeout(() => { if (!ok && current === st) retry(); }, 1500); } };
     const arm = () => {
       clearTimeout(slowT);
       slowT = setTimeout(() => fail(why()), 20000);
       if (navigator.onLine === false) fail("offline");
     };
     const onLoad = () => { clearTimeout(loadT); loadT = setTimeout(() => fail(why()), 2500); };
-    const onOnline = () => { if (box && box.isConnected && !ok) retry(); };
+    const onOnline = () => { if (box && box.isConnected && !ok) { more = 4; retry(); } };
     function show(kind) {
       if (!box) {
         box = document.createElement("div");
@@ -1570,6 +2493,116 @@ p{margin:0;max-width:30em;color:#b8c4dc}p:empty{display:none}.f{font-size:13.5px
 button{all:unset;box-sizing:border-box;margin-top:8px;padding:10px 20px;border-radius:10px;background:#ffd23d;color:#05060c;font-weight:700;cursor:pointer}
 button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff;outline-offset:2px}`;
 
+  // ---- the version: the line for a page that has none, and "New version" for every page --------------------------------
+  // The page's own version is read from what its build wrote into it; the published one from version.json beside it.
+  const NUM = /(\d+)\.(\d+)(?:\.(\d+))?/;
+  const numbers = (s) => { const m = NUM.exec(String(s || "")); return m ? [+m[1], +m[2], +(m[3] || 0)] : null; };
+  const newer = (a, b) => { for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
+  function ownVersion() {
+    const attr = (sel, name) => { const e = document.querySelector(sel); return e ? e.getAttribute(name) : ""; };
+    const words = (sel) => { const e = document.querySelector(sel); return e && e.textContent.length < 120 ? e.textContent : ""; };
+    const from = [attr('meta[name="app-version"]', "content"), attr(".verbar[data-v]", "data-v"), attr("html[data-version]", "data-version"),
+      attr("body[data-version]", "data-version"), attr("[data-build]", "data-build"), words(".verbar .ver"), words("header .ver"), words("p.ver")];
+    for (const s of from) if (numbers(s)) return s;
+    // no mark of its own: the comment at the top of the page (Feel-o-Meter V1.0.5 (built ...) or its script
+    // (VERSION = "1.0.5": three numbers, so never a kit's own)
+    for (const n of [...document.childNodes, ...document.head.childNodes]) if (n.nodeType === 8) { const m = /\bV\d+\.\d+\.\d+/.exec(n.data.slice(0, 300)); if (m) return m[0]; }
+    for (const s of document.scripts) if (!s.src) { const m = /\bVERSION\s*=\s*"(V?\d+\.\d+\.\d+)"/.exec(s.textContent); if (m) return m[1]; }
+    return "";
+  }
+  // "2026-12-05 12:37 PM", the PC's clock, read as this device's (as versions.js does)
+  function builtAt(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2}) ([AP])M$/.exec(String(s || "").trim());
+    return m ? new Date(+m[1], +m[2] - 1, +m[3], (+m[4] % 12) + (m[6] === "P" ? 12 : 0), +m[5]).getTime() : 0;
+  }
+  function lineText(v, at, short) {
+    if (!at) return v;
+    const d = new Date(at), s = Math.max(0, Math.round((Date.now() - at) / 1000));
+    const [n, word, abbr] = s < 60 ? [s, "second", "s"] : s < 3600 ? [Math.floor(s / 60), "minute", "min"] : s < 86400 ? [Math.floor(s / 3600), "hour", "h"] : [Math.floor(s / 86400), "day", "d"];
+    const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), day = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    return short ? `${v} \u00b7 ${s < 86400 ? time : day} \u00b7 ${n} ${abbr} ago` : `${v} \u00b7 updated ${day}, ${time} \u00b7 ${n} ${word}${n === 1 ? "" : "s"} ago`;
+  }
+  const LINE_CSS = "flex:0 0 100%;order:99;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:0;border:0;font-size:11.5px;line-height:1.25;font-weight:400;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.72;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none";
+  const EVERY = 5 * 60000, SOON = 45000;
+  let verStarted = false;
+  function version(btn) {
+    if (verStarted || !LIVE || inFrame()) return;
+    verStarted = true;
+    const go = () => { try { versionStart(btn); } catch (e) { console.warn("apps-button: the version line: " + e); } };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  }
+  function versionStart(btn) {
+    let own = ownVersion(), line = document.querySelector(".verbar"), mine = null, small = null, at = 0, last = 0, note = null;
+    const shown = () => (/^\d/.test(own) ? "V" + own : (/V?\d+\.\d+(\.\d+)?/.exec(own) || [own])[0]);
+    const bar = btn.parentElement;
+    const wrap = () => { if (getComputedStyle(bar).display.includes("flex")) { bar.style.flexWrap = "wrap"; bar.style.height = "auto"; } };
+    function row() {   // a row of its own, the last thing in the bar
+      mine = document.createElement("div");
+      mine.className = "verbar apps-verbar";
+      mine.title = "This page's version, when it was made and how long ago";
+      mine.style.cssText = LINE_CSS;
+      mine.textContent = own ? shown() : "\u00a0";
+      wrap();
+      bar.append(mine);
+      line = mine;
+      root.dispatchEvent(new Event("resize"));   // a page that measured its bar measures it again
+    }
+    if (!line) {
+      // a bar that has its version as a word under the name (Thaw, Mayhem): that word grows into the line, when it fits
+      small = bar.querySelector(".ver");
+      if (small) line = small; else row();
+    }
+    const draw = () => {
+      if (!mine && !small) return;
+      const t = lineText(shown(), at, !!small || root.innerWidth <= 720 || bar.clientWidth < 480);
+      if (own && line.textContent !== t) line.textContent = t;
+      if (small && (document.documentElement.scrollWidth > root.innerWidth || bar.scrollWidth > bar.clientWidth + 1 || small.scrollWidth > small.clientWidth + 1)) {
+        small.style.setProperty("display", "none", "important");
+        small = null;
+        row();
+        draw();
+      }
+    };
+    const key = "apps-reloaded:" + location.pathname;
+    function tell(v) {
+      if (note) { note.dataset.v = v; return; }
+      note = document.createElement("div");
+      note.className = "apps-newver";
+      note.style.cssText = LINE_CSS + ";opacity:1;overflow:visible;padding:2px 0 3px";
+      note.innerHTML = `<button type="button" style="all:unset;box-sizing:border-box;position:relative;display:inline-block;max-width:100%;padding:3px 14px;border-radius:99px;background:#ffd23d;color:#05060c;font:700 13px/1.35 'Segoe UI',system-ui,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation"></button>`;
+      note.dataset.v = v;
+      const b = note.firstChild;
+      // (the reload just now brought the old page once more: the new one is still on its way through GitHub)
+      let was = "";
+      try { was = sessionStorage.getItem(key) || ""; } catch (e) {}
+      b.textContent = was === v ? "New version is on its way: tap to try again" : "New version: tap to reload";
+      b.title = `Version ${v} is out; this page is ${shown()}`;
+      b.addEventListener("click", () => { try { sessionStorage.setItem(key, note.dataset.v); } catch (e) {} b.textContent = "Loading the new version\u2026"; location.reload(); });
+      if (small) { wrap(); bar.append(note); } else line.after(note);   // (a word under the name has no room for it: a row of its own)
+      line.style.setProperty("display", "none", "important");
+    }
+    async function look() {
+      last = Date.now();
+      let j = null;
+      try { const r = await fetch(new URL("version.json", location.href.split("#")[0].split("?")[0]).href + "?t=" + last, { cache: "no-store" }); if (r.ok) j = await r.json(); } catch (e) {}
+      if (!j || !numbers(j.version)) return;
+      if (!numbers(own)) own = String(j.version);   // a page that does not know its version: what is published now
+      const a = numbers(own), b = numbers(j.version);
+      if (newer(b, a)) tell(String(j.version));
+      else if (!newer(a, b)) { at = builtAt(j.built); draw(); try { sessionStorage.removeItem(key); } catch (e) {} }
+    }
+    draw();
+    look();
+    let tick = 0;
+    const beat = () => { clearTimeout(tick); if (!document.hidden) draw(); tick = setTimeout(beat, at && Date.now() - at < 60000 ? 1000 : 15000); };
+    setTimeout(beat, 1500);
+    setInterval(() => { if (!document.hidden && Date.now() - last >= EVERY - 1000) look(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { draw(); if (Date.now() - last > SOON) look(); } });
+    root.addEventListener("pageshow", (e) => { if (e.persisted) look(); });
+    root.addEventListener("resize", draw);
+    api.version = { get own() { return shown(); }, look, get note() { return note; } };
+  }
+
   // ---- the element ------------------------------------------------------------------------------------------------
   class AppsButton extends HTMLElement {
     static get observedAttributes() { return ["stack"]; }
@@ -1588,7 +2621,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       for (const t of ["keydown", "keypress", "keyup"]) this._btn.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
       this._paint();
     }
-    connectedCallback() { if (inFrame() && !this.hasAttribute("in-frame")) this.style.display = "none"; }
+    connectedCallback() { if (inFrame() && !this.hasAttribute("in-frame")) this.style.display = "none"; version(this); }
     attributeChangedCallback() { this._paint(); }
     _paint() { this._style.textContent = CSS + stackCss(this.getAttribute("stack")); }
     focus(o) { this._btn.focus(o); }
@@ -1608,7 +2641,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   if (!href.startsWith(SITE) || !root.document || !root.customElements) { builtIn(); return; }
   try {
     const keep = root.document.createElement("style");
-    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}";
+    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}shell-end:not(:defined){display:inline-block;flex:none;margin-left:auto;width:128px;height:var(--shell-h,40px)}";
     (root.document.head || root.document.documentElement).appendChild(keep);
     const s = root.document.createElement("script");
     s.src = LIVE;
@@ -1622,7 +2655,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 </script>
 <script>
 // ---- file-manager/kit/cloud-kit.js (copied in by build.py; never edit this copy) ----
-/* cloud-kit.js 1: every program opens and saves through the Cloud File Manager with this one script.
+/* cloud-kit.js 2: every program opens and saves through the Cloud File Manager with this one script.
    ONE source: Projects\file-manager\kit\cloud-kit.js. A program's build copies it in after relay-client.js (3) and
    window-kit.js; never edit a copy. How to use it, with an example to copy: kit\CLOUD-KIT.md.
 
@@ -1637,11 +2670,16 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
      await cloud.rename(doc, "Garage");   await cloud.list();
      await cloud.data.get("settings");    await cloud.data.set("settings", value);    // small things that follow the person
      <cloud-status></cloud-status>                 // the dot and the few words, in the program's bar
+     // a program that works on people's own files (the Text editor, the Table reader):
+     const [f] = (await cloud.files.open({ anchor: button, accept: [".txt"] })) || [];   // { ref } or { file }
+     const got = await cloud.files.load(f.ref);    // { ok, ref, size, stream(), bytes() }
+     const r = await cloud.files.save(got.ref, text);   // asks when it was changed elsewhere; r.ref is the new version
+     await cloud.files.saveAs(text, { name: "New file.txt" });
 
    What it holds to (each has a test in test\cloud-kit.test.mjs):
    - A save goes into this browser first (IndexedDB "cloud-kit"), then to the cloud as that day's file. The cloud off,
      or not answering: the work stays in this browser, the words say so, and it goes up by itself when the cloud is back.
-   - Nobody signed in: the first save makes a guest, silently. A document whose owner signed out waits for them.
+   - Nobody signed in: the first save makes a guest, silently, where guests may store; else "Sign in to save. Saved on this device." A document whose owner signed out waits for them.
    - A new day starts a new dated file. Another device saved the same day's file: both are kept (theirs as
      "<name> <date> (2)"), a small notice says so, nobody is asked anything.
    - The browser refuses to keep a copy (full, private mode): said once, plainly; saving to the cloud goes on.
@@ -1650,7 +2688,8 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
    Nothing here throws for a failure it expects: results carry ok and why, and cloud.state says where things stand. */
 (function (root) {
   "use strict";
-  const VERSION = 1;
+  const VERSION = 2;
+  const F_SINGLE = 16 * 1048576, F_PIECE = 8 * 1048576; // a file goes up in one request, or in pieces
   const DB = "cloud-kit", SEP = "\n", HIGH = String.fromCharCode(0xffff);
   const SAVE_AFTER = 1500, SAVE_MAX = 8000, SEEN_EVERY = 60000, RETRY = [5000, 10000, 20000, 30000], NOTE_MS = 15000, KEEP_DOCS = 12;
   const KEY = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}$/;
@@ -1670,6 +2709,17 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     clashTab: (n) => `“${n}” was changed in another tab too. Both versions are kept.`,
     taken: (n) => `There is already a document named “${n}”.`,
     savedAs: (was, now) => `Saved as “${now}”: there is already a document named “${was}”.`,
+    fileGone: "That file is not in the Cloud File Manager any more.", fileChanged: "The file was changed meanwhile.", noRight: "You may not change this file.",
+    lost: "The PC lost part of the file on the way. Save again.", nameTaken: (n) => `There is already a file named “${n}”.`,
+    // the question every program asks when a file is not what it was (files.save, files.saveAs): the answer that loses nothing first
+    ask: {
+      changed: { title: (n) => `“${n}” was changed`, text: (when) => `It was changed ${when || "meanwhile"}, on another device or by another program, after you opened it here.`,
+        rows: () => [["keep", "Keep both", "Yours is saved beside it, with a number in its name"], ["replace", "Replace it", "Yours takes its place; the other one goes into the trash"], ["theirs", "Open that one", "Yours is not saved"], ["", "Cancel", ""]] },
+      gone: { title: (n) => `“${n}” is not there any more`, text: () => "It was deleted after you opened it here.",
+        rows: () => [["replace", "Save it there again", ""], ["", "Cancel", "Then you can choose Save as"]] },
+      exists: { title: (n) => `“${n}” is there already`, text: () => "Another file in that folder has this name.",
+        rows: () => [["keep", "Keep both", "Yours gets a number in its name"], ["replace", "Replace it", "The one there goes into the trash"], ["", "Cancel", ""]] },
+    },
     cantOpen: (n, why) => `${n ? `“${n}”` : "That file"} could not be opened${why ? ": " + why : "."}`,
   };
 
@@ -1717,6 +2767,42 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     if (/^(con|prn|aux|nul|conin\$|conout\$|com\d|lpt\d)$/i.test(n.split(".")[0].trim())) return "Windows keeps that name for itself. Choose another.";
     return "";
   }
+  // a file's name: as badName, but longer ones are fine
+  const badFile = (n) => (n.length > 80 && n.length <= 255 ? badName(n.slice(-80)) : badName(n));
+  // ---- files (kit 2): small pieces ----
+  const versionOf = (etag) => { const x = String(etag || "").replace(/^W\//, "").replace(/"/g, ""), m = /^(.+-.+)-[0-9a-f]{8}$/.exec(x); return m ? m[1] : x; };
+  const uid24 = () => Array.from(root.crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const whenText = (ms) => {
+    const d = new Date(ms), time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    return d.toDateString() === new Date().toDateString() ? `at ${time}` : `on ${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} at ${time}`;
+  };
+  // the PC's answer about a file (item/<id>, an upload, a list) as the ref a program keeps
+  function refOf(d, signed) {
+    const it = d.item || {}, f = d.folder || null, path = String(it.path || it.name || ""), up = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
+    const where = (signed ? up || "Your files" : "Shared Folder" + (up ? "/" + up : "")).split("/").join(" › "); // a visitor's paths begin inside the Shared Folder
+    return { id: it.id || "", name: it.name || "", path, parent: it.parent || (f && f.id) || "", folder: f, where, size: it.size || 0, mtime: it.mtime || 0, version: it.version || "", writable: d.writable === undefined ? null : !!d.writable };
+  }
+  // what is saved, a piece at a time: take(n) gives the next n bytes (fewer at the end). text, bytes, a Blob, or { size, pieces }
+  async function sourceOf(what) {
+    if (what && !isBlob(what) && typeof what === "object" && what.pieces) {
+      const p = typeof what.pieces === "function" ? what.pieces() : what.pieces, it = (p[Symbol.asyncIterator] || p[Symbol.iterator]).call(p);
+      let left = null, at = 0;
+      return { size: what.size, async take(n) {
+        const out = new Uint8Array(n);
+        let fill = 0;
+        while (fill < n) {
+          if (!left || at >= left.length) { const s = await it.next(); if (s.done) break; left = s.value; at = 0; continue; }
+          const k = Math.min(n - fill, left.length - at);
+          out.set(left.subarray(at, at + k), fill);
+          fill += k; at += k;
+        }
+        return fill === n ? out : out.subarray(0, fill);
+      } };
+    }
+    const b = isBlob(what) ? what : new Blob([what]);
+    let at = 0;
+    return { size: b.size, async take(n) { const p = b.slice(at, at + n); at += p.size; return p; } };
+  }
   function unique(name, taken) { // taken: lower-case names
     if (!taken.has(lower(name))) return name;
     const m = /^(.*) \((\d{1,3})\)$/.exec(name), stem = m ? m[1] : name;
@@ -1733,6 +2819,8 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     const m = /filename\*=UTF-8''([^;]+)/i.exec(disposition || "") || /filename="([^"]*)"/i.exec(disposition || "");
     try { return m ? decodeURIComponent(m[1]) : ""; } catch (e) { return m ? m[1] : ""; }
   }
+  // a page that follows "Size of everything" by zooming its body: places come from the screen, left and top count in the page's size
+  const zoomed = () => document.body.currentCSSZoom || parseFloat(getComputedStyle(document.body).zoom) || 1;
   // light or dark: what the page really looks like, however it themes itself
   function isDark() {
     try {
@@ -1894,6 +2982,10 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       this._tries = 0;
       this.state = { cloud: "checking", why: "", account: this.R.account(), saving: false, kept: 0, savedAt: 0, device: true, problem: "", signIn: false, unsaved: false, notice: "" };
       Object.assign(this.state, wordsFor(this.state));
+      this.files = { open: (o) => this._fileOpen(o), load: (id, o) => this._fileLoad(id, o), info: (id) => this.start().then(() => this._fileInfo(id)), save: (ref, what, o) => this._fileSave(ref, what, o),
+        saveAs: (what, o) => this._fileSaveAs(what, o), create: (at, what, o) => this._fileCreate(at, what, o),
+        versions: (ref) => this._fileVersions(ref), version: (v, o) => this._fileLoad(v, Object.assign({}, o, { version: true })), bringBack: (ref, v) => this._fileBack(ref, v), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder),
+        number: (ref) => this._fileNumber(ref), notes: { list: (ref, o) => this._noteList(ref, o), get: (ref, key, o) => this._noteGet(ref, key, o), set: (ref, key, data, o) => this._noteSet(ref, key, data, o), remove: (ref, key, o) => this._noteRemove(ref, key, o) } };
       this.data = { get: (k) => this._dataGet(k), set: (k, v) => this._dataSet(k, v), update: (k, fn) => this._dataUpdate(k, fn) };
     }
 
@@ -1925,6 +3017,14 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       if (this._told.has(text) || !this._started) return;
       this._told.add(text);
       this._notice(text);
+    }
+    // Work that is on this device only: the browser is asked to keep it (without that it may clear it when the disk is
+    // full, and an iPhone after about a week without a visit). Asked once, and only when there is such work.
+    _persist() {
+      const s = root.navigator && root.navigator.storage;
+      if (this._persisted || !s || !s.persist) return;
+      this._persisted = true;
+      s.persisted().then((p) => p || s.persist()).catch(() => {});
     }
     _away() { return !!this._leaving || hidden(); }
     _owner() { const a = this.R.account(); return (a && a.id) || ""; }
@@ -1990,6 +3090,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     // a failed answer from the cloud: off for now (it is tried again by itself), or refused (said plainly)
     _verdict(r) {
       r = r || {};
+      if (r.kind === "guests-look" || r.kind === "guest-look-only") { this._set({ signIn: true }); return { kind: "signin", why: W.signIn }; } // guests store nothing (Jon, 2026-12-22): it waits here until somebody signs in
       if (isLater(r)) { this._down(r.why); return { kind: "later", why: r.why || "" }; }
       this._set({ problem: r.why || W.notInCloud });
       return { kind: "refused", why: r.why || "" };
@@ -2163,6 +3264,8 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       const make = async () => {
         if (this._owner()) return { ok: true };
         this._quiet = true; // the open document simply becomes theirs: no "account" event for the program
+        const i = await this.R.call("files", "info", { timeout: 15000 }); // guests store nothing: none is made for nothing
+        if (i.ok && i.data && i.data.guests_may_store === false) { this._quiet = false; return { ok: false, status: 403, why: W.signIn, kind: "guests-look" }; }
         const r = await this.R.guest().then((x) => x, () => ({ ok: false }));
         this._quiet = false;
         return r.ok ? { ok: true } : { ok: false, status: r.status || 0, why: r.why, kind: r.kind };
@@ -2366,6 +3469,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       await this.start();
       const r = this._reach ? await this._push(doc) : { kind: "later" };
       const up = r.kind === "saved" || r.kind === "same";
+      if (!up && w.ok) this._persist();
       if (!up && !w.ok) { this._set({ unsaved: true }); this._refused(); } // neither the cloud nor this browser has it
       await this._count();
       if (!up) this._later();
@@ -2687,6 +3791,291 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       return root.WindowKit.open(this.accountPage, { title: W.account, name: "account", width: 440, height: 660 });
     }
 
+    // ---- files: any file of the Cloud File Manager, opened and saved in its place (kit 2, 2026-12-22) ----
+    // For a program that works on people's own files (the Text editor, the Table reader), not on documents of its own.
+    // A file is known by its ref: { id, name, path, parent, folder, where, size, mtime, version, writable }. version is the
+    // one that was opened: a save replaces the file only while it is still that one, else the person is asked.
+    // Nothing here throws: { ok: false, kind, why } says what went wrong. kind: "off" (the PC does not answer), "gone",
+    // "no-right", "cancelled" (the person closed the question or the chooser), "stopped" (o.signal), "theirs" (the person
+    // wants the other version: ref is it), or the PC's own word.
+
+    // info: a file by its id, as it is at this moment (an id from before a rename or a move gives the file with its new one).
+    // versions: the earlier versions of a file, the newest first: what each save over it replaced. modified: when it was written;
+    // replaced: until when it was the file; by: who saved over it; auto: written by a program saving by itself.
+    async _fileVersions(ref) {
+      await this.start();
+      const r = await this.R.call("files", `item/${q((ref && (ref.num || ref.id)) || ref)}/versions`, { timeout: 30000, cache: "no-store" });
+      if (!r.ok) return this._fileFail(r);
+      return { ok: true, ref: refOf({ item: r.data.item, writable: true }, !!this._owner()), bytes: r.data.bytes || 0,
+        versions: (r.data.versions || []).map((v) => ({ id: v.tid, name: v.name, size: v.size, modified: v.modified, replaced: v.replaced, by: v.by_name || "", auto: !!v.auto })) };
+    }
+    // bringBack: that version is the file again; what is there now becomes an earlier version. ref.version is what the program has
+    // open: when the file is another one by now nothing is done (kind "changed").
+    async _fileBack(ref, v) {
+      await this.start();
+      const r = await this.R.call("files", "version/back", { method: "POST", json: { tid: (v && v.id) || v, base: (ref && ref.version) || "" }, timeout: 60000 });
+      if (!r.ok) return r.kind === "changed" ? { ok: false, kind: "changed", why: sentence(r.why), data: r.data } : this._fileFail(r);
+      return Object.assign(this._fileSaved(r.data.item, false), { replaced: r.data.replaced || "" });
+    }
+    async _fileInfo(id) {
+      const r = await this.R.call("files", "item/" + q(id), { timeout: 15000, cache: "no-store" });
+      if (!r.ok) return this._fileFail(r);
+      return { ok: true, ref: refOf(r.data, !!this._owner()), moved: !!r.data.moved };
+    }
+    _fileFail(r) {
+      if (r.status === 404) return { ok: false, kind: "gone", status: 404, why: sentence(r.why) || W.fileGone };
+      if (r.status === 401 || r.status === 403) return { ok: false, kind: r.kind === "private" ? "private" : "no-right", status: r.status, why: sentence(r.why) };
+      if (isLater(r)) { this._down(r.why); return { ok: false, kind: "off", status: r.status || 0, why: sentence(r.why) || W.off }; }
+      return { ok: false, kind: r.kind || "refused", status: r.status, why: sentence(r.why) || W.notInCloud, data: r.data };
+    }
+    // load: a file's content. { ok, ref, size, type, stream(), bytes({ onProgress }) }: stream() as often as wanted (each one
+    // reads it again), bytes() the whole of it. o.signal stops it.
+    async _fileLoad(id, o) {
+      o = o || {};
+      id = typeof id === "object" && id ? id.id : String(id || "").replace(/^#?open=/, "").split("/")[0];
+      if (!(o.version ? /^\d{8}-\d{6}-[0-9a-f]{6}$/ : /^[0-9a-f]{20}$/).test(id)) return { ok: false, kind: "gone", why: W.fileGone };
+      await this.start();
+      const get = () => this.R.fetch("files", (o.version ? "version/" : "file/") + id, { cache: "no-store", signal: o.signal }); // (an earlier version: versions())
+      let res, info;
+      try { [res, info] = await Promise.all([get(), o.version ? { ok: false } : this._fileInfo(id)]); }
+      catch (e) {
+        if (o.signal && o.signal.aborted) return { ok: false, kind: "stopped", why: "" };
+        this._down("");
+        return { ok: false, kind: "off", why: W.off };
+      }
+      if (!res.ok) { const j = await res.json().catch(() => null); return this._fileFail({ status: res.status, kind: (j && (j.kind || j.code)) || "", why: (j && j.why) || `the PC answered ${res.status}` }); }
+      const name = nameIn(res.headers.get("Content-Disposition")) || W.untitled, size = Number(res.headers.get("Content-Length")) || 0;
+      const ref = Object.assign({ id, name, path: name, parent: "", folder: null, where: "", mtime: 0, writable: null }, info.ok ? info.ref : {}, { size, version: versionOf(res.headers.get("ETag")) });
+      if (!o.version) this._recent(ref.id, ref.name);
+      let first = res;
+      const stream = async () => {
+        const r = first || (await get());
+        first = null;
+        if (!r.ok) throw new Error(W.fileGone);
+        if (versionOf(r.headers.get("ETag")) !== ref.version) throw Object.assign(new Error(W.fileChanged), { kind: "changed" });
+        return r.body;
+      };
+      const bytes = async (b) => {
+        b = b || {};
+        const rd = (await stream()).getReader(), parts = [];
+        let got = 0, timer = 0, silent = false;
+        const arm = () => { clearTimeout(timer); timer = setTimeout(() => { silent = true; rd.cancel().catch(() => {}); }, 60000); }; // a minute without a byte: the connection is dead
+        try {
+          for (;;) {
+            arm();
+            const s = await rd.read();
+            if (silent) throw new Error("The PC stopped sending.");
+            if (s.done) break;
+            parts.push(s.value); got += s.value.length;
+            if (b.onProgress) b.onProgress(size ? got / size : 0, got, size);
+          }
+        } finally { clearTimeout(timer); }
+        if (size && got < size) throw new Error("The connection broke before the whole file was here."); // never a part of a file taken for all of it
+        const out = new Uint8Array(got);
+        let at = 0;
+        for (const p of parts) { out.set(p, at); at += p.length; }
+        return out;
+      };
+      return { ok: true, ref, size, type: res.headers.get("Content-Type") || "", stream, bytes };
+    }
+    // open: the same small chooser as cloud.open (Cloud File Manager, This device), for files as they are. A list, one entry
+    // for each: { ref } (load it with cloud.files.load) or { file } (from this device). null: closed.
+    async _fileOpen(o) {
+      o = o || {};
+      await this.start();
+      const accept = accepts(o.accept || []);
+      const rows = [{ id: "cloud", label: W.cloud, sub: this._reach ? "" : W.isOff, off: !this._reach, run: () => this._filePick(o, accept) },
+        { id: "file", label: W.device, run: () => pickFiles(false, accept, !!o.multiple).then((fs) => (fs && fs.length ? fs.map((file) => ({ file })) : null)) }];
+      return (await menu(o.anchor, rows)) || null;
+    }
+    async _filePick(o, accept) {
+      let got;
+      try {
+        got = await root.WindowKit.pick(this.fileManager, { app: this.app, host: this.name || document.title, accept, multiple: !!o.multiple, refs: true, start: typeof o.start === "string" ? o.start : "" });
+      } catch (e) { this._notice(W.cantOpen("", String((e && e.message) || e))); return null; }
+      if (!got) return null;
+      if (got.kind === "refs") return got.items.map((it) => ({ ref: Object.assign(refOf({ item: it }, !!this._owner()), { writable: null }) }));
+      return (got.files || []).map((file, i) => ({ file, ref: got.ids && got.ids[i] ? { id: got.ids[i], name: file.name, size: file.size } : undefined })); // a File Manager from before kit 2
+    }
+    // save: into the file it came from. what: text, bytes, a Blob, or { size, pieces } for something made piece by piece:
+    // pieces gives an iterable of Uint8Arrays (a function, so that it can be asked again), size is their exact sum.
+    // o: { onProgress(fraction), signal, empty: true (it is meant to be empty), auto: true (the program saves by itself, nobody
+    // pressed Save), ask }. { ok, ref (its new version), kept }.
+    // Changed elsewhere meanwhile: the person is asked, Keep both first (kept: true, and ref is the new file beside it).
+    async _fileSave(ref, what, o) {
+      o = o || {};
+      if (!ref || !ref.id) return { ok: false, kind: "gone", why: W.fileGone };
+      await this.start();
+      this._work(1);
+      try {
+        const now = await this._fileInfo(ref.id), base = ref.version || "";
+        if (!now.ok && now.kind !== "gone") return now;
+        let at = now.ok ? now.ref : ref, conflict = "replace", over = base || at.version, r = null;
+        if (now.ok && at.writable === false) return { ok: false, kind: "no-right", why: W.noRight };
+        if (!now.ok || (base && at.version !== base)) r = { kind: "changed", data: now.ok ? { version: at.version, modified: at.mtime, size: at.size } : { gone: true } };
+        for (let round = 0; round < 12; round++) {
+          if (r && r.kind === "changed") {
+            const gone = !!r.data.gone, say = await this._ask(o, gone ? "gone" : "changed", at.name, r.data);
+            if (say !== "keep" && say !== "replace") {
+              if (r.uid) this.R.call("files", "upload?uid=" + r.uid, { method: "DELETE", timeout: 10000 });
+              if (say === "theirs") { const t = await this._fileInfo(at.id); return t.ok ? { ok: false, kind: "theirs", ref: t.ref, why: "" } : t; }
+              return { ok: false, kind: "cancelled", why: "" };
+            }
+            conflict = say; over = say === "replace" && !gone ? r.data.version : "";
+            if (r.final) r = await this._fileFinish(r.uid, conflict, over);
+            else r = await this._upload(at.parent, at.name, what, Object.assign({}, o, { conflict, base: over }));
+          } else r = await this._upload(at.parent, at.name, what, Object.assign({}, o, { conflict, base: over }));
+          if (r.ok) return this._fileSaved(r.item, conflict === "keep");
+          if (r.kind !== "changed") return r;
+        }
+        return { ok: false, kind: "refused", why: W.fileChanged };
+      } finally { this._work(-1); }
+    }
+    _fileSaved(item, kept) {
+      this._set({ savedAt: Date.now(), problem: "" });
+      this._recent(item.id, item.name);
+      return { ok: true, ref: refOf({ item, writable: true }, !!this._owner()), kept: !!kept, why: "" };
+    }
+    // saveAs: the person chooses a folder and a name (the File Manager's Save as), then it is saved there. o.name: the name
+    // offered; o.fixed: the person typed it already. Nobody signed in: a guest is made first, so there is a place to save.
+    async _fileSaveAs(what, o) {
+      o = o || {};
+      await this.start();
+      if (!this._reach) await this._check();
+      if (!this._reach) return { ok: false, kind: "off", why: sentence(this.state.why) || W.off };
+      if (!this._owner() && !(await this._guest()).ok) { this._set({ signIn: true }); return { ok: false, kind: "no-right", why: W.signIn }; }
+      let at;
+      try { at = await root.WindowKit.pick(this.fileManager, { app: this.app, host: this.name || document.title, save: { name: o.name || W.untitled, fixed: !!o.fixed } }); }
+      catch (e) { return { ok: false, kind: "refused", why: sentence((e && e.message) || e) }; }
+      if (!at) return { ok: false, kind: "cancelled", why: "" };
+      return this._fileCreate({ folder: at.folderId, name: at.name }, what, Object.assign({}, o, { conflict: at.replace ? "replace" : "ask" })); // (one may appear there while the person chooses)
+    }
+    // create: a new file in a folder the program knows (an id, "root", or what list() gave as folder), under the name at.name.
+    // o.conflict, when a file of that name is there: "ask" (the usual question), "keep" (beside it, as "name (2)") or "replace".
+    // kept: it did get another name; ref has it.
+    async _fileCreate(at, what, o) {
+      o = o || {};
+      const to = (at && at.folder && at.folder.id) || (at && at.folder) || "root", name = String((at && at.name) || "").trim(), why = badFile(name);
+      if (why) return { ok: false, kind: "bad-name", why };
+      await this.start();
+      this._work(1);
+      try {
+        let conflict = o.conflict === "keep" || o.conflict === "replace" ? o.conflict : "ask", r = await this._upload(to, name, what, Object.assign({}, o, { conflict, base: "" }));
+        if (r.kind === "exists") {
+          conflict = await this._ask(o, "exists", name, r.data || {});
+          if (conflict !== "keep" && conflict !== "replace") { if (r.uid) this.R.call("files", "upload?uid=" + r.uid, { method: "DELETE", timeout: 10000 }); return { ok: false, kind: "cancelled", why: "" }; }
+          r = r.final ? await this._fileFinish(r.uid, conflict, "") : await this._upload(to, name, what, Object.assign({}, o, { conflict, base: "" }));
+        }
+        return r.ok ? this._fileSaved(r.item, conflict === "keep" && r.item.name !== name) : r;
+      } finally { this._work(-1); }
+    }
+    async _fileRename(ref, name) {
+      await this.start();
+      const why = badFile(String(name || "").trim());
+      if (why) return { ok: false, kind: "bad-name", why };
+      const r = await this.R.call("files", "rename", { method: "POST", json: { id: ref.id, name: String(name).trim() }, timeout: 30000 });
+      if (!r.ok) return r.kind === "exists" ? { ok: false, kind: "exists", why: W.nameTaken(String(name).trim()) } : this._fileFail(r);
+      return { ok: true, ref: refOf({ item: r.data.item, writable: true }, !!this._owner()), why: "" };
+    }
+    async _fileList(folder) {
+      await this.start();
+      const r = await this.R.call("files", "list?folder=" + q(folder || "root"), { timeout: 30000 });
+      if (!r.ok) return this._fileFail(r);
+      return { ok: true, folder: r.data.folder, items: r.data.items || [], writable: r.data.writable !== false };
+    }
+    async _fileFinish(uid, conflict, base) {
+      const r = await this.R.call("files", "upload/finish?" + new URLSearchParams(Object.assign({ uid, conflict }, base ? { base } : {})), { method: "POST", json: {}, timeout: 60000 });
+      if (r.ok && r.data && r.data.item) return { ok: true, item: r.data.item };
+      if (r.status === 409 && (r.kind === "changed" || r.kind === "exists")) return { ok: false, kind: r.kind, data: r.data || {}, uid, final: true };
+      return this._fileFail(r);
+    }
+    // number: a file's lasting number ("n12"): it stays when the file is renamed, moved, or replaced by a newer version, and can be
+    // used wherever an id is taken for reading. Keep this, not the id, to know a file again.
+    async _fileNumber(ref) {
+      await this.start();
+      const r = await this.R.call("files", `item/${q((ref && (ref.num || ref.id)) || ref)}?num=1`, { timeout: 15000 });
+      return r.ok ? { ok: true, num: r.data.num || "", ref: refOf(r.data, !!this._owner()) } : this._fileFail(r);
+    }
+    // notes: small things this program keeps about a file, out of everybody's sight, that go along when the file is renamed,
+    // moved, or copied inside the cloud. ref: a ref, an id or a number. o.mine: this person's own about the file (anybody
+    // may have those); without it they belong to the file (written by who may change it, read by who may see it).
+    _notePath(ref, key, o) { return `note/${q((ref && (ref.num || ref.id)) || ref)}/${this.app}${key ? "/" + q(key) : ""}${o && o.mine ? "?mine=1" : ""}`; }
+    async _noteList(ref, o) {
+      await this.start();
+      const r = await this.R.call("files", this._notePath(ref, "", o), { timeout: 15000 });
+      return r.ok ? { ok: true, num: r.data.num || "", notes: r.data.notes || [] } : this._fileFail(r);
+    }
+    async _noteGet(ref, key, o) { // { ok, data: ArrayBuffer } or, with o.json, { ok, value }; none yet: ok with null
+      await this.start();
+      let res, body;
+      try { res = await this.R.fetch("files", this._notePath(ref, key, o), { cache: "no-store", timeout: 30000 }); body = await res.arrayBuffer(); }
+      catch (e) { this._down(""); return { ok: false, kind: "off", why: W.off }; }
+      if (!res.ok) {
+        let j = null; try { j = JSON.parse(dec.decode(body)); } catch (e) {}
+        if (res.status === 404 && j && j.kind === "none") return { ok: true, data: null, value: null };
+        return this._fileFail({ status: res.status, kind: (j && j.kind) || "", why: (j && j.why) || "" });
+      }
+      if (!o || !o.json) return { ok: true, data: body };
+      try { return { ok: true, value: JSON.parse(dec.decode(body)) }; } catch (e) { return { ok: true, value: null }; }
+    }
+    async _noteSet(ref, key, data, o) { // data: text, bytes, a Blob; anything else is kept as JSON. Up to 8 MB
+      await this.start();
+      const r = await this.R.call("files", this._notePath(ref, key, o), { method: "PUT", body: new Blob([savable(data) ? data : JSON.stringify(data)]), timeout: 60000 });
+      return r.ok ? { ok: true, num: r.data.num, size: r.data.size } : this._fileFail(r);
+    }
+    async _noteRemove(ref, key, o) {
+      await this.start();
+      const r = await this.R.call("files", this._notePath(ref, key, o), { method: "DELETE", timeout: 15000 });
+      return r.ok ? { ok: true } : this._fileFail(r);
+    }
+    // _upload: the bytes into the folder `to` as `name`: in one request up to 16 MB, else 8 MB at a time. A connection that
+    // breaks is asked about and goes on from the byte the PC has. With the PC away a small save says so after some seconds;
+    // one that is under way keeps trying for two minutes.
+    async _upload(to, name, what, o) {
+      const src = await sourceOf(what), total = src.size, one = total <= F_SINGLE ? total : F_PIECE, uid = uid24();
+      const len = (p) => (isBlob(p) ? p.size : p.byteLength), stop = () => !!(o.signal && o.signal.aborted);
+      let offset = 0, piece = await src.take(one), have = 0, since = 0, wait = 500; // have: how much of this piece the PC has
+      const halt = () => { this.R.call("files", "upload?uid=" + uid, { method: "DELETE", timeout: 10000 }); return { ok: false, kind: "stopped", why: "" }; };
+      const next = async () => { offset += len(piece); have = 0; if (o.onProgress) o.onProgress(total ? offset / total : 1); piece = await src.take(Math.min(one, total - offset)); };
+      const got = async (n) => { // the PC has n bytes: what is still to send
+        if (n < offset || n > offset + len(piece)) return false;
+        have = n - offset;
+        if (have === len(piece) && offset + have < total) await next();
+        return true;
+      };
+      for (;;) {
+        if (stop()) return halt();
+        const p = { uid, to, path: name, offset: offset + have, total, mtime: o.mtime || Date.now() };
+        if (o.conflict) p.conflict = o.conflict;
+        if (o.base) p.base = o.base;
+        if (o.empty) p.empty = 1;
+        if (o.auto) p.auto = 1; // saved by itself: of a run of these only one in ten minutes is kept as an earlier version
+        const body = have ? (isBlob(piece) ? piece.slice(have) : piece.subarray(have)) : piece;
+        const r = await this.R.call("files", "upload?" + new URLSearchParams(p), { method: "PUT", body: new Blob([body]), timeout: 300000, signal: o.signal });
+        const d = r.data || {};
+        if (r.ok && d.done) return d.item ? { ok: true, item: d.item } : { ok: false, kind: "refused", why: W.notInCloud };
+        if (r.ok && d.received != null) { since = 0; wait = 500; if (await got(d.received)) continue; return { ok: false, kind: "refused", why: W.lost }; }
+        if (stop()) return halt();
+        if (r.status === 409 && (r.kind === "changed" || r.kind === "exists")) return { ok: false, kind: r.kind, data: d, uid, final: !!d.final };
+        if (r.status === 409 && d.received != null) { if (await got(d.received)) continue; return { ok: false, kind: "refused", why: W.lost }; }
+        if (!isLater(r)) return this._fileFail(r);
+        const t = Date.now();
+        since = since || t;
+        if (t - since > (offset + have ? 120000 : 5000)) return this._fileFail(Object.assign({}, r, { status: 0 }));
+        await new Promise((res) => setTimeout(res, wait));
+        wait = Math.min(8000, wait * 2);
+        const s = await this.R.call("files", "upload?uid=" + uid, { timeout: 5000, cache: "no-store" });
+        if (s.ok && s.data) { if (s.data.done) return { ok: true, item: s.data.item }; if (!(await got(s.data.received || 0))) return { ok: false, kind: "refused", why: W.lost }; }
+        else if (s.status === 404) { if (offset) return { ok: false, kind: "refused", why: W.lost }; have = 0; }
+      }
+    }
+    // _ask: the one question every program asks: what: "changed", "gone" or "exists". "keep", "replace", "theirs" or null.
+    _ask(o, what, name, d) {
+      if (o.ask) return Promise.resolve(o.ask(what, { name, modified: d.modified || 0, size: d.size || 0, version: d.version || "" }));
+      const A = W.ask[what], when = d.modified ? whenText(d.modified) : "";
+      return askBox(A.title(name), A.text(when), A.rows(name));
+    }
+
     // ---- data: small values that follow the person (settings, places) ----
     _vkey(owner, key) { return this.app + SEP + owner + SEP + key; }
     _vjob(key, fn) { // one at a time per key, in the order asked
@@ -2881,11 +4270,11 @@ button:disabled{cursor:default;opacity:.55;background:none}
       document.body.appendChild(host);
       const place = () => { // under the button; above it when there is no room below; always inside the window
         const a = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
-        const w = box.offsetWidth, h = box.offsetHeight, vw = root.innerWidth, vh = root.innerHeight;
+        const z = zoomed(), w = box.offsetWidth * z, h = box.offsetHeight * z, vw = root.innerWidth, vh = root.innerHeight;
         let x = a ? a.left : (vw - w) / 2, y = a ? a.bottom + 6 : Math.max(12, vh * 0.2);
         if (a && y + h > vh - 8 && a.top - h - 6 >= 8) y = a.top - h - 6;
-        box.style.left = Math.round(Math.max(8, Math.min(x, vw - w - 8))) + "px";
-        box.style.top = Math.round(Math.max(8, Math.min(y, vh - h - 8))) + "px";
+        box.style.left = Math.round(Math.max(8, Math.min(x, vw - w - 8)) / z) + "px";
+        box.style.top = Math.round(Math.max(8, Math.min(y, vh - h - 8)) / z) + "px";
       };
       place();
       document.addEventListener("pointerdown", outside, true);
@@ -2896,14 +4285,67 @@ button:disabled{cursor:default;opacity:.55;background:none}
       if (first) first.focus({ preventScroll: true });
     });
   }
+  // askBox: one question in the middle of the page (at the bottom of a phone), a big button for each answer, the first one
+  // the safe one and ready for Enter. Escape, or a tap beside it: null, and nothing happens. The same in every program.
+  function askBox(title, text, rows) {
+    return new Promise((resolve) => {
+      const host = document.createElement("div"), back = document.activeElement;
+      host.className = "cloud-kit-ask";
+      const sh = host.attachShadow({ mode: "open" });
+      sh.innerHTML = `<style>
+.v{position:fixed;inset:0;z-index:2147481600;display:grid;place-items:center;padding:12px;background:rgba(8,12,22,.5);touch-action:none}
+.b{box-sizing:border-box;width:min(440px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border-radius:16px;background:var(--cloud-bg,#fff);color:var(--cloud-fg,#171c28);border:1px solid var(--cloud-line,rgba(15,23,42,.16));box-shadow:0 20px 60px rgba(0,0,0,.35);font:15px/1.4 "Segoe UI",system-ui,-apple-system,sans-serif}
+.v.dark .b{background:var(--cloud-bg,#1b2130);color:var(--cloud-fg,#e8ecf6);border-color:var(--cloud-line,rgba(255,255,255,.18))}
+h2{margin:0 0 8px;font-size:18px;line-height:1.25;overflow-wrap:anywhere}p{margin:0 0 14px;opacity:.85}
+button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;width:100%;min-height:48px;margin-top:8px;padding:8px 14px;border-radius:10px;border:1px solid rgba(127,127,127,.35);cursor:pointer;font-weight:600}
+button:hover{background:rgba(127,127,127,.16)}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{background:#1d4fd0}
+.s{font-weight:400;font-size:13px;opacity:.85}.s:empty{display:none}
+@media (max-width:560px){.v{place-items:end center;padding:0}.b{width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+</style><div class="v${isDark() ? " dark" : ""}"><div class="b" role="alertdialog" aria-modal="true" aria-labelledby="t" aria-describedby="x"><h2 id="t"></h2><p id="x"></p></div></div>`;
+      const box = sh.querySelector(".b"), veil = sh.querySelector(".v"), opened = Date.now();
+      sh.querySelector("h2").textContent = title;
+      sh.querySelector("p").textContent = text;
+      const end = (v) => {
+        document.removeEventListener("keydown", keys, true);
+        host.remove();
+        if (back && back.focus && document.contains(back)) try { back.focus({ preventScroll: true }); } catch (e) {}
+        resolve(v || null);
+      };
+      rows.forEach((r, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.id = r[0];
+        if (!i) b.className = "m";
+        b.innerHTML = '<span class="l"></span><span class="s"></span>';
+        b.querySelector(".l").textContent = r[1];
+        b.querySelector(".s").textContent = r[2] || "";
+        b.addEventListener("click", () => end(r[0]));
+        box.appendChild(b);
+      });
+      veil.addEventListener("click", (e) => { if (e.target === veil && Date.now() - opened > 400) end(null); });
+      const keys = (e) => { // the page underneath hears no key while the question stands
+        const list = Array.from(box.querySelectorAll("button")), i = list.indexOf(sh.activeElement);
+        e.stopPropagation();
+        if (e.key === "Escape") { e.preventDefault(); return end(null); }
+        if (e.key === "Tab" || e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const back = e.key === "ArrowUp" || e.shiftKey; list[(i + (back ? list.length - 1 : 1)) % list.length].focus(); }
+        else if ((e.key === "Enter" || e.key === " ") && i >= 0) { e.preventDefault(); if (!e.repeat) list[i].click(); }
+        else if (!e.ctrlKey && !e.metaKey) e.preventDefault();
+      };
+      document.addEventListener("keydown", keys, true);
+      document.body.appendChild(host);
+      box.querySelector("button").focus({ preventScroll: true });
+    });
+  }
   // the browser's own picker for this device: a file, or a folder (the browser has two pickers)
-  function pickFiles(folder, accept) {
+  function pickFiles(folder, accept, multiple) {
     return new Promise((resolve) => {
       for (const old of document.querySelectorAll("input.cloud-kit-file")) old.remove();
       const inp = document.createElement("input");
       inp.type = "file";
       inp.className = "cloud-kit-file";
       inp.style.display = "none";
+      if (multiple) inp.multiple = true;
       if (folder) inp.webkitdirectory = true;
       else if (accept.length && !accept.includes("*")) inp.accept = accept.join(",");
       inp.addEventListener("change", () => { const files = Array.from(inp.files || []); inp.remove(); resolve(files); });
@@ -2966,9 +4408,9 @@ button:disabled{cursor:default;opacity:.55;background:none}
       if (show) {
         n.textContent = this._note;
         n.className = "n" + (isDark() ? " dark" : "");
-        const r = this.getBoundingClientRect(), vw = root.innerWidth;
-        n.style.top = Math.round(r.bottom + 6) + "px";
-        n.style.left = Math.round(Math.max(8, Math.min(r.left, vw - Math.min(320, vw - 16) - 8))) + "px";
+        const r = this.getBoundingClientRect(), vw = root.innerWidth, z = zoomed();
+        n.style.top = Math.round((r.bottom + 6) / z) + "px";
+        n.style.left = Math.round(Math.max(8, Math.min(r.left, vw - Math.min(320 * z, vw - 16) - 8)) / z) + "px";
       }
     }
   }
@@ -5082,6 +6524,9 @@ button:disabled{cursor:default;opacity:.55;background:none}
     // another person signed in, out or switched at this browser: their last workspace
     S.cloud.on("account", function () { S.loadShared().then(function () { return S.cloud.openLast(); }).then(function (d) { S.showOr(d); }); });
     S.cloud.on("data", function (key) { if (key === "library") S.loadShared(); });
+    // the shared right end of the bar: Settings, and the circle with the state of the cloud (app-kit\SHELL.md)
+    if (window.Shell) Shell.setup({ app: APP, name: NAME, version: PC.VERSION, cloud: S.cloud, size: true, settings: PC.settings.shellParts,
+      debug: function () { return [{ kind: "button", about: "The log of this page", text: "Copy the log", run: function () { navigator.clipboard.writeText(PC.report() + "\n\n" + PC.lines.slice(-200).map(function (l) { return new Date(l.t).toLocaleTimeString() + " " + l.level + " " + l.msg; }).join("\n")); } }]; } });
     return true;
   };
   S.loadShared = function () {
@@ -5268,8 +6713,6 @@ button:disabled{cursor:default;opacity:.55;background:none}
     { key: "rulers", tab: "grid", label: "Rulers", type: "bool", def: true },
     { key: "originMark", tab: "grid", label: "Mark the origin", type: "bool", def: true },
     // Display
-    { key: "theme", tab: "display", label: "Theme", type: "select", def: "auto", options: [["auto", "Follow the system"], ["light", "Light"], ["dark", "Dark"]] },
-    { key: "uiScale", tab: "display", label: "Interface size", type: "range", def: 1, min: 0.8, max: 1.6, step: 0.05, note: "Menus, panels, buttons. Not the drawing." },
     { key: "wallWidth", tab: "display", label: "Wall thickness on screen", type: "range", def: 6, min: 2, max: 16, step: 1, unit: "px", note: "Only how walls draw. The line is the wall's face." },
     { key: "lineWidth", tab: "display", label: "Thin line thickness", type: "range", def: 1.5, min: 1, max: 4, step: 0.5, unit: "px" },
     { key: "nodeSize", tab: "display", label: "Node size", type: "range", def: 5, min: 3, max: 10, step: 1, unit: "px" },
@@ -5331,9 +6774,22 @@ button:disabled{cursor:default;opacity:.55;background:none}
     try { localStorage.setItem(KEY, JSON.stringify(system)); } catch (e) { PC.warn("Settings could not be saved: " + e.message); }
   }
   load();
+  // Light or dark, and the size of everything, are one choice for all programs on a device since 2026-12-22 (CTLook,
+  // app-kit\SHELL.md): an old choice made here is handed over once. "theme" and "uiScale" still answer here for the code
+  // and the script console.
+  (function () {
+    var L = window.CTLook, old = { theme: system.theme, uiScale: Number(system.uiScale) };
+    if (!L) return;
+    if ((old.theme === "light" || old.theme === "dark") && L.get().light === "auto") L.set({ light: old.theme });
+    if (old.uiScale > 0 && old.uiScale !== 1 && L.get().size === 100) L.set({ size: Math.round(old.uiScale * 100) });
+    if (system.theme !== undefined || system.uiScale !== undefined) { system.theme = undefined; system.uiScale = undefined; save(); }
+    L.on(function () { PC.events.emit("settings", { key: "theme", value: L.get().light }); });
+  })();
 
   ST.workspace = null;     // set by the app: the active workspace (for per-workspace values)
   ST.get = function (key) {
+    if (key === "theme") return window.CTLook ? CTLook.get().light : "auto";
+    if (key === "uiScale") return window.CTLook ? CTLook.size : 1;
     var d = byKey[key];
     if (!d) return undefined;
     var ws = ST.workspace;
@@ -5341,6 +6797,8 @@ button:disabled{cursor:default;opacity:.55;background:none}
     return system[key] !== undefined ? system[key] : d.def;
   };
   ST.set = function (key, value, opts) {
+    if (key === "theme") { CTLook.set({ light: value }); return; }
+    if (key === "uiScale") { CTLook.set({ size: Math.round(value * 100) }); return; }
     var d = byKey[key];
     if (!d) return;
     var ws = ST.workspace;
@@ -5370,6 +6828,34 @@ button:disabled{cursor:default;opacity:.55;background:none}
   };
   ST.system = function () { return PC.clone(system); };
   ST.import = function (obj) { system = PC.assign({}, obj || {}); save(); PC.events.emit("settings", { key: "*" }); };
+  // the same table as rows of the shared settings panel (Shell.setup: parts in front, the rest under Advanced)
+  function shellRow(d) {
+    var o = { label: d.label, help: d.note, get: function () { return ST.get(d.key); }, set: function (v) { ST.set(d.key, v); }, def: d.def };
+    if (d.type === "bool") o.kind = "switch";
+    else if (d.type === "select") { o.kind = "choice"; o.options = d.options; }
+    else if (d.type === "range" || d.type === "number") { o.kind = "amount"; o.min = d.min; o.max = d.max; o.step = d.step; o.show = function (v) { return Math.round(v * 100) / 100 + (d.unit ? " " + d.unit : ""); }; }
+    else if (d.type === "color") {
+      var i = document.createElement("input"); i.type = "color"; i.value = ST.get(d.key); i.setAttribute("aria-label", d.label);
+      i.addEventListener("change", function () { ST.set(d.key, i.value); Shell.refresh(); });
+      o.kind = "custom"; o.el = i; o.sync = function () { i.value = ST.get(d.key); };
+    } else o.kind = "text";
+    return o;
+  }
+  ST.shellParts = function () {
+    var rows = function (tab) { return DEFS.filter(function (d) { return d.tab === tab; }).map(shellRow); };
+    var ws = PC.app && PC.app.ws, units = rows("units");
+    if (ws) units.unshift({ kind: "switch", label: "This workspace keeps its own units", help: "On: the values below belong to this workspace alone.", get: function () { return !!ws.settings.own; }, set: function (v) { PC.app.cmd("workspace.settings", { own: v }); } });
+    return [
+      { title: "Units", rows: units },
+      { title: "Snapping", note: "The pills along the bottom of the drawing switch the same things while you work.", rows: rows("snapping") },
+      { title: "Measuring", rows: rows("cutsheet") },
+      { title: "Drawing", advanced: true, rows: rows("display") },
+      { title: "Grid", advanced: true, rows: rows("grid") },
+      { title: "Mouse, touch and keys", advanced: true, rows: rows("input") },
+      { title: "Solver and storage", advanced: true, rows: rows("storage").concat(rows("advanced")) },
+      { title: "All settings in one window", advanced: true, rows: [{ kind: "button", about: "With a search, the script console and the log", text: "Open", run: function () { Shell.close(); PC.settingsui.open(); } }] },
+    ];
+  };
   ST.search = function (text) {
     var q = String(text || "").trim().toLowerCase();
     if (!q) return DEFS.slice();
@@ -7342,7 +8828,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
       { label: "History panel", act: function () { UI.showPanel("history"); } },
       { label: "Layers panel", act: function () { UI.showPanel("layers"); } },
       { sep: true },
-      { label: "Settings…", act: function () { PC.settingsui.open(); }, key: "," },
+      { label: "Settings…", act: function () { Shell.settings(); }, key: "," },
     ] },
     draw: { label: "Draw", items: [] },   // filled from the tools
     selection: { label: "Selection", items: [
@@ -7411,11 +8897,10 @@ button:disabled{cursor:default;opacity:.55;background:none}
       var b = el("button", { text: MENUS[k].label, dataset: { menu: k }, onclick: function () { UI.openMenu(MENUS[k].items, b, { menu: true }); } });
       menubar.appendChild(b);
     });
-    PC.$$("[data-act=settings]").forEach(function (b) { b.onclick = function () { PC.settingsui.open(); }; });
     PC.$$("#modes [data-mode]").forEach(function (b) { b.onclick = function () { if (app().screen !== b.dataset.mode) app().showScreen(b.dataset.mode); }; });
     PC.$$("[data-act=menu]").forEach(function (b) { b.onclick = function () { UI.openMenu(Object.keys(MENUS).map(function (k) { return { label: MENUS[k].label, sub: MENUS[k].items }; }), b); }; });
     PC.$$("[data-cmd]").forEach(function (b) { b.addEventListener("click", function () { app().cmd(b.dataset.cmd, b.dataset.args ? JSON.parse(b.dataset.args) : {}); }); });
-    PC.$("#ruler-corner").onclick = function () { PC.settingsui.open("units"); };
+    PC.$("#ruler-corner").onclick = function () { Shell.settings("Units"); };
     // tools
     PC.tools.list.forEach(function (t, i) {
       var b = el("button.tool-btn", { dataset: { tool: t.name }, title: t.label + " (" + t.key.toUpperCase() + ")\n" + t.hint, onclick: function () { app().cmd("tool", { name: t.name }); } }, [el("span.ico", { text: t.icon }), el("span.lbl", { text: t.label })]);
@@ -7498,13 +8983,10 @@ button:disabled{cursor:default;opacity:.55;background:none}
     UI.refreshTools(); UI.refreshSnapbar(); UI.showPanel("props", { quiet: true });
   };
   UI.applyTheme = function () {
-    var t = ST.get("theme");
-    if (t === "auto") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.setAttribute("data-theme", window.CTLook && CTLook.dark ? "dark" : "light");
     document.documentElement.style.setProperty("--ui", ST.get("uiScale"));
     if (PC.render.readTheme) PC.render.readTheme();
   };
-  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { if (ST.get("theme") === "auto") UI.applyTheme(); });
 
   UI.refreshAll = function () { UI.refreshTitle(); UI.refreshTabs(); UI.refreshTools(); UI.refreshSnapbar(); UI.refreshPanels(); };
   UI.refreshTitle = function () {
@@ -7682,7 +9164,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
       { sep: true },
       { label: "Home", cmd: "view.home" }, { label: "Fit", cmd: "view.fit" },
       { label: "Select all", cmd: "select.all" },
-      { label: "Settings…", act: function () { PC.settingsui.open(); } },
+      { label: "Settings…", act: function () { Shell.settings(); } },
     ];
     UI.openMenu(items, null, { x: info.raw.clientX, y: info.raw.clientY, context: true });
   };
@@ -7718,7 +9200,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
     if (k === "f" || k === "F") { a.cmd("view.fit"); return true; }
     if (k === "+" || k === "=") { a.cmd("view.zoom", { factor: 1.25 }); return true; }
     if (k === "-" || k === "_") { a.cmd("view.zoom", { factor: 0.8 }); return true; }
-    if (k === "," || e.code === "Comma") { PC.settingsui.open(); return true; }
+    if (k === "," || e.code === "Comma") { Shell.settings(); return true; }
     if (k === "?") { PC.settingsui.open("help"); return true; }
     var t = PC.tools.list.filter(function (tt) { return tt.key === k.toLowerCase(); })[0];
     if (t && !e.shiftKey && !e.altKey) { a.cmd("tool", { name: t.name }); return true; }
@@ -8406,7 +9888,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
     var root = el("div.settings");
     navEl = el("div.settings-nav"); bodyEl = el("div.settings-body");
     root.appendChild(navEl); root.appendChild(bodyEl);
-    win = W.open({ id: "settings", title: "Settings", body: root, width: 760, height: 560, onClose: function () { win = null; } });
+    win = W.open({ id: "settings", title: "All settings", body: root, width: 760, height: 560, onClose: function () { win = null; } });
     render();
   };
   function render() {
