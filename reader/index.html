@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1124 and 2026-12-22 10:47 AM appear. -->
+     Book reader V1.0.1126 and 2026-12-22 10:50 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1124</title>
+<title>Book reader V1.0.1126</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1124";
-  window.APP_BUILT = "2026-12-22 10:47 AM";
-  window.APP_NOTE = "The AI reads ahead beside the voice: on the graphics card before the start, on the processor while a voice speaks. Showtime begins sooner, and has a Not now button";
+  window.APP_VERSION = "Book reader V1.0.1126";
+  window.APP_BUILT = "2026-12-22 10:50 AM";
+  window.APP_NOTE = "Showtime: the AI's leaving of the graphics card is checked, and said when it fails";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1338,7 +1338,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <button class="icon find" id="find" type="button" title="Search the book (Ctrl+F)" aria-label="Search the book"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
-  <div class="verbar" data-v="Book reader V1.0.1124" data-at="1797965271338" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1126" data-at="1797965451434" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -26147,8 +26147,8 @@ function zhG2PLib() {
   const g = globalThis, AHEAD = 3, listeners = [];
   const BEST = ["qwen3.6-35b-a3b-ud-q4_k_m", "minicpm-v-4.7-35b-a3b-q4_k_m"];       // tried on the demo story (VOICE-EXPERIMENTS.md): #71 all names and moods right, #68 a little quicker
   const NAMES = { [BEST[0]]: "Qwen 3.6", [BEST[1]]: "MiniCPM" };
-  const st = { ch: -1, doing: "", done: 0, of: 0, left_s: 0, why: "", wait: "", model: "", ctl: null, busy: false, card: false, there: false, waits: [], lines: null, want: "", t0: 0 };
-  const hooks = { send: null, pool: null, card: undefined };               // the tests: a made-up AI, a made-up card
+  const st = { ch: -1, doing: "", done: 0, of: 0, left_s: 0, why: "", wait: "", model: "", ctl: null, busy: false, card: false, there: false, full: "", waits: [], lines: null, want: "", t0: 0 };
+  const hooks = { send: null, pool: null, call: null, card: undefined };     // the tests: a made-up AI, a made-up card, a made-up Home Link
   // What was learned about the times on this PC (seconds): loading the model, one spoken line, the voice coming back.
   const KEY = (g.APP_KEY || "br1") + "-director2", T = Object.assign({ load: 20, start: 25, line: 0.65, voice: 4 }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } })());
   const learn = (k, v) => { if (!(v > 0)) return; T[k] = Math.round((T[k] * 0.5 + v * 0.5) * 100) / 100; try { localStorage.setItem(KEY, JSON.stringify(T)); } catch (e) {} };
@@ -26166,10 +26166,28 @@ function zhG2PLib() {
   // Home Link's list of running AIs: what it does, in plain words (never waited for).
   function work(o) { const r = R(); if (!r || hooks.send) return; r.call("home-link", "api/work", { method: "POST", timeout: 5000, json: Object.assign({ id: "director" }, o) }).catch(() => {}); }
   // The director leaves the card: its model is unloaded by Home Link (it stays in the PC's memory of files, so it is back quicker).
+  // Home Link's list is up to 2 seconds old, so it is asked again until the model has really gone; when it has not, that is said
+  // (st.full), because the voice is then slow for a reason nobody could see. A model that another program is using is left alone.
   async function leave() {
     if (hooks.pool) return hooks.pool();
-    const r = await R().call("home-link", "api/pool", { timeout: 8000 }).catch(() => null), list = (r && r.ok && r.data && (r.data.workers || r.data.pool || [])) || [];
-    for (const w of Array.isArray(list) ? list : []) if (st.model && (w.id === st.model || w.model === st.model) && w.port) await R().call("home-link", "api/pool/stop", { method: "POST", timeout: 15000, json: { port: w.port } }).then(() => new Promise((r) => setTimeout(r, 1200))).catch(() => {});      // (the card is free a moment after the answer)
+    if (!st.model) return;
+    const call = hooks.call || ((...a) => R().call(...a)), pause = (ms) => new Promise((r) => setTimeout(r, ms)), t0 = performance.now();
+    let why = "Home Link did not say which models are loaded", none = 0;
+    for (let k = 0; k < 8; k++) {
+      if (k) await pause(600);
+      const r = await call("home-link", "api/pool", { timeout: 8000 }).catch(() => null), list = r && r.ok && r.data && r.data.workers;
+      if (!Array.isArray(list)) continue;
+      const w = list.find((x) => x.id === st.model && x.port && x.card !== false);
+      if (!w) { if (++none < 4) { why = ""; continue; } break; }                  // (not named for 2 s: it is really not there)
+      none = 0;
+      if (w.inflight && w.by && !/^(voice-director|book-reader)/.test(w.by)) { why = `another program (${w.by}) is using the model`; continue; }
+      const s = await call("home-link", "api/pool/stop", { method: "POST", timeout: 15000, json: { port: w.port } }).catch((e) => ({ ok: false, status: String((e && e.message) || e) }));
+      if (s && s.ok && (!s.data || s.data.ok !== false)) { why = ""; await pause(1200); break; }                  // (the card is free a moment after the answer)
+      why = `Home Link did not unload it (${(s && s.data && (s.data.why || s.data.error)) || (s && s.status) || "no answer"})`;
+    }
+    st.full = why ? `The director is still on the graphics card: ${why}. The voice is slower until it has gone.` : "";
+    if (st.full) { log("error", st.full); if (g.PLAYER && PLAYER.say) PLAYER.say(st.full); } else log("voice", `the director left the graphics card in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+    tell();
   }
   // The voice leaves the card before the director comes: it waits in the PC's memory and is back in about a second; one that did not run
   // yet starts meanwhile and waits there too. So this is asked first of all, and nobody waits long for the answer.
@@ -26259,6 +26277,7 @@ function zhG2PLib() {
     const name = NAMES[st.model] || st.model || "The AI", ch = st.ch >= 0 ? BOOK.label(st.ch).toLowerCase() : "";
     if (!offered()) return { main: "Your PC's AI is not here", sub: "The rules find who speaks." };
     if (st.busy && st.doing) return { main: st.doing === "waking" ? "Waking up the director…" : `Reading ${ch}: ${st.done} of ${st.of} lines${st.left_s ? `, ${st.left_s >= 60 ? mmss(st.left_s) : st.left_s + " s"} left` : ""}`, sub: `${name}, ${!shared() ? "on your PC" : st.card ? "on the graphics card, while no voice needs it" : "on the processor, beside the voice"}` };
+    if (st.full) return { main: "Still on the graphics card", sub: st.full };
     if (st.wait) return { main: "Waits for its turn", sub: st.wait };
     if (st.why) return { main: "It stopped", sub: st.why };
     let last = -1; for (let i = here(); i < Math.min(BOOK.count, here() + AHEAD + 1); i++) { const e = BOOK.info(i), n = e && CAST.notesOf(e); if (n && n.read) last = i; else break; }
@@ -26271,7 +26290,7 @@ function zhG2PLib() {
   }
   // Play while it works on the card: the voice needs the card now.
   function playing() { if (!shared()) return; if (st.there) { st.there = false; leave().catch(() => {}); } if (st.busy && st.card && shared() && !st.showtime && st.ctl) { st.move = true; st.ctl.abort(); } }
-  g.CASTAI = { playing, start, run, want, stop, ready: chapterReady, words, may, offered, fresh, hooks, times: T, onChange: (f) => { listeners.push(f); }, get state() { return st; } };
+  g.CASTAI = { playing, leave, start, run, want, stop, ready: chapterReady, words, may, offered, fresh, hooks, times: T, onChange: (f) => { listeners.push(f); }, get state() { return st; } };
 })();
 </script>
 <script>
