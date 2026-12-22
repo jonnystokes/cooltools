@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1071 and 2026-12-22 5:46 AM appear. -->
+     Book reader V1.0.1078 and 2026-12-22 5:56 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1071</title>
+<title>Book reader V1.0.1078</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1071";
-  window.APP_BUILT = "2026-12-22 5:46 AM";
-  window.APP_NOTE = "Narrator Experimental: a voice for every person of the book (Solo, Man and woman, Everyone), The cast, Showtime with a curtain, what happens in colors, Bake; the cast on every device and in the Voice Manager; names that stand after the speech";
+  window.APP_VERSION = "Book reader V1.0.1078";
+  window.APP_BUILT = "2026-12-22 5:56 AM";
+  window.APP_NOTE = "Sleep timer (with a moon above the play bar), bookmarks with words of your own, the page keeps its paragraph when it is turned or the text gets bigger (BR-14), the Index is quick with 4,000 chapters (BR-19)";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -563,6 +563,21 @@ html.cdock .ctop apps-button { display: none; }
 .cmark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.1em; color: var(--accent); font-size: 0.95em; }
 .cmark.part { border: 1px solid var(--muted); border-radius: 3px; height: 0.7em; overflow: hidden; justify-content: flex-start; }
 .cmark.part i { display: block; height: 100%; background: var(--accent); }
+/* 4,000 chapters: only the rows in sight are laid out. */
+.citem { content-visibility: auto; contain-intrinsic-size: auto var(--tap); }
+.cbaked { flex: none; color: #e08a3c; font-size: 0.95em; margin-left: 0.4em; }
+/* Bookmarks at the top of the Index (bookmarks.js), and the ribbon in the text. */
+#cmarks { flex: none; max-height: 38%; overflow: auto; border-bottom: 1px solid var(--line); }
+.bmbox { display: flex; flex-direction: column; padding: 0.3em 0.5em; gap: 0.15em; }
+.bmadd { align-self: flex-start; min-height: calc(var(--tap) - 8px); padding: 0 0.8em; border: 1px dashed var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 0.9em; cursor: pointer; }
+.bmadd:hover { border-color: var(--accent); color: var(--fg); }
+.bmrow { display: flex; align-items: center; gap: 0.2em; }
+.bmgo { flex: 1; min-width: 0; min-height: var(--tap); display: flex; flex-direction: column; justify-content: center; align-items: stretch; padding: 0.2em 0.5em 0.2em 1.1em; border: 0; border-radius: 8px; background: linear-gradient(var(--accent), var(--accent)) 0.35em 50% / 0.28em 60% no-repeat; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.bmgo:hover { background-color: color-mix(in srgb, var(--accent) 10%, transparent); } .bmgo:disabled { opacity: 0.55; cursor: default; }
+.bmt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bms { color: var(--muted); font-size: 0.85em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bmi { flex: none; width: calc(var(--tap) - 8px); min-height: calc(var(--tap) - 8px); border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: inherit; cursor: pointer; } .bmi:hover { color: var(--fg); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.bmnote { flex: 1; min-width: 0; min-height: var(--tap); padding: 0 0.6em; border: 1px solid var(--accent); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; }
+.book p.ribbon { background-image: linear-gradient(135deg, transparent 50%, var(--accent) 50%); background-size: 0.75em 0.75em; background-repeat: no-repeat; background-position: right bottom; }
 </style>
 <style>
 /* play.css: the play bar's buttons and status line, the lock button in that bar, the "Now reading" sheet, and the
@@ -670,7 +685,7 @@ html.cdock .ctop apps-button { display: none; }
 .nrbtn { min-height: var(--tap); padding: 0 1em; border: 2px solid var(--warn); border-radius: 10px; background: var(--bg); color: inherit; font-weight: 600; text-align: left; cursor: pointer; }
 .nrbtn:hover { background: color-mix(in srgb, var(--warn) 12%, var(--bg)); }
 .nrnone { color: var(--made); font-weight: 700; }
-.nr-where { order: 1; } .nr-problem { order: 2; } .nr-voice { order: 3; } .nr-ready { order: 4; } .nr-speed { order: 5; } .nr-none { order: 6; }
+.nr-where { order: 1; } .nr-problem { order: 2; } .nr-voice { order: 3; } .nr-ready { order: 4; } .nr-speed { order: 5; } .nr-sleep { order: 5; } .nr-sleep .sseg { flex-wrap: wrap; } .nr-none { order: 6; }
 .nrsheet[data-problem="1"] .nr-ready { order: 3; }
 .nrsheet[data-problem="1"] .nr-voice { order: 4; }
 .nrtech { order: 20; margin-top: 1em; border: 1px solid var(--line); border-radius: 10px; }
@@ -790,6 +805,9 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 .keyrow .sw.add::before { content: "+"; }
 .keyrow .sw.spell { color: var(--spelled); }
 .keyrow .sw.word { width: auto; height: auto; padding: 0 0.3em; background: var(--word); border: 0; font-size: 0.9em; }
+/* The sleep timer's moon above the play bar (sleep.js): there only while it runs. */
+.play .slmoon { order: -1; flex: none; width: auto; height: auto; min-height: 2em; padding: 0 0.8em; margin-bottom: 0.35em; border: 1px solid var(--line); border-radius: 1em; background: transparent; color: var(--fg); font-size: 0.86em; cursor: pointer; }
+.play .slmoon[hidden] { display: none; }
 </style>
 <style>
 /* settings.css: the Settings window (settingswin.js). Its content sizes from --ui like every window (the window itself
@@ -1215,7 +1233,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <!-- The cloud kit's indicator (file-manager\kit\cloud-kit.js): a dot and a few words, the same in every program. On a
        phone only the dot shows (base.css): its words are said once on the message line when they change (cloud.js). -->
   <cloud-status id="cloudstat"></cloud-status>
-  <div class="verbar" data-v="Book reader V1.0.1071" data-at="1797947213662" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1078" data-at="1797947786931" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -6915,6 +6933,28 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     for (const p of paragraphs()) if (p.getBoundingClientRect().bottom > bar + 4) return Number(p.dataset.i);
     return 0;
   }
+  // The page keeps its paragraph when the phone is turned, the Index is docked or the text gets another size (2026-12-22, BR-14):
+  // which paragraph stands at the top, and how far it is read past, is noted while scrolling; when the text has another shape,
+  // the same words go back to the top.
+  let hold = null, shape = "";
+  const shapeNow = () => `${text.clientWidth}|${getComputedStyle(text).fontSize}|${barHeight()}`;
+  function noteTop() {
+    if (cur < 0 || switching || shapeNow() !== shape) return;
+    const i = topPara(), p = paragraphs()[i], bar = barHeight();
+    if (!p || scrollY < 4) { hold = null; return; }
+    const r = p.getBoundingClientRect();
+    hold = { c: cur, i, gap: Math.max(0, r.top - bar), f: r.top < bar ? Math.min(1, (bar - r.top) / Math.max(1, r.height)) : 0 };
+  }
+  function keepTop() {
+    const s = shapeNow();
+    if (s === shape) return;
+    shape = s;
+    const p = hold && hold.c === cur && paragraphs()[hold.i];
+    if (!p) return;
+    const r = p.getBoundingClientRect();
+    scrollTo(0, scrollY + r.top + hold.f * r.height - barHeight() - hold.gap);
+  }
+  if (globalThis.ResizeObserver) new ResizeObserver(keepTop).observe(text);
   let saveTimer = 0;
   function savePos() {
     clearTimeout(saveTimer); saveTimer = 0;
@@ -6927,7 +6967,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // tab; when it comes back into view it goes to that newer place, and says so (not while it reads aloud).
   let known = null;
   const moved = (p) => !!(p && known && (p.at || 0) > (known.at || 0) && (p.c !== known.c || (p.p || 0) !== (known.p || 0)));
-  function saveScroll() { saveTimer = 0; if (!moved(BOOK.pos())) savePos(); }
+  function saveScroll() { saveTimer = 0; noteTop(); if (!moved(BOOK.pos())) savePos(); }
   function flush() { if (saveTimer) { clearTimeout(saveTimer); saveScroll(); } }      // only what is still to be written: nothing moved, nothing saved
   function catchUp() {
     if (cur < 0 || switching || BOOK.quick || (globalThis.PLAYER && PLAYER.state !== "stopped")) return;
@@ -7386,7 +7426,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // The groups open are this book's remembered ones (the panel stays open while reading: a tap on a chapter must not
   // fold everything else away); the chapters whose headings were open stay so across a rebuild.
   function renderTree() {
-    const at = place(), cur = READER.chapter, f = foldsNow();
+    const at = was = place(), cur = READER.chapter, f = foldsNow();
     const openHeads = tree.dataset.book === f.id ? new Set(Array.from(tree.querySelectorAll(".citem")).filter((it) => it.querySelector(".cheads")).map((it) => it.dataset.i)) : new Set();   // never another book's
     const frag = document.createDocumentFragment();
     for (const n of model.nodes) frag.appendChild(typeof n === "number" ? chapterRow(n, at, cur) : groupRow(n, at, cur));
@@ -7397,6 +7437,19 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     for (const sec of groupsShown()) if (f.open.has(sec.dataset.key)) toggleGroup(sec, true);
     for (const i of openHeads) { const it = tree.querySelector(`.citem[data-i="${i}"]`); if (it) toggleHeads(it, true); }
     showFoldAll();
+  }
+  // Built already for this book as it is now?
+  const fresh = () => !query && !!model && builtFor === BOOK.index() && !!BOOK.count && tree.dataset.book === foldsNow().id && !!tree.firstChild && !!was;
+  let was = null;                          // the place the rows were last marked for
+  // Another chapter is read: only the rows between the old place and the new one change (4,000 rows took half a second).
+  function moveHere() {
+    const at = place(), cur = READER.chapter, row = (i) => tree.querySelector(`.citem[data-i="${i}"]`);
+    for (const x of tree.querySelectorAll(".citem.current")) { const hs = x.querySelector(".cheads"); if (hs) hs.replaceWith(headRows(Number(x.dataset.i))); x.classList.remove("current"); const b = x.querySelector(".cchap"); if (b) b.removeAttribute("aria-current"); }
+    const now = row(cur); if (now) { const hs = now.querySelector(".cheads"); if (hs) hs.replaceWith(headRows(cur)); now.classList.add("current"); const b = now.querySelector(".cchap"); if (b) b.setAttribute("aria-current", "true"); }
+    const a = Math.max(0, Math.min(was.i, at.i)), z = Math.min(BOOK.count - 1, Math.max(was.i, at.i));
+    for (const it of tree.querySelectorAll(".citem")) { const i = Number(it.dataset.i); if (i < a || i > z) continue; const m = it.querySelector(".cchap .cmark"); if (m) m.replaceWith(mark(i, at)); }
+    for (const sec of groupsShown()) { sec.classList.toggle("here", sec._items.includes(cur)); const m = sec.querySelector(".csech .cmark"); if (m) m.replaceWith(groupMark(sec._items, at)); }
+    was = at;
   }
   // A paragraph change while open: the part-marks and the heading reached move; nothing is rebuilt or
   // scrolled (the user may be browsing the tree while the reading goes on).
@@ -7438,6 +7491,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     }
     if (more) frag.appendChild(h("div", "cmore", `${fmt(more)} more; type more of the name`));
     tree.replaceChildren(frag);
+    was = null;
     tree.classList.toggle("none", !hits);
     tree.classList.toggle("cfolds", model.cols);
     showFoldAll();
@@ -7447,7 +7501,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     if (builtFor !== BOOK.index() || !model) build();
     head.textContent = `${BOOK.title} · ${fmt(BOOK.count)} chapters${across() ? " · across time" : ""}`;
     if (query) { renderSearch(query); return; }
-    renderTree();
+    if (fresh()) moveHere(); else renderTree();
     revealCurrent();
   }
   // The tree opened to the chapter being read: its group opened, its headings shown, scrolled into view (clear of
@@ -7599,6 +7653,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 
   globalThis.CONTENTS = {
     open: show, close, toggle, render,
+    again() { was = null; if (open && !query) render(); },      // something in the rows changed (which chapters are baked)
     get isOpen() { return open; },
     get query() { return query; },
     set query(q) { query = String(q || ""); box.value = query; if (open) render(); },
@@ -7781,6 +7836,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       if (wasOpen) READER.closeBook();           // stops the reading; the page shows its empty state
       await BOOK.remove(b.id);
       if (globalThis.CAST) CAST.forget(b.id);
+      if (globalThis.BOOKMARKS) BOOKMARKS.forget(b.id);
       say(`Deleted "${b.title}" (${fmt(b.chapters)} chapter${b.chapters === 1 ? "" : "s"}, ${MB(b.bytes)}).${wasOpen ? " Open another book, or add one." : ""}`);
     } catch (e) { say(`Deleting "${b.title}" failed: ${e.message}`, true); log("error", "deleting a book", e); }
     render();
@@ -9254,7 +9310,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* apps-button.js 1.71, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.72, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -9423,6 +9479,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
      Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
      Shell.refresh()                  something shown here changed (the state, a setting)
    Before this file has come the page's copy of the loader keeps the calls and hands them over (apps-loader.js). */
 (function (root) {
@@ -9732,7 +9789,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     } else if (kind === "text") {
       const i = h("input", { type: "text", "aria-label": val(r.label), placeholder: r.placeholder || "" });
       i.addEventListener("change", () => put(i.value)); c.append(i); sync = () => { if (i.getRootNode().activeElement !== i) i.value = r.get() || ""; };
-    } else { const x = val(r.el); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
+    } else { const x = val(r.el); if (r.css) c.append(Object.assign(doc.createElement("style"), { textContent: r.css })); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
     const all = () => { const help = val(r.help); small.textContent = help || ""; small.hidden = !help; e.hidden = r.when ? !r.when() : false; sync(); };
     all();
     drawn.push({ e, sync: all });
@@ -9898,12 +9955,21 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     try {
       if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
       if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
-      const r = await root.fetch(pcAt.replace(/\/+$/, "") + "/relay/" + path, { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + (path[0] === "/" ? path : "/relay/" + path), { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
         headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
       let d = {};
       try { d = await r.json(); } catch (e) {}
       return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
     } catch (e) { return null; }
+  }
+  // Has the main admin muted notifications here or everywhere (the bell in Home Link; Settings, Notifications)? A page that
+  // rings by itself asks this first. No answer, another person, no Home Link: not muted.
+  async function quiet() {
+    const a = account();
+    if (!a || a.kind !== "main") return false;
+    const r = await Promise.race([ask("/svc/home-link/api/notify"), new Promise((f) => setTimeout(() => f(null), 2500))]);
+    const m = (r && r.ok && r.d.mute) || {}, on = (k) => !!k && (m[k] === true || m[k] > Date.now() / 1000);
+    return on("all") || on(r && r.d && r.d.here);
   }
   async function visit() {
     const a = account();
@@ -9962,7 +10028,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 
   const api = {
     VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
-    account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+    account: openAccount, quiet, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
   root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
@@ -9970,7 +10036,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.71: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.72: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -10007,7 +10073,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.71";
+  const VERSION = "1.72";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -20093,6 +20159,7 @@ function zhG2PLib() {
     S.speed = row("speed", "Speed");
     S.speedMain = el("div", "nrmain"); S.speedSub = el("div", "nrsub");
     S.speed.v.append(S.speedMain, S.speedSub);
+    if (globalThis.SLEEP) { S.sleep = row("sleep", "Sleep timer"); S.sleep.v.appendChild(SLEEP.row()); }
     S.none = row("none", "Problems");
     S.none.v.appendChild(el("div", "nrmain nrnone", "None"));
     S.tech = el("details", "nrtech");
@@ -23647,7 +23714,7 @@ function zhG2PLib() {
       }
       return { ch, para };
     },
-    spot: (ch, para) => saveReading(ch, para),
+    spot: (ch, para) => { saveReading(ch, para); if (globalThis.SLEEP) SLEEP.tick(); },      // (sleep.js: the end of a chapter is seen at the first word of the next)
     // The screen follows the reading: another chapter only with the lock on; never while a chapter picked by hand is on its way.
     follow(ch, piece, part, para, picked) {
       if (picked) return;
@@ -23664,7 +23731,7 @@ function zhG2PLib() {
     marks: HIGHLIGHT,
     update: (s) => { PLAYBAR.update(s); if (s === "stopped" && globalThis.STAGE) STAGE.stopped(); },
     refresh: () => PLAYBAR.refresh(),
-    tick: () => { if (document.visibilityState !== "hidden") PLAYBAR.refresh(); },   // job 3, C3: nothing drawn while hidden (playbar.js draws on the way back)
+    tick: () => { if (globalThis.SLEEP) SLEEP.tick(); if (document.visibilityState !== "hidden") PLAYBAR.refresh(); },   // job 3, C3: nothing drawn while hidden (playbar.js draws on the way back)
     rebuild(textToo) { if (textToo) READER.rebuildPieces(); HIGHLIGHT.refresh(READER.pieces, () => null); },
     voiceLabel() {
       const pc = SETTINGS.get("useMyPC") && globalThis.CLOUDVOICE;
@@ -25690,11 +25757,145 @@ function zhG2PLib() {
     BAKED.setRelay(R());
     button();
     load();
+    listeners.push(() => CONTENTS.again());
     READER.onChange((what) => { if (what === "book") { load(); b.refresh(); } else if (what === "chapter") b.draw(); });
     SETTINGS.onChange((names) => { if (names.includes("castMode")) b.refresh(); });
     if (g.CLOUD && CLOUD.kit) CLOUD.kit.on("account", () => b.refresh());
   }
   g.BAKEVIEW = { start, button, has, of, chapter, choices, onChange: (f) => { listeners.push(f); }, get state() { return b ? b.state : null; } };
+})();
+</script>
+<script>
+// sleep.js: the sleep timer (2026-12-22): after 15, 30, 45 or 60 minutes, or at the end of the chapter, the reading pauses by
+// itself; the last 20 seconds get quieter. In the Now reading sheet, and as a small moon above the play bar while it runs (a
+// tap there: 10 minutes more). A pause made by it is a pause like any other: Play goes on from there.
+//   SLEEP.set(15 | "chapter" | 0) · SLEEP.left (seconds, null) · SLEEP.tick() (every second while it reads: the player's host)
+(function () {
+  const g = globalThis, FADE = 20, now = () => Date.now(), hooks = { now };
+  let mode = 0, end = 0, chapter = -1, quiet = false;
+  const listeners = [];
+  const tell = () => { for (const f of listeners) f(); draw(); };
+  const left = () => (typeof mode === "number" && mode > 0 ? Math.max(0, Math.round((end - hooks.now()) / 1000)) : null);
+  function volume(k) { const a = g.STREAM && STREAM.element; if (!a) return; if (k < 1) { quiet = true; a.volume = Math.max(0, Math.min(1, (Number(SETTINGS.get("volume")) || 0) * k)); } else if (quiet) { quiet = false; STREAM.apply(); } }
+  function set(m) {
+    mode = m === "chapter" ? m : Math.max(0, Number(m) || 0);
+    volume(1);
+    if (mode === "chapter") chapter = g.PLAYER && PLAYER.playhead ? PLAYER.playhead.ch : READER.chapter;
+    else if (mode) end = hooks.now() + mode * 60000;
+    log("playback", mode ? `sleep timer: ${mode === "chapter" ? "at the end of the chapter" : mode + " minutes"}` : "sleep timer off");
+    tell();
+  }
+  function over(why) { const was = mode; mode = 0; if (g.PLAYER && PLAYER.state === "playing") PLAYER.pause(); setTimeout(() => volume(1), 300); log("playback", `the sleep timer paused the reading (${why})`); READER.say(was === "chapter" ? "Good night. The chapter is over; Play goes on with the next one." : "Good night. Play goes on from here.", 12000); tell(); }
+  function tick() {
+    if (!mode) return;
+    if (mode === "chapter") { if (g.PLAYER && PLAYER.playhead && PLAYER.playhead.ch > chapter) over("the chapter ended"); return; }
+    const s = left();
+    if (s <= 0) over("the time is up"); else { volume(s < FADE ? s / FADE : 1); draw(); }
+  }
+  const words = (s) => (s >= 60 ? `${Math.ceil(s / 60)} min` : `${s} s`);
+  // The moon above the play bar.
+  const moon = document.createElement("button");
+  moon.type = "button"; moon.className = "slmoon"; moon.hidden = true;
+  moon.addEventListener("click", () => { if (mode === "chapter") return; end += 600000; volume(1); tell(); READER.say(`Ten minutes more: ${words(left())} left.`, 3000); });
+  document.getElementById("play").prepend(moon);
+  let drawn = "";
+  function draw() { const t = !mode ? "" : mode === "chapter" ? "🌙 end of chapter" : `🌙 ${words(left())}`; if (t === drawn) return; drawn = t; moon.hidden = !t; moon.textContent = t; moon.title = mode === "chapter" ? "The reading pauses at the end of this chapter" : "The reading pauses then; a tap gives ten minutes more"; }
+  // The row in the Now reading sheet.
+  function row() {
+    const seg = document.createElement("div"); seg.className = "sseg slseg";
+    for (const [m, t] of [[0, "Off"], [15, "15"], [30, "30"], [60, "60 min"], ["chapter", "Chapter"]]) { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.dataset.m = m; b.addEventListener("click", () => set(m)); seg.appendChild(b); }
+    const mark = () => { for (const b of seg.children) b.setAttribute("aria-pressed", String(String(mode) === b.dataset.m)); };
+    listeners.push(mark); mark();
+    return seg;
+  }
+  // A look every 5 seconds too: a paused or hidden page gets no ticks, and time goes on.
+  setInterval(() => { if (mode) tick(); }, 5000);
+  g.SLEEP = { set, tick, row, hooks, get mode() { return mode; }, get left() { return left(); } };
+})();
+</script>
+<script>
+// bookmarks.js: bookmarks with a word of your own (2026-12-22). A book has one reading place, which moves; a bookmark stays. Set
+// with "Bookmark here" in the Index (the paragraph marked as the place) or Shift + B; listed at the top of the Index: a tap goes there, the
+// pencil changes the words, the bin takes it away (with Undo). A small ribbon marks the paragraph. Kept in this browser
+// (localStorage br1-marks-<book>) and, signed in, with the person (the cloud kit's small data, "marks.<the book's name>"): for
+// each bookmark the newest change wins, a deleted one stays noted for 90 days so that another device does not bring it back.
+//   one: { id, c (chapter's number), t (its title), p (paragraph), q (its first words), note, at, gone? }
+(function () {
+  const g = globalThis, KEY = (g.APP_KEY || "br1") + "-marks-", DAY = 86400000, listeners = [];
+  const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  let list = [], book = "";
+  const kit = () => (g.CLOUD && CLOUD.kit) || null, follows = () => { const k = kit(), row = BOOK.row; return !!(k && k.state.account && row && !row.temp); };
+  const cloudKey = () => "marks." + FOLLOW.hash(FOLLOW.nameOf(BOOK.row)) + (BOOK.markOf(BOOK.row) ? "." + FOLLOW.hash(BOOK.markOf(BOOK.row)) : "");
+  const shown = () => list.filter((m) => !m.gone).map((m) => Object.assign({ i: BOOK.findPlace(m.c, m.t) }, m)).sort((a, b) => a.i - b.i || a.p - b.p);
+  const good = (m) => m && typeof m === "object" && m.id && Number.isFinite(m.c) && Number.isFinite(m.p) && Number.isFinite(m.at);
+  // Two lists into one: the newest word for each bookmark; old "gone" notes go.
+  function merge(a, b) { const by = new Map(); for (const m of [...a, ...b]) if (good(m)) { const w = by.get(m.id); if (!w || m.at > w.at) by.set(m.id, m); } return Array.from(by.values()).filter((m) => !m.gone || Date.now() - m.at < 90 * DAY); }
+  function keep() { if (!book) return; try { if (list.length) localStorage.setItem(KEY + book, JSON.stringify(list)); else localStorage.removeItem(KEY + book); } catch (e) { READER.say("This browser's small storage is full: the bookmark was not kept.", 8000); } for (const f of listeners) f(); ribbons(); }
+  function open() {
+    book = BOOK.current && !BOOK.quick ? BOOK.current : "";
+    try { list = (JSON.parse(localStorage.getItem(KEY + book) || "[]") || []).filter(good); } catch (e) { list = []; }
+    for (const f of listeners) f();
+    sync();
+  }
+  let timer = 0;
+  const soon = () => { clearTimeout(timer); timer = setTimeout(sync, 1500); };
+  async function sync() {
+    if (!follows() || !book) return;
+    const id = book;
+    try {
+      let all = null;
+      const theirs = await kit().data.get(cloudKey()), b = (theirs && Array.isArray(theirs.list) && theirs.list) || [];
+      if (book !== id) return;
+      all = merge(list, b);
+      const s = (l) => JSON.stringify(l.map((m) => [m.id, m.at]).sort());
+      if (s(all) !== s(list)) { list = all; keep(); }
+      if (s(all) !== s(b)) await kit().data.update(cloudKey(), (old) => ({ v: 1, title: BOOK.title, list: merge(all, (old && Array.isArray(old.list) && old.list) || []) }));
+    } catch (e) { log("book", `bookmarks: not compared with the account: ${e.message}`); }
+  }
+  function add() {
+    const i = READER.chapter, e = BOOK.info(i), p = Math.max(0, READER.para), el = READER.paragraphs()[p];
+    if (!e) return null;
+    const old = list.find((m) => !m.gone && m.c === e.c && m.p === p);
+    if (old) { READER.say("There is a bookmark here already.", 3000); return old; }
+    const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), c: e.c, t: e.title || "", p, q: (el ? el.textContent : e.title || "").trim().slice(0, 80), note: "", at: Date.now() };
+    list.push(m); keep(); soon();
+    READER.say(`Bookmark set: ${BOOK.label(i)} ¶ ${p + 1}. It is at the top of the Index.`, 4000);
+    return m;
+  }
+  const change = (id, set) => { list = list.map((m) => (m.id === id ? Object.assign({}, m, set, { at: Date.now() }) : m)); keep(); soon(); };
+  const remove = (id) => { change(id, { gone: true }); READER.say("Bookmark taken away.", 7000, { label: "Undo", run: () => change(id, { gone: false }) }); };
+  function ribbons() { const e = BOOK.info(READER.chapter), here = new Set(e ? list.filter((m) => !m.gone && m.c === e.c && (BOOK.numbered || m.t === (e.title || ""))).map((m) => m.p) : []); for (const p of READER.paragraphs()) p.classList.toggle("ribbon", here.has(Number(p.dataset.i))); }
+  // The block at the top of the Index.
+  let editing = "";
+  function block() {
+    const box = h("div", "bmbox"), all = shown(), b = h("button", "bmadd", "＋ Bookmark here"); b.type = "button"; b.title = "Marks the paragraph where you are (Shift + B)";
+    b.addEventListener("click", () => { const m = add(); if (m) { editing = m.id; for (const f of listeners) f(); } });
+    box.append(b);
+    for (const m of all) {
+      const r = h("div", "bmrow"), go = h("button", "bmgo"), t = h("span", "bmt", m.note || `“${m.q}${m.q.length >= 80 ? "…" : ""}”`), s = h("span", "bms", m.i < 0 ? "not in this copy of the book" : `${BOOK.label(m.i)} · ¶ ${m.p + 1}`);
+      go.type = "button"; go.append(t, s); go.disabled = m.i < 0; go.addEventListener("click", () => READER.pick(m.i, { p: m.p, top: m.p }));
+      if (editing === m.id) {
+        const n = h("input", "bmnote"); n.type = "text"; n.maxLength = 120; n.value = m.note; n.placeholder = "A word of your own (optional)"; n.setAttribute("aria-label", "Words for this bookmark");
+        const done = () => { if (editing !== m.id) return; editing = ""; if (n.value.trim() !== m.note) change(m.id, { note: n.value.trim() }); else for (const f of listeners) f(); };
+        n.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); e.stopPropagation(); if (e.key === "Escape") n.value = m.note; done(); } }); n.addEventListener("blur", done);
+        r.append(n); setTimeout(() => n.focus(), 0);
+      } else r.append(go);
+      const e = h("button", "bmi", "✎"), x = h("button", "bmi", "✕"); e.type = x.type = "button"; e.title = "Change the words"; x.title = "Take this bookmark away";
+      e.addEventListener("click", () => { editing = m.id; for (const f of listeners) f(); }); x.addEventListener("click", () => remove(m.id));
+      r.append(e, x); box.append(r);
+    }
+    return box;
+  }
+  function start() {
+    const host = h("div"); host.id = "cmarks"; document.getElementById("ctree").before(host);
+    listeners.push(() => { host.hidden = !book; if (book) host.replaceChildren(block()); });
+    open();
+    READER.onChange((what) => { if (what === "book") open(); else if (what === "chapter") ribbons(); });
+    if (kit()) { kit().on("account", sync); kit().on("data", (key) => { if (BOOK.row && !BOOK.quick && key === cloudKey()) sync(); }); }
+    document.addEventListener("keydown", (e) => { if (e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && e.key.toLowerCase() === "b" && !/^(?:INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "") && READER.state === "book") { e.preventDefault(); add(); } });
+  }
+  const forget = (id) => { try { localStorage.removeItem(KEY + id); } catch (e) {} };
+  g.BOOKMARKS = { start, add, change, remove, block, merge, sync, forget, onChange: (f) => { listeners.push(f); }, get list() { return shown(); } };
 })();
 </script>
 <script>
@@ -28045,6 +28246,7 @@ function zhG2PLib() {
     if (linked) OPENER.link().catch((e) => log("error", "opening the file this page came for failed", e));
     else OPENER.oldLink();
     CAST.open().catch((e) => log("error", "the cast", e));     // the people of the book on the page, when Narrator Experimental is on (cast.js)
+    BOOKMARKS.start();                      // bookmarks, at the top of the Index (bookmarks.js)
     BAKEVIEW.start();                       // the Bake button, which chapters are baked (bakeview.js)
     CASTSYNC.start();                       // the same people and voices on every device, and in the Voice Manager (castsync.js)
     FOLLOW.start();                         // the place in each book and a few settings follow the signed-in person (follow.js)
