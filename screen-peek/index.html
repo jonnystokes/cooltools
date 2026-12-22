@@ -12,7 +12,7 @@
 <!-- icons:end -->
 <script>
 // apps:begin (the Apps button and the window kit it needs: copied from Projects\app-kit\dist\apps.js by build_page.py; edit it there)
-/* apps.js 1.69 (built 2026-12-22 5:12 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.86 (built 2026-12-22 12:04 PM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -342,7 +342,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.69, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.86, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -511,6 +511,10 @@ if (!window.WindowKit) {
      Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.last("The robot's garden", "#open=<id>")   what is open, for "Last used" on the start page (null: nothing)
+     Shell.app                        Cool tools as an app: .can (the browser offers it), .install(), .here (it runs as one), .on(fn)
+     Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
+     Shell.look()                     the part Look, for a page that shows it among its own (Settings, This device)
      Shell.refresh()                  something shown here changed (the state, a setting)
    Before this file has come the page's copy of the loader keeps the calls and hands them over (apps-loader.js). */
 (function (root) {
@@ -570,16 +574,16 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:
   const LAYER = `
 :host{position:fixed;inset:0;z-index:2147481600;pointer-events:none}
 .shield{position:fixed;inset:0;pointer-events:auto}
-.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
+.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw / var(--z,1) - 16px));max-height:calc(100vh / var(--z,1) - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
 .mi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border-radius:8px;cursor:pointer;touch-action:manipulation}
 .mi:hover,.mi:focus-visible{background:var(--soft)}.mi[aria-disabled=true]{opacity:.45;cursor:default}.mi .t{flex:1;min-width:0;overflow-wrap:anywhere}.mi .t small{display:block;color:var(--mut);font-size:.85em}.mi .k{color:var(--mut);font-size:.85em;white-space:nowrap}.mi .i{width:20px;color:var(--acc)}
 @media (pointer:coarse){.mi .k{display:none}}
 .sep{height:1px;margin:6px 8px;background:var(--line)}.mh{padding:8px 12px 4px;color:var(--mut);font-size:.82em;font-weight:650}
-.who{width:min(320px,calc(100vw - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who{width:min(320px,calc(100vw / var(--z,1) - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .who .n{font-size:1.15em;font-weight:700;overflow-wrap:anywhere}.who .st{display:flex;align-items:baseline;gap:8px;margin:12px 0 14px;color:var(--mut)}.who .st i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.who .st .ok,.who .st .busy{background:var(--ok)}.who .st .wait{background:var(--wait)}.who .st .bad{background:var(--bad)}.who .btns{display:grid;gap:8px}`;
   const PANEL = `
 :host{position:fixed;inset:0;z-index:2147481500;pointer-events:none}
-.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw - 16px));max-height:calc(100vh - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
+.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw / var(--z,1) - 16px));max-height:calc(100vh / var(--z,1) - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
 .p.sheet{inset:0;width:auto;max-height:none;border:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
 .ph{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 6px 0 18px;border-bottom:1px solid var(--line)}.p.sheet .ph{padding-top:env(safe-area-inset-top)}
 .ph h2{flex:1;margin:0;font-size:1.12em;font-weight:700}.x{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;cursor:pointer}.x:hover{background:var(--soft)}
@@ -611,8 +615,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     // (its keys are its own: a page that takes Space or Enter on document must not take them from a control in here)
     host.addEventListener("keydown", (e) => { if (e.key !== "Escape") e.stopPropagation(); });
     (doc.fullscreenElement || doc.body).append(host);
+    b.style.setProperty("--z", String(zoomAt(host)));
     return { host, sr, b };
   }
+  // A page that zooms its body ("Size of everything") zooms these layers too: what is measured on the screen
+  // (getBoundingClientRect, innerWidth, a pointer's place) is divided by it before it becomes a place in here.
+  const zoomAt = (e) => (e && e.currentCSSZoom) || parseFloat(root.getComputedStyle(doc.body).zoom) || 1;
 
   // ---- who is at this browser, and how the PC is ----------------------------------------------------------------------
   const hue = (s) => { let n = 0; for (const c of String(s)) n = (n * 31 + c.codePointAt(0)) % 360; return n; };
@@ -690,7 +698,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     shield.addEventListener("contextmenu", (e) => { eat(e); closeMenu(); l.host.remove(); });
     l.b.append(shield, panel);
     const place = () => {
-      const W = root.innerWidth, H = root.innerHeight, r = at ? { left: at.x, right: at.x, top: at.y, bottom: at.y } : anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
+      const z = zoomAt(l.host), W = root.innerWidth / z, H = root.innerHeight / z, m = anchor && anchor.getBoundingClientRect && !at ? anchor.getBoundingClientRect() : null;
+      const r = at ? { left: at.x / z, right: at.x / z, top: at.y / z, bottom: at.y / z } : m ? { left: m.left / z, right: m.right / z, top: m.top / z, bottom: m.bottom / z } : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
       const w = panel.offsetWidth, hh = panel.offsetHeight, right = r.left + r.right > W;
       panel.style.left = Math.max(8, Math.min(right ? r.right - w : r.left, W - w - 8)) + "px";
       panel.style.top = Math.max(8, r.bottom + 6 + hh <= H - 8 ? r.bottom + 6 : r.top - hh - 6 >= 8 ? r.top - hh - 6 : H - hh - 8) + "px";
@@ -744,13 +753,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       const sheet = phone();
       p.classList.toggle("sheet", sheet);
       if (sheet) { p.style.cssText = ""; if (!step) try { root.history.pushState(Object.assign({}, root.history.state, { shellSheet: 1 }), ""); step = true; } catch (e) {} return; }
-      const a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom + 8 : 60, root.innerHeight - 260);
-      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? root.innerWidth - a.right - 40 : 8) + "px"; p.style.maxHeight = root.innerHeight - Math.max(8, top) - 8 + "px";
+      const z = zoomAt(l.host), W = root.innerWidth / z, H = root.innerHeight / z, a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom / z + 8 : 60, H - 260);
+      l.b.style.setProperty("--z", String(z));
+      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? W - a.right / z - 40 : 8) + "px"; p.style.maxHeight = H - Math.max(8, top) - 8 + "px";
     };
     const pop = () => { if (step && !(root.history.state && root.history.state.shellSheet)) { step = false; me.close(); } };
     const key = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !open && !(root.WindowKit && root.WindowKit.windows.length)) { e.preventDefault(); me.close(); } };
     const me = win = {
-      el: p, title, close() {
+      el: p, title, place, close() {
         if (win !== me) return;
         win = null;
         root.removeEventListener("resize", place); root.removeEventListener("popstate", pop); root.removeEventListener("keydown", key);
@@ -814,7 +824,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     } else if (kind === "text") {
       const i = h("input", { type: "text", "aria-label": val(r.label), placeholder: r.placeholder || "" });
       i.addEventListener("change", () => put(i.value)); c.append(i); sync = () => { if (i.getRootNode().activeElement !== i) i.value = r.get() || ""; };
-    } else { const x = val(r.el); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
+    } else { const x = val(r.el); if (r.css) c.append(Object.assign(doc.createElement("style"), { textContent: r.css })); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
     const all = () => { const help = val(r.help); small.textContent = help || ""; small.hidden = !help; e.hidden = r.when ? !r.when() : false; sync(); };
     all();
     drawn.push({ e, sync: all });
@@ -948,6 +958,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 
   function refresh() {
     paint();
+    if (win && !phone()) win.place();
     for (const e of ends) e.draw();
     drawn = drawn.filter((r) => r.e.isConnected || !r.e.parentNode);
     for (const r of drawn) try { r.sync(); } catch (e) { console.error(e); }
@@ -979,12 +990,21 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     try {
       if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
       if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
-      const r = await root.fetch(pcAt.replace(/\/+$/, "") + "/relay/" + path, { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + (path[0] === "/" ? path : "/relay/" + path), { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
         headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
       let d = {};
       try { d = await r.json(); } catch (e) {}
       return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
     } catch (e) { return null; }
+  }
+  // Has the main admin muted notifications here or everywhere (the bell in Home Link; Settings, Notifications)? A page that
+  // rings by itself asks this first. No answer, another person, no Home Link: not muted.
+  async function quiet() {
+    const a = account();
+    if (!a || a.kind !== "main") return false;
+    const r = await Promise.race([ask("/svc/home-link/api/notify"), new Promise((f) => setTimeout(() => f(null), 2500))]);
+    const m = (r && r.ok && r.d.mute) || {}, on = (k) => !!k && (m[k] === true || m[k] > Date.now() / 1000);
+    return on("all") || on(r && r.d && r.d.here);
   }
   async function visit() {
     const a = account();
@@ -1039,19 +1059,60 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     l.b.append(h("div.shade", null, card));
     (phone() ? card : inp).focus({ preventScroll: true });
   }
+  // ---- Cool tools as an app on this device (2026-12-22): its own icon, no address bar, opens without internet ------------
+  // sw.js keeps the last copy of what was used (its first lines say the one rule: the newest version comes first). The
+  // browser's own offer to install is caught and shown where somebody looks for it (the start page, Settings: This device),
+  // never by itself.
+  let offer = null, taken = false;   // taken: accepted on this page (the browser may offer it once more before it is done)
+  const appSubs = new Set(), tellApp = () => { for (const fn of appSubs) try { fn(); } catch (e) { console.error(e); } };
+  const app = {
+    get can() { return !!offer && !taken; },
+    get here() { return root.matchMedia("(display-mode: standalone)").matches || root.navigator.standalone === true; },
+    async install() { const o = offer; if (!o) return false; offer = null; o.prompt(); const r = await o.userChoice.catch(() => null); taken = !!(r && r.outcome === "accepted"); tellApp(); return taken; },
+    on(fn) { appSubs.add(fn); return () => appSubs.delete(fn); },
+  };
+  root.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); offer = e; tellApp(); });
+  root.addEventListener("appinstalled", () => { offer = null; tellApp(); });
+  function asApp() {
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    if (framed || !root.location.href.startsWith(SITE)) return;
+    if (!doc.querySelector('link[rel="manifest"]')) { const l = doc.createElement("link"); l.rel = "manifest"; l.href = SITE + "manifest.webmanifest"; doc.head.append(l); }
+    if (root.navigator.serviceWorker) root.navigator.serviceWorker.register(SITE + "sw.js").catch((e) => console.warn("sw.js: " + e.message));
+  }
+  if (doc.readyState === "complete") asApp(); else root.addEventListener("load", asApp);
+
+  // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
+  function used() {
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    const b = doc.querySelector("apps-button[app]"), id = O.app || (b && b.getAttribute("app")) || "";
+    if (framed || !id || !root.location.href.startsWith(SITE)) return;
+    const all = kept("ct-used");
+    all[id] = Date.now();
+    keep("ct-used", Object.fromEntries(Object.entries(all).filter(([, t]) => Number(t) > 0).sort((a, b) => b[1] - a[1]).slice(0, 40)));
+  }
+  if (root.location && root.location.href.startsWith(SITE)) { if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", used); else used(); }
+  // "Continue" (Jon's list): a program says what is open in it, in a few words, and the start page shows them under its picture
+  // in "Last used". Kept in this browser with the person's id: the next person who signs in here never sees them.
+  // at: what the program's address needs to open just that ("#open=<id>"); without it the program opens as it does by itself.
+  function last(words, at) {
+    const id = O.app; if (!id || !root.location.href.startsWith(SITE)) return;
+    const all = kept("ct-last"), who = String((kept("relay-account") || {}).id || "");
+    if (!words) delete all[id]; else all[id] = { t: String(words).slice(0, 80), a: /^[#?]/.test(at || "") ? String(at).slice(0, 300) : "", w: who };
+    keep("ct-last", all);
+  }
   if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
 
   const api = {
-    VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
-    account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+    VERSION, look: lookPart, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
+    account: openAccount, quiet, app, last, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
-  root.Shell = stub ? Object.assign(stub, api) : api;
+  root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
   delete root.Shell.q;
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.69: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.86: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1088,7 +1149,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.69";
+  const VERSION = "1.86";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -1216,14 +1277,16 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     let ok = false, loadT = 0, slowT = 0, box = null;
     const st = { win, href };
     const why = () => (navigator.onLine === false ? "offline" : "noload");
-    const fail = (kind) => { if (!ok && current === st) show(kind); };
+    // (a device says "online" a moment before the net really works: then it tries a few times more by itself)
+    let more = 0;
+    const fail = (kind) => { if (ok || current !== st) return; show(kind); if (more > 0 && kind === "noload") { more--; setTimeout(() => { if (!ok && current === st) retry(); }, 1500); } };
     const arm = () => {
       clearTimeout(slowT);
       slowT = setTimeout(() => fail(why()), 20000);
       if (navigator.onLine === false) fail("offline");
     };
     const onLoad = () => { clearTimeout(loadT); loadT = setTimeout(() => fail(why()), 2500); };
-    const onOnline = () => { if (box && box.isConnected && !ok) retry(); };
+    const onOnline = () => { if (box && box.isConnected && !ok) { more = 4; retry(); } };
     function show(kind) {
       if (!box) {
         box = document.createElement("div");
@@ -1442,7 +1505,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   button { font: inherit; color: inherit; }
   header > button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 10px; background: #2b2b31; font-weight: 600; cursor: pointer; white-space: nowrap; }
   header > button:focus-visible, #stage:focus-visible, #tools button:focus-visible, #fit:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-  #cont { min-width: 6.4em; } #cont.go { background: #1d7a4c; border-color: #1d7a4c; }
+  #cont { min-width: 6.4em; } #cont.go, #snd.on { background: #1d7a4c; border-color: #1d7a4c; } #tools #snd2.on { background: #1d7a4c; }
   /* the picture: as big as fits, in the middle; two fingers, the wheel or a double tap make it bigger (Z in the script) */
   #stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #000; touch-action: none; outline: none; user-select: none; -webkit-user-select: none; }
   #stage.big { cursor: grab; } #stage.moving { cursor: grabbing; }
@@ -1463,7 +1526,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   #tools button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #34343b; font-weight: 600; cursor: pointer; white-space: nowrap; }
   body.full header { display: none; } body.full.tools #tools { display: flex; }
   body.gated header > button { display: none; } body.gated #pic, body.gated #fit, body.gated #chip { visibility: hidden; }
-  @media (max-width: 560px) { header { gap: 6px; padding: 6px 8px 3px; } .name { order: 1; flex: 1 1 calc(100% - 250px); min-width: 0; } shell-end { order: 2; } .grow { display: none; } header > button { order: 3; flex: 1; padding: 0 10px; } }
+  @media (max-width: 560px) { header { gap: 6px; padding: 6px 8px 3px; } .name { order: 1; flex: 1 1 calc(100% - 250px); min-width: 0; } shell-end { order: 2; } .grow { display: none; } header > button { order: 3; flex: 1; padding: 0 6px; } }
   /* Debug: "Numbers and log under the picture" */
   #lab { display: none; }
   body.lab { height: auto; min-height: 100dvh; overflow: auto; } body.lab header { position: sticky; top: 0; z-index: 2; } body.lab #stage { flex: none; height: min(60vh, 56.25vw); touch-action: pan-y; } body.lab #stage.big { touch-action: none; }
@@ -1479,7 +1542,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   #log { height: 45vh; overflow: auto; margin: 8px 0 0; padding: 8px; background: #000; border-radius: 8px; font: 12px ui-monospace, Consolas, monospace; white-space: pre-wrap; user-select: text; -webkit-user-select: text; }
 </style>
 <!-- look:begin (light or dark and the size as chosen for all programs: copied from Projects\app-kit\dist\look-head.html by build_page.py) -->
-<script>/* app-kit look.js 1.69 */
+<script>/* app-kit look.js 1.86 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -1587,11 +1650,12 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   <apps-button app="screen-peek" stack="560"></apps-button>
   <span class="name">Screen Peek</span>
   <button id="cont" type="button">Watch</button>
+  <button id="snd" type="button" aria-pressed="false" title="Hear what the PC plays (M)">🔇 Sound</button>
   <button id="full" type="button" title="Full screen (F)">Full screen</button>
   <span class="grow"></span>
   <shell-end></shell-end>
   <!-- version:begin (the version line: copied from Projects\app-kit\version-line.html by build_page.py) -->
-<div class="verbar" data-v="V1.0.18" data-at="1797945546011" title="This page's version, when it was made and how long ago"></div>
+<div class="verbar" data-v="V1.0.28" data-at="1797970140472" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1616,7 +1680,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   <div id="cover"></div>
   <div id="chip" role="status" hidden><i></i><span></span></div>
   <button id="fit" type="button" title="Back to the whole picture (0)" hidden></button>
-  <div id="tools"><button id="cont2" type="button">Pause</button><button id="set2" type="button">Settings</button><button id="full2" type="button">Leave full screen</button></div>
+  <div id="tools"><button id="cont2" type="button">Pause</button><button id="snd2" type="button" aria-pressed="false" aria-label="Sound">🔇</button><button id="set2" type="button">Settings</button><button id="full2" type="button">Leave</button></div>
 </main>
 <section id="lab" aria-label="Numbers and log">
   <div id="conn"><span id="dot"></span><span id="conntext">Ready.</span></div>
@@ -1664,6 +1728,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
    R.on("account", fn);            // fn(account or null)
    R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
    await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
+   await R.link("home-link", "api/...", "clip.mp4");   // { ok, url }: for <video src>: read in pieces, no sign-in to send
    R.call, R.fetch, R.url, R.ws, R.open, R.pcName, R.address, R.watch     // as in relay-client 2
 */
 (function (root) {
@@ -1947,6 +2012,13 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
         return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
       } finally { clearTimeout(timer); }
     }
+    // link: an address for one file of a program that the browser reads by itself, in pieces: <video src>, <audio src>, a
+    // download (relay 3.7). path as in url(); name: what the file is called. { ok, url, until, why, kind }. It is this
+    // person's on this device, for 12 hours after its last use; when it has ended (the video's "error"), ask again.
+    async link(service, path, name) {
+      const r = await this.api("link", { method: "POST", json: { path: `/svc/${service}/${String(path || "").replace(/^\/+/, "")}`, name: name || "" } });
+      return r.ok ? { ok: true, url: this.base + r.data.url, until: r.data.until, why: "", kind: "" } : { ok: false, url: "", until: 0, why: r.why, kind: r.kind };
+    }
     // ---- the light check ----
     async ping(timeoutMs) {
       timeoutMs = timeoutMs || 8000;
@@ -2122,10 +2194,213 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 // relay-client:end
 </script>
 <script>
+// live:begin (the player for live sound: copied from Projects\voice-kit\src\play\live.js by build_page.py; edit it there)
+// live.js: LIVE, a player for sound that is happening now: small Opus packets that arrive over a connection and must be
+// heard soon, evenly and in order (Screen Peek's sound, 2026-12-22; made so that Live talk can take it too). It uses nothing
+// of the rest of the kit: a page may copy in this file alone. What it does that a queue of blocks does not:
+//   - it keeps only as much in hand as the connection needs: 60 ms on a good one, up to 0.8 s on a bad one, by itself;
+//   - it follows the sender's clock by playing up to 1% faster or slower (nobody hears it), so nothing builds up or runs out;
+//   - after a hole in the network it goes on with now, with a short fade: old sound is never caught up with;
+//   - it knows which moment of the sender is leaving the speaker (heard()), so a picture can wait for its sound;
+//   - it goes on with the phone's screen off: the sound comes out of an <audio> element, with lock-screen controls.
+//
+//   const p = LIVE.create({ title: "Jon's desktop", onState, onKey, log });
+//   await p.start();                       // from a tap: browsers play nothing before one
+//   p.push({ cap, data, channels });       // cap: the sender's moment (ms) of the first sample; data: one Opus packet
+//   p.quiet(cap);                          // the sender is silent: nothing follows until the next push, and that is no hole
+//   p.flush();                             // drop everything in hand and on its way through the decoder: silence at once
+//   p.volume = 1;  p.stop();
+//   p.heard()                              // the sender's moment (ms) that is heard now, or null
+//   p.stats()                              // { state, on, hand, target, late, dry, skips, rate, out }: late = how much later than the
+//                                          // best ones the packets come right now, dry = ran empty, skips = went on with now
+// onState("playing" | "waiting" | "held" | "stopped"): held = the phone took the sound (a call): start() again from a tap.
+// onKey("play" | "pause" | "stop"): the lock screen's or a headset's button.
+// tap: fn(Float32Array, frame) gets what was played, sample by sample (one channel, 48 kHz): an echo canceller's reference.
+// frame = the number of its first sample in the output's own count (AudioContext.getOutputTimestamp says when it is heard).
+(function (root) {
+  "use strict";
+  const RATE = 48000, LEAST = 40, MOST = 800;                  // ms in hand
+  const WORKLET = `class Live extends AudioWorkletProcessor {
+    constructor(o) {
+      super();
+      this.N = 1 << 18; this.b = [new Float32Array(this.N), new Float32Array(this.N)];
+      this.w = 0; this.r = 0; this.target = ${LEAST + 40} * 48; this.on = false; this.quiet = true; this.marks = []; this.gain = 0; this.vol = 1; this.to = 1;
+      this.fill = 0; this.dry = 0; this.skips = 0; this.waited = 0; this.much = 0; this.rate = 1; this.k = 0; this.tap = o.processorOptions && o.processorOptions.tap ? new Float32Array(480) : null; this.ti = 0;
+      this.port.onmessage = (e) => {
+        const m = e.data;
+        if (m.target != null) this.target = m.target * 48;
+        if (m.vol != null) this.to = m.vol;
+        if (m.quiet) this.quiet = true;
+        if (m.flush) { this.r = this.w; this.on = false; this.quiet = true; this.marks = []; }
+        if (!m.l) return;
+        const n = m.l.length, M = this.N - 1;
+        if (this.w - this.r + n > this.N) this.r = this.w + n - this.N;
+        this.marks.push([this.w, m.cap]); if (this.marks.length > 400) this.marks.shift();
+        for (let i = 0; i < n; i++) { const p = (this.w + i) & M; this.b[0][p] = m.l[i]; this.b[1][p] = m.r[i]; }
+        this.w += n; this.quiet = false;
+      };
+    }
+    capAt(pos) { let m = null; for (const x of this.marks) { if (x[0] > pos) break; m = x; } return m ? m[1] + (pos - m[0]) / 48 : null; }
+    process(_, [out]) {
+      const L = out[0], R = out[1] || out[0], n = L.length, M = this.N - 1;
+      let have = this.w - this.r;
+      if (!this.on) {
+        this.waited = have >= 2 ? this.waited + n : 0;                    // (less than two samples: nothing to play)
+        if (have >= 2 && (have >= this.target || this.waited >= this.target + 4800)) { this.on = true; this.fill = have; this.waited = 0; this.gain = 0; }
+      }
+      // Too old: at once when it is far too much; 150 ms too much for two seconds (after a hole) would take 15 s and more to win back.
+      this.much = this.on && this.fill > this.target + 7200 ? this.much + n : 0;
+      if (this.on && (have > this.target + 19200 || (this.much > 96000 && have > this.target))) { this.r = this.w - this.target; have = this.target; this.fill = have; this.much = 0; this.skips++; this.gain = 0; }
+      if (this.on) {
+        this.fill += (have - this.fill) * 0.004;
+        const off = (this.fill - this.target) / Math.max(this.target, 2880);
+        this.rate = 1 + Math.max(-0.01, Math.min(0.01, off * 0.03));
+      }
+      for (let i = 0; i < n; i++) {
+        if (this.on && this.w - this.r < 2) { this.on = false; if (!this.quiet) this.dry++; }
+        if (!this.on) { L[i] = R[i] = 0; continue; }
+        const left = this.w - this.r, a = Math.floor(this.r), f = this.r - a, p = a & M, q = (a + 1) & M;
+        this.gain = left < 240 ? Math.min(this.gain, left / 240) : Math.min(1, this.gain + 1 / 240);   // 5 ms in and out: no click
+        this.vol += (this.to - this.vol) * 0.002;
+        const g = this.gain * this.vol;
+        let x = (this.b[0][p] * (1 - f) + this.b[0][q] * f) * g, y = (this.b[1][p] * (1 - f) + this.b[1][q] * f) * g;
+        if (this.vol > 1) { x = Math.abs(x) > 0.8 ? Math.sign(x) * (0.8 + 0.2 * Math.tanh((Math.abs(x) - 0.8) * 5)) : x; y = Math.abs(y) > 0.8 ? Math.sign(y) * (0.8 + 0.2 * Math.tanh((Math.abs(y) - 0.8) * 5)) : y; }
+        L[i] = x; R[i] = y;
+        this.r += this.rate;
+      }
+      if (this.tap) for (let i = 0; i < n; i++) { this.tap[this.ti++] = (L[i] + R[i]) / 2; if (this.ti === 480) { this.port.postMessage({ tap: this.tap, frame: currentFrame + i - 479 }, [this.tap.buffer]); this.tap = new Float32Array(480); this.ti = 0; } }
+      if (++this.k % 19 === 0) this.port.postMessage({ on: this.on, quiet: this.quiet, hand: (this.w - this.r) / 48, cap: this.on ? this.capAt(this.r) : null, frame: currentFrame + n, rate: this.rate, dry: this.dry, skips: this.skips });
+      return true;
+    }
+  }
+  registerProcessor("live", Live);`;
+  const why = () => (typeof AudioDecoder === "undefined" ? "This browser cannot unpack live sound (it has no AudioDecoder)." : typeof AudioWorkletNode === "undefined" ? "This browser has no AudioWorklet." : "");
+
+  function create(o) {
+    o = o || {};
+    const log = o.log || (() => {}), clock = () => performance.now();
+    let ctx = null, node = null, el = null, dest = null, dec = null, chans = 0, volume = 1, state = "stopped", R = null, caps = [], stamp = 0, starting = null;
+    let seen = [], target = LEAST + 40, target_t = 0, pushed = 0, low = null, late = 0;
+    const tell = (s) => { if (s !== state) { state = s; if (o.onState) o.onState(s); } };
+
+    function decoder(channels) {
+      if (dec && dec.state !== "closed") dec.close();
+      caps = []; chans = channels;
+      const mine = dec = new AudioDecoder({
+        error: (e) => { log(`live sound: a packet could not be unpacked (${e.message})`); if (dec === mine) dec = null; },
+        output: (d) => {
+          const cap = caps.shift(), n = d.numberOfFrames, l = new Float32Array(n), two = d.numberOfChannels > 1, r = two ? new Float32Array(n) : null;
+          d.copyTo(l, { planeIndex: 0, format: "f32-planar" }); if (two) d.copyTo(r, { planeIndex: 1, format: "f32-planar" });
+          d.close();
+          if (node) node.port.postMessage({ l, r: two ? r : l, cap }, two ? [l.buffer, r.buffer] : [l.buffer]);
+        },
+      });
+      dec.configure({ codec: "opus", sampleRate: RATE, numberOfChannels: channels });
+    }
+    // How much to keep in hand: what the packets' arrival needs. Up at once, down slowly. What happened once in the last 12
+    // seconds (a hole) does not count: only what comes again is worth sound that is later all the time.
+    function arrived(cap) {
+      const t = clock(), L = t - cap;
+      seen.push([t, L]);
+      low = low == null ? L : Math.min(low, L); late = L - low;
+      while (seen.length && t - seen[0][0] > 12000) seen.shift();
+      if (t - target_t < 250) return;
+      target_t = t;
+      const secs = Array(13).fill(-Infinity); let least = L;                           // (the latest packet of each second, counted back from now)
+      for (const [at, x] of seen) { const i = Math.floor((t - at) / 1000); secs[i] = Math.max(secs[i], x); if (x < least) least = x; }
+      const top = secs.indexOf(Math.max(...secs)), rest = secs.filter((x, i) => x > -Infinity && i !== top && i !== top - 1);
+      const most = Math.max(...(rest.length > 2 ? rest : secs)) - least;
+      const want = Math.max(LEAST, Math.min(MOST, most + 25)) + 20, was = target;
+      low = least;
+      target = want > target ? want : Math.max(want, target - 2.5);   // (10 ms a second: as fast as 1% can follow)
+      if (Math.abs(target - was) >= 1 && node) node.port.postMessage({ target });
+    }
+    async function start() {
+      if (why()) throw new Error(why());
+      if (starting) return starting;
+      starting = (async () => {
+        if (!ctx) {
+          ctx = new AudioContext({ sampleRate: RATE, latencyHint: "interactive" });
+          const ready = ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" })));
+          if (o.outlet !== "direct") { dest = ctx.createMediaStreamDestination(); el = new Audio(); el.srcObject = dest.stream; el.setAttribute("playsinline", ""); el.play().catch((e) => log(`live sound: the <audio> element: ${e.name}`)); }   // (inside the tap)
+          const run = ctx.resume();
+          await ready;
+          node = new AudioWorkletNode(ctx, "live", { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { tap: !!o.tap } });
+          node.connect(dest || ctx.destination);
+          node.port.onmessage = (e) => {
+            if (e.data.tap) { o.tap(e.data.tap, e.data.frame); return; }
+            R = e.data;
+            if (state !== "held") tell(R.on ? "playing" : "waiting");
+          };
+          node.port.postMessage({ target, vol: volume });
+          ctx.onstatechange = () => { if (ctx && state !== "stopped" && ctx.state !== "running" && ctx.state !== "closed") { log(`live sound: ${ctx.state}`); tell("held"); } else if (ctx && ctx.state === "running" && state === "held") tell("waiting"); };
+          if (el) el.onpause = () => { if (ctx && state !== "stopped") { log("live sound: paused from outside"); tell("held"); if (o.onKey) o.onKey("pause"); } };
+          await run;
+        } else { await ctx.resume(); if (el && el.paused) await el.play().catch(() => {}); }
+        session("playing");
+        if (state === "stopped" || state === "held") tell("waiting");
+      })();
+      try { await starting; } finally { starting = null; }
+    }
+    function session(s) {                                       // the lock screen, the notification, a headset's button
+      const ms = navigator.mediaSession;
+      if (!ms || o.session === false) return;
+      try {
+        if (s === "none") { ms.metadata = null; ms.playbackState = "none"; for (const k of ["play", "pause", "stop"]) ms.setActionHandler(k, null); return; }
+        ms.metadata = new MediaMetadata({ title: o.title || document.title, artist: o.artist || "" });
+        ms.playbackState = s;
+        for (const k of ["play", "pause", "stop"]) ms.setActionHandler(k, () => { log(`live sound: ${k} from outside`); if (o.onKey) o.onKey(k); });
+      } catch (e) { log(`live sound: lock-screen controls: ${e.message}`); }
+    }
+    function stop() {
+      const c = ctx;
+      ctx = null; tell("stopped");
+      if (el) { el.onpause = null; el.pause(); el.srcObject = null; }
+      if (dec && dec.state !== "closed") dec.close();
+      if (c) c.close().catch(() => {});
+      node = el = dest = dec = R = null; seen = []; caps = []; pushed = 0; target = LEAST + 40; low = null; late = 0;
+      session("none");
+    }
+    return {
+      start, stop,
+      push(p) {
+        if (!ctx) return;
+        const ch = p.channels || 2;
+        if (!dec || dec.state === "closed" || ch !== chans) decoder(ch);
+        arrived(p.cap);
+        caps.push(p.cap); pushed++;
+        try { dec.decode(new EncodedAudioChunk({ type: "key", timestamp: stamp, duration: 20000, data: p.data })); } catch (e) { caps.pop(); dec = null; log(`live sound: ${e.message}`); }
+        stamp += 20000;
+      },
+      quiet() { if (node) node.port.postMessage({ quiet: true }); },
+      flush() {                                                 // (a new decoder: what the old one still holds never comes out)
+        if (dec) { if (dec.state !== "closed") dec.close(); dec = null; }
+        caps = []; R = null;
+        if (node) node.port.postMessage({ flush: true });
+      },
+      get volume() { return volume; },
+      set volume(v) { volume = Math.max(0, Math.min(2, +v || 0)); if (node) node.port.postMessage({ vol: volume }); },
+      get state() { return state; },
+      // The report says which moment sat at which sample; the output's own clock says which sample is heard now.
+      heard() {
+        if (!ctx || !R || !R.on || R.cap == null) return null;
+        const t = ctx.getOutputTimestamp ? ctx.getOutputTimestamp() : null;
+        const at = t && t.performanceTime ? t.contextTime + (clock() - t.performanceTime) / 1000 : ctx.currentTime - (ctx.outputLatency || 0);
+        return R.cap + (at * RATE - R.frame) / 48 * R.rate;
+      },
+      stats: () => ({ state, on: !!(R && R.on), hand: R ? Math.round(R.hand) : 0, target: Math.round(target), late: Math.round(late), dry: R ? R.dry : 0, skips: R ? R.skips : 0, rate: R ? R.rate : 1, packets: pushed,
+        out: ctx ? Math.round((ctx.outputLatency || ctx.baseLatency || 0) * 1000) : 0, outlet: el ? "element" : "direct" }),
+    };
+  }
+  root.LIVE = { create, why };
+})(typeof window !== "undefined" ? window : globalThis);
+// live:end
+</script>
+<script>
 "use strict";
 // The version (WEB-APP-CONVENTIONS.md 3): stamped here by build_page.py on every build (version.txt, CHANGES.md); shown
 // at the bottom of Settings and in the first log line; version.json beside the published page says the same.
-const APP_VERSION = "V1.0.18", APP_BUILT = "2026-12-22 5:19 AM";
+const APP_VERSION = "V1.0.28", APP_BUILT = "2026-12-22 12:09 PM";
 // Jon's PC through PC Relay 3: Screen Peek is the relay's "screen" program, under /svc/screen/. The relay starts it
 // on demand. Who may use it is the relay's program access (the "screen" right; by default the main admin only): the
 // page asks the PC (R.me(), R.canUse("screen")) and, without the right, shows one plain line and a Sign in button that
@@ -2204,11 +2479,13 @@ const OPT = {
   fps: [["5", "5"], ["10", "10"], ["15", "15"], ["30", "30"], ["60", "60"], ["0", "As many as go"]],
   target: [["50", "50 ms"], ["100", "100 ms"], ["200", "200 ms"], ["400", "400 ms"]], fmt: [["jpeg", "JPEG"], ["webp", "WebP"]],
   win: [["1", "1"], ["2", "2"], ["3", "3"]], life: [["50", "50 ms"], ["100", "100 ms"], ["200", "200 ms"], ["500", "500 ms"]],
+  outlet: [["element", "As a media player"], ["direct", "Straight to the speaker"]],
   refresh: [["0", "Never"], ["5", "5 s"], ["10", "10 s"], ["30", "30 s"], ["60", "60 s"]],
 };
 const DEF = { transport: "auto", mode: "auto", target: "100", w: "0", q: "85", fmt: "jpeg", fps: "0", win: "3", refresh: "0", life: "200", partial: true, force: false, verify: false,
-              zoomlock: false, wake: true, autostart: true, background: false, lab: false };
-const PAGE_ONLY = ["verify", "zoomlock", "wake", "autostart", "background", "lab"];     // used only here: no new picture path needed
+              zoomlock: false, wake: true, autostart: true, background: false, lab: false,
+              sound: false, volume: 100, together: true, late: 0, mutepc: false, outlet: "element" };
+const PAGE_ONLY = ["verify", "zoomlock", "wake", "autostart", "background", "lab", "sound", "volume", "together", "late", "mutepc", "outlet"];     // used only here: no new picture path needed
 const S = Object.assign({}, DEF);
 const PC_ = { srv: null, auto: null };                              // the PC's last per-second report of THIS data path, Auto's choice
 const FZ = { on: false, n: 0, longest: 0 }, AUTO_LOG = [];          // freezes: the PC sends, nothing gets drawn
@@ -2225,13 +2502,13 @@ function savedSettings() {
   return old;
 }
 try { const saved = savedSettings();
-      for (const k in DEF) if (saved[k] != null && (OPT[k] ? OPT[k].some((o) => o[0] === String(saved[k])) : typeof saved[k] === "boolean")) S[k] = OPT[k] ? String(saved[k]) : saved[k]; } catch (e) {}
+      for (const k in DEF) if (saved[k] != null && (OPT[k] ? OPT[k].some((o) => o[0] === String(saved[k])) : typeof saved[k] === typeof DEF[k])) S[k] = OPT[k] ? String(saved[k]) : saved[k]; } catch (e) {}
 S.auto = S.mode === "auto";
 // Change settings: one, or several at once ({ mode: "manual", w: "960" }). Remembered at once.
 function setS(k, v) {
   const many = typeof k === "object" ? k : { [k]: v }, changed = [];
   for (const [n, x] of Object.entries(many)) {
-    const val = OPT[n] ? String(x) : !!x;
+    const val = OPT[n] ? String(x) : typeof DEF[n] === "number" ? Math.round(+x || 0) : !!x;
     if (!(n in DEF) || (OPT[n] && !OPT[n].some((o) => o[0] === val)) || S[n] === val) continue;
     S[n] = val; changed.push(n);
   }
@@ -2241,6 +2518,9 @@ function setS(k, v) {
   log(`settings: ${changed.map((n) => n + " " + S[n]).join(", ")} (${settingsText()})`);
   if (changed.includes("lab")) showLab(S.lab);
   if (changed.includes("wake")) wake("setting");
+  if (changed.includes("volume") && SND.p) SND.p.volume = S.volume / 100;
+  if (changed.includes("mutepc")) soundWish();
+  if (changed.includes("outlet") && SND.p) { soundOff("another way out"); soundOn(); }
   if (changed.includes("zoomlock") && S.zoomlock) zoomTo(1);
   if (changed.includes("background") && S.background) wakeUp("Go on in the background");
   // Any change that matters to the PC gets a whole new data path: the old one is stopped on both sides first,
@@ -2376,6 +2656,7 @@ document.addEventListener("keydown", (e) => {
   const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (e.key === "f" || e.key === "F") document.body.classList.contains("full") ? leaveFull() : goFull();
   else if (e.key === " ") setCont(!conn.want);
+  else if (e.key === "m" || e.key === "M") soundPress();
   else if (e.key === "+" || e.key === "=") zoomTo(Z.s * 1.25);
   else if (e.key === "-") zoomTo(Z.s / 1.25);
   else if (e.key === "0") zoomTo(1);
@@ -2392,7 +2673,7 @@ function show(hdr, blob, ack) {
   if (hdr.ep !== D.ep) { D.ep = hdr.ep; D.seq = 0; for (const w of D.wait.splice(0)) drop(w); }
   if (hdr.kind !== "d") {
     if (D.seq && hdr.seq <= D.seq) return drop(it);
-    for (const q of Q.splice(0)) drop(q, true);       // a full frame makes everything still queued unneeded
+    if (!SND.hold) for (const q of Q.splice(0)) drop(q, true);   // a full frame makes everything still queued unneeded
     D.seq = hdr.seq; D.broken = false; Q.push(it);
   } else if (D.broken || hdr.seq <= D.seq) return drop(it);
   else if (hdr.base <= D.seq) { D.seq = hdr.seq; Q.push(it); }
@@ -2405,6 +2686,8 @@ function show(hdr, blob, ack) {
     }
   }
   if (!D.wait.length) D.waitSince = 0;
+  // Pictures that wait for their sound are answered at once: the PC must not take the waiting for a slow line.
+  if (SND.hold) for (const q of Q) if (q.ack) { const a = q.ack; q.ack = null; q.at = now(); a(q); }
   paintQueue();
 }
 function drop(it, counted) { if (counted) { W.dropped++; T.dropped++; } if (it.ack) it.ack(it); }
@@ -2442,6 +2725,9 @@ async function paintQueue() {
   if (drawing) return;
   drawing = true;
   while (Q.length) {
+    const ahead = soundLead(Q[0].hdr);                 // S4: this picture's sound is not heard yet: wait for it
+    if (ahead > 0) { await new Promise((ok) => setTimeout(ok, Math.min(ahead, 100))); continue; }
+    while (Q.length > 1 && Q.some((q, i) => i && q.hdr.kind !== "d" && soundLead(q.hdr) <= 0 && q.hdr.ep === D.ep)) drop(Q.shift(), true);   // (late already: go on with the newest whole one)
     const it = Q.shift();
     try { await paint(it); }
     catch (e) {
@@ -2607,9 +2893,10 @@ const picture = () => (seenAt ? ` · picture from ${clock12(seenAt, false)}` : "
 function told() {                                    // { tone, words, chip: { kind, text } | null }
   if (!ACCESS.ok && ACCESS.known) return { tone: "", words: "" };
   if (!conn.want) return { tone: "wait", words: "Paused", chip: { kind: "", text: "Paused" + picture() } };
-  if (conn.asleep) return { tone: "wait", words: "Waits until you look", chip: null };
+  if (conn.asleep) return SND.p ? { tone: "ok", words: "Sound only: nobody looks", chip: null } : { tone: "wait", words: "Waits until you look", chip: null };
   if (pcLocked) return { tone: "wait", words: `${upper(R.pcName())} is locked`, chip: { kind: "wait", text: `${upper(R.pcName())} is locked` + picture() } };
-  if (live()) return { tone: "ok", words: `Live, ${wayText()}`, chip: seenAt ? null : { kind: "wait", text: "The first picture is on its way…" } };
+  if (SND.only && C.ready) return { tone: "ok", words: "Sound only", chip: { kind: "ok", text: "Sound only" + picture() } };
+  if (live()) return { tone: "ok", words: `Live, ${wayText()}`, chip: !seenAt ? { kind: "wait", text: "The first picture is on its way…" } : SND.tap ? { kind: "wait", text: "Tap for sound" } : SND.why ? { kind: "bad", text: SND.why } : null };
   if (since() || lastState.kind === "bad") return { tone: "bad", words: "Connecting again…", chip: { kind: "bad", text: "Connecting again…" + picture() } };
   return { tone: "busy", words: "Connecting…", chip: { kind: "wait", text: "Connecting…" } };
 }
@@ -2617,7 +2904,7 @@ const upper = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 let toldWas = "", awayWas = "";
 function tell() {
   const t = told(), chip = $("chip");
-  canvas.classList.toggle("old", t.tone === "bad" || (pcLocked && conn.want));
+  canvas.classList.toggle("old", t.tone === "bad" || (pcLocked && conn.want) || SND.only);
   // The PC cannot be reached: at once a whole screen when there is no picture, else after 30 s a line above it
   const gone = conn.want && !pcLocked && !live() && !conn.asleep && ACCESS_wait() && since() > (seenAt ? 30000 : 4000), kind = gone ? (seenAt ? "line" : "all") : "";
   if (kind !== awayWas && awayWas !== "gate") {
@@ -2674,7 +2961,7 @@ function setCont(on) {
 // clock made the PC hang up and the page call again, for ever (SP-15).
 let restTimer = 0, hideTimer = 0;
 function rest(why) {
-  if (conn.want && !conn.asleep) return;
+  if ((conn.want && !conn.asleep) || S.sound && SND.p) return;   // (listening goes on with the phone dark)
   log(`control: closed (${why}); it opens again when you watch`);
   clearTimeout(C.timer); C.timer = 0; clearTimeout(C.connectTimer); C.down = 0; C.attempt = 0;
   ctlDrop();
@@ -2734,7 +3021,7 @@ function ctlOpen(why) {
   };
 }
 function ctlDrop() {                                // forget the control connection object (it is never reused)
-  pcLocked = false;
+  pcLocked = false; soundCut();
   const ws = C.ws; C.ws = null; C.ready = false;
   if (ws) { ws.onopen = ws.onmessage = ws.onclose = null; try { ws.close(); } catch (e) {} }
 }
@@ -2750,7 +3037,7 @@ function ctlDown(why, kind) {
     access("the PC refused the connection");
   } else if (!was && (C.attempt === 0 || C.attempt % 10 === 9)) access("could not connect");   // (a right taken away)
   if (!signedIn()) return;
-  if (conn.asleep || (!conn.want && !was)) { setState("", conn.want ? "Asleep: nobody looks." : "Off."); return; }   // (looked at again, it opens)
+  if ((conn.asleep || (!conn.want && !was)) && !SND.p) { setState("", conn.want ? "Asleep: nobody looks." : "Off."); return; }   // (looked at again, it opens)
   if (!C.down) C.down = now();
   C.attempt++; C.why = why;
   const delay = backoff(C.attempt);
@@ -2772,8 +3059,9 @@ function ctlMsg(m) {
     log(`control: signed in in ${r0(now() - C.openedAt)} ms (PC capture ${m.be})`);
     C.attempt = 0; C.down = 0; C.unanswered = 0;
     for (let i = 0; i < 5; i++) setTimeout(() => ctlPing(true), i * 150);    // a burst for clock sync
-    if (conn.want && !conn.asleep) dataStart("control connected");
-    else setState("wait", "Connected to {pc} (Continuous off).");
+    if (conn.want && !conn.asleep && !SND.only) dataStart("control connected");
+    else setState("wait", SND.only ? "Sound only." : "Connected to {pc} (Continuous off).");
+    soundPath("control connected");
     return;
   }
   if (m.type === "pong") {
@@ -2782,6 +3070,8 @@ function ctlMsg(m) {
     return;
   }
   if (m.type === "auth") return ctlDown("the PC refused this account", "auth");
+  if (m.type === "note") { say(m.ok ? "The log is on the PC" : "The PC could not keep the log"); return; }
+  if (m.type === "snd") { if (S.mutepc && !m.mutepc && SND.p) log("sound: the PC's own speaker could not be made silent"); return; }
   if (m.type === "pc") {                              // locked: Windows gives no picture until somebody unlocks it (SP-5)
     if (pcLocked !== (m.state === "locked")) { pcLocked = !pcLocked; log(pcLocked ? "the PC is locked: no pictures until it is unlocked" : "the PC is unlocked"); }
     return tell();
@@ -2862,7 +3152,7 @@ function probeUp(t, what) {                          // both channels are open: 
 function dataStart(why) {
   dataStop(why);                                   // never reused: the old one is stopped first, on both sides
   clearTimeout(conn.timer); conn.timer = 0;
-  if (!conn.want || conn.asleep || !signedIn()) return;
+  if (!conn.want || conn.asleep || SND.only || !signedIn()) return;
   if (!C.ready) { if (!C.ws && !C.timer) ctlOpen("the data path needs it"); return; }
   const gen = ++conn.gen;
   D.ep = null; D.seq = 0; D.waitSince = 0; D.askedAt = 0;
@@ -2933,7 +3223,8 @@ const TRANSPORTS = {
     t.fail = (why, kind) => { if (!dead) onFail(gen, why, kind); };
     t.close = () => { dead = true; clearTimeout(startTimer); ws.onopen = ws.onmessage = ws.onclose = null; try { ws.close(); } catch (e) {} };
     t.full = () => ctlSend({ type: "full", gen });
-    ws.onopen = () => ws.send(JSON.stringify({ type: "hello", token: KEY, sid: C.sid, gen, ...S, win: +S.win }));
+    let whole = null;                                  // a big picture that comes in pieces (beside sound, server.PIECE)
+    ws.onopen = () => ws.send(JSON.stringify({ type: "hello", token: KEY, sid: C.sid, gen, ...S, win: +S.win, v: 6 }));
     ws.onmessage = (ev) => {
       if (dead) return;
       conn.lastData = now();
@@ -2946,8 +3237,15 @@ const TRANSPORTS = {
         else if (m.type === "reload") t.fail(m.why || "reload the page");
         return;
       }
-      const dv = new DataView(ev.data), hl = dv.getUint32(0);
-      const hdr = JSON.parse(dec.decode(new Uint8Array(ev.data, 4, hl))), body = new Uint8Array(ev.data, 4 + hl);
+      let data = ev.data, dv = new DataView(data);
+      if (dv.getUint32(0) === 0xFFFFFFFF) {
+        const n = dv.getUint32(4), i = dv.getUint32(8), part = new Uint8Array(data, 12);
+        if (!i || !whole || whole.length !== n) whole = new Uint8Array(n);
+        whole.set(part, i);
+        if (i + part.length < n) return;
+        data = whole.buffer; whole = null; dv = new DataView(data);
+      }
+      const hl = dv.getUint32(0), hdr = JSON.parse(dec.decode(new Uint8Array(data, 4, hl))), body = new Uint8Array(data, 4 + hl);
       verify(hdr, body);
       show(hdr, new Blob([body], { type: "image/" + hdr.fmt }), ackTcp(gen, hdr));
     };
@@ -3296,7 +3594,7 @@ async function checkAccess(why) {
 }
 let gateFor = null;                                   // whose gate shows (the same one is not drawn again)
 function lockOut() {                                // everything that carried this browser's pass is closed
-  dataStop("no access"); ctlDrop();
+  dataStop("no access"); soundOff("no access", true); ctlDrop();
   clearTimeout(C.timer); C.timer = 0; C.down = 0; C.attempt = 0;
   clearTimeout(conn.timer); conn.timer = 0; conn.down = 0; conn.attempt = 0;
 }
@@ -3318,6 +3616,129 @@ R.on("account", (a) => {                            // signed in, out or switche
   ACCESS.ok = false;
   access("the account changed");
 });
+
+// ---- Sound: what the PC plays (sound.py on the PC, live.js here) ------------------------------------------------------
+// Its own connection (/snd) beside the pictures', tied to the same control connection. S.sound = wanted on this device; a
+// browser plays nothing before a tap, so after a reload the first tap anywhere brings it ("Tap for sound").
+const SND = { p: null, ws: null, tap: false, only: false, hold: false, why: "", no: null, toldAt: 0, kbps: 96, bad: 0, goodAt: 0, was: { dry: 0, skips: 0 }, retry: 0, timer: 0, test: false, gap: null, asked: !/Windows/.test(navigator.userAgent), here: false };
+const canHear = () => !atPC() && !LIVE.why();
+const atPC = () => nearRelay || SND.here;             // the page is open on the PC it shows: its sound would echo
+// Nothing tells a page that it runs on that very PC. So a Windows browser asks once: a tone nobody hears; the PC listens for it.
+function hereTone() {
+  const c = new AudioContext(), o = c.createOscillator(), g = c.createGain();
+  o.frequency.value = 19000; g.gain.setValueAtTime(0, 0); g.gain.linearRampToValueAtTime(0.003, c.currentTime + 0.05);
+  o.connect(g); g.connect(c.destination); o.start(); setTimeout(() => c.close().catch(() => {}), 600);
+}
+function soundLook() {
+  const on = !!SND.p, t = on ? "\u{1F50A}" : "\u{1F507}";
+  $("snd").textContent = t + " Sound"; $("snd2").textContent = t;
+  for (const b of [$("snd"), $("snd2")]) { b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); b.hidden = atPC(); }
+  tell();
+}
+function soundPress() { if (SND.p && SND.p.state !== "held") { setS("sound", false); soundOff("muted"); } else { setS("sound", true); soundOn(); } }
+async function soundOn(test) {
+  if (atPC()) return;
+  if (LIVE.why()) { SND.why = LIVE.why(); log(`sound: ${SND.why}`); soundLook(); return; }
+  SND.tap = false; SND.why = ""; SND.test = !!test;
+  if (!SND.p) {
+    SND.p = LIVE.create({ title: `${upper(R.pcName())}: sound`, artist: "Screen Peek", outlet: S.outlet, log,
+      onState: (st) => { log(`sound: ${st}`); if (st === "held") { SND.tap = true; soundLook(); } },
+      onKey: (k) => { if (k === "play") soundOn(); else { setS("sound", false); soundOff("paused from outside"); } } });
+    SND.p.volume = S.volume / 100;
+  }
+  soundLook();
+  try { await SND.p.start(); }
+  catch (e) { log(`sound: ${e.name}: ${e.message}`); if (e.name === "NotAllowedError") SND.tap = true; else { SND.why = "No sound: " + e.message; soundOff("could not start"); } }
+  soundPath("on"); soundLook();
+}
+function soundCut() {                                 // the connection only: the player stays, it goes on when there is one again
+  clearTimeout(SND.timer); SND.timer = 0;
+  const ws = SND.ws; SND.ws = null; SND.no = null;
+  if (ws) { ws.onopen = ws.onmessage = ws.onclose = null; try { ws.close(); } catch (e) {} }
+  if (SND.p) SND.p.quiet();
+}
+function soundOff(why, quietly) {
+  if (!SND.p && !SND.ws) return;
+  log(`sound: off (${why})`);
+  soundCut(); if (SND.p) SND.p.stop();
+  SND.p = null; SND.tap = false; SND.hold = false; SND.gap = null; SND.retry = 0;
+  if (SND.only) soundOnly(false);
+  if (!conn.want || conn.asleep) { clearTimeout(restTimer); restTimer = setTimeout(() => rest("nobody looks or listens"), 60000); }
+  if (!quietly) soundLook();
+}
+function soundOnly(on) {                              // no pictures, only sound
+  if (SND.only === on) return;
+  SND.only = on;
+  if (on) { dataStop("sound only"); if (!SND.p) soundPress(); setState("wait", "Sound only."); }
+  else if (conn.want && !conn.asleep) { if (C.ready) dataStart("pictures again"); else if (!C.ws && !C.timer) ctlOpen("pictures again"); }
+  soundLook();
+}
+function soundWish() { if (C.ready) ctlSend({ type: "snd", mutepc: !!(S.mutepc && SND.p && !SND.test) }); }
+function soundPath(why) {
+  if (!SND.p || SND.ws || SND.tap && SND.p.state === "stopped") return;
+  if (!C.ready) { if (signedIn() && !C.ws && !C.timer) ctlOpen("sound"); return; }
+  const ws = R.ws("screen", "snd"), test = SND.test;
+  SND.ws = ws; ws.binaryType = "arraybuffer";
+  ws.onopen = () => ws.send(JSON.stringify({ type: "hello", token: KEY, sid: C.sid, kbps: SND.kbps, test: test || undefined, ask: !SND.asked && !test || undefined }));
+  ws.onmessage = (ev) => {
+    if (SND.ws !== ws || !SND.p) return;
+    if (typeof ev.data === "string") {
+      let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (m.type === "hello") { SND.retry = 0; SND.why = ""; log(`sound: connected (${why}; ${m.kbps} kbit/s${test ? ", the test melody" : ""})`); soundWish(); soundLook(); if (!SND.asked && !test) { SND.asked = true; hereTone(); } }
+      else if (m.type === "here") { SND.here = true; log("sound: this page is open on the PC itself: its sound would echo"); setS("sound", false); soundOff("at the PC itself"); say("This is the PC itself: its sound would echo"); }
+      else if (m.type === "error") { SND.why = "The PC gives no sound"; log(`sound: the PC says: ${m.why}`); soundLook(); }
+      return;
+    }
+    const v = new DataView(ev.data), quiet = v.getUint8(1) & 1, kbps = v.getUint16(2), cap = v.getFloat64(8);
+    SND.no = v.getUint32(4);
+    if (quiet) SND.p.quiet(cap); else SND.p.push({ cap, channels: kbps <= 32 ? 1 : 2, data: new Uint8Array(ev.data, 16) });
+    soundReport();
+  };
+  ws.onclose = (ev) => {
+    if (SND.ws !== ws) return;
+    SND.ws = null; if (SND.p) SND.p.quiet();
+    if (!SND.p || !C.ready) return;                  // (the control connection brings it back)
+    const wait = backoff(++SND.retry);
+    log(`sound: the connection closed (${ev.code}); again in ${wait} ms`);
+    SND.timer = setTimeout(() => { SND.timer = 0; soundPath("again"); }, wait);
+  };
+}
+// Tied to the packets, not to a timer (a hidden page's timers are slow): what has arrived, how late it comes, and how good
+// the sound may be. Late sound: the PC holds its pictures back; still late: fewer kbit/s (96, 48, 32), more again after a
+// minute without trouble.
+function soundReport() {
+  const t = now(), st = SND.p.stats(), late = st.late > 120;
+  if (t - SND.toldAt < (late ? 150 : 400)) return;
+  SND.toldAt = t;
+  const trouble = st.dry - SND.was.dry + st.skips - SND.was.skips; SND.was = { dry: st.dry, skips: st.skips };
+  SND.bad = Math.max(0, SND.bad + trouble + (st.target > 600 ? 0.1 : 0) - 0.01);
+  let kbps = SND.kbps;
+  if (SND.bad > 3) { kbps = SND.kbps === 96 ? 48 : 32; SND.bad = 0; SND.goodAt = t; }
+  else if (trouble || st.target > 300) SND.goodAt = t;
+  else if (SND.kbps < 96 && t - SND.goodAt > 60000) { kbps = SND.kbps === 32 ? 48 : 96; SND.goodAt = t; }
+  const o = { type: "snd", n: SND.no, late: st.late };
+  if (kbps !== SND.kbps) { log(`sound: ${kbps} kbit/s (${kbps < SND.kbps ? "weak connection" : "the connection is good again"})`); SND.kbps = o.kbps = kbps; }
+  ctlSend(o);
+}
+// How many ms a picture must wait until its sound is heard (0: none). People do not notice sound that comes up to about
+// 0.12 s late, so pictures wait only beyond that, and never more than 1.2 s.
+function soundLead(hdr) {
+  if (!SND.p || !S.together || !sync.ok) { SND.hold = false; return 0; }
+  const h = SND.p.heard();
+  if (h == null) { SND.hold = false; return 0; }
+  const gap = hdr.cap - (h - S.late);                 // the picture's moment, less the one that is heard now
+  SND.gap = gap;
+  if (gap > 1500 || gap < -5000) { SND.hold = false; return 0; }
+  if (!SND.hold && gap > 130) { SND.hold = true; log(`sound: it is heard ${r0(gap)} ms after its picture would show: pictures wait for it`); }
+  else if (SND.hold && gap < 20) { if (!SND.easy) SND.easy = now(); if (now() - SND.easy > 3000) { SND.hold = false; SND.easy = 0; } }
+  else SND.easy = 0;
+  return SND.hold ? Math.max(0, gap - 40) : 0;
+}
+$("snd").onclick = $("snd2").onclick = soundPress;
+document.addEventListener("pointerup", (e) => {       // the first tap after a reload, or after a call took the sound
+  if (!SND.tap || (e.target.closest && e.target.closest("#snd, #snd2"))) return;
+  soundOn(SND.test);
+}, true);
 
 // ---- Screen Wake Lock (on by default): asked for whenever the page is shown -------------------------
 let wakeLock = null;
@@ -3373,7 +3794,7 @@ window.PEEK = { S, sync, conn, C, log: LOG, cont: setCont,
   killUdp: () => (conn.live && conn.live.killPc ? conn.live.killPc() : "no UDP connection"),
   muteCtl: () => { C.mute = true; return "test: the control connection's messages are ignored from now on (a stalled connection)"; },
   dropCtl: () => { if (C.ws) { const ws = C.ws; ws.onclose = null; try { ws.close(); } catch (e) {} } return "test: closed the control WebSocket with no event"; },
-  set: (k, v) => { setS(k, v); return `${k} = ${v}`; }, one: onePicture, sleep: sleepNow, told, zoom: zoomTo, Z,
+  set: (k, v) => { setS(k, v); return `${k} = ${v}`; }, one: onePicture, sleep: sleepNow, told, zoom: zoomTo, Z, SND, sound: soundOn, soundOff,
   state: () => ({ live: conn.live ? conn.live.kind : null, gen: conn.live ? conn.live.gen : null, ready: !!(conn.live && conn.live.ready), want: conn.want,
                   ctl: C.ready, retries: conn.retries, text: $("conntext").textContent, first: T.first, firstOnPath: conn.firstOnPath,
                   drawn: T.drawn, lastDraw: T.lastDraw ? Math.round(now() - T.lastDraw) : null, warm: conn.warmAtOn }),
@@ -3412,8 +3833,14 @@ const PICTURE = { auto: { mode: "auto" }, sharp: { mode: "manual", w: "0", q: "8
 const fitsPicture = () => (S.mode === "auto" ? "auto" : Object.keys(PICTURE).find((k) => k !== "auto" && Object.entries(PICTURE[k]).every(([n, v]) => S[n] === v)) || "own");
 const LINE = { auto: "auto", direct: "udp-fast", relay: "ws" };
 const fitsLine = () => Object.keys(LINE).find((k) => LINE[k] === S.transport) || "own";
+const SOUND = () => (canHear() ? [
+  { kind: "switch", label: "Sound of the PC", get: () => !!SND.p, set: (v) => { if (v !== !!SND.p) soundPress(); }, help: "The same as the button in the bar." },
+  { kind: "amount", label: "Volume", min: 0, max: 200, step: 5, unit: "%", get: () => S.volume, set: (v) => setS("volume", v), def: 100 },
+  { kind: "switch", label: "Sound only", get: () => SND.only, set: soundOnly, help: "No pictures, only what the PC plays." },
+  row("switch", "mutepc", "Make the PC's own speaker silent", { help: "Only while you listen here. Then it plays again." }),
+] : [{ kind: "note", text: atPC() ? "At the PC itself there is no second sound: it would echo." : LIVE.why() }]);
 Shell.setup({
-  app: "screen-peek", name: "Screen Peek", version: APP_VERSION, relay: R, dark: true, light: false,
+  app: "screen-peek", name: "Screen Peek", sound: SOUND, version: APP_VERSION, relay: R, dark: true, light: false,
   state: () => { const t = told(); return { tone: t.tone, words: t.words }; },
   more: () => [
     { text: "One picture now", sub: "A whole new one, also while it is paused", off: signedIn() ? false : "Sign in first", run: onePicture },
@@ -3435,6 +3862,10 @@ Shell.setup({
       row("switch", "autostart", "Start watching when the page opens"),
       row("switch", "background", "Go on in the background", { help: "Off: the pictures stop while you look at something else. On: they go on and use data." }),
     ] },
+    { title: "Sound", advanced: true, rows: [
+      row("switch", "together", "Sound and picture together", { help: "Off: the picture comes as soon as it can, before its sound." }),
+      { kind: "amount", label: "The sound comes late by", min: -300, max: 700, step: 20, unit: " ms", get: () => S.late, set: (v) => setS("late", v), def: 0, when: () => S.together, help: "For Bluetooth: move it until lips and voice fit." },
+    ] },
     { title: "Picture by hand", advanced: true, rows: [
       row("choice", "w", "Width", { when: () => S.mode === "manual" }), row("choice", "q", "Quality", { when: () => S.mode === "manual" }),
       row("choice", "fps", "Pictures a second, at most"),
@@ -3443,6 +3874,7 @@ Shell.setup({
   debug: () => [
     row("switch", "lab", "Numbers and log under the picture"),
     { kind: "button", about: "The log of this page", text: "Copy the log", run: copyLog },
+    { kind: "button", about: "Claude finds it there", text: "Send the log to the PC", run: () => { if (!ctlSend({ type: "note", name: "screen", text: LOG.join("\n").slice(-900000) })) say("Not connected"); } },
     { kind: "button", about: "The same as a file", text: "Save the log", run: saveLog },
     { kind: "button", about: "Start the log anew", text: "Clear", run: clearLog },
     row("choice", "transport", "Way of sending", { help: "All seven ways, for comparing them." }),
@@ -3451,6 +3883,8 @@ Shell.setup({
     row("choice", "fmt", "Format", { help: "WebP is smaller and takes about 10 times longer to make." }),
     row("choice", "win", "Pictures on their way at the start"),
     row("choice", "refresh", "A whole picture every"),
+    row("choice", "outlet", "The sound's way out", { help: "As a media player: goes on with the screen off." }),
+    { kind: "button", about: "Hear a made-up melody (the PC plays nothing)", text: "Test the sound", run: () => { soundOff("test"); setS("sound", true); soundOn(true); } },
     row("switch", "partial", "Send only what changed"),
     row("switch", "force", "Send pictures that did not change too"),
     row("switch", "verify", "Check every picture", { help: "Counts pictures that arrive damaged." }),
@@ -3463,6 +3897,8 @@ ADDR.then(() => log(R.base ? `talks to ${BASE}${own ? " (the relay that served t
 // the PC's name ("Jon's desktop") from one light check at the start: the connection line and the Sign in box
 ADDR.then(() => R.ping(8000)).then(() => { setState(lastState.kind, lastState.text); }).catch(() => {});
 layout();
+if (S.sound && canHear()) SND.tap = true;
+soundLook();
 conn.want = S.autostart;                           // opening the page means wanting to see the PC (Jon's plan, 2026-12-22)
 setCont(conn.want);                                // (asks for the right first: access; then the connection, then the pictures)
 if (!conn.want) access("page loaded");

@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>Sound test for the phone</title>
+<!-- Does Screen Peek's sound go on with the phone's screen off, and with Bluetooth? One tap plays a made-up melody that comes from
+     the PC over the same way as the real sound (the PC itself plays nothing). The page notes what happens while the screen is
+     dark and sends the result to the PC. Built by build_page.py; not in the Apps menu. -->
+<style>
+  body { margin: 0; padding: 18px 18px 40px; background: #0c0c0e; color: #eee; font: 17px/1.5 "Segoe UI", system-ui, Roboto, sans-serif; max-width: 560px; margin-inline: auto; }
+  h1 { font-size: 23px; margin: 4px 0 6px; } p { margin: 8px 0; } .dim { color: #a2a2aa; font-size: 15px; }
+  button { display: block; width: 100%; min-height: 60px; margin: 12px 0; border: 1px solid #3a3a40; border-radius: 14px; background: #2b2b31; color: inherit; font: inherit; font-weight: 650; }
+  [hidden] { display: none !important; }
+  button.go { background: #1d7a4c; border-color: #1d7a4c; }
+  #say { min-height: 3em; padding: 12px 14px; border-radius: 14px; background: #1b1b1f; border: 1px solid #3a3a40; }
+  ol { padding-left: 1.3em; } li { margin: 6px 0; } .r { padding: 10px 14px; margin: 8px 0; border-radius: 12px; background: #17251d; border: 1px solid #1d7a4c; } .r.bad { background: #2a1717; border-color: #a33; }
+</style>
+</head>
+<body>
+<h1>Sound test</h1>
+<p>A soft little melody comes from the PC to this phone. The PC itself stays silent.</p>
+<ol><li>Tap <b>Way 1</b>. You hear the melody.</li><li>Switch the phone's screen off for 2 or 3 minutes. Listen: does it go on?</li><li>Switch it on again. The result stands here, and the PC has it too.</li><li>The same with <b>Way 2</b>, and if you like once more with Bluetooth.</li></ol>
+<button id="a" class="go">Way 1: as a media player</button>
+<button id="b">Way 2: straight to the speaker</button>
+<button id="stop" hidden>Stop</button>
+<div id="say" role="status">Ready.</div>
+<div id="results"></div>
+<p class="dim" id="ver"></p>
+<script>
+// relay-client:begin
+/* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
+   copies it in, so never edit a copy). Talks to PC Relay 3 (accounts) on Jon's PC. The relay decides every request;
+   this file carries the pass, remembers who this browser is, and says plainly what the PC answered.
+   The exact requests: Projects\cool-tools-upgrade\API-relay.md.
+
+   - Nothing happens until the page calls something: no background traffic of its own (seen() is the page's call).
+   - The PC's address: read from relay.json beside the programs ("../relay.json" from a program's page, or
+     opts.addressFile), fresh before the first connection and again after a failed one (at most once a minute).
+     {"address": "https://..."}; http only for 127.0.0.1 and localhost (the stage). No address is built in: if the file
+     cannot be read the cloud is simply off, with a plain reason (status "off", where.why). opts.base names the address
+     instead (tests, the relay's own window on the local door).
+   - Kept in this browser (localStorage, shared by every page of the site): "relay-pass" ({pass, device, at}) and
+     "relay-account" ({id, name, kind, number, at}), so the name shows at once, even with the cloud off. Another tab's
+     sign-in, sign-out or change arrives as an "account" event. And "relay-mark" ({mark, at}; relay 3.6): the PC knows this
+     device by it. It stays after signing out (never delete it): somebody without a password signs in only on a device they
+     have used before. me() gets one for a browser that is signed in without; signIn() and setup() send it.
+   - The pass goes in the X-Relay-Pass header (HTTP) or the WebSocket subprotocol "pass.<p>"; never in a URL.
+   - When the PC says the pass is not valid any more (X-Relay-Info: pass-unknown, or the ping's pass "unknown"), the
+     pass and the account are forgotten and "account" fires with null. me() forgets them only on a whole answer that
+     says {account: null}. An answer cut off, garbled or late, a timeout or a network error never ends a sign-in:
+     it is a result with ok false and kind "network" or "timeout".
+   - Errors from the relay are { why, kind }; every result here carries why and kind.
+
+   const R = RelayClient.create({ app: "plan-cutter", log });
+   await R.ping();                 // { ok, latency, info }
+   R.account();                    // at once, from this browser: { id, name, kind, number } or null
+   await R.me();                   // from the PC: { ok, account, can, programs, network, limited, askPassword, guests, waiting }
+   R.can("files.shared.change");  R.canUse("voice");      // from the last me()
+   await R.accountsHere();         // { ok, accounts: [{ id, name, kind, number, picture, hasPassword }] }
+   await R.signIn(name, password); // { ok, kind, why, account, wait }   wait: seconds until the next try counts (kind
+                                   //   "wrong-password", "wait"); kind "asked": Jon was asked about this device
+   await R.signOut();              // { ok }
+   await R.guest();                // { ok, account }  (a guest for this browser; itself when it has an account)
+   await R.setup({ name, password });   // { ok, kind, why, account }   kind "asked": the account waits for Jon's yes
+   await R.update({ name, password });  // { ok, kind, why, account }   (password: null removes it)
+   R.seen();                       // "this app is open" (call once a minute while the page is visible)
+   R.on("account", fn);            // fn(account or null)
+   R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
+   await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
+   await R.link("home-link", "api/...", "clip.mp4");   // { ok, url }: for <video src>: read in pieces, no sign-in to send
+   R.call, R.fetch, R.url, R.ws, R.open, R.pcName, R.address, R.watch     // as in relay-client 2
+*/
+(function (root) {
+  "use strict";
+  const VERSION = 3;
+  const RECHECK_MS = 60000, ADDRESS_MS = 6000;
+  const MARK_KEY = "relay-mark", PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
+  const trim = (u) => String(u || "").trim().replace(/\/+$/, "");
+  const goodAddress = (a) =>
+    /^https:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*(:\d{1,5})?$/i.test(a) ||
+    /^http:\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?$/i.test(a);
+  const store = {
+    get(k) { try { return root.localStorage.getItem(k) || ""; } catch (e) { return mem[k] || ""; } },
+    set(k, v) {
+      try { if (v) root.localStorage.setItem(k, v); else root.localStorage.removeItem(k); }
+      catch (e) { if (v) mem[k] = v; else delete mem[k]; }
+    },
+  };
+  const mem = {}; // when localStorage is not available (a sandboxed page): this page only
+  const json = (k) => { try { const j = JSON.parse(store.get(k) || "null"); return j && typeof j === "object" ? j : null; } catch (e) { return null; } };
+  const cleanName = (n) => (typeof n === "string" ? Array.from(n.replace(/[\x00-\x1f\x7f-\x9f]/g, "").trim()).slice(0, 64).join("").trim() : "");
+  const shortAcct = (a) => (a && a.id ? { id: a.id, name: String(a.name || ""), kind: String(a.kind || ""), number: a.number || 0 } : null);
+
+  function httpWhy(status) {
+    return ({ 400: "the PC refused that request", 401: "sign-in needed", 403: "not allowed", 404: "not found on the PC",
+      409: "that clashes with something on the PC", 410: "this page is out of date: reload it", 426: "this page is out of date: reload it",
+      429: "too many requests: wait a minute", 502: "the program on the PC did not answer", 503: "the PC said it is busy or switched off" })[status] || `the PC answered ${status}`;
+  }
+  function netWhy(err, ms) {
+    if (err && err.name === "AbortError") return `no answer from the PC within ${Math.round(ms / 1000)} s`;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return "this device is offline";
+    return "could not reach the PC (no network, or the PC is off or asleep)";
+  }
+  function netKind(err) {
+    if (err && err.name === "AbortError") return "timeout";
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return "offline";
+    return "network";
+  }
+  const kindOf = (status) => status === 401 ? "signin" : status === 426 || status === 410 ? "reload" : "http";
+
+  class Relay {
+    constructor(opts) {
+      opts = opts || {};
+      this.app = String(opts.app || "page").toLowerCase().replace(/[^a-z0-9-]/g, "");
+      this.log = typeof opts.log === "function" ? opts.log : null;
+      this.addressFile = opts.addressFile || "";
+      this.status = { state: "idle", why: "", at: Date.now() };
+      this.info = null;
+      this.latency = 0;
+      this.bytes = 0;
+      this._me = null;
+      this._subs = { status: new Set(), account: new Set() };
+      this._job = null;
+      this._readAt = 0;
+      this._acctSeen = JSON.stringify(shortAcct(json(ACCOUNT_KEY)));
+      this._setBase(opts.base);
+      if (typeof opts.onStatus === "function") this._subs.status.add(opts.onStatus);
+      if (typeof addEventListener === "function") {
+        addEventListener("storage", (e) => { if (!e || e.key === ACCOUNT_KEY || e.key === PASS_KEY || e.key === null) this._acctChanged(); });
+      }
+    }
+    // ---- the PC's address ---------------------------------------------------------------------------------------
+    _setBase(url) {
+      this.given = trim(url);
+      this.base = this.given;
+      this.where = this.given ? { url: this.given, from: "page", why: "" } : { url: "", from: "unread", why: "" };
+      this._readAt = 0;
+    }
+    setBase(url) { if (trim(url) !== this.given) this._setBase(url); }
+    _fileUrl() {
+      if (this.addressFile) return this.addressFile;
+      try { return new URL("../relay.json", root.location.href).href; } catch (e) { return "../relay.json"; }
+    }
+    async address() { await this._ready(); return this.where; }
+    async _ready() {
+      if (this.given) return;
+      const w = this.where.from;
+      if (w === "unread" || (w === "none" && Date.now() - this._readAt >= RECHECK_MS)) await this._read();
+    }
+    _read() {
+      if (!this._job) this._job = this._readNow().finally(() => { this._job = null; });
+      return this._job;
+    }
+    async _recheck() {
+      if (this.given || this._job || Date.now() - this._readAt < RECHECK_MS) return false;
+      const was = this.base;
+      await this._read();
+      return this.base !== was;
+    }
+    async _readNow() {
+      this._readAt = Date.now();
+      const file = this._fileUrl(), was = this.where;
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ADDRESS_MS);
+      let why = "";
+      try {
+        const sep = file.includes("?") ? "&" : "?";
+        const r = await fetch(`${file}${sep}t=${Date.now()}`, { cache: "no-store", credentials: "omit", signal: ac.signal });
+        if (!r.ok) throw new Error(`the site answered ${r.status}`);
+        const j = await r.json().catch(() => null);
+        const a = trim(j && j.address);
+        if (!goodAddress(a)) throw new Error(j ? "it holds no usable address" : "it is not JSON");
+        if (this.given) return;
+        this.base = a;
+        this.where = { url: a, from: "file", why: "" };
+        if (was.url !== a) this._note(`the PC's address: ${a} (from ${file})`, false);
+        return;
+      } catch (e) {
+        why = e && e.name === "AbortError" ? `no answer within ${ADDRESS_MS / 1000} s`
+          : typeof navigator !== "undefined" && navigator.onLine === false ? "this device is offline"
+          : e && e.name === "TypeError" ? "the site could not be reached"
+          : String((e && e.message) || e);
+      } finally { clearTimeout(timer); }
+      if (this.given || was.from === "file") return; // read fine earlier in this page's life: that address stays
+      const text = `the PC's address (${file}) could not be read (${why}): the cloud is off`;
+      this.base = "";
+      this.where = { url: "", from: "none", why: text };
+      if (was.why !== text) this._note(text, true);
+    }
+    _note(text, warn) {
+      if (this.log) { try { this.log(text); } catch (e) {} }
+      try { if (typeof console !== "undefined") (warn ? console.warn : console.info)("relay-client: " + text); } catch (e) {}
+    }
+    // ---- events ----
+    on(what, fn) {
+      if (typeof what === "function") { fn = what; what = "status"; }
+      const set = this._subs[what];
+      if (!set || typeof fn !== "function") return () => {};
+      set.add(fn);
+      return () => set.delete(fn);
+    }
+    _set(state, extra) {
+      this.status = Object.assign({ state, why: "", at: Date.now() }, extra || {});
+      for (const f of this._subs.status) { try { f(this.status); } catch (e) {} }
+    }
+    _acctChanged() {
+      const now = JSON.stringify(this.account());
+      if (now === this._acctSeen) return;
+      this._acctSeen = now;
+      const a = this.account();
+      // another person (or nobody) now: the rights the last me() gave are not theirs; can() says no until me() is asked again
+      if (!a || !this._me || !this._me.account || this._me.account.id !== a.id) this._me = null;
+      for (const f of this._subs.account) { try { f(a); } catch (e) {} }
+    }
+    // ---- the pass and the account, kept in this browser ----
+    _pass() { const r = json(PASS_KEY); return r && typeof r.pass === "string" ? r.pass : ""; }
+    _keep(pass, account) {
+      if (pass !== undefined) store.set(PASS_KEY, pass ? JSON.stringify({ pass, at: Date.now() }) : "");
+      if (account !== undefined) store.set(ACCOUNT_KEY, account ? JSON.stringify(Object.assign(shortAcct(account), { at: Date.now() })) : "");
+      this._acctChanged();
+    }
+    _forget(why) {
+      if (!this._pass() && !this.account()) return;
+      this._me = null;
+      this._keep("", null);
+      this._note("this browser's sign-in ended on the PC" + (why ? ` (${why})` : ""), false);
+    }
+    // An answer speaks only about the pass its request carried. While it was on its way, another tab of this browser
+    // may have signed in or switched user: the browser then holds a new pass, and an answer about the old one ("pass
+    // unknown", "no account", an older account) must not wipe or overwrite the new sign-in. _current(sent) says whether
+    // the pass sent is still the one kept.
+    _current(sent) { return sent === this._pass(); }
+    _info(r, sent) { // every answer: the PC may say the pass is not valid any more
+      const i = (r.headers && r.headers.get("X-Relay-Info")) || "";
+      if (/pass-unknown/.test(i) && this._current(sent)) this._forget("the PC does not know it");
+    }
+    // the device's mark: kept when the PC gives one, in a yes and in a "Jon was asked" alike
+    _mark() { const r = json(MARK_KEY); return r && typeof r.mark === "string" ? r.mark : ""; }
+    _keepMark(d) { if (d && typeof d.mark === "string" && d.mark) store.set(MARK_KEY, JSON.stringify({ mark: d.mark, at: Date.now() })); }
+    async _getMark() { // a browser signed in since before there were marks
+      if (this._marking || this._mark() || !this._pass()) return;
+      this._marking = true;
+      try { const r = await this.api("mark", { method: "POST", json: {} }); if (r.ok && r.current && !this._mark()) this._keepMark(r.data); } finally { this._marking = false; }
+    }
+    account() { return shortAcct(json(ACCOUNT_KEY)); }
+    signedIn() { return !!this._pass(); }
+    can(flag) { return !!(this._me && this._me.can.includes(flag)); }
+    canUse(prog) { return prog === "files" || !!(this._me && this._me.programs.includes(prog)); }
+    headers(extra) {
+      const h = { "X-Relay-Client": this.app + "/" + VERSION };
+      const p = this._pass();
+      if (p) h["X-Relay-Pass"] = p;
+      return Object.assign(h, extra || {});
+    }
+    // ---- addresses ----
+    url(service, path) { return `${this.base}/svc/${service}/${String(path || "").replace(/^\/+/, "")}`; }
+    wsUrl(service, path) { return this.url(service, path).replace(/^http/, "ws"); }
+    wsProtocols() { const p = this._pass(); return p ? ["relay", "pass." + p] : ["relay"]; }
+    ws(service, path) { return new WebSocket(this.wsUrl(service, path), this.wsProtocols()); }
+    _off() { return { ok: false, status: 0, data: null, why: this.where.why || "the cloud is off", kind: "off" }; }
+    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known).
+    // timeout: until the answer begins; reading its body is the page's own (call() below counts to the end).
+    async fetch(service, path, opts) {
+      opts = Object.assign({}, opts || {});
+      const timeout = opts.timeout || 0; delete opts.timeout;
+      await this._ready();
+      if (!this.base) throw new TypeError(this.where.why || "the cloud is off");
+      const sent = this._pass();
+      opts.headers = this.headers(opts.headers);
+      let timer = 0, ac = null;
+      if (timeout && !opts.signal) { ac = new AbortController(); opts.signal = ac.signal; timer = setTimeout(() => ac.abort(), timeout); }
+      try {
+        const r = await fetch(this.url(service, path), opts);
+        this._info(r, sent);
+        return r;
+      } catch (err) {
+        if (ac || !(opts.signal && opts.signal.aborted)) this._recheck().catch(() => {});
+        throw err;
+      } finally { clearTimeout(timer); }
+    }
+    // _result: an answer read whole. A body that cannot be read (the page left, the connection dropped, a timeout
+    // while reading) or a 2xx body that is not whole JSON is NOT ok: kind "network" (or "timeout"). Only a real,
+    // whole answer from the PC may say anything about the sign-in (reader agent's find, 2026-11-12).
+    async _result(r) {
+      let text, cut = null;
+      try { text = await r.text(); } catch (err) { text = ""; cut = err; }
+      this.bytes += text.length;
+      let data = null, bad = false;
+      try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; bad = true; }
+      if (cut || (r.ok && bad)) {
+        const kind = cut ? netKind(cut) : "network";
+        const why = cut && kind === "timeout" ? "the PC's answer did not arrive in time" : "the PC's answer was cut off: try again";
+        return { ok: false, status: r.status, data: null, why, kind, cut: true };
+      }
+      if (r.ok) return { ok: true, status: r.status, data, why: "", kind: "" };
+      const why = (data && (data.why || data.error)) || httpWhy(r.status);
+      const kind = (data && data.kind) || kindOf(r.status);
+      if (r.status === 426) this._set("reload", { why });
+      return { ok: false, status: r.status, data, why, kind, signin: r.status === 401 };
+    }
+    _body(opts) {
+      opts = Object.assign({ cache: "no-store" }, opts || {});
+      if (opts.json !== undefined) {
+        opts.body = JSON.stringify(opts.json);
+        opts.headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+        delete opts.json;
+      }
+      return opts;
+    }
+    // call: a program's request with a JSON answer: { ok, status, data, why, kind }. timeout counts until the whole
+    // answer is here: one that stalls after its first bytes (a phone changing networks) ends too (2026-12-22, PR-12).
+    async call(service, path, opts) {
+      opts = this._body(opts);
+      const ms = opts.timeout || 0, given = opts.signal; delete opts.timeout;
+      let ac = null, timer = 0, late = false;
+      const off = () => ac.abort();
+      if (ms) {
+        ac = new AbortController();
+        timer = setTimeout(() => { late = true; ac.abort(); }, ms);
+        if (given) { if (given.aborted) ac.abort(); else given.addEventListener("abort", off, { once: true }); }
+        opts.signal = ac.signal;
+      }
+      try {
+        let r;
+        try { r = await this.fetch(service, path, opts); }
+        catch (err) {
+          if (late) this._recheck().catch(() => {});
+          return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off();
+        }
+        return await this._result(r);
+      } finally { clearTimeout(timer); if (given && ac) given.removeEventListener("abort", off); }
+    }
+    // api: the relay's own request /relay/<path>: { ok, status, data, why, kind, current }. current: this browser
+    // still holds the pass the request carried (false: its sign-in changed meanwhile, the answer is about the old one).
+    async api(path, opts) {
+      opts = this._body(opts);
+      const ms = opts.timeout || 15000; delete opts.timeout;
+      await this._ready();
+      if (!this.base) return this._off();
+      const sent = this._pass();
+      opts.headers = this.headers(opts.headers);
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms);
+      opts.signal = opts.signal || ac.signal;
+      try {
+        const r = await fetch(`${this.base}/relay/${String(path).replace(/^\/+/, "")}`, opts);
+        this._info(r, sent);
+        const res = await this._result(r);
+        res.current = this._current(sent);
+        return res;
+      } catch (err) {
+        this._recheck().catch(() => {});
+        return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
+      } finally { clearTimeout(timer); }
+    }
+    // link: an address for one file of a program that the browser reads by itself, in pieces: <video src>, <audio src>, a
+    // download (relay 3.7). path as in url(); name: what the file is called. { ok, url, until, why, kind }. It is this
+    // person's on this device, for 12 hours after its last use; when it has ended (the video's "error"), ask again.
+    async link(service, path, name) {
+      const r = await this.api("link", { method: "POST", json: { path: `/svc/${service}/${String(path || "").replace(/^\/+/, "")}`, name: name || "" } });
+      return r.ok ? { ok: true, url: this.base + r.data.url, until: r.data.until, why: "", kind: "" } : { ok: false, url: "", until: 0, why: r.why, kind: r.kind };
+    }
+    // ---- the light check ----
+    async ping(timeoutMs) {
+      timeoutMs = timeoutMs || 8000;
+      this._set("checking", { why: "checking the connection…" });
+      await this._ready();
+      if (!this.base) { const why = this.where.why || "the cloud is off"; this._set("off", { why }); return { ok: false, why, kind: "off" }; }
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs), t0 = performance.now();
+      try {
+        const sent = this._pass();
+        const r = await fetch(`${this.base}/relay/ping?t=${Date.now()}`, { headers: this.headers(), cache: "no-store", signal: ac.signal });
+        this._info(r, sent);
+        if (!r.ok) { const res = await this._result(r); this._set(r.status === 426 ? "reload" : "offline", { why: res.why }); return { ok: false, why: res.why, kind: res.kind, status: r.status }; }
+        const info = await r.json();
+        this.latency = Math.round(performance.now() - t0);
+        this.info = info;
+        const name = cleanName(info && info.name);
+        if (name) { this._pc = { base: this.base, name }; this._keepName(this.base, name); }
+        if ((info.min_client || 0) > VERSION) { const why = "this page is out of date: reload it"; this._set("reload", { why }); return { ok: false, why, info, kind: "reload" }; }
+        if (!this._current(sent)) { /* this browser's sign-in changed while the PC answered: the answer is about the old one */ }
+        else if (info.pass === "unknown") this._forget("the PC does not know it");
+        else if (info.account && this._pass()) this._keep(undefined, info.account);
+        if (!info.on) { const why = "PC Relay is switched off (it is switched on at the computer)"; this._set("off", { why, info }); return { ok: false, why, info, kind: "off" }; }
+        this._set("connected", { why: `connected (${this.latency} ms)`, info, latency: this.latency });
+        return { ok: true, info, latency: this.latency };
+      } catch (err) {
+        clearTimeout(timer);
+        if (await this._recheck()) return this.ping(timeoutMs);
+        const why = netWhy(err, timeoutMs);
+        this._set("offline", { why });
+        return { ok: false, why, kind: netKind(err) };
+      } finally { clearTimeout(timer); }
+    }
+    service(id) { return ((this.info && this.info.services) || []).find((s) => s.id === id) || null; }
+    _names() { const j = json(NAME_KEY); return j && !Array.isArray(j) ? j : {}; }
+    _keepName(base, name) {
+      const all = this._names();
+      if (all[base] && all[base].name === name) return;
+      all[base] = { name, at: Date.now() };
+      const keep = Object.entries(all).filter(([, e]) => e && typeof e === "object").sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).slice(0, 10);
+      store.set(NAME_KEY, JSON.stringify(Object.fromEntries(keep)));
+    }
+    pcName() {
+      if (this._pc && this._pc.base === this.base) return this._pc.name;
+      const e = this._names()[this.base];
+      return (e && cleanName(e.name)) || YOUR_PC;
+    }
+    // ---- accounts ----
+    async me() {
+      let r = await this.api("me");
+      if (r.ok && !r.current) r = await this.api("me"); // this browser's sign-in changed while the PC answered (another tab): ask again
+      if (!r.ok) return r;
+      // Only an answer that says so itself ({account: null}) ends the sign-in; anything else changes nothing.
+      if (!r.data || typeof r.data !== "object" || !("account" in r.data)) return { ok: false, status: r.status, data: r.data, why: "the PC's answer could not be read: try again", kind: "network", current: r.current };
+      const d = r.data;
+      const me = { account: shortAcct(d.account), can: d.can || [], programs: d.programs || [], network: d.network || "", limited: !!d.limited,
+        askPassword: !!d.ask_password, guests: d.guests || "store", waiting: d.people_waiting || 0 };
+      if (d.account && r.current && !d.local) this._getMark().catch(() => {});
+      this._me = me;
+      if (!r.current) { /* still changing: nothing kept or forgotten from an answer about an older sign-in */ }
+      else if (d.account && this._pass()) this._keep(undefined, d.account);
+      else if (!d.account && this.account() && !d.local) {
+        this._forget(""); // (it clears _me: the PC no longer knows this browser's account)
+        this._me = me;     // what the PC just said is true now: a plain visitor
+      }
+      return { ok: true, account: d.account || null, can: me.can, programs: me.programs, network: me.network, limited: me.limited, local: !!d.local,
+        askPassword: me.askPassword, guests: me.guests, waiting: me.waiting };
+    }
+    async accountsHere() {
+      const mark = this._mark();
+      let r = await this.api("accounts/here", mark ? { method: "POST", json: { mark } } : undefined);
+      if (r.status === 405) r = await this.api("accounts/here"); // (a relay before 3.6)
+      return r.ok ? { ok: true, accounts: (r.data && r.data.accounts) || [], network: r.data && r.data.network } : r;
+    }
+    _signed(r) {
+      this._keepMark(r.data);
+      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status, wait: (r.data && r.data.wait) || 0 };
+      const d = r.data || {};
+      if (d.asked) return { ok: false, kind: "asked", why: d.why || "", status: r.status, wait: 0 };
+      if (d.pass) this._keep(d.pass, d.account); else if (d.account) this._keep(undefined, d.account);
+      this._me = null;
+      return { ok: true, kind: "", why: "", account: d.account || null };
+    }
+    async signIn(name, password) {
+      return this._signed(await this.api("signin", { method: "POST", json: { name: String(name || ""), password: password == null ? "" : String(password), mark: this._mark() || undefined } }));
+    }
+    async signOut() {
+      const had = this._pass();
+      let onPC = false;
+      if (had) { const r = await this.api("signout", { method: "POST" }); onPC = !!(r.ok && r.data && r.data.signed_out); }
+      this._me = null;
+      this._keep("", null);
+      return { ok: true, onPC };
+    }
+    async guest() { return this._signed(await this.api("guest", { method: "POST" })); }
+    async setup(o) {
+      o = o || {};
+      const body = { name: String(o.name || ""), mark: this._mark() || undefined };
+      if (o.password) body.password = String(o.password);
+      return this._signed(await this.api("setup", { method: "POST", json: body }));
+    }
+    async update(o) {
+      o = o || {};
+      const body = {};
+      if (o.name !== undefined) body.name = String(o.name);
+      if (o.password !== undefined) body.password = o.password === null ? null : String(o.password);
+      const r = await this.api("me", { method: "POST", json: body });
+      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status };
+      if (r.data && r.data.account && r.current) this._keep(undefined, r.data.account);
+      return { ok: true, kind: "", why: "", account: r.data && r.data.account };
+    }
+    seen() {
+      this.api("seen", { method: "POST", json: { app: this.app }, timeout: 8000 }).catch(() => {});
+    }
+    // ---- start a program, with progress ----
+    async open(service, onProgress, timeoutMs) {
+      timeoutMs = timeoutMs || 60000;
+      this._set("starting", { service, why: `starting ${service} on the PC…` });
+      await this._ready();
+      if (!this.base) { const why = this.where.why || "the cloud is off"; this._set("off", { why }); return { ok: false, why, kind: "off" }; }
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs);
+      try {
+        const sent = this._pass();
+        const r = await fetch(`${this.base}/relay/open/${service}`, { headers: this.headers(), cache: "no-store", signal: ac.signal });
+        this._info(r, sent);
+        if (!r.ok) { const res = await this._result(r); this._set(r.status === 426 ? "reload" : "offline", { service, why: res.why }); return { ok: false, why: res.why, kind: res.kind, status: r.status }; }
+        const rd = r.body.getReader(), dec = new TextDecoder();
+        let buf = "", last = null;
+        for (;;) {
+          const { value, done } = await rd.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let i;
+          while ((i = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, i); buf = buf.slice(i + 1);
+            if (!line.trim()) continue;
+            try { last = JSON.parse(line); } catch (e) { continue; }
+            if (onProgress) { try { onProgress(last); } catch (e) {} }
+            if (last.state === "starting") this._set("starting", { service, why: last.text || "starting…", seconds: last.seconds || 0 });
+          }
+        }
+        if (last && last.state === "ready") { this._set("ready", { service, why: last.warm ? "ready" : `ready (started in ${(last.ms / 1000).toFixed(1)} s)` }); return { ok: true, warm: !!last.warm, ms: last.ms || 0 }; }
+        const why = (last && last.error) || "the PC stopped answering while it was starting";
+        this._set("offline", { service, why });
+        return { ok: false, why, kind: "start" };
+      } catch (err) {
+        this._recheck().catch(() => {});
+        const why = netWhy(err, timeoutMs);
+        this._set("offline", { service, why });
+        return { ok: false, why, kind: netKind(err) };
+      } finally { clearTimeout(timer); }
+    }
+    // ---- keep checking (only while the page wants it) ----
+    watch(everyMs) {
+      everyMs = everyMs || 15000;
+      let stopped = false, timer = 0, fails = 0, busy = false;
+      const tick = async () => {
+        if (stopped || busy) return; // (an "online" event during a check must not start a second round of checks)
+        busy = true;
+        const r = await this.ping().finally(() => { busy = false; });
+        fails = r.ok ? 0 : fails + 1;
+        const wait = r.ok ? everyMs : Math.min(30000, 1000 * 2 ** Math.min(fails - 1, 5));
+        if (!stopped) timer = setTimeout(tick, wait * (0.9 + Math.random() * 0.2));
+      };
+      const online = () => { clearTimeout(timer); tick(); };
+      if (typeof addEventListener === "function") addEventListener("online", online);
+      tick();
+      return () => { stopped = true; clearTimeout(timer); if (typeof removeEventListener === "function") removeEventListener("online", online); };
+    }
+  }
+
+  root.RelayClient = { VERSION, YOUR_PC, create: (opts) => new Relay(opts || {}), httpWhy };
+})(typeof window !== "undefined" ? window : globalThis);
+// relay-client:end
+</script>
+<script>
+// live:begin
+// live.js: LIVE, a player for sound that is happening now: small Opus packets that arrive over a connection and must be
+// heard soon, evenly and in order (Screen Peek's sound, 2026-12-22; made so that Live talk can take it too). It uses nothing
+// of the rest of the kit: a page may copy in this file alone. What it does that a queue of blocks does not:
+//   - it keeps only as much in hand as the connection needs: 60 ms on a good one, up to 0.8 s on a bad one, by itself;
+//   - it follows the sender's clock by playing up to 1% faster or slower (nobody hears it), so nothing builds up or runs out;
+//   - after a hole in the network it goes on with now, with a short fade: old sound is never caught up with;
+//   - it knows which moment of the sender is leaving the speaker (heard()), so a picture can wait for its sound;
+//   - it goes on with the phone's screen off: the sound comes out of an <audio> element, with lock-screen controls.
+//
+//   const p = LIVE.create({ title: "Jon's desktop", onState, onKey, log });
+//   await p.start();                       // from a tap: browsers play nothing before one
+//   p.push({ cap, data, channels });       // cap: the sender's moment (ms) of the first sample; data: one Opus packet
+//   p.quiet(cap);                          // the sender is silent: nothing follows until the next push, and that is no hole
+//   p.flush();                             // drop everything in hand and on its way through the decoder: silence at once
+//   p.volume = 1;  p.stop();
+//   p.heard()                              // the sender's moment (ms) that is heard now, or null
+//   p.stats()                              // { state, on, hand, target, late, dry, skips, rate, out }: late = how much later than the
+//                                          // best ones the packets come right now, dry = ran empty, skips = went on with now
+// onState("playing" | "waiting" | "held" | "stopped"): held = the phone took the sound (a call): start() again from a tap.
+// onKey("play" | "pause" | "stop"): the lock screen's or a headset's button.
+// tap: fn(Float32Array, frame) gets what was played, sample by sample (one channel, 48 kHz): an echo canceller's reference.
+// frame = the number of its first sample in the output's own count (AudioContext.getOutputTimestamp says when it is heard).
+(function (root) {
+  "use strict";
+  const RATE = 48000, LEAST = 40, MOST = 800;                  // ms in hand
+  const WORKLET = `class Live extends AudioWorkletProcessor {
+    constructor(o) {
+      super();
+      this.N = 1 << 18; this.b = [new Float32Array(this.N), new Float32Array(this.N)];
+      this.w = 0; this.r = 0; this.target = ${LEAST + 40} * 48; this.on = false; this.quiet = true; this.marks = []; this.gain = 0; this.vol = 1; this.to = 1;
+      this.fill = 0; this.dry = 0; this.skips = 0; this.waited = 0; this.much = 0; this.rate = 1; this.k = 0; this.tap = o.processorOptions && o.processorOptions.tap ? new Float32Array(480) : null; this.ti = 0;
+      this.port.onmessage = (e) => {
+        const m = e.data;
+        if (m.target != null) this.target = m.target * 48;
+        if (m.vol != null) this.to = m.vol;
+        if (m.quiet) this.quiet = true;
+        if (m.flush) { this.r = this.w; this.on = false; this.quiet = true; this.marks = []; }
+        if (!m.l) return;
+        const n = m.l.length, M = this.N - 1;
+        if (this.w - this.r + n > this.N) this.r = this.w + n - this.N;
+        this.marks.push([this.w, m.cap]); if (this.marks.length > 400) this.marks.shift();
+        for (let i = 0; i < n; i++) { const p = (this.w + i) & M; this.b[0][p] = m.l[i]; this.b[1][p] = m.r[i]; }
+        this.w += n; this.quiet = false;
+      };
+    }
+    capAt(pos) { let m = null; for (const x of this.marks) { if (x[0] > pos) break; m = x; } return m ? m[1] + (pos - m[0]) / 48 : null; }
+    process(_, [out]) {
+      const L = out[0], R = out[1] || out[0], n = L.length, M = this.N - 1;
+      let have = this.w - this.r;
+      if (!this.on) {
+        this.waited = have >= 2 ? this.waited + n : 0;                    // (less than two samples: nothing to play)
+        if (have >= 2 && (have >= this.target || this.waited >= this.target + 4800)) { this.on = true; this.fill = have; this.waited = 0; this.gain = 0; }
+      }
+      // Too old: at once when it is far too much; 150 ms too much for two seconds (after a hole) would take 15 s and more to win back.
+      this.much = this.on && this.fill > this.target + 7200 ? this.much + n : 0;
+      if (this.on && (have > this.target + 19200 || (this.much > 96000 && have > this.target))) { this.r = this.w - this.target; have = this.target; this.fill = have; this.much = 0; this.skips++; this.gain = 0; }
+      if (this.on) {
+        this.fill += (have - this.fill) * 0.004;
+        const off = (this.fill - this.target) / Math.max(this.target, 2880);
+        this.rate = 1 + Math.max(-0.01, Math.min(0.01, off * 0.03));
+      }
+      for (let i = 0; i < n; i++) {
+        if (this.on && this.w - this.r < 2) { this.on = false; if (!this.quiet) this.dry++; }
+        if (!this.on) { L[i] = R[i] = 0; continue; }
+        const left = this.w - this.r, a = Math.floor(this.r), f = this.r - a, p = a & M, q = (a + 1) & M;
+        this.gain = left < 240 ? Math.min(this.gain, left / 240) : Math.min(1, this.gain + 1 / 240);   // 5 ms in and out: no click
+        this.vol += (this.to - this.vol) * 0.002;
+        const g = this.gain * this.vol;
+        let x = (this.b[0][p] * (1 - f) + this.b[0][q] * f) * g, y = (this.b[1][p] * (1 - f) + this.b[1][q] * f) * g;
+        if (this.vol > 1) { x = Math.abs(x) > 0.8 ? Math.sign(x) * (0.8 + 0.2 * Math.tanh((Math.abs(x) - 0.8) * 5)) : x; y = Math.abs(y) > 0.8 ? Math.sign(y) * (0.8 + 0.2 * Math.tanh((Math.abs(y) - 0.8) * 5)) : y; }
+        L[i] = x; R[i] = y;
+        this.r += this.rate;
+      }
+      if (this.tap) for (let i = 0; i < n; i++) { this.tap[this.ti++] = (L[i] + R[i]) / 2; if (this.ti === 480) { this.port.postMessage({ tap: this.tap, frame: currentFrame + i - 479 }, [this.tap.buffer]); this.tap = new Float32Array(480); this.ti = 0; } }
+      if (++this.k % 19 === 0) this.port.postMessage({ on: this.on, quiet: this.quiet, hand: (this.w - this.r) / 48, cap: this.on ? this.capAt(this.r) : null, frame: currentFrame + n, rate: this.rate, dry: this.dry, skips: this.skips });
+      return true;
+    }
+  }
+  registerProcessor("live", Live);`;
+  const why = () => (typeof AudioDecoder === "undefined" ? "This browser cannot unpack live sound (it has no AudioDecoder)." : typeof AudioWorkletNode === "undefined" ? "This browser has no AudioWorklet." : "");
+
+  function create(o) {
+    o = o || {};
+    const log = o.log || (() => {}), clock = () => performance.now();
+    let ctx = null, node = null, el = null, dest = null, dec = null, chans = 0, volume = 1, state = "stopped", R = null, caps = [], stamp = 0, starting = null;
+    let seen = [], target = LEAST + 40, target_t = 0, pushed = 0, low = null, late = 0;
+    const tell = (s) => { if (s !== state) { state = s; if (o.onState) o.onState(s); } };
+
+    function decoder(channels) {
+      if (dec && dec.state !== "closed") dec.close();
+      caps = []; chans = channels;
+      const mine = dec = new AudioDecoder({
+        error: (e) => { log(`live sound: a packet could not be unpacked (${e.message})`); if (dec === mine) dec = null; },
+        output: (d) => {
+          const cap = caps.shift(), n = d.numberOfFrames, l = new Float32Array(n), two = d.numberOfChannels > 1, r = two ? new Float32Array(n) : null;
+          d.copyTo(l, { planeIndex: 0, format: "f32-planar" }); if (two) d.copyTo(r, { planeIndex: 1, format: "f32-planar" });
+          d.close();
+          if (node) node.port.postMessage({ l, r: two ? r : l, cap }, two ? [l.buffer, r.buffer] : [l.buffer]);
+        },
+      });
+      dec.configure({ codec: "opus", sampleRate: RATE, numberOfChannels: channels });
+    }
+    // How much to keep in hand: what the packets' arrival needs. Up at once, down slowly. What happened once in the last 12
+    // seconds (a hole) does not count: only what comes again is worth sound that is later all the time.
+    function arrived(cap) {
+      const t = clock(), L = t - cap;
+      seen.push([t, L]);
+      low = low == null ? L : Math.min(low, L); late = L - low;
+      while (seen.length && t - seen[0][0] > 12000) seen.shift();
+      if (t - target_t < 250) return;
+      target_t = t;
+      const secs = Array(13).fill(-Infinity); let least = L;                           // (the latest packet of each second, counted back from now)
+      for (const [at, x] of seen) { const i = Math.floor((t - at) / 1000); secs[i] = Math.max(secs[i], x); if (x < least) least = x; }
+      const top = secs.indexOf(Math.max(...secs)), rest = secs.filter((x, i) => x > -Infinity && i !== top && i !== top - 1);
+      const most = Math.max(...(rest.length > 2 ? rest : secs)) - least;
+      const want = Math.max(LEAST, Math.min(MOST, most + 25)) + 20, was = target;
+      low = least;
+      target = want > target ? want : Math.max(want, target - 2.5);   // (10 ms a second: as fast as 1% can follow)
+      if (Math.abs(target - was) >= 1 && node) node.port.postMessage({ target });
+    }
+    async function start() {
+      if (why()) throw new Error(why());
+      if (starting) return starting;
+      starting = (async () => {
+        if (!ctx) {
+          ctx = new AudioContext({ sampleRate: RATE, latencyHint: "interactive" });
+          const ready = ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" })));
+          if (o.outlet !== "direct") { dest = ctx.createMediaStreamDestination(); el = new Audio(); el.srcObject = dest.stream; el.setAttribute("playsinline", ""); el.play().catch((e) => log(`live sound: the <audio> element: ${e.name}`)); }   // (inside the tap)
+          const run = ctx.resume();
+          await ready;
+          node = new AudioWorkletNode(ctx, "live", { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { tap: !!o.tap } });
+          node.connect(dest || ctx.destination);
+          node.port.onmessage = (e) => {
+            if (e.data.tap) { o.tap(e.data.tap, e.data.frame); return; }
+            R = e.data;
+            if (state !== "held") tell(R.on ? "playing" : "waiting");
+          };
+          node.port.postMessage({ target, vol: volume });
+          ctx.onstatechange = () => { if (ctx && state !== "stopped" && ctx.state !== "running" && ctx.state !== "closed") { log(`live sound: ${ctx.state}`); tell("held"); } else if (ctx && ctx.state === "running" && state === "held") tell("waiting"); };
+          if (el) el.onpause = () => { if (ctx && state !== "stopped") { log("live sound: paused from outside"); tell("held"); if (o.onKey) o.onKey("pause"); } };
+          await run;
+        } else { await ctx.resume(); if (el && el.paused) await el.play().catch(() => {}); }
+        session("playing");
+        if (state === "stopped" || state === "held") tell("waiting");
+      })();
+      try { await starting; } finally { starting = null; }
+    }
+    function session(s) {                                       // the lock screen, the notification, a headset's button
+      const ms = navigator.mediaSession;
+      if (!ms || o.session === false) return;
+      try {
+        if (s === "none") { ms.metadata = null; ms.playbackState = "none"; for (const k of ["play", "pause", "stop"]) ms.setActionHandler(k, null); return; }
+        ms.metadata = new MediaMetadata({ title: o.title || document.title, artist: o.artist || "" });
+        ms.playbackState = s;
+        for (const k of ["play", "pause", "stop"]) ms.setActionHandler(k, () => { log(`live sound: ${k} from outside`); if (o.onKey) o.onKey(k); });
+      } catch (e) { log(`live sound: lock-screen controls: ${e.message}`); }
+    }
+    function stop() {
+      const c = ctx;
+      ctx = null; tell("stopped");
+      if (el) { el.onpause = null; el.pause(); el.srcObject = null; }
+      if (dec && dec.state !== "closed") dec.close();
+      if (c) c.close().catch(() => {});
+      node = el = dest = dec = R = null; seen = []; caps = []; pushed = 0; target = LEAST + 40; low = null; late = 0;
+      session("none");
+    }
+    return {
+      start, stop,
+      push(p) {
+        if (!ctx) return;
+        const ch = p.channels || 2;
+        if (!dec || dec.state === "closed" || ch !== chans) decoder(ch);
+        arrived(p.cap);
+        caps.push(p.cap); pushed++;
+        try { dec.decode(new EncodedAudioChunk({ type: "key", timestamp: stamp, duration: 20000, data: p.data })); } catch (e) { caps.pop(); dec = null; log(`live sound: ${e.message}`); }
+        stamp += 20000;
+      },
+      quiet() { if (node) node.port.postMessage({ quiet: true }); },
+      flush() {                                                 // (a new decoder: what the old one still holds never comes out)
+        if (dec) { if (dec.state !== "closed") dec.close(); dec = null; }
+        caps = []; R = null;
+        if (node) node.port.postMessage({ flush: true });
+      },
+      get volume() { return volume; },
+      set volume(v) { volume = Math.max(0, Math.min(2, +v || 0)); if (node) node.port.postMessage({ vol: volume }); },
+      get state() { return state; },
+      // The report says which moment sat at which sample; the output's own clock says which sample is heard now.
+      heard() {
+        if (!ctx || !R || !R.on || R.cap == null) return null;
+        const t = ctx.getOutputTimestamp ? ctx.getOutputTimestamp() : null;
+        const at = t && t.performanceTime ? t.contextTime + (clock() - t.performanceTime) / 1000 : ctx.currentTime - (ctx.outputLatency || 0);
+        return R.cap + (at * RATE - R.frame) / 48 * R.rate;
+      },
+      stats: () => ({ state, on: !!(R && R.on), hand: R ? Math.round(R.hand) : 0, target: Math.round(target), late: Math.round(late), dry: R ? R.dry : 0, skips: R ? R.skips : 0, rate: R ? R.rate : 1, packets: pushed,
+        out: ctx ? Math.round((ctx.outputLatency || ctx.baseLatency || 0) * 1000) : 0, outlet: el ? "element" : "direct" }),
+    };
+  }
+  root.LIVE = { create, why };
+})(typeof window !== "undefined" ? window : globalThis);
+// live:end
+</script>
+<script>
+"use strict";
+const APP_VERSION = "V1.0.28", APP_BUILT = "2026-12-22 12:09 PM";
+const $ = (id) => document.getElementById(id), R = RelayClient.create({ base: "", app: "screen-peek" });
+const KEY = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+let ctl = null, snd = null, p = null, sid = "", way = "", notes = [], dark = null, no = 0, pinger = 0;
+const say = (t) => { $("say").textContent = t; }, time = () => new Date().toLocaleTimeString("en-US");
+const note = (t) => notes.push(time() + "  " + t);
+async function begin(outlet) {
+  end(); way = outlet === "element" ? "Way 1" : "Way 2"; notes = [`${way} (${outlet}), ${navigator.userAgent}`]; dark = null;
+  say("Connecting to the PC\u2026"); $("stop").hidden = false;
+  p = LIVE.create({ title: "Sound test", artist: "Screen Peek", outlet, log: note, onState: (s) => { note("player: " + s); if (s === "held") say("The phone took the sound. Tap " + way + " again."); }, onKey: (k) => { note("key: " + k); end(); say("Stopped from the lock screen."); } });
+  const started = p.start().catch((e) => { note("start: " + e.message); say(e.message); });     // (inside the tap)
+  await R.address().catch(() => {});
+  const me = await R.me();
+  if (!me.ok) { say("The PC does not answer: " + me.why); return end(); }
+  if (!R.canUse("screen")) { say("Sign in first: open Screen Peek on this phone once, then come back."); return end(); }
+  await started;
+  connect();
+}
+function connect() {
+  const c = ctl = R.ws("screen", "ctl");
+  c.onopen = () => c.send(JSON.stringify({ type: "hello", token: KEY, v: 5 }));
+  c.onmessage = (e) => { const m = JSON.parse(e.data); if (m.type === "hello") { sid = m.sid; listen(); } else if (m.type === "auth") say("The PC refused this account."); };
+  c.onclose = () => { if (ctl !== c || !p) return; note("the connection closed"); setTimeout(() => { if (ctl === c && p) connect(); }, 1000); };
+  clearInterval(pinger); pinger = setInterval(beat, 1000);
+}
+function beat() { if (ctl && ctl.readyState === 1) ctl.send(JSON.stringify({ type: "ping", t: performance.now() })); }
+function listen() {
+  const s = snd = R.ws("screen", "snd"); s.binaryType = "arraybuffer"; let told = 0, beats = 0;
+  s.onopen = () => s.send(JSON.stringify({ type: "hello", token: KEY, sid, kbps: 96, test: true }));
+  s.onmessage = (e) => {
+    if (typeof e.data === "string") { note("the PC: " + e.data); say("You should hear the melody. Now switch the screen off for 2 or 3 minutes."); return; }
+    if (!p) return;
+    const v = new DataView(e.data); no = v.getUint32(4);
+    p.push({ cap: v.getFloat64(8), channels: v.getUint16(2) <= 32 ? 1 : 2, data: new Uint8Array(e.data, 16) });
+    const t = performance.now(), st = p.stats();
+    if (t - told > 400) { told = t; if (ctl && ctl.readyState === 1) ctl.send(JSON.stringify({ type: "snd", n: no, late: st.late })); }
+    if (t - beats > 10000) { beats = t; beat(); note(`${document.visibilityState}: ${JSON.stringify(st)}`); }   // (tied to the packets: a dark page's timers are slow)
+    if (dark) { dark.packets++; dark.last = Date.now(); if (dark.now && dark.last - dark.now > dark.gap) dark.gap = dark.last - dark.now; dark.now = dark.last; }
+  };
+  s.onclose = () => { if (snd === s && p) { note("the sound's connection closed"); snd = null; } };
+}
+document.addEventListener("visibilitychange", () => {
+  note("the page is " + document.visibilityState);
+  if (!p) return;
+  if (document.visibilityState === "hidden") { dark = { from: Date.now(), packets: 0, gap: 0, now: 0, last: 0, dry: p.stats().dry }; return; }
+  if (!dark) return;
+  const secs = Math.round((Date.now() - dark.from) / 1000), got = Math.round(dark.packets / 50), breaks = p.stats().dry - dark.dry, d = dark; dark = null;
+  if (secs < 10) return;
+  const good = got > secs * 0.95 && breaks < 3, min = (s) => (s < 60 ? s + " seconds" : Math.floor(s / 60) + " min " + (s % 60) + " s");
+  const words = `${way}: the screen was off for ${min(secs)}. ${good ? "The sound went on all the time" : `The sound came for ${min(got)} of it`}, ${breaks} breaks, longest hole ${(d.gap / 1000).toFixed(1)} s.`;
+  note("RESULT " + words);
+  const r = document.createElement("div"); r.className = "r" + (good ? "" : " bad"); r.textContent = words; $("results").append(r);
+  say(good ? "Thank you. You can try the other way now, or Bluetooth." : "Noted. Please try the other way too.");
+  const text = notes.join("\n");
+  const send = (n) => { if (ctl && ctl.readyState === 1 && sid) ctl.send(JSON.stringify({ type: "note", name: "sound test " + way, text })); else if (n) setTimeout(() => send(n - 1), 1500); }; send(8);
+});
+function end() {
+  clearInterval(pinger); const c = ctl, s = snd; ctl = snd = null; if (p) p.stop(); p = null;
+  for (const w of [s, c]) if (w) { w.onclose = null; try { w.close(); } catch (e) {} }
+  $("stop").hidden = true;
+}
+$("a").onclick = () => begin("element"); $("b").onclick = () => begin("direct"); $("stop").onclick = () => { end(); say("Stopped."); };
+if (LIVE.why()) say(LIVE.why());
+$("ver").textContent = `Screen Peek ${APP_VERSION}, ${APP_BUILT}`;
+</script>
+</body>
+</html>
