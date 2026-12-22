@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1202 and 2026-12-22 2:22 PM appear. -->
+     Book reader V1.0.1207 and 2026-12-22 2:27 PM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1202</title>
+<title>Book reader V1.0.1207</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1202";
-  window.APP_BUILT = "2026-12-22 2:22 PM";
-  window.APP_NOTE = "Better at who speaks: whoever is looked at or turned to does not speak";
+  window.APP_VERSION = "Book reader V1.0.1207";
+  window.APP_BUILT = "2026-12-22 2:27 PM";
+  window.APP_NOTE = "When the connection to your PC breaks while the director reads, it says so and goes on with the rules, and with the AI when the PC is back";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1236,7 +1236,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 @media (prefers-reduced-motion: reduce) { .stai > i.now { animation: none; } }
 </style>
 
-<script>/* app-kit look.js 1.94 */
+<script>/* app-kit look.js 1.95 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -1356,7 +1356,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
   <span class="herechip" id="herechip"></span>
-  <div class="verbar" data-v="Book reader V1.0.1202" data-at="1797978141450" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1207" data-at="1797978451603" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -9469,8 +9469,9 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
    - Nothing happens until the page calls something: no background traffic of its own (seen() is the page's call).
    - The PC's address: read from relay.json beside the programs ("../relay.json" from a program's page, or
      opts.addressFile), fresh before the first connection and again after a failed one (at most once a minute). The
-     last address read is kept in this browser ("relay-address"): a page that starts while the line is away begins with
-     it, and reads the file again every few seconds until it comes; the file always wins.
+     last address read is kept in this browser ("relay-address"): the next page begins with it at once and reads the file
+     beside it (a slow phone is there half a second to a second sooner; screen-peek measured it), again every few seconds
+     until it comes; the file always wins: another address in it ends what was begun with the old one ("address" event).
      {"address": "https://..."}; http only for 127.0.0.1 and localhost (the stage). No address is built in: if the file
      cannot be read the cloud is simply off, with a plain reason (status "off", where.why). opts.base names the address
      instead (tests, the relay's own window on the local door).
@@ -9500,6 +9501,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
    await R.update({ name, password });  // { ok, kind, why, account }   (password: null removes it)
    R.seen();                       // "this app is open" (call once a minute while the page is visible)
    R.on("account", fn);            // fn(account or null)
+   R.on("address", fn);            // fn(url): the PC has another address than this page began with (connect again)
    R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
    await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
    await R.link("home-link", "api/...", "clip.mp4");   // { ok, url }: for <video src>: read in pieces, no sign-in to send
@@ -9508,7 +9510,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
 (function (root) {
   "use strict";
   const VERSION = 3;
-  const RECHECK_MS = 60000, ADDRESS_MS = 6000, AGAIN_MS = 4000, BEGIN_MS = 1500, ADDRESS_KEY = "relay-address";
+  const RECHECK_MS = 60000, ADDRESS_MS = 6000, AGAIN_MS = 4000, KEPT_MS = 60 * 86400000, ADDRESS_KEY = "relay-address";
   const MARK_KEY = "relay-mark", PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
   const trim = (u) => String(u || "").trim().replace(/\/+$/, "");
   const goodAddress = (a) =>
@@ -9554,7 +9556,8 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       this.latency = 0;
       this.bytes = 0;
       this._me = null;
-      this._subs = { status: new Set(), account: new Set() };
+      this._subs = { status: new Set(), account: new Set(), address: new Set() };
+      this._live = new Set(); // the relay's own requests under way
       this._job = null;
       this._readAt = 0;
       this._acctSeen = JSON.stringify(shortAcct(json(ACCOUNT_KEY)));
@@ -9586,14 +9589,12 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       if (!due && !this._job) return;
       const kept = this._kept();
       if (!kept) { if (due || this._job) await this._read(); return; }
-      let timer = 0;
-      await Promise.race([this._read(), new Promise((go) => { timer = setTimeout(go, BEGIN_MS); })]);
-      clearTimeout(timer);
-      if (!this.base && !this.given && this.where.from === "unread") this._useKept(kept, "still reading " + this._fileUrl()); // a slow line: begin with it
+      this._useKept(kept, "still reading " + this._fileUrl());
+      this._read();
     }
     _kept() {
       const k = json(ADDRESS_KEY);
-      return k && !Array.isArray(k) && k.file === this._fileUrl() && goodAddress(k.url) ? k.url : "";
+      return k && !Array.isArray(k) && k.file === this._fileUrl() && goodAddress(k.url) && Date.now() - (k.at || 0) < KEPT_MS ? k.url : "";
     }
     _useKept(url, why) { this.base = url; this.where = { url, from: "kept", why }; }
     _read() {
@@ -9620,8 +9621,10 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
         const a = trim(j && j.address);
         if (!goodAddress(a)) throw new Error(j ? "it holds no usable address" : "it is not JSON");
         if (this.given) return;
+        const old = this.base;
         this.base = a;
         this.where = { url: a, from: "file", why: "" };
+        if (old && old !== a) { for (const x of this._live) x.abort(); for (const f of this._subs.address) { try { f(a); } catch (e) {} } }
         store.set(ADDRESS_KEY, JSON.stringify({ file, url: a, at: Date.now() }));
         if (was.url !== a) this._note(`the PC's address: ${a} (from ${file})`, false);
         return;
@@ -9795,10 +9798,10 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       const ms = opts.timeout || 15000; delete opts.timeout;
       await this._ready();
       if (!this.base) return this._off();
-      const sent = this._pass();
+      const sent = this._pass(), base = this.base, own = opts.headers;
       opts.headers = this.headers(opts.headers);
-      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms);
-      opts.signal = opts.signal || ac.signal;
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms), given = opts.signal;
+      opts.signal = opts.signal || ac.signal; this._live.add(ac);
       try {
         const r = await fetch(`${this.base}/relay/${String(path).replace(/^\/+/, "")}`, opts);
         this._info(r, sent);
@@ -9806,9 +9809,10 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
         res.current = this._current(sent);
         return res;
       } catch (err) {
+        if (base !== this.base && this.base && !(given && given.aborted)) return this.api(path, Object.assign({}, opts, { headers: own, signal: given, timeout: ms })); // (it went to an address that is no longer the PC's)
         this._recheck().catch(() => {});
         return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
-      } finally { clearTimeout(timer); }
+      } finally { clearTimeout(timer); this._live.delete(ac); }
     }
     // link: an address for one file of a program that the browser reads by itself, in pieces: <video src>, <audio src>, a
     // download (relay 3.7). path as in url(); name: what the file is called. { ok, url, until, why, kind }. It is this
@@ -9824,7 +9828,8 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       this._set("checking", { why: "checking the connection…" });
       await this._ready();
       if (!this.base) { const why = this.where.why || "the cloud is off"; this._set("off", { why }); return { ok: false, why, kind: "off" }; }
-      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs), t0 = performance.now();
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs), t0 = performance.now(), base = this.base;
+      this._live.add(ac);
       try {
         const sent = this._pass();
         const r = await fetch(`${this.base}/relay/ping?t=${Date.now()}`, { headers: this.headers(), cache: "no-store", signal: ac.signal });
@@ -9844,14 +9849,14 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
         return { ok: true, info, latency: this.latency };
       } catch (err) {
         clearTimeout(timer);
-        if (await this._recheck()) return this.ping(timeoutMs);
+        if (base !== this.base && this.base || await this._recheck()) return this.ping(timeoutMs);
         const why = netWhy(err, timeoutMs), kind = netKind(err);
         // a phone with one bar stands still for seconds: one check that takes too long is "slow", not "offline", while the PC was
         // heard a moment ago. The next check, a second later (watch), decides. (2026-12-22, test/slow.test.mjs)
         if (kind === "timeout" && was === "connected" && Date.now() - (this._heard || 0) < 25000) { this._set("connected", { why: "the connection is slow", slow: true, info: this.info, latency: this.latency }); return { ok: false, slow: true, why, kind }; }
         this._set("offline", { why });
         return { ok: false, why, kind };
-      } finally { clearTimeout(timer); }
+      } finally { clearTimeout(timer); this._live.delete(ac); }
     }
     service(id) { return ((this.info && this.info.services) || []).find((s) => s.id === id) || null; }
     _names() { const j = json(NAME_KEY); return j && !Array.isArray(j) ? j : {}; }
@@ -10322,7 +10327,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* apps-button.js 1.94, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.95, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -10840,7 +10845,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   function body() {
     drawn = [];
     const own = (val(O.settings) || []).filter(Boolean), sound = O.sound ? (() => { const s = val(O.sound); return Array.isArray(s) ? { title: "Sound and voice", rows: s.filter((r) => !(r && r.advanced)), adv: s.filter((r) => r && r.advanced) } : s && s.rows ? Object.assign({ title: "Sound and voice" }, s) : null; })() : null;
-    const front = [lookPart(), sound, ...own.filter((s) => !s.advanced)].filter(Boolean), deep = [...(sound && sound.adv && sound.adv.length ? [{ title: "Sound and voice", rows: sound.adv }] : []), ...own.filter((s) => s.advanced), debugPart()];
+    const talk = micRow();
+    if (talk && sound) sound.rows = (sound.rows || []).concat(talk);
+    const front = [lookPart(), sound || (talk ? { title: "Sound and voice", rows: [talk] } : null), ...own.filter((s) => !s.advanced)].filter(Boolean), deep = [...(sound && sound.adv && sound.adv.length ? [{ title: "Sound and voice", rows: sound.adv }] : []), ...own.filter((s) => s.advanced), debugPart()];
     return [front.map(section), h("details.adv", null, h("summary", null, icon("next", 18), "Advanced"), deep.map(section))];
   }
   function settings(part, anchor) {
@@ -11329,6 +11336,30 @@ b::after{content:"";position:absolute;inset:-5px -4px}
     if (doc.readyState === "complete") later(); else root.addEventListener("load", later);
     root.addEventListener("hashchange", fromLink);
   }
+  // ---- type by voice in every text field ----
+  // Voice-system's one microphone button (voice-kit\src\mic-button.js): it stands at the right end of the field somebody is in. The
+  // file is fetched when the first text field is entered, never before; until the button is pressed there is no microphone and no
+  // connection. For the main admin only at first (2026-12-22: no real microphone and no phone were tried yet), where Home Link may be
+  // used; Home Link has its own. Off: "Sound and voice" in the Settings panel ("ct-mic"). A program that wants none: setup({ mic: false }).
+  const micOn = () => { try { return root.localStorage.getItem("ct-mic") !== "0"; } catch (e) { return true; } };
+  function micMay() {
+    const a = account(), R = relay();
+    return O.mic !== false && progId() !== "home-link" && !!a && a.kind === "main" && !!R && typeof R.ws === "function" && !!R.canUse && R.canUse("home-link");
+  }
+  let mic = 0;   // 1: asked for
+  function micField(e) {
+    const f = e.composedPath()[0];
+    if (mic || root.VoiceMic || !f || !(f.tagName === "TEXTAREA" || (f.tagName === "INPUT" && /^(text|search)$/.test(f.type))) || !root.location.href.startsWith(SITE) || !micOn() || !micMay()) return;
+    mic = 1;
+    const s = doc.createElement("script");
+    s.src = SITE + "voice-kit/voice-mic.js";
+    s.onload = () => { if (root.VoiceMic) root.VoiceMic.setup({ relay: relay(), app: progId(), may: micMay, on: micOn }); };
+    s.onerror = () => { s.remove(); setTimeout(() => { mic = 0; }, 60000); };   // (no internet: at a later field)
+    doc.head.append(s);
+  }
+  root.addEventListener("focusin", micField, true);
+  const micRow = () => (micMay() ? { kind: "switch", label: "Talk button in text fields", help: "A small microphone in the field you are in. Nothing listens before you press it.", get: micOn, set: (v) => { try { root.localStorage.setItem("ct-mic", v ? "1" : "0"); } catch (e) {} }, def: true } : null);
+
   // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
   function used() {
     let framed = true; try { framed = root.self !== root.top; } catch (e) {}
@@ -11361,7 +11392,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.94: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.95: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -11398,7 +11429,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.94";
+  const VERSION = "1.95";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -27038,8 +27069,8 @@ function zhG2PLib() {
   const g = globalThis, AHEAD = 3, listeners = [];
   const BEST = ["qwen3.6-35b-a3b-ud-q4_k_m", "minicpm-v-4.7-35b-a3b-q4_k_m"];       // tried on the demo story (VOICE-EXPERIMENTS.md): #71 all names and moods right, #68 a little quicker
   const NAMES = { [BEST[0]]: "Qwen 3.6", [BEST[1]]: "MiniCPM" };
-  const st = { ch: -1, doing: "", done: 0, of: 0, left_s: 0, why: "", wait: "", model: "", ctl: null, busy: false, card: false, there: false, full: "", waits: [], lines: null, want: "", t0: 0 };
-  const hooks = { send: null, pool: null, call: null, card: undefined };     // the tests: a made-up AI, a made-up card, a made-up Home Link
+  const st = { ch: -1, doing: "", done: 0, of: 0, left_s: 0, why: "", wait: "", model: "", ctl: null, busy: false, card: false, there: false, full: "", broke: false, waits: [], lines: null, want: "", t0: 0 };
+  const hooks = { send: null, pool: null, call: null, card: undefined, ping: null, look: 10000, silent: 15000, retry: 30000 };     // the tests: a made-up AI, a made-up card, a made-up Home Link
   // What was learned about the times on this PC (seconds): loading the model, one spoken line, the voice coming back.
   const KEY = (g.APP_KEY || "br1") + "-director2", T = Object.assign({ load: 20, start: 25, line: 0.65, voice: 4, loadP: 20, startP: 55, lineP: 2.2 }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } })());
   // On the graphics card and beside the voice on the processor are two different speeds (about 1 to 3), each learned for itself (…P): with one number for both,
@@ -27099,8 +27130,14 @@ function zhG2PLib() {
     const t0 = st.t0 = performance.now(), before = CAST.record && CAST.record.sofar, sofar = before && before.i === i - 1 ? before.text : "", ctl = st.ctl = new AbortController(), id = BOOK.current, told = CAST.tell;
     let loaded = 0, first = 0, lines0 = 0;
     Object.assign(st, { ch: i, doing: "waking", done: 0, of: 0, why: "", wait: "", model, lines: null }); tell();
+    // The line may die without a word (a tunnel, a phone's bad spot): the AI is silent for long stretches anyway, so after some silence the PC is
+    // asked whether it is still there; twice no answer = the connection broke. Nobody waits for ever behind the curtain.
+    let heard = performance.now(), lost = 0; st.broke = false;
+    const BROKE = "The connection to your PC broke off. The rules find who speaks until it is back.", ping = hooks.ping || (hooks.send ? null : () => R().ping(8000));
+    const watch = ping ? setInterval(async () => { if (performance.now() - heard < hooks.silent || ctl.signal.aborted) return; const p = await Promise.resolve(ping()).catch(() => null); if (p && p.ok) lost = 0; else if (++lost >= 2 && !ctl.signal.aborted) { st.broke = true; ctl.abort(); } }, hooks.look) : 0;
+    const hear = (r) => { heard = performance.now(); return r.ok && r.body && g.TransformStream ? new Response(r.body.pipeThrough(new TransformStream({ transform(c, x) { heard = performance.now(); lost = 0; x.enqueue(c); } })), { status: r.status, headers: r.headers }) : r; };
     const mine = () => BOOK.current === id && !ctl.signal.aborted, secs = () => (performance.now() - t0) / 1000;
-    const ask = DIRECTOR.router({ model, title: `Voice director: ${BOOK.title}`, extra: { chat_template_kwargs: { enable_thinking: false } }, signal: ctl.signal, send: (b) => send(shared() ? Object.assign(b, { card: st.card }) : b, ctl.signal), on: (what) => { if (what === "reading" && !loaded) { loaded = secs(); if (loaded > 4) learn("load", loaded); st.doing = "reading"; tell(); } } });
+    const ask = DIRECTOR.router({ model, title: `Voice director: ${BOOK.title}`, extra: { chat_template_kwargs: { enable_thinking: false } }, signal: ctl.signal, send: async (b) => { heard = performance.now(); return hear(await send(shared() ? Object.assign(b, { card: st.card }) : b, ctl.signal)); }, on: (what) => { if (what === "reading" && !loaded) { loaded = secs(); if (loaded > 4) learn("load", loaded); st.doing = "reading"; tell(); } } });
     const job = DIRECTOR.run({ paras: rec.text.map(String), title: `${BOOK.title}, ${BOOK.label(i)}: ${rec.title}`, chapter: rec.c, people: CAST.people.filter((x) => !x.not), sofar, tell: told, style: CAST.record && CAST.record.style, ask, signal: ctl.signal, story: !st.showtime,       // (behind the curtain everybody waits: no notes for the next chapter then)
       on(what, j) {
         if (!mine()) { ctl.abort(); return; }
@@ -27111,7 +27148,9 @@ function zhG2PLib() {
         if (what !== "done" && what !== "error") work({ name: NAMES[model] || model, kind: "director", doing: `reading ${BOOK.label(i).toLowerCase()} ahead: who speaks and how`, for_whom: "Jon", done: st.done, of: st.of, left: st.left_s, for: 60 });
         tell();
       } });
-    await job.done;
+    await job.done; clearInterval(watch);
+    if (/failed to fetch|networkerror|network error|load failed|connection|err_/i.test(job.error || "") && !/memory|GB/.test(job.error)) st.broke = true;
+    if (st.broke && BOOK.current === id) { st.why = BROKE; log("voice", `the reading AI stopped at ${BOOK.label(i)}: the connection to the PC broke off (${job.error || "no word"}); tried again later`); tell(); return false; }
     if (!mine()) return false;
     if (job.error) { st.why = job.error; log("voice", `the reading AI stopped at ${BOOK.label(i)}: ${job.error}`); tell(); return false; }
     CAST.note(rec, job.lines.filter((l) => l.by === "AI").map((l) => ({ p: l.p, k: l.k, who: l.who, mood: l.mood, loud: l.loud, pace: l.pace, sound: l.sound })), "AI", { read: DIRECT.VERSION, tell: told ? CAST.hashOf(told) : "" });
@@ -27139,7 +27178,7 @@ function zhG2PLib() {
         if (st.card && !worked) await clear();
         worked = true; carded = carded || st.card;
         let ok = false;
-        for (const m of models()) { ok = await chapter(n.i, m); if (ok || !st.why || /stopped|aborted/i.test(st.why)) break; }      // (the second one when the first cannot be loaded)
+        for (const m of models()) { ok = await chapter(n.i, m); if (ok || !st.why || st.broke || /stopped|aborted/i.test(st.why)) break; }      // (the second one when the first cannot be loaded)
         if (st.move) { st.move = false; moved = true; break; }            // Play was pressed: once more, beside the voice
         if (st.showtime && carded) { await leave().catch(() => {}); carded = false; }      // first off the card, then the voices are told
         for (const x of st.waits.splice(0)) { if (x.ch === n.i || !ok) x.done(ok); else st.waits.push(x); }
@@ -27148,12 +27187,13 @@ function zhG2PLib() {
       }
     } catch (e) { st.why = String(e.message || e); log("error", "the reading AI", e); }
     finally {
-      if (carded && (moved || speaking())) await leave().catch(() => {}); else if (carded) st.there = true;      // (it may stay there while nobody speaks)
+      if (carded && !st.broke && (moved || speaking())) await leave().catch(() => {}); else if (carded) st.there = true;      // (it may stay there while nobody speaks)
       const more = moved || (worked && !st.why && !again && may() && (speaking() || st.showtime));
       Object.assign(st, { busy: false, ctl: null, ch: -1, doing: "", left_s: 0, showtime: false });
       if (!moved) for (const x of st.waits.splice(0)) x.done(false);
       if (worked) work({ over: true });
       if (more) again = setTimeout(run, moved ? 300 : 3000);
+      else if (st.broke && !again && may()) again = setTimeout(run, hooks.retry);
       tell();
     }
   }
@@ -27179,6 +27219,7 @@ function zhG2PLib() {
     return last >= 0 ? { main: `Has read to ${BOOK.label(last).toLowerCase()}`, sub: "" } : { main: "Has not read this chapter yet", sub: "It begins with Play, or now." };
   }
   function start() {
+    if (g.CLOUD && CLOUD.kit) { let on = false; CLOUD.kit.on("state", (s) => { const now = s.cloud === "on"; if (now && !on && st.broke) run(); on = now; }); }      // the PC is there again
     READER.onChange((what) => { if (what === "book") stop(); else if (what === "chapter") run(); });
     CAST.on((what) => { if (what === "people" && !st.busy) run(); });
     SETTINGS.onChange((names) => { if (["castMode", "castAI", "castModel", "useMyPC"].some((n) => names.includes(n))) { if (!may()) stop(); else run(); } });
@@ -27348,7 +27389,7 @@ function zhG2PLib() {
     c.directing = false; skip = ch;
     PLAYER.play();
   }
-  const skipped = (ch) => skip === ch;
+  const skipped = (ch) => { const x = skip === ch; skip = -1; return x; };      // (counts for the one Play that follows: the next one asks the director again)
   // ---- The AI's bar, left of the bar for the sound: what it has read (pale), understood and marked (full), where it is (beating)
   let bars = null, barKey = "";
   function aiBars() {
@@ -27893,10 +27934,12 @@ But little Zizz, who had never once been surprised in his life, was staring at t
       st.said = "";
       const need = (r.data && r.data.need) || []; st.left = need.length;
       for (const k of need) {
+        // A slow line belongs to the voice and the page first: while the PC's voice is heard nothing is sent, and after a part that took long twice as long is waited.
+        while (here() && g.PLAYER && PLAYER.state === "playing" && SETTINGS.get("useMyPC")) await nap(hooks.wait / 4);
         if (!here() || !cheap()) return n;
-        const a = await call(`books/${ref}/text/${k}`, { method: "PUT", headers: { "Content-Type": "application/gzip" }, body: await zip(JSON.stringify(await part(k))) });
+        const t1 = performance.now(), a = await call(`books/${ref}/text/${k}`, { method: "PUT", headers: { "Content-Type": "application/gzip" }, body: await zip(JSON.stringify(await part(k))) });
         if (!a.ok) throw new Error(a.why || `error ${a.status}`);
-        n++; st.left--; await nap(hooks.rest);
+        const took = performance.now() - t1; n++; st.left--; await nap(took > 3000 ? 2 * took : hooks.rest);
       }
       const all = sent(); all[ref] = m; keep(all);
       log("book", `${BOOKID.of(id) || "new"} "${row.title}" is on your PC too ("pc book"): ${n ? `${n} part${n === 1 ? "" : "s"} sent` : "nothing had changed"} in ${((Date.now() - t0) / 1000).toFixed(0)} s (${why})`);
