@@ -60,7 +60,7 @@
         rows: () => [["keep", "Keep both", "Yours is saved beside it, with a number in its name"], ["replace", "Replace it", "Yours takes its place; the other one goes into the trash"], ["theirs", "Open that one", "Yours is not saved"], ["", "Cancel", ""]] },
       gone: { title: (n) => `“${n}” is not there any more`, text: () => "It was deleted after you opened it here.",
         rows: () => [["replace", "Save it there again", ""], ["", "Cancel", "Then you can choose Save as"]] },
-      exists: { title: (n) => `“${n}” is there already`, text: () => "It appeared in that folder just now.",
+      exists: { title: (n) => `“${n}” is there already`, text: () => "Another file in that folder has this name.",
         rows: () => [["keep", "Keep both", "Yours gets a number in its name"], ["replace", "Replace it", "The one there goes into the trash"], ["", "Cancel", ""]] },
     },
     cantOpen: (n, why) => `${n ? `“${n}”` : "That file"} could not be opened${why ? ": " + why : "."}`,
@@ -326,7 +326,7 @@
       this.state = { cloud: "checking", why: "", account: this.R.account(), saving: false, kept: 0, savedAt: 0, device: true, problem: "", signIn: false, unsaved: false, notice: "" };
       Object.assign(this.state, wordsFor(this.state));
       this.files = { open: (o) => this._fileOpen(o), load: (id, o) => this._fileLoad(id, o), info: (id) => this.start().then(() => this._fileInfo(id)), save: (ref, what, o) => this._fileSave(ref, what, o),
-        saveAs: (what, o) => this._fileSaveAs(what, o), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder),
+        saveAs: (what, o) => this._fileSaveAs(what, o), create: (at, what, o) => this._fileCreate(at, what, o), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder),
         number: (ref) => this._fileNumber(ref), notes: { list: (ref, o) => this._noteList(ref, o), get: (ref, key, o) => this._noteGet(ref, key, o), set: (ref, key, data, o) => this._noteSet(ref, key, data, o), remove: (ref, key, o) => this._noteRemove(ref, key, o) } };
       this.data = { get: (k) => this._dataGet(k), set: (k, v) => this._dataSet(k, v), update: (k, fn) => this._dataUpdate(k, fn) };
     }
@@ -1272,15 +1272,25 @@
       try { at = await root.WindowKit.pick(this.fileManager, { app: this.app, host: this.name || document.title, save: { name: o.name || W.untitled, fixed: !!o.fixed } }); }
       catch (e) { return { ok: false, kind: "refused", why: sentence((e && e.message) || e) }; }
       if (!at) return { ok: false, kind: "cancelled", why: "" };
+      return this._fileCreate({ folder: at.folderId, name: at.name }, what, Object.assign({}, o, { conflict: at.replace ? "replace" : "ask" })); // (one may appear there while the person chooses)
+    }
+    // create: a new file in a folder the program knows (an id, "root", or what list() gave as folder), under the name at.name.
+    // o.conflict, when a file of that name is there: "ask" (the usual question), "keep" (beside it, as "name (2)") or "replace".
+    // kept: it did get another name; ref has it.
+    async _fileCreate(at, what, o) {
+      o = o || {};
+      const to = (at && at.folder && at.folder.id) || (at && at.folder) || "root", name = String((at && at.name) || "").trim(), why = badFile(name);
+      if (why) return { ok: false, kind: "bad-name", why };
+      await this.start();
       this._work(1);
       try {
-        let conflict = at.replace ? "replace" : "ask", r = await this._upload(at.folderId, at.name, what, Object.assign({}, o, { conflict }));
-        if (r.kind === "exists") { // it appeared there while the person was choosing
-          conflict = await this._ask(o, "exists", at.name, {});
+        let conflict = o.conflict === "keep" || o.conflict === "replace" ? o.conflict : "ask", r = await this._upload(to, name, what, Object.assign({}, o, { conflict, base: "" }));
+        if (r.kind === "exists") {
+          conflict = await this._ask(o, "exists", name, r.data || {});
           if (conflict !== "keep" && conflict !== "replace") { if (r.uid) this.R.call("files", "upload?uid=" + r.uid, { method: "DELETE", timeout: 10000 }); return { ok: false, kind: "cancelled", why: "" }; }
-          r = r.final ? await this._fileFinish(r.uid, conflict, "") : await this._upload(at.folderId, at.name, what, Object.assign({}, o, { conflict }));
+          r = r.final ? await this._fileFinish(r.uid, conflict, "") : await this._upload(to, name, what, Object.assign({}, o, { conflict, base: "" }));
         }
-        return r.ok ? this._fileSaved(r.item, conflict === "keep") : r;
+        return r.ok ? this._fileSaved(r.item, conflict === "keep" && r.item.name !== name) : r;
       } finally { this._work(-1); }
     }
     async _fileRename(ref, name) {
