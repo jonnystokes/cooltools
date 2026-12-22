@@ -12,7 +12,7 @@
 <!-- icons:end -->
 <script>
 // apps:begin (the Apps button and the window kit it needs: copied from Projects\app-kit\dist\apps.js by build_page.py; edit it there)
-/* apps.js 1.90 (built 2026-12-22 12:39 PM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.91 (built 2026-12-22 1:33 PM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -342,7 +342,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.90, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.91, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -723,7 +723,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     return panel;
   }
   const closeSoon = () => closeMenu();
-  // items: { text, sub, key, on (a tick), off (cannot be used now), run }, "-" (a line), { head: "words" }; null is left out
+  // items: { text, sub, key, id ("482i": its number, a click on that copies it; "" = new), on (a tick), off (cannot be used now), run }, "-" (a line), { head: "words" }; null is left out
   function menu(anchor, items, at) {
     const kids = [];
     for (const it of (typeof items === "function" ? items() : items) || []) {
@@ -733,7 +733,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       const tick = it.on !== undefined;
       kids.push(h("button.mi", { type: "button", role: tick ? "menuitemcheckbox" : "menuitem", "aria-checked": tick ? String(!!it.on) : null, "aria-disabled": it.off ? "true" : null, title: typeof it.off === "string" ? it.off : null,
         on: { click: () => { if (it.off) return; closeMenu(); if (it.run) it.run(); } } },
-      tick ? (it.on ? icon("tick", 18) : h("span.i")) : null, h("span.t", null, it.text, typeof it.off === "string" ? h("small", { text: it.off }) : it.sub ? h("small", { text: it.sub }) : null), it.key ? h("span.k", { text: it.key }) : null));
+      tick ? (it.on ? icon("tick", 18) : h("span.i")) : null, h("span.t", null, it.text, typeof it.off === "string" ? h("small", { text: it.off }) : it.sub ? h("small", { text: it.sub }) : null), it.id !== undefined && it.id !== null ? h("ct-id", { n: it.id || null, name: it.text }) : null, it.key ? h("span.k", { text: it.key }) : null));
     }
     while (kids.length && kids[kids.length - 1].classList.contains("sep")) kids.pop();
     const list = h("div", { role: "menu" }, kids);
@@ -1134,9 +1134,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   }
 
   // ---- the chip ----
-  const CHIP = `:host{display:inline-flex;flex:none;align-items:center;vertical-align:middle;cursor:copy;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none}
+  const CHIP = `:host{display:inline-block;flex:none;line-height:0;vertical-align:middle;cursor:copy;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none}
 :host([hidden]){display:none}
-b{position:relative;box-sizing:border-box;display:block;padding:1px 6px;border-radius:6px;background:rgba(127,127,127,.17);color:inherit;opacity:.68;font:600 11px/16px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;text-align:center;text-shadow:none;white-space:nowrap}
+b{position:relative;box-sizing:border-box;display:inline-block;padding:1px 6px;border-radius:6px;background:rgba(127,127,127,.17);color:inherit;opacity:.68;font:600 11px/16px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;text-align:center;text-shadow:none;white-space:nowrap}
 b::after{content:"";position:absolute;inset:-5px -4px}
 @media (pointer:coarse){b::after{inset:-11px -8px}}
 :host([big]) b{padding:3px 8px;font-size:13px;line-height:20px;opacity:.9}
@@ -1332,6 +1332,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
     };
     await look();
   }
+  const program = (id) => (NUMBERS.g[id] ? NUMBERS.g[id][0] + "g" : "");   // the number of a program: "6g"
   function idsStart() {
     for (const [n, c] of [["ct-id", Chip], ["ct-here", Here]]) if (!root.customElements.get(n)) root.customElements.define(n, c);
     const later = () => { drawHere(); setTimeout(lonely, 1200); fromLink(); };
@@ -1361,7 +1362,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
 
   const api = {
     VERSION, look: lookPart, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
-    account: openAccount, quiet, app, last, page, here, find, go, copy: copyText, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+    account: openAccount, quiet, app, last, page, here, find, go, program, copy: copyText, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
   root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
@@ -1370,7 +1371,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.90: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.91: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1407,7 +1408,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.90";
+  const VERSION = "1.91";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -1807,7 +1808,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   #log { height: 45vh; overflow: auto; margin: 8px 0 0; padding: 8px; background: #000; border-radius: 8px; font: 12px ui-monospace, Consolas, monospace; white-space: pre-wrap; user-select: text; -webkit-user-select: text; }
 </style>
 <!-- look:begin (light or dark and the size as chosen for all programs: copied from Projects\app-kit\dist\look-head.html by build_page.py) -->
-<script>/* app-kit look.js 1.90 */
+<script>/* app-kit look.js 1.91 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -1920,7 +1921,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   <span class="grow"></span>
   <shell-end></shell-end>
   <!-- version:begin (the version line: copied from Projects\app-kit\version-line.html by build_page.py) -->
-<div class="verbar" data-v="V1.0.30" data-at="1797972076362" title="This page's version, when it was made and how long ago"></div>
+<div class="verbar" data-v="V1.0.31" data-at="1797975616160" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1947,7 +1948,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   <button id="fit" type="button" title="Back to the whole picture (0)" hidden></button>
   <textarea id="typer" aria-label="Type on the PC" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" tabindex="-1"></textarea>
   <div id="keys" role="toolbar" aria-label="Keys for the PC"></div>
-  <div id="tools"><button id="cont2" type="button">Pause</button><button id="snd2" type="button" aria-pressed="false" aria-label="Sound">🔇</button><button id="set2" type="button">Settings</button><button id="full2" type="button">Leave</button></div>
+  <div id="tools"><button id="cont2" type="button">Pause</button><button id="snd2" type="button" aria-pressed="false" aria-label="Sound">🔇</button><button id="set2" type="button">Settings</button><button id="full2" type="button">Leave</button><ct-id id="run2" big hidden></ct-id></div>
 </main>
 <section id="lab" aria-label="Numbers and log">
   <div id="conn"><span id="dot"></span><span id="conntext">Ready.</span></div>
@@ -2667,7 +2668,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 "use strict";
 // The version (WEB-APP-CONVENTIONS.md 3): stamped here by build_page.py on every build (version.txt, CHANGES.md); shown
 // at the bottom of Settings and in the first log line; version.json beside the published page says the same.
-const APP_VERSION = "V1.0.30", APP_BUILT = "2026-12-22 12:41 PM";
+const APP_VERSION = "V1.0.31", APP_BUILT = "2026-12-22 1:40 PM";
 // Jon's PC through PC Relay 3: Screen Peek is the relay's "screen" program, under /svc/screen/. The relay starts it
 // on demand. Who may use it is the relay's program access (the "screen" right; by default the main admin only): the
 // page asks the PC (R.me(), R.canUse("screen")) and, without the right, shows one plain line and a Sign in button that
@@ -2696,7 +2697,7 @@ const store = { get: (k) => { try { return localStorage.getItem(k) || ""; } catc
                 set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
 const now = () => performance.timeOrigin + performance.now();      // this device's clock, ms
 const dec = new TextDecoder();
-const VID = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, "0")).join("");
+const newVisit = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, "0")).join("");
 
 // ---- Log: events with 12-hour times, plus a stats line every second while Continuous is on ----------
 const LOG = [], logEl = $("log");
@@ -2720,8 +2721,25 @@ function showLab(on) {
   if (on !== logShown) { logShown = on; logEl.textContent = on ? LOG.join("\n") + (LOG.length ? "\n" : "") : ""; if (on) logEl.scrollTop = logEl.scrollHeight; }
   if (typeof layout === "function") layout();
 }
+// Each visit that watches is a run with a number, "712r" (the PC gives it: runs.py there): Jon says it, and its lines are found in
+// the PC's log and in this one. The same visit over breaks of the connection; a new one when nobody watched for 30 minutes.
+const RUN = { vid: newVisit(), id: "", last: Date.now(), secs: 0 };
+setInterval(() => { const t = Date.now(); if (live() || SND.p) { RUN.secs += Math.min(90, Math.round((t - RUN.tick) / 1000)) || 0; RUN.last = t; } RUN.tick = t; }, 5000);   // (a hidden page is called once a minute)
+function visitCheck() { if (Date.now() - RUN.last > 1800000) { RUN.vid = newVisit(); RUN.id = ""; RUN.secs = 0; log("a new visit"); runLook(); } }
+function runLook() {
+  if (window.Shell && Shell.here) Shell.here(RUN.id || null, "this visit");
+  const c = $("run2"); c.hidden = !RUN.id; if (RUN.id) c.setAttribute("n", RUN.id);
+}
+async function showVisit(id) {
+  await ADDR;
+  const r = await R.api("id/" + id).catch(() => null), d = (r && r.ok && r.data) || null;
+  if (d && d.program && d.program !== "screen-peek") return false;
+  Shell.window(id, helpText(d ? [d.name + ".", ...(d.made ? ["It began " + new Date(d.made).toLocaleString("en-US", { dateStyle: "long", timeStyle: "short" }) + "."] : []), `Its lines in the PC's log (${d.log || "screen.log"}) begin with ${id}.`]
+    : [`There is no ${id} that you may see, or the PC does not answer.`]));
+}
+const logText = () => `Screen Peek ${APP_VERSION}, ${RUN.id ? "visit " + RUN.id : "a visit without a number"}, ${new Date().toLocaleString("en-US")}\n` + LOG.join("\n");
 async function copyLog() {
-  const text = LOG.join("\n");
+  const text = logText();
   try { await navigator.clipboard.writeText(text); log(`log copied (${LOG.length} lines)`); }
   catch (e) {
     const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
@@ -2730,7 +2748,7 @@ async function copyLog() {
 }
 function saveLog() {
   const a = document.createElement("a"), d = new Date();
-  a.href = URL.createObjectURL(new Blob([LOG.join("\n") + "\n"], { type: "text/plain" }));
+  a.href = URL.createObjectURL(new Blob([logText() + "\n"], { type: "text/plain" }));
   a.download = `screen-peek-log-${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}-${clock12(now(), false).replace(/[: ]/g, "")}.txt`;
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
@@ -3278,13 +3296,14 @@ function ctlOpen(why) {
   clearTimeout(C.timer); C.timer = 0; clearTimeout(C.connectTimer);
   ctlDrop();
   if (!signedIn()) return;
+  visitCheck();
   if (!addrKnown) { ADDR.then(() => { if (!C.ws && !C.timer) ctlOpen(why); }); return; }   // the PC's address first
   const ws = R.ws("screen", "ctl");
   C.ws = ws; C.ready = false; C.unanswered = 0; C.openedAt = now(); C.lastRx = now(); C.mute = false; C.rtts = [];
   if (C.attempt <= 10 || C.attempt % 10 === 0) log(`control: connecting (${why})${C.attempt ? `, attempt ${C.attempt + 1}` : ""}…`);
   if (!C.down) setState("wait", "Connecting to {pc}…");
   C.connectTimer = setTimeout(() => { if (C.ws === ws && !C.ready) ctlDown("no answer within 10 s"); }, 10000);
-  ws.onopen = () => { if (C.ws === ws) ws.send(JSON.stringify({ type: "hello", token: KEY, page: VID, v: 5 })); };
+  ws.onopen = () => { if (C.ws === ws) ws.send(JSON.stringify({ type: "hello", token: KEY, page: RUN.vid, run: RUN.id || undefined, secs: RUN.secs, v: 5 })); };
   ws.onmessage = (ev) => {
     if (C.ws !== ws || C.mute) return;
     C.lastRx = now();
@@ -3350,6 +3369,7 @@ function ctlMsg(m) {
   }
   if (m.type === "auth") return ctlDown("the PC refused this account", "auth");
   if (m.type === "control") return controlSaid(m);
+  if (m.type === "run") { if (RUN.id !== m.id) { RUN.id = m.id; log(`this visit is ${m.id}`); } return runLook(); }
   if (m.type === "note") { say(m.ok ? "The log is on the PC" : "The PC could not keep the log"); return; }
   if (m.type === "snd") { if (S.mutepc && !m.mutepc && SND.p) log("sound: the PC's own speaker could not be made silent"); return; }
   if (m.type === "pc") {                              // locked: Windows gives no picture until somebody unlocks it (SP-5)
@@ -4144,7 +4164,7 @@ function controlSaid(m) {
   if (!CT.asked) return;
   CT.asked = false; log(`control: no (${m.why})`);
   if (m.why === "off") Shell.window("Control the PC", helpText(["Clicking and typing from here is switched off. For safety it can only be switched on at the PC itself, once:",
-    "Open PC Relay's window there (the icon by the clock), then Programs, Screen Peek: Let my other devices click and type here.",
+    "Open PC Relay's window there (the icon by the clock), then PC, and on Screen Peek's card under Advanced: Let my other devices click and type here.",
     "After that you start it here for one visit at a time. The PC shows a small sign with Stop while it is on."]));
   else say(m.why === "busy" ? "Another of your pages controls the PC now" : m.why === "locked" ? "The PC is locked: unlock it there" : m.why === "right" ? "Only Jon may control this PC" : "The PC does not allow it now");
 }
@@ -4258,6 +4278,7 @@ const SOUND = () => (canHear() ? [
 Shell.setup({
   app: "screen-peek", name: "Screen Peek", sound: SOUND, version: APP_VERSION, relay: R, dark: true, light: false,
   state: () => { const t = told(); return { tone: t.tone, words: t.words }; },
+  ids: { r: showVisit },                              // "...screen-peek/#712r": what that visit was
   more: () => [
     { text: "One picture now", sub: "A whole new one, also while it is paused", off: signedIn() ? false : "Sign in first", run: onePicture },
     R.can("screen.control") && !atPC() ? { text: CT.on ? "Stop controlling the PC" : "Control the PC", sub: CT.on ? "" : "Click and type there from here, for this visit", run: controlOn } : null,
@@ -4295,8 +4316,9 @@ Shell.setup({
   ],
   debug: () => [
     row("switch", "lab", "Numbers and log under the picture"),
+    { kind: "note", text: RUN.id ? `This visit is ${RUN.id}: its lines in the PC's log begin with that.` : "This visit has no number yet (the PC gives it when pictures or sound come)." },
     { kind: "button", about: "The log of this page", text: "Copy the log", run: copyLog },
-    { kind: "button", about: "Claude finds it there", text: "Send the log to the PC", run: () => { if (!ctlSend({ type: "note", name: "screen", text: LOG.join("\n").slice(-900000) })) say("Not connected"); } },
+    { kind: "button", about: "Claude finds it there", text: "Send the log to the PC", run: () => { if (!ctlSend({ type: "note", name: "screen " + RUN.id, text: logText().slice(-900000) })) say("Not connected"); } },
     { kind: "button", about: "The same as a file", text: "Save the log", run: saveLog },
     { kind: "button", about: "Start the log anew", text: "Clear", run: clearLog },
     row("choice", "transport", "Way of sending", { help: "All seven ways, for comparing them." }),
