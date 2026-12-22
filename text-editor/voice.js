@@ -1,4 +1,4 @@
-/* voice-kit.js 2.6.3: read aloud for the Cool tools programs (Projects\voice-kit\README.md). One source: that folder's
+/* voice-kit.js 2.6.4: read aloud for the Cool tools programs (Projects\voice-kit\README.md). One source: that folder's
    src\ , built by its build.py; a program's build copies this file in. Never edit a copy. */
 /* ==== src/core.js ==== */
 // core.js: the kit's small shared parts. Voice Kit 1.0 (README.md).
@@ -7972,6 +7972,8 @@ function zhG2PLib() {
   }
   // The ID numbers of all voices, ready-made ones too, as the Voice Manager said them last.
   const NUMS = "vk-voice-nums"; let numbers = null; const nums = () => { if (!numbers) { try { numbers = JSON.parse(localStorage.getItem(NUMS) || "{}") || {}; } catch (e) { numbers = {}; } } return numbers; };
+  // The model number that stands before a model's name in every list, "#131 Pocket TTS" (Jon, 2026-12-22): VOICES.model("pocket", "Pocket TTS"). Not the ID number (131m). Without one: the bare name.
+  const NOS = "vk-model-nos"; let mnos = null; const model = (k, name) => { if (!mnos) { try { mnos = JSON.parse(localStorage.getItem(NOS) || "{}") || {}; } catch (e) { mnos = {}; } } return Number(mnos[k]) > 0 ? `#${mnos[k]} ${name}` : name; };
   // One list: what a source says of a voice goes over what the kit knows of it (a star, a name of Jon's, tags); its own voices are added.
   function join() {
     const by = new Map(own().map((v) => [v.id, v]));
@@ -8016,6 +8018,7 @@ function zhG2PLib() {
     if (!relay) return kept();
     const r = await relay.call("voice", "voices", { timeout: 20000 });
     if (!r.ok) { if (r.status === 404) return kept(); throw new Error(`The Voice Manager's voices could not be asked (${r.why || r.status})`); }
+    if (r.data && r.data.models) { mnos = r.data.models; try { localStorage.setItem(NOS, JSON.stringify(mnos)); } catch (e) {} }
     const n = {}; for (const v of (r.data && r.data.voices) || []) if (v.num) n[v.id] = v.num; if (Object.keys(n).length) { numbers = n; try { localStorage.setItem(NUMS, JSON.stringify(n)); } catch (e) {} }
     // his own voices whole; of the built-in ones only what he added to them (a star, tags, a name)
     store = ((r.data && r.data.voices) || []).filter((v) => v.mine || v.star || (v.rev && !v.recorded)).map((v) => (v.mine ? { id: v.id, name: v.name, sex: v.sex, age: v.age, accent: v.accent, langs: v.langs, base: v.base, shape: v.shape, moods: v.moods, tags: v.tags, star: v.star, note: v.note, desc: v.desc, mine: true, group: "mine", where: "pc", best: 1 } : { id: v.id, name: v.name, star: v.star, tags: v.tags }));
@@ -8024,7 +8027,7 @@ function zhG2PLib() {
   } });
 
   globalThis.VOICES = {
-    resolve, setRelay(r) { relay = r || null; },
+    resolve, model, setRelay(r) { relay = r || null; },
     list, get now() { return join(); }, get why() { return why; },
     get(id) { return join().find((v) => v.id === id) || null; },
     add(s) { if (!s || !s.id) throw new Error("a source of voices needs an id"); sources.set(s.id, s); changed(); return () => { sources.delete(s.id); changed(); }; },
@@ -8121,7 +8124,7 @@ function zhG2PLib() {
       rowWhere.append(label("Where the voice runs"));
       rowWhere.append(seg([{ id: "device", label: "This device" }].concat(pcOk ? [{ id: "pc", label: pcLabel }] : []), s.where, (v) => { S.set("where", v); }));
       if (pcOk && s.where === "pc") {
-        let note = /^(pocket|clip):/.test(s.pcVoice || "") ? `Made on ${pc} by Home Link (Pocket TTS) and played here.` : `The voice is made on ${pc} and played here. Press Play to connect; nothing is contacted before.`;
+        let note = /^(pocket|clip):/.test(s.pcVoice || "") ? `Made on ${pc} by Home Link (${VOICES.model("pocket", "Pocket TTS")}) and played here.` : `The voice is made on ${pc} and played here. Press Play to connect; nothing is contacted before.`;
         try { if (kit.relay.account && !kit.relay.account() && kit.relay.canUse && !kit.relay.canUse("voice")) note += " It is only for people allowed to use it: sign in first."; } catch (e) {}
         rowWhere.append(el("div", "vk-sub", note));
       }
@@ -8291,7 +8294,7 @@ function zhG2PLib() {
         if (PK) for (const v of PK.voices || []) {
           if (v.group !== "pocket" && v.group !== "clip") continue;
           const g = v.gender === "female" ? " · woman" : v.gender === "male" ? " · man" : "";
-          out.push({ id: v.id, name: v.name + g, group: v.group === "pocket" ? "Pocket TTS (Home Link)" : v.kind === "upload" ? "Your voices (made in Home Link)" : "Recordings on the PC" });
+          out.push({ id: v.id, name: v.name + g, group: v.group === "pocket" ? VOICES.model("pocket", "Pocket TTS") + " (Home Link)" : v.kind === "upload" ? "Your voices (made in Home Link)" : "Recordings on the PC" });
         }
         return out;
       }
@@ -8359,9 +8362,9 @@ function zhG2PLib() {
       if (!saved) cur = K ? "auto" : Z ? "piperzh" : "device";
       // Automatic (the default, 2026-12-21): Kokoro's Chinese man beside a man's reading voice, its woman beside a woman's.
       if (K) add(vs, "auto", "Automatic: a man's or a woman's voice, like the reading voice");
-      if (K) { const men = group("Kokoro · men"), women = group("Kokoro · women"); for (const v of K.VOICES) add(v.gender === "man" ? men : women, "kokorozh:" + v.id, `${v.name} (${v.id})`); }
+      if (K) { const men = group(VOICES.model("kokorozh", "Kokoro") + " · men"), women = group(VOICES.model("kokorozh", "Kokoro") + " · women"); for (const v of K.VOICES) add(v.gender === "man" ? men : women, "kokorozh:" + v.id, `${v.name} (${v.id})`); }
       const other = group("Other");
-      if (Z) add(other, "piperzh", "Piper · Huayan (a woman, smaller download)");
+      if (Z) add(other, "piperzh", VOICES.model("piper", "Piper") + " · Huayan (a woman, smaller download)");
       add(other, "device", dev.length ? `This device's voice (${dev[0].name})` : "This device's voice (it has none)");
       for (const v of dev.slice(1)) add(other, "device:" + v.id, v.name + (v.online ? " (online)" : ""));
       add(other, "skip", "Don't read Chinese");
@@ -8678,7 +8681,7 @@ function zhG2PLib() {
 // Creating a kit loads nothing and starts nothing: no voice, no model, no connection, no audio, no element on the page. The
 // floating mini player is built at the first Play (options.mini: false turns it off; options.miniParent says where it goes).
 (function () {
-  const VERSION = "2.6.3";
+  const VERSION = "2.6.4";
   // langVoice: the voice for each other language (the core's langChoice; Chinese unset = Automatic, a man's or a woman's voice
   // like the reading voice). Since 2026-12-21 (VOICE-SYSTEM.md): speed is the playback speed (at once, the pitch kept) and
   // pace the voice's own; readAhead (seconds made ahead), wordHighlight (the "word" event), background (one MP3 stream that

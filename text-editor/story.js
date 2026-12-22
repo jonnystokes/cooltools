@@ -1,4 +1,4 @@
-/* voice-story.js 2.6.3: any text read as a story (Projects\voice-kit\src\story.js, with Projects\director). After voice-kit.js. */
+/* voice-story.js 2.6.4: any text read as a story (Projects\voice-kit\src\story.js, with Projects\director). After voice-kit.js. */
 (function () { const kit = globalThis.PIECES;
 // numbers.js: numbers to words, British style, for the text sent to the voice (a voice reading digits
 // guesses, and guesses differently each time). NUMBERS.speak(text) spells every number by its shape
@@ -1254,6 +1254,8 @@
   const TOWARD = /\b(?:toward|towards|at|to|with|for|of|from|by|behind|beside|near|on|upon|over|about|before|past|after|against|facing|beckoned|patted|asked|told|let|made|saw|watched)\s+$/i, WHOM = new RegExp(`(?:^|[^\\p{L}])(${NAME}|[Hh]e|[Ss]he)(?![\\p{L}])`, "u");
   // The paragraph behind a speech may tell who spoke ("As soon as Bolt spoke, Mimi ...") or only who heard it ("Hearing this, Mimi ...").
   const SPOKE_1 = new RegExp(`^(?:As soon as|The moment|The instant|When|Once|After|Just as|No sooner had) (${NAME}|[Hh]e|[Ss]he)(?:['’]s (?:words|voice|question|answer))?(?: had| has)?(?: just| finally)? (?:spoke|spoken|said|finished|asked|fell|ended|stopped|uttered|opened)\\b`, "u"), HEARD = new RegExp(`^(?:Upon |On |After )?[Hh]earing (?:(${NAME})['’]s|(?:this|that|these|those|the|his|her|it|what)\\b)`, "u");
+  // The first person of a text who does something, not one who is looked at or turned to ("Looking at Bolt, he said": he is not Bolt).
+  function doer(t, L) { for (let from = 0; ;) { const y = personIn(t, L, from); if (!y || !y.end || !TOWARD.test(t.slice(0, y.at))) return y; from = y.end; } }
   const BODY = /^['’]s? (?:\p{Ll}+ )?(?:eyes?|eyebrows?|brows?|eyelids?|face|hands?|fingers?|lips|mouth|smile|voice|gaze|expression|heart|head|body|jaw|throat|cheeks|ears|shoulders|breath|tone|paws?|tail|whiskers)\b/u;
   // The same in Chinese: whom the first sentence of the paragraph behind a speech is about, and whether it tells of speaking.
   const ZH_SPOKE = /道(?=[，。：:！]|$)|说|說|問|问|喊|叫|答|开口|出声|嗓|声音|语气|吼|骂|喝/, ZH_BODY = /^的(?:声音|语气|目光|眼|脸|嘴|眉|心|手|身|神|表情|笑|头|呼吸|瞳)/;
@@ -1283,7 +1285,7 @@
     const touch = (x, p) => { when.set(x, p); const i = recent.indexOf(x); if (i >= 0) recent.splice(i, 1); recent.unshift(x); if (recent.length > 8) recent.pop(); };
     let now = 0;
     // He or she: the last one of whom it is known; but somebody not known who came after them is meant first.
-    const heShe = (w) => { const sex = /^he$/i.test(w) ? "man" : "woman", a = recent.find((x) => x.sex === sex), b = recent.find((x) => !x.sex); return a && b && now - when.get(b) <= 1 && when.get(a) < when.get(b) ? b : a || b || null; };
+    const heShe = (w, not) => { const sex = /^he$/i.test(w) ? "man" : "woman", a = recent.find((x) => x.sex === sex && x !== not), b = recent.find((x) => !x.sex && x !== not); return a && b && now - when.get(b) <= 1 && when.get(a) < when.get(b) ? b : a || b || null; };
     // Some books put the name into the paragraph AFTER the speech ("What are they?" / Mimi looked at Bolt.). A chapter that does
     // so again and again is read that way; there, speeches one after another belong to one person, except a question and its answer.
     const all = paras.map((x) => (L.roles ? String(x || "").replace(L.roles, (m, a, b) => a + b[0].toUpperCase() + b.slice(1)) : String(x || "")));
@@ -1319,10 +1321,10 @@
             if (!w) continue;
             const did = manner(a, verb);
             if (/^s?he$/i.test(w)) {
-              let y = personIn(a.slice(0, m2 ? 0 : m.index), L);
+              let y = doer(a.slice(0, m2 ? 0 : m.index), L);
               for (const o of ns) if (!y && o.from < n.from) y = personIn(t.slice(o.from, o.to), L);
               if (!x) act = did;
-              take(y ? y.x : heShe(w), "he", y ? 0.8 : 0.6);
+              take(y ? y.x : heShe(w, (personIn(a.slice(0, m2 ? 0 : m.index), L) || {}).x), "he", y ? 0.8 : 0.6);
             } else {
               const y = personIn(w, L);
               if (y && how !== "tag") { x = y.x; how = "tag"; sure = 0.95; act = did; break; }
@@ -1333,7 +1335,7 @@
         }
         const nobody = !x && !zh && ns.some((n) => { const a = t.slice(n.from, n.to); return new RegExp(`^\\s*[,-]?\\s*(?:the|a|an|another|one|someone|somebody) [^.!?]{0,40}?\\b${SAY2}\\b`, "iu").test(a) || new RegExp(`^\\s*[,-]?\\s*${SAY2} (?:the|a|an|another|one)\\b`, "u").test(a); });
         if (!nobody) {
-          if (!x) for (const n of ns) { const a = t.slice(n.from, n.to), y = personIn(a, L); if (y && (!y.own || BODY.test(a.slice(y.end)))) { take(y.x, "beat", 0.75); break; } }
+          if (!x) for (const n of ns) { const a = t.slice(n.from, n.to), y = zh ? personIn(a, L) : doer(a, L); if (y && (!y.own || BODY.test(a.slice(y.end)))) { take(y.x, "beat", 0.75); break; } }
           if (!x && !zh) for (const n of ns) { const m = /\b(he|she)\b/i.exec(t.slice(n.from, n.to)); if (m) { take(heShe(m[1]), "he", 0.5); break; } }
           if (after && !x && !ns.length) {
             let q = p; while (only(q + 1)) { if (/[?？]["”»」]*$/.test(all[q].trim()) && !/[?？]["”»」]*$/.test(all[q + 1].trim())) { q = -1; break; } q++; }
@@ -1998,5 +2000,5 @@ globalThis.STORYPIECES = globalThis.PIECES; globalThis.PIECES = kit; })();
     }
     return { start, stop, voice, people, rows, toggle() { kit.player.toggle(); }, on(k, f) { if (!subs.has(k)) subs.set(k, new Set()); subs.get(k).add(f); return () => subs.get(k).delete(f); }, get job() { return job; } };
   }
-  globalThis.VoiceStory = { create, paras, pieces, STRETCH };
+  globalThis.VoiceStory = { create, paras, pieces, STRETCH, BEST };
 })();
