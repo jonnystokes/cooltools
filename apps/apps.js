@@ -1,4 +1,4 @@
-/* apps.js 1.71 (built 2026-12-22 5:30 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.73 (built 2026-12-22 6:09 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -328,7 +328,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.71, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.73, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -497,6 +497,7 @@ if (!window.WindowKit) {
      Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
      Shell.refresh()                  something shown here changed (the state, a setting)
    Before this file has come the page's copy of the loader keeps the calls and hands them over (apps-loader.js). */
 (function (root) {
@@ -806,7 +807,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     } else if (kind === "text") {
       const i = h("input", { type: "text", "aria-label": val(r.label), placeholder: r.placeholder || "" });
       i.addEventListener("change", () => put(i.value)); c.append(i); sync = () => { if (i.getRootNode().activeElement !== i) i.value = r.get() || ""; };
-    } else { const x = val(r.el); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
+    } else { const x = val(r.el); if (r.css) c.append(Object.assign(doc.createElement("style"), { textContent: r.css })); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
     const all = () => { const help = val(r.help); small.textContent = help || ""; small.hidden = !help; e.hidden = r.when ? !r.when() : false; sync(); };
     all();
     drawn.push({ e, sync: all });
@@ -972,12 +973,21 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     try {
       if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
       if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
-      const r = await root.fetch(pcAt.replace(/\/+$/, "") + "/relay/" + path, { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + (path[0] === "/" ? path : "/relay/" + path), { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
         headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
       let d = {};
       try { d = await r.json(); } catch (e) {}
       return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
     } catch (e) { return null; }
+  }
+  // Has the main admin muted notifications here or everywhere (the bell in Home Link; Settings, Notifications)? A page that
+  // rings by itself asks this first. No answer, another person, no Home Link: not muted.
+  async function quiet() {
+    const a = account();
+    if (!a || a.kind !== "main") return false;
+    const r = await Promise.race([ask("/svc/home-link/api/notify"), new Promise((f) => setTimeout(() => f(null), 2500))]);
+    const m = (r && r.ok && r.d.mute) || {}, on = (k) => !!k && (m[k] === true || m[k] > Date.now() / 1000);
+    return on("all") || on(r && r.d && r.d.here);
   }
   async function visit() {
     const a = account();
@@ -1036,7 +1046,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 
   const api = {
     VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
-    account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+    account: openAccount, quiet, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
   root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
@@ -1044,7 +1054,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.71: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.73: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1081,7 +1091,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.71";
+  const VERSION = "1.73";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.

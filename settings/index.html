@@ -459,11 +459,11 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
 }
 /* a phone on its side: every section in sight */
 @media (max-height: 480px) {
-  .rail { padding-top: 4px; gap: 0; }
-  .rail button { min-height: 40px; font-size: 0.95em; }
+  .rail { padding-top: 4px; padding-bottom: 2px; gap: 0; }
+  .rail button { min-height: 37px; font-size: 0.95em; }
   .rail button svg.ico { width: 19px !important; height: 19px !important; }
 }
-@media (max-height: 480px) and (max-width: 760px) { .rail button { font-size: 0.62em; min-height: 42px; gap: 1px; } }
+@media (max-height: 480px) and (max-width: 760px) { .rail button { font-size: 0.62em; min-height: 36px; gap: 0; padding: 0; line-height: 1.2; } .rail button svg.ico { width: 17px !important; height: 17px !important; } }
 
 /* who waits for the main admin's yes */
 #waiting { border: 2px solid var(--accent); margin-bottom: 14px; }
@@ -488,8 +488,13 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
 #guestgb { width: 7em; }
 @media (max-width: 760px) { .rail button { position: relative; } #rail .count { position: absolute; top: 3px; right: 5px; min-width: 19px; height: 19px; line-height: 19px; padding: 0 5px; border-radius: 10px; font-size: 11px; } }
 
+/* Home Link's panel for notifications wears this page's colours (its --soft is a colour for words, ours is a ground) */
+.notify .np, .notify .np-list, .notify .np-table { --np-line: var(--line); --np-accent: var(--accent); --np-soft: var(--muted); }
+.notify .np-row:last-of-type { border-bottom: 0; }
+@media (max-width: 760px) { .rail button[data-s="notify"] span { font-size: 0.85em; letter-spacing: -0.02em; } }   /* (the longest word: it fits the 62 px) */
+
 </style>
-<script>/* app-kit look.js 1.71 */
+<script>/* app-kit look.js 1.73 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -596,7 +601,7 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
   <apps-button app="settings" stack="560"></apps-button>
   <h1 id="title">Settings</h1>
   <shell-end></shell-end>
-  <div class="verbar" data-v="V2.0.57" data-at="1797946206144" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="V2.0.62" data-at="1797948564761" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1118,7 +1123,7 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps.js ----
-/* apps.js 1.71 (built 2026-12-22 5:30 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.73 (built 2026-12-22 6:09 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -1448,7 +1453,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.71, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.73, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1617,6 +1622,7 @@ if (!window.WindowKit) {
      Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
      Shell.refresh()                  something shown here changed (the state, a setting)
    Before this file has come the page's copy of the loader keeps the calls and hands them over (apps-loader.js). */
 (function (root) {
@@ -1926,7 +1932,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     } else if (kind === "text") {
       const i = h("input", { type: "text", "aria-label": val(r.label), placeholder: r.placeholder || "" });
       i.addEventListener("change", () => put(i.value)); c.append(i); sync = () => { if (i.getRootNode().activeElement !== i) i.value = r.get() || ""; };
-    } else { const x = val(r.el); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
+    } else { const x = val(r.el); if (r.css) c.append(Object.assign(doc.createElement("style"), { textContent: r.css })); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
     const all = () => { const help = val(r.help); small.textContent = help || ""; small.hidden = !help; e.hidden = r.when ? !r.when() : false; sync(); };
     all();
     drawn.push({ e, sync: all });
@@ -2092,12 +2098,21 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     try {
       if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
       if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
-      const r = await root.fetch(pcAt.replace(/\/+$/, "") + "/relay/" + path, { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + (path[0] === "/" ? path : "/relay/" + path), { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
         headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
       let d = {};
       try { d = await r.json(); } catch (e) {}
       return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
     } catch (e) { return null; }
+  }
+  // Has the main admin muted notifications here or everywhere (the bell in Home Link; Settings, Notifications)? A page that
+  // rings by itself asks this first. No answer, another person, no Home Link: not muted.
+  async function quiet() {
+    const a = account();
+    if (!a || a.kind !== "main") return false;
+    const r = await Promise.race([ask("/svc/home-link/api/notify"), new Promise((f) => setTimeout(() => f(null), 2500))]);
+    const m = (r && r.ok && r.d.mute) || {}, on = (k) => !!k && (m[k] === true || m[k] > Date.now() / 1000);
+    return on("all") || on(r && r.d && r.d.here);
   }
   async function visit() {
     const a = account();
@@ -2156,7 +2171,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 
   const api = {
     VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
-    account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+    account: openAccount, quiet, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
   root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
@@ -2164,7 +2179,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.71: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.73: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -2201,7 +2216,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.71";
+  const VERSION = "1.73";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -2586,6 +2601,7 @@ const ICONS = {
   trash: "M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13",
   copy: "M8.5 8.5h11v11h-11zM5 15.5H4.5v-11h11V5",
   close: "M6 6l12 12M18 6 6 18",
+  bell: "M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.6h4",
   wait: "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 7.5V12l3 2.2",
   eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
   ai: "M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 10h4v4h-4z",
@@ -4365,6 +4381,7 @@ S.every = (ms, fn, wanted) => {
     if (!lv) { clear(box, S.people.levelsWhy ? h("p.muted#levelswhy", { text: S.pc.can("settings.admin") ? S.sentence(S.people.levelsWhy) : "Only people with the right \"Admin settings\" see the levels." }) : h("p.muted", { text: "Asking the PC…" }), h("div.rows", { style: "margin-top:14px" }, passwordRow())); return; }
     const typing = box.querySelector("#mainpwbox");
     if (typing && document.activeElement === typing) return;   // (the password is being typed: leave the screen alone)
+    if (box.querySelector(".armed")) { setTimeout(draw, 3200); return; }   // ("Tap again to remove" waits for the second tap: draw after it)
     const kinds = [{ id: "guest", label: "Guests" }, { id: "user", label: "Users" }, { id: "admin", label: "Admins" }];
     const flags = lv.flags.map((f) => ({ id: f.flag, label: f.label }));
     const levelGrid = grid("levelgrid", kinds, flags, (r, c) => (lv.levels[c.id] || []).includes(r.id), (r, c, want) => {
@@ -5442,6 +5459,108 @@ S.every = (ms, fn, wanted) => {
   });
 })();
 
+// ---- notify-panel.js ----
+// The choices for notifications: one file for Home Link and for Settings (Jon, 2026-12-22: "mute here", "mute everywhere", the same in both places). It is built into Home Link's page and
+// published beside it (home-link/notify-panel.js) for other programs. What is chosen is kept on the PC (api/notify, server\notify.py), so every device shows the same at once.
+//   const N = NotifyPanel.make({ call: (json) => R.call("home-link", "api/notify", json ? { method: "POST", json } : {}), changed: () => redraw(), sound: (kind) => play })
+//   await N.load();   N.rows() and N.advanced(): rows for Shell.setup({ settings }) (app-kit\SHELL.md);   N.view(): the same as an element, for a page without the shell
+//   N.watch(element): asks again every 10 seconds while the element is in view (a page without Home Link's live connection);   N.take(data): something newer came in another way
+"use strict";
+const NotifyPanel = {
+  // its looks come with it; the colours are the page's own (--line, --accent, --soft) or the shell's
+  CSS: `.np, .np-list, .np-table { --np-line: var(--line, var(--shell-line, #8884)); --np-accent: var(--accent, var(--shell-accent, #3b82f6)); --np-soft: var(--soft, var(--shell-muted, #888)); }
+.np { display: flex; flex-direction: column; } .np details { margin-top: 6px; } .np summary { cursor: pointer; padding: 8px 0; font-weight: 600; } .np-row { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; min-height: 46px; padding: 5px 0; border-bottom: 1px solid var(--np-line); } .np-grow { flex: 1 1 170px; min-width: 0; } .np-tall { align-items: flex-start; } .np-tall > :last-child { flex: 1 1 100%; }
+.np-sub { color: var(--np-soft); font-size: 13px; } .np-grow > .np-sub { display: block; } .np-list .np-grow > .np-sub { display: inline; } .np-switch { all: unset; box-sizing: border-box; flex: none; width: 46px; height: 27px; border-radius: 14px; background: #8886; position: relative; cursor: pointer; transition: background .15s; } .np-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0006; transition: left .15s; }
+.np-switch[aria-checked=true] { background: var(--np-accent); } .np-switch[aria-checked=true]::after { left: 22px; } .np-switch:focus-visible { outline: 2px solid var(--np-accent); outline-offset: 2px; } .np-choice { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--np-line); border-radius: 10px; overflow: hidden; } .np-choice button { all: unset; padding: 8px 13px; min-height: 24px; cursor: pointer; font-size: 14px; } .np-choice button.on { background: var(--np-accent); color: #fff; } .np-choice button:focus-visible { outline: 2px solid var(--np-accent); outline-offset: -3px; }
+.np-table { display: grid; grid-template-columns: auto auto 1fr auto; gap: 6px 12px; align-items: center; } .np-head { grid-column: 1 / -1; font-weight: 600; margin-top: 8px; } .np-table input, .np-list input { width: 19px; height: 19px; accent-color: var(--np-accent); } .np-play { all: unset; cursor: pointer; padding: 6px; } .np-back { grid-column: 1 / -1; justify-self: start; all: unset; cursor: pointer; color: var(--np-accent); padding: 8px 0; }`,
+  make(o) {
+    if (!document.getElementById("np-css")) { const s = document.createElement("style"); s.id = "np-css"; s.textContent = NotifyPanel.CSS; document.head.prepend(s); }
+    const N = { d: null, why: "", _t: 0 }, same = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("home-link-notify") : null, el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const tell = () => { if (o.changed) o.changed(N.d); for (const v of N._views || []) v(); };
+    N.take = (d, from) => { if (!d || typeof d !== "object") return; const key = JSON.stringify(d); if (N._key === key) return; N._key = key; N.d = d; N.why = ""; if (same && !from) same.postMessage(1); tell(); };
+    if (same) same.onmessage = () => N.load(true);   // another tab of this browser changed something
+    N.load = async (from) => { const r = await o.call(); if (r && r.ok) N.take(r.data, from); else { N.why = (r && r.why) || "Home Link did not answer."; tell(); } return !!(r && r.ok); };
+    N.set = async (b) => { const r = await o.call(b); if (r && r.ok) { const n = r.data.missed; delete r.data.missed; N.take(r.data); if (n && o.say) o.say(n === 1 ? "One came in while it was muted. It is in the list." : `${n} came in while it was muted. They are in the list.`); } else if (o.say) o.say((r && r.why) || "Home Link did not answer.", true); return !!(r && r.ok); };
+    // ---- mute
+    // Is this browser on that PC itself? The same graphics card and as many threads: then "here" means its pop-ups and sounds too
+    N.pc = () => {
+      if (N._pc != null || !N.d) return !!N._pc; const p = N.d.pc_has || {}; if (!p.gpu) return false; N._pc = false;
+      try { const g = document.createElement("canvas").getContext("webgl"), x = g && g.getExtension("WEBGL_debug_renderer_info"), r = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""; N._pc = r.includes(p.gpu.replace(/^NVIDIA /, "")) && navigator.hardwareConcurrency === p.threads; const l = g && g.getExtension("WEBGL_lose_context"); if (l) l.loseContext(); } catch (e) {}
+      return N._pc;
+    };
+    const on = (k) => { const v = k && N.d && N.d.mute[k]; return !!v && (v === true || v > Date.now() / 1000); };
+    N.here = () => (N.d ? N.d.here : ""); N.muted = () => (on("all") ? "everywhere" : on(N.here()) ? "here" : "");
+    N.mute = (dev, yes, minutes) => N.set({ mute: { device: dev, on: yes, minutes: minutes || 0, pc: dev === "here" && N.pc() } }); N.is = (dev) => on(dev === "here" ? N.here() : dev);
+    N.until = (dev) => { const v = N.d && N.d.mute[dev === "here" ? N.here() : dev]; return v && v !== true && v > Date.now() / 1000 ? "until " + new Date(v * 1000).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : ""; };
+    const phone = () => /Android|iPhone|iPad/.test(navigator.userAgent), me = () => (phone() ? "This phone" : N.pc() ? "This PC: this browser, its pop-ups and sounds" : "This browser");
+    N.names = () => (N.d ? N.d.devices : []).map((x) => ({ ...x, text: x.id === "pc" ? "This PC: pop-ups and sounds" : x.name + (x.id === N.here() ? " (this one)" : ""), when: x.id === "pc" ? "" : x.used || x.poll ? new Date(1000 * Math.max(x.used, x.poll)).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "" }));
+    // ---- the rows (the kinds of app-kit\SHELL.md)
+    const sw = (label, help, get, set, more) => ({ kind: "switch", label, help, get, set, ...(more || {}) });
+    N.rows = () => (!N.d ? [{ kind: "note", text: N.why || "Asking Home Link…" }] : [
+      sw("Mute here", me() + (N.until("here") ? ", " + N.until("here") : ""), () => N.is("here"), (v) => N.mute("here", v)),
+      sw("Mute everywhere", "All your devices" + (N.until("all") ? ", " + N.until("all") : ""), () => N.is("all"), (v) => N.mute("all", v)),
+      { kind: "choice", label: "Tell me about", options: [["needs", "What needs me"], ["done", "Longer work too"], ["all", "Everything"]], get: () => N.d.about, set: (v) => N.set({ about: v }), def: "done" },
+      { kind: "choice", label: "Where", options: [["auto", "Where I am"], ["pc", "PC"], ["phone", "Phone"], ["both", "Both"]], get: () => N.d.where, set: (v) => N.set({ where: v }), def: "auto" },
+      sw("With sound", "", () => N.d.sound, (v) => N.set({ sound: v }), { def: true }),
+      sw("Mute messages for you", "What an AI or a person sends you on purpose." + (N.d.warnings === false ? "" : " Password warnings still come"), () => !!N.d.messages_mute.all, (v) => N.set({ messages_mute: { device: "all", on: v } })),
+    ]);
+    N.advanced = () => (!N.d ? [] : [
+      { kind: "amount", label: "Longer work is", min: 0, max: 30, step: 1, unit: "minutes or more", get: () => N.d.longer, set: (v) => N.set({ longer: v }), def: 2 },
+      { kind: "choice", label: "Keep the list for", options: [["7", "7 days"], ["30", "30 days"], ["90", "90 days"], ["365", "1 year"]], get: () => String(N.d.keep_days), set: (v) => N.set({ keep_days: +v }), def: "30" },
+      sw("Password warnings come through a mute", "Somebody is guessing at a password", () => N.d.warnings !== false, (v) => N.set({ warnings: v }), { def: true }),
+      { kind: "custom", label: "Your devices", el: N.devices(), css: NotifyPanel.CSS }, { kind: "custom", label: "Each kind", el: N.table(), css: NotifyPanel.CSS },   // css: the shell's rows stand where a page's styles do not reach
+      ...(N.d.popups_off ? [{ kind: "note", text: "Windows itself shows no pop-ups on that PC (its notifications are switched off): only the sound comes." }] : []),
+    ]);
+    const tick = (yes, label, fn) => { const c = el("input"); c.type = "checkbox"; c.checked = !!yes; c.setAttribute("aria-label", label); c.onchange = () => fn(c.checked); return c; };
+    N.devices = () => { const b = el("div", "np-list"); for (const x of N.names()) { const r = el("label", "np-row"), t = el("span", "np-grow", x.text); if (x.when) t.append(el("small", "np-sub", " " + x.when)); r.append(t, el("small", "np-sub", "muted"), tick(on(x.id), "Muted: " + x.text, (v) => N.mute(x.id, v))); b.append(r); } return b; };
+    // every kind with Send and Sound: a tick that differs from what was chosen above is his own choice for that kind
+    N.table = () => {
+      const b = el("div", "np-table"), d = N.d, sent = (x) => d.kinds[x.kind] ?? (x.group === "needs" || d.about === "all" || (x.group === "done" && d.about === "done")); b.append(el("b", "", "Send"), el("b", "", "Sound"), el("b", ""), el("b", ""));
+      for (const [g, name] of [["needs", "Needs you"], ["done", "Something is done"], ["rest", "The rest"]]) { b.append(el("div", "np-head", name)); for (const x of d.list.filter((y) => y.group === g)) { const s = el("button", "np-play", "🔊"); s.type = "button"; s.title = "Play its sound"; s.setAttribute("aria-label", "Play its sound"); s.onclick = () => o.sound && o.sound(x.kind); if (!o.sound) s.hidden = true; b.append(tick(sent(x), "Send: " + x.text, (v) => N.set({ kinds: { [x.kind]: v } })), tick(d.sounds[x.kind] !== false && d.sound, "Sound: " + x.text, (v) => N.set({ sounds: { [x.kind]: v } })), el("span", "", x.text), s); } }
+      const own = Object.keys(d.kinds).length + Object.keys(d.sounds).length; if (own) { const a = el("button", "np-back", "Back to normal"); a.type = "button"; a.onclick = () => N.set({ kinds: Object.fromEntries(Object.keys(d.kinds).map((k) => [k, null])), sounds: Object.fromEntries(Object.keys(d.sounds).map((k) => [k, null])) }); b.append(a); } return b;
+    };
+    // ---- the same as an element, for a page without the shell
+    N.view = () => {
+      const box = el("div", "np"), fold = el("details"), row = (x) => {
+        if (x.kind === "note") return el("p", "np-sub", x.text); const r = el("div", "np-row" + (x.kind === "custom" ? " np-tall" : "")), t = el("div", "np-grow", x.label); if (x.help) t.append(el("small", "np-sub", x.help)); r.append(t);
+        if (x.kind === "switch") { const s = el("button", "np-switch"); s.type = "button"; s.setAttribute("role", "switch"); s.setAttribute("aria-label", x.label); s.setAttribute("aria-checked", String(!!x.get())); s.onclick = () => { s.setAttribute("aria-checked", String(!x.get())); x.set(!x.get()); }; r.append(s); }
+        if (x.kind === "choice") { const g = el("div", "np-choice"); g.setAttribute("role", "group"); g.setAttribute("aria-label", x.label); for (const [v, l] of x.options) { const b = el("button", x.get() === v ? "on" : "", l); b.type = "button"; b.setAttribute("aria-pressed", String(x.get() === v)); b.onclick = () => x.set(v); g.append(b); } r.append(g); }
+        if (x.kind === "amount") { const i = el("input"), s = el("small", "np-sub", x.get() + " " + (x.unit || "")); i.type = "range"; i.min = x.min; i.max = x.max; i.step = x.step; i.value = x.get(); i.setAttribute("aria-label", x.label); i.oninput = () => { s.textContent = i.value + " " + (x.unit || ""); }; i.onchange = () => x.set(+i.value); r.append(i, s); }
+        if (x.kind === "custom") r.append(x.el); return r;
+      };
+      fold.append(el("summary", "", "Advanced")); const fill = () => { const open = fold.open, at = fold.isConnected && document.activeElement && document.activeElement.getAttribute("aria-label"); box.replaceChildren(...N.rows().map(row), fold); fold.replaceChildren(el("summary", "", "Advanced"), ...N.advanced().map(row)); fold.open = open; fold.hidden = !N.d; const f = at && [...box.querySelectorAll("[aria-label]")].find((e) => e.getAttribute("aria-label") === at); if (f) f.focus({ preventScroll: true }); };
+      N._views = (N._views || []).filter((v) => v.box.isConnected); fill.box = box; const later = () => { if (box.isConnected) fill(); }; later.box = box; N._views.push(later); fill(); return box;
+    };
+    N.watch = (e) => { clearInterval(N._t); N._t = setInterval(() => { if (!e.isConnected) return clearInterval(N._t); if (!document.hidden && e.getClientRects().length) N.load(); }, 10000); };
+    return N;
+  },
+};
+
+// ---- notify.js ----
+// notify.js: the section Notifications: the same choices as the bell in Home Link (Jon, 2026-12-22: "mute here", "mute
+// everywhere", one stored setting in two places). The panel is Home Link's own file (NotifyPanel, published beside its
+// page, copied in by the build); what is chosen is kept on the PC by Home Link's server (api/notify), so the bell, this
+// page and the phone show the same at once. Only the main admin has them.
+"use strict";
+(function () {
+  const { h, clear } = S;
+  let N = null, box = null;
+  const call = (json) => S.pc.R.call("home-link", "api/notify", Object.assign({ timeout: 15000 }, json ? { method: "POST", json } : {}));
+  S.section({
+    id: "notify", name: "Notifications", icon: "bell", needs: "settings.admin", only: () => S.pc.isMain(),
+    make(root) {
+      const say = h("p.say#notifysay");
+      N = NotifyPanel.make({ call, say: (text, bad) => S.say(say, text, bad ? "bad" : "ok") });
+      box = h("div.card.notify#notifybox");
+      clear(root, h("h2.sh", { text: "Notifications" }), box, say,
+        h("p.muted.small", { text: "The same choices as at the bell in Home Link." }));
+      box.append(N.view());
+      S.notify = N;   // (for the test)
+    },
+    show() { N.load(); N.watch(box); },
+  });
+})();
+
 // ---- homelink.js ----
 // homelink.js: the section Home Link (the local AI): the AI session toggle and system monitoring, start buttons and
 // progress, what runs (llama.cpp, OpenCode, sessions, memory saves), recent alerts and crashes, the logs with type
@@ -5609,7 +5728,7 @@ S.every = (ms, fn, wanted) => {
 "use strict";
 (function () {
   const { h, $, clear } = S;
-  const ORDER = ["home", "people", "programs", "files", "activity", "relay", "homelink"];
+  const ORDER = ["home", "notify", "people", "programs", "files", "activity", "relay", "homelink"];
   // (the section Relay was "This PC", #pc, until 2026-11-12: an old link or a remembered place still opens it)
   const OLD = { pc: "relay" };
   const named = (id) => { id = String(id || "").split("/")[0]; return OLD[id] || id; };   // ("people/<id>": a person's page)
@@ -5704,7 +5823,7 @@ S.every = (ms, fn, wanted) => {
 
   function build() {
     A.state = "ready";
-    const allowed = ORDER.filter((id) => byId(id) && S.pc.can(byId(id).needs));
+    const allowed = ORDER.filter((id) => byId(id) && S.pc.can(byId(id).needs) && (!byId(id).only || byId(id).only()));
     const same = allowed.join() === A.allowed.join() && $("#rail").childElementCount;
     A.allowed = allowed;
     $("#wait").hidden = true;
@@ -5810,7 +5929,7 @@ S.every = (ms, fn, wanted) => {
 
 </script>
 <script>
-S.VERSION = "2.0.57"; S.BUILT = "2026-12-22 5:30 AM";
+S.VERSION = "2.0.62"; S.BUILT = "2026-12-22 6:09 AM";
 S.app.start();
 </script>
 </body>
