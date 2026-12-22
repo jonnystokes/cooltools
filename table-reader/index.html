@@ -1,21 +1,22 @@
 <!doctype html>
-<html lang="en" data-theme="auto">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>Table reader</title>
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABvklEQVR42o2TzUtVURTF1733RNgHUdHLBuLAQS8IiibSwAaBw4QGQvgQ+i8EeUMRmgb1D5SPmhQ0LAJBLBzkU5C8ETwMR2kfg6eoz7PWbnDvuXBfDu6Bw4bF2euc/Tt7RwAw+f3FlMmapOqiIlGgF0SCFJTvTJORSuU1tzIx04ry5IX/D56YXGj0gqSGy2/G0d4BtttbEAWTQRLMDCYromQAgAvDVxAlCUQ1Xf5sbLe30FlOUWXRCxdHBkGqHoeaE0SouhJEoZTIhXoe3xtH79odHHsWB5fSDQDAWP1moZ1yCQ4vn8brziroBReAXTp3HtMP7pdumn/7CgAw+/BRSX++vlhAdYG2ddvAzkb5rfs5k52Dkqy9v8XvuPAt1l0F/Nc+g4Es/vxckq07DHEIJOGCk525DdRGywZnv2Xx6vWywZ/fIHdDCRlEG7gF1O72GWQMUCszsB8fIL4HvRAHGDKr/I0mKyDGeW/jmKxs0CMDRHOkUlE33nTaoCcSxFn7yrB+tAuT4emXjzBlLd4j8XLtU5iLNBp992SK1EIxNH3Dk2k8QRNM1ohXJmZakhqiNklZhWQjtWmyxq/ms9Y/omXKxRLS9IcAAAAASUVORK5CYII=">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACuklEQVR42s2Xz2sTQRTHv5lubLGRIviDgIeCkIsi2JsHj4Ee2gYK9aIUeuihhwbxEIpEEPEvCIRS6KUm4sGLUCjB0Jw8lNKmIHgwUZRiDaUtaSCN1Oj7etjNujtNekizoQ+WHeYt853Z95k383xw2EQxFQQRJTlKMiRCP0lQrIeEONrmW5r0nfiuLsICyWUKE2sjsVJD09doPPiSekRinsKAPUBnxPW+KoUz65G5tD0BS/wVhT6PxRtjUsjJzfGnad9EMRUEUOjCyu0xxWxXSYYMK+bdFgfJAIVRwwLOFi9v7+PTSh6/KjWc1XqUAgD8FcGF/l4Eh26i73LAOclRZdFud3ZKHABmh8cwOzwGAPh9dIyfm19tHTGfkKFvtU6Jh4I3EB9/CABY2dpAofQD9dqxLW5p+pUe805Yj1JYmI6iz+9Hn9+PhemoHQ7RODF04DphVy4NYDGXwWIu4+rbrZRd4pTGBBzEdsJ2K2W8/pBr6nOKixCGvl2qS+9aDvx9bxcAMHj1elt+ALidfu7iQOl71WvTIITSk4zXpkOo9Azn+R9oDuH/9JpdfdIaruofAEAxYLTlN0NwUYfQndvD1zZaQ9hr7uXBAWnLDwD8dv88QSg6hOwihGJlQu34zFanWjNQOzJj3NPflt+E8LMt3jQThu9NeZqImI+5IFR6JuzWNjw3mdDQIcx+zJ96yABAsbTTlv9EJpQmEIbvDHnLwGradf9QFNadHOzUDj37/duVA/3CW1ciLDg5eLG1gp2jQ0/EH2feuG/MZMGwyqVbjVBs7W0j8n7+xMVBP0RO75Pm37nFQXJZUZiwyiX93u6tuLAKIqHWRmIlCmescqlb4iQxsx9PlhQArEfm0kJOWuWS5ysnMXnwLJl2VccAcPftyyCFUZKjIgzRUTOcUbxOmuU5iMR+PGmX5/8ACV8TbRwZUucAAAAASUVORK5CYII=">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
-<!-- Table reader V1.0.61 (built 2026-12-22 5:51 AM). Written by build.py from page.html and src\: edit those, never dist\index.html.
+<!-- Table reader V1.0.62 (built 2026-12-22 5:58 AM). Written by build.py from page.html and src\: edit those, never dist\index.html.
      The shared pieces are copied in by the build from their one source each (build.py says which). -->
 <script>
-  window.APP_VERSION = "Table reader V1.0.61";
-  window.APP_BUILT = "2026-12-22 5:51 AM";
+  window.APP_VERSION = "Table reader V1.0.62";
+  window.APP_BUILT = "2026-12-22 5:58 AM";
 </script>
 <style>
-/* table.css: the Table reader's look. One set of colours (light-dark(), with the Look setting on <html data-theme>); sizes from
-   --ui (bars, buttons, windows). Blue is this program's accent; green, amber, red and grey belong to the cloud indicator
+/* table.css: the Table reader's look. One set of colours (light-dark(): light or dark is the shared choice of all programs, app-kit\look.js);
+   sizes from --ui (bars, buttons, windows), which follows the shared "Size of everything". Blue is this program's accent; green, amber, red and grey belong to the cloud indicator
    (WEB-APP-CONVENTIONS.md 1). The grid itself is drawn on a canvas (grid.js) from these same colours. */
 :root {
   color-scheme: light dark;
@@ -28,13 +29,11 @@
   --bar: light-dark(#f1f2f5, #1a1e26);
   --accent: light-dark(#2457d6, #7aa2ff);
   --accent-ink: light-dark(#ffffff, #0d1630);
-  --ui: 16px;
+  --ui: calc(16px * var(--ct-size, 1));
   --tap: calc(2.75 * var(--ui));
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
 }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; height: 100%; }
@@ -58,16 +57,22 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round
 .top button.icon svg { width: 1.3em; height: 1.3em; vertical-align: middle; }
 .top button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--paper)); }
 .fxi { font-style: italic; font-weight: 700; font-family: Georgia, serif; font-size: 1.25em; }
-.top cloud-status { flex: 0 1 auto; max-width: 16em; }
-@media (max-width: 1100px) { .top button.wide { display: none; } }
+.top .tools { display: flex; align-items: center; gap: calc(var(--ui) * .3); }
+.top shell-end { --shell-h: var(--tap); }
+/* the version: two short lines beside the right end where there is room, else one line of its own */
+@media (min-width: 1000px) { .top .verbar { flex: 0 1 auto; width: auto; order: 0; max-width: 15.5em; white-space: normal; text-align: right; font-size: calc(var(--ui) * .69); } .top shell-end { order: 1; } }
 @media (max-width: 640px) {
   :root { --tap: calc(2.3 * var(--ui)); }
   .top { gap: 5px; padding: 6px 8px; }
-  .name { order: 9; flex: 1 1 8em; }
-  .top #find, .top #gear, .top #more, .top cloud-status { order: 10; }
-  .top button { padding: 0 .8em; }
-  .top cloud-status { max-width: 1.7em; overflow: hidden; white-space: nowrap; }
+  .name { flex: 1 1 6em; min-width: 4em; order: 1; }
+  .top .grow { display: none; }
+  .top shell-end { order: 2; }
+  .top .tools { order: 3; flex: 1 0 100%; gap: 5px; }
+  .top .tools button { flex: 1 1 auto; padding: 0 .6em; }
 }
+/* typing on a phone, or a screen that is not high: the table comes first */
+body.typing .top, body.typing .tabs, body.typing .foot, body.typing .shbar { display: none; }
+@media (max-height: 500px) { .foot, .top .verbar { display: none; } .tabs { min-height: calc(var(--tap) * .75); } }
 
 /* The tabs: one per open table, kept live. A dot: changes kept live only, not saved to the file yet. */
 .tabs { display: flex; align-items: stretch; background: var(--bar); border-bottom: 1px solid var(--line); flex: none; min-height: calc(var(--tap) * .9); }
@@ -91,20 +96,32 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round
 .tabarrows button { width: calc(var(--tap) * .9); border: 0; background: transparent; cursor: pointer; padding: 0; color: var(--fg); }
 .tabarrows button svg { width: 1.1em; height: 1.1em; }
 
-/* One quiet line under the tabs */
-.info { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 3px max(12px, 2vw); min-height: 2em; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .88em; flex: none; }
-.info .where { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
-.info .state { color: var(--fg); }
-.info .state.unsaved { font-weight: 700; }
-.info .state.unsaved::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; border-radius: 50%; background: var(--accent); vertical-align: .05em; }
-.info .say { color: var(--fg); }
+/* What just happened, over the foot of the table: it moves nothing, and goes by itself */
+.toast { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 7; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; width: max-content; max-width: min(46em, calc(100% - 20px)); padding: 7px 7px 7px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: 0 6px 24px rgba(0, 0, 0, .28); font-size: .92em; }
+.toast .say { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
 #acts { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 #acts:empty { display: none; }
-.info button { min-height: calc(var(--tap) * .7); padding: 0 .9em; border: 1px solid var(--accent); border-radius: 999px; background: var(--paper); color: var(--accent); font-weight: 650; cursor: pointer; }
+#acts button { min-height: calc(var(--tap) * .75); padding: 0 .9em; border: 1px solid var(--accent); border-radius: 999px; background: var(--paper); color: var(--accent); font-weight: 650; cursor: pointer; }
+#acts button.on { background: color-mix(in srgb, var(--accent) 16%, var(--paper)); }
+.toast .tx2 { min-width: calc(var(--tap) * .7); min-height: calc(var(--tap) * .7); border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
+.fbar .state { margin-left: auto; padding-left: 6px; color: var(--muted); font-size: .88em; max-width: 34em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fbar .state.unsaved { color: var(--fg); font-weight: 650; }
+.fbar .state.unsaved::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; border-radius: 50%; background: var(--accent); vertical-align: .05em; }
+.fbar .state.told { white-space: normal; }
+.foot .state2 { display: none; }
+/* a phone: one line for the filter; what is filtered comes under it only when there is something, the state stands in the foot */
+@media (max-width: 640px) {
+  .fbar .fi, .fbar .state, .fcount.idle { display: none; }
+  .fbar .state.told { display: block; order: 9; flex: 1 0 100%; margin: 0; padding: 0; }
+  .fbar .chips { order: 5; } .fbar .fcount { order: 6; } .fbar #fkeep { order: 7; }
+  .fq { min-width: 5em; }
+  .foot .state2 { display: inline; } .foot .state2.unsaved { color: var(--fg); font-weight: 650; }
+}
 
 /* The filter box: always there, funnel at the left */
 .fbar { display: flex; align-items: center; gap: 6px; padding: 4px max(10px, 2vw); background: var(--paper); border-bottom: 1px solid var(--line); flex: none; flex-wrap: wrap; }
 .fbar .fi { width: 1.15em; height: 1.15em; color: var(--muted); flex: none; }
+.fbar .tmenu { font-weight: 650; padding: 0 .7em; }
 .fq { flex: 1 1 14em; min-width: 8em; min-height: calc(var(--tap) * .8); padding: 0 .6em; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
 .fq:focus { outline: none; border-color: var(--accent); }
 .fcount { color: var(--muted); font-size: .88em; white-space: nowrap; }
@@ -181,6 +198,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round
 .ebar .eref { align-self: center; font-weight: 700; min-width: 3em; text-align: center; }
 .ebar textarea { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid var(--accent); border-radius: 8px; background: var(--paper); resize: none; font-size: 16px; }
 .ebar button { min-height: var(--tap); padding: 0 1em; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); cursor: pointer; }
+.ebar #ecancel { min-width: var(--tap); padding: 0; }
 .ebar button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 650; }
 .shbar { flex: none; display: flex; gap: 2px; padding: 2px max(10px, 2vw) 0; background: var(--bar); border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .shtab { min-height: calc(var(--tap) * .7); padding: 0 1em; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 8px 8px; background: var(--bar); color: var(--muted); cursor: pointer; white-space: nowrap; }
@@ -216,6 +234,28 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round
 .cv .vn { color: var(--muted); font-size: .85em; }
 .cv .only { width: auto; min-height: calc(var(--tap) * .66); padding: 0 .6em; color: var(--accent); font-size: .88em; opacity: 0; }
 .cv:hover .only, .cv .only:focus { opacity: 1; }
+/* the panel of the table (bars.js) */
+.tpanel { display: flex; flex-direction: column; gap: 2px; padding: 10px; width: 100%; box-sizing: border-box; overflow: auto; max-height: min(36em, calc(100dvh - 16px)); }
+.menu.pop.table:not(.sheet) { width: min(25em, 96vw); }
+.tpanel .ch { font-weight: 700; padding: 0 .3em 4px; }
+.tpanel label.chk { display: flex; align-items: center; gap: .6em; min-height: calc(var(--tap) * .8); padding: 0 .3em; }
+.tpanel label.chk.in { display: inline-flex; min-height: calc(var(--tap) * .7); }
+.tpanel .hint { color: var(--muted); font-size: .85em; }
+.tpanel details { border-top: 1px solid var(--line); }
+.tpanel summary { min-height: calc(var(--tap) * .85); display: flex; align-items: center; padding: 0 .3em; font-weight: 650; cursor: pointer; list-style: none; }
+.tpanel summary::after { content: "▾"; margin-left: auto; color: var(--muted); }
+.tpanel details[open] summary::after { content: "▴"; }
+.tpanel .tin { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 2px .3em 10px; }
+.tpanel button.sb, .fpanel button { display: inline-flex; width: auto; min-height: calc(var(--tap) * .75); padding: 0 .8em; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.tpanel button.sb:hover, .fpanel button:hover { border-color: var(--accent); }
+.tpanel select, .tpanel input[type=text], .fpanel select { min-height: calc(var(--tap) * .75); border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 0 .5em; max-width: 12em; }
+.fpanel { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; align-items: center; }
+.fpanel .ch { flex: 1 0 100%; font-weight: 700; }
+.fpanel button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--paper)); font-weight: 650; }
+.kinds { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.kinds button { flex: 1 1 6em; min-height: calc(var(--tap) * 1.1); border: 1px solid var(--line); border-radius: 10px; background: var(--paper); cursor: pointer; display: grid; place-content: center; text-align: center; }
+.kinds button small { color: var(--muted); font-weight: 400; }
+.kinds button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--paper)); font-weight: 650; }
 @media (pointer: coarse) { .cv .only { opacity: 1; } }
 .cmore { padding: .5em; color: var(--muted); font-size: .88em; }
 .menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
@@ -262,26 +302,124 @@ kbd { font: 12px var(--mono); padding: 1px 6px; border: 1px solid var(--line); b
 .dlg .imppre { margin: 8px 0; padding: 8px; background: var(--bg); border-radius: 8px; overflow: auto; font-size: .85em; }
 #acts button.on { border-color: var(--accent); font-weight: 650; }
 </style>
+<script>/* app-kit look.js 1.72 */
+(function (root) {
+  "use strict";
+  if (root.CTLook || !root.document) return;
+  const KEY = "ct-look", doc = root.document, html = doc.documentElement, subs = new Set();
+  const real = root.matchMedia ? root.matchMedia.bind(root) : null;
+  const device = real ? real("(prefers-color-scheme: dark)") : { matches: false };
+  const SIZES = [70, 150];
+  let now = read();
+  function read() {
+    let j = null;
+    try { j = JSON.parse(root.localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const light = j && (j.light === "light" || j.light === "dark") ? j.light : "auto", n = j && Number(j.size);
+    return { light, size: n >= SIZES[0] && n <= SIZES[1] ? Math.round(n) : 100 };
+  }
+  const meta = () => { const m = doc.querySelector('meta[name="color-scheme"]'), w = m ? m.content.toLowerCase().split(/[\s,]+/) : []; return { dark: w.includes("dark"), light: w.includes("light") }; };
+  const only = () => { const m = meta(); return m.dark && !m.light ? "dark" : m.light && !m.dark ? "light" : ""; };
+  const late = !!doc.body, own = () => late && html.hasAttribute("data-theme"), light = () => (own() ? "auto" : now.light);
+  const isDark = () => { const o = only(); return o ? o === "dark" : light() === "auto" ? !!device.matches : now.light === "dark"; };
+
+  const lists = [];
+  if (real) {
+    root.matchMedia = function (q) {
+      const m = /^\s*\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)\s*$/i.exec(String(q));
+      if (!m) return real(q);
+      const want = m[1].toLowerCase() === "dark", fns = new Set();
+      const list = {
+        media: String(q), onchange: null, get matches() { return isDark() === want; },
+        addEventListener(t, fn) { if (t === "change" && fn) fns.add(fn); }, removeEventListener(t, fn) { fns.delete(fn); },
+        addListener(fn) { if (fn) fns.add(fn); }, removeListener(fn) { fns.delete(fn); }, dispatchEvent() { return true; },
+        _tell() { const e = { matches: list.matches, media: list.media, type: "change" }; for (const fn of [...fns, list.onchange]) if (fn) try { typeof fn === "function" ? fn.call(list, e) : fn.handleEvent(e); } catch (x) { console.error(x); } },
+      };
+      lists.push(list);
+      return list;
+    };
+  }
+
+  const was = new Map();   // rule -> its own words
+  const YES = "(min-width: 0px)", NO = "(max-width: 0px)", ASK = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi;
+  function rules(list, dark) {
+    for (const r of list) {
+      if (r.media && r.cssRules) {
+        const words = was.has(r) ? was.get(r) : r.media.mediaText;
+        if (/prefers-color-scheme/i.test(words)) {
+          was.set(r, words);
+          const text = light() === "auto" ? words : words.replace(ASK, (_, w) => ((w.toLowerCase() === "dark") === dark ? YES : NO));
+          if (r.media.mediaText !== text) r.media.mediaText = text;
+        }
+      }
+      if (r.cssRules && r.cssRules.length) rules(r.cssRules, dark);
+    }
+  }
+  function sheets(where, dark) { for (const s of [...where.styleSheets, ...(where.adoptedStyleSheets || [])]) { let l = null; try { l = s.cssRules; } catch (e) {} if (l) rules(l, dark); } }
+  function apply() {
+    const dark = isDark();
+    html.dataset.look = dark ? "dark" : "light";
+    html.style.setProperty("--ct-size", String(now.size / 100));
+    if (only()) return;
+    html.style.removeProperty("color-scheme");
+    if (light() !== "auto" || was.size) sheets(doc, dark);
+    if (light() !== "auto") {
+      const m = meta(), cs = root.getComputedStyle(html).colorScheme || "";
+      if ((m.dark && m.light && cs === "normal") || (/\blight\b/.test(cs) && /\bdark\b/.test(cs))) html.style.setProperty("color-scheme", now.light);
+    }
+  }
+  let told = "";
+  function changed() {
+    apply();
+    const key = JSON.stringify([isDark(), now]);
+    if (key === told) return;
+    const darkWas = told ? JSON.parse(told)[0] : null;
+    told = key;
+    if (darkWas !== isDark()) for (const l of lists) l._tell();
+    for (const fn of subs) try { fn(api.get()); } catch (e) { console.error(e); }
+  }
+  const api = root.CTLook = {
+    KEY, SIZES,
+    get: () => ({ light: now.light, size: now.size, dark: isDark() }),
+    get dark() { return isDark(); },
+    get size() { return now.size / 100; },
+    set(o) {
+      const next = Object.assign({}, now, o || {});
+      try { if (next.light === "auto" && next.size === 100) root.localStorage.removeItem(KEY); else root.localStorage.setItem(KEY, JSON.stringify({ light: next.light, size: next.size })); } catch (e) {}
+      now = { light: next.light === "light" || next.light === "dark" ? next.light : "auto", size: Math.max(SIZES[0], Math.min(SIZES[1], Math.round(Number(next.size) || 100))) };
+      changed();
+    },
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    apply,
+  };
+  apply();
+  told = JSON.stringify([isDark(), now]);
+  root.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) { now = read(); changed(); } });   // another tab
+  if (device.addEventListener) device.addEventListener("change", changed);
+  doc.addEventListener("visibilitychange", () => { if (!doc.hidden) changed(); });   // (a page in the background hears of a change late or never)
+  if (root.MutationObserver) new MutationObserver((list) => {
+    if (light() === "auto") return;
+    for (const m of list) for (const n of m.addedNodes) if (n.nodeName === "STYLE" || n.nodeName === "LINK") { if (n.nodeName === "LINK") n.addEventListener("load", apply); apply(); return; }
+  }).observe(doc.head || html, { childList: true, subtree: true });
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", () => { if (light() !== "auto") apply(); });
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
 </head>
 <body>
 <header class="top" id="top">
-  <apps-button app="table-reader"></apps-button>
+  <apps-button app="table-reader" stack="640"></apps-button>
   <input class="name" id="name" aria-label="File name (click to change it)" title="The file's name: click to change it" maxlength="120" autocomplete="off" spellcheck="false">
+  <span class="tools">
   <button type="button" id="new" title="A new table">New</button>
   <button type="button" id="open" title="Open a table from the Cloud File Manager or this device (Ctrl+O)">Open</button>
   <button type="button" id="save" class="primary" title="Save the file (Ctrl+S)">Save</button>
-  <button type="button" id="savestate" class="wide" title="Save the looks (sort, filter, widths) as a file next to the table, for somebody else. Your own are remembered by themselves (Ctrl+Shift+S)">Save looks</button>
-  <button type="button" id="magic" class="wide" aria-pressed="false" title="Magic format: numbers, sizes and dates tidied; press again to remove it">Magic</button>
-  <button type="button" id="fx" class="icon" title="Formulas: find a function (or type = in an empty cell)" aria-label="Formulas"><span class="fxi">ƒ</span></button>
   <button type="button" id="undo" class="icon" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-3" transform="translate(0 -5)"/></svg></button>
   <button type="button" id="redo" class="icon" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 7 5 5-5 5"/><path d="M20 12H10a6 6 0 0 0 0 12h3" transform="translate(0 -5)"/></svg></button>
-  <button type="button" id="revert" class="wide" title="Put this table back in the order it was before sorting">Revert sort</button>
+  <button type="button" id="fx" class="icon" title="Formulas: find a function (or type = in an empty cell)" aria-label="Formulas"><span class="fxi">ƒ</span></button>
   <button type="button" id="find" class="icon" title="Find and replace (Ctrl+F)" aria-label="Find" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
-  <button type="button" id="gear" class="icon" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg></button>
-  <button type="button" id="more" class="icon" title="More" aria-label="More" aria-haspopup="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
+  </span>
   <span class="grow"></span>
-  <cloud-status></cloud-status>
-  <div class="verbar" data-v="V1.0.61" data-at="1797947502047" title="This page's version, when it was made and how long ago"></div>
+  <shell-end></shell-end>
+  <div class="verbar" data-v="V1.0.62" data-at="1797947938267" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -301,15 +439,16 @@ kbd { font: 12px var(--mono); padding: 1px 6px; border: 1px solid var(--line); b
 </script>
 </header>
 <nav class="tabs" id="tabs" aria-label="Open tables"><div class="tabstrip" id="tabstrip" role="tablist"></div><div class="tabarrows" id="tabarrows" hidden><button type="button" id="tabprev" title="The tab to the left" aria-label="The tab to the left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="tabnext" title="The tab to the right" aria-label="The tab to the right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></nav>
-<div class="info" id="info" role="status"><span class="where" id="where"></span><span class="state" id="state"></span><span class="say" id="say"></span><span id="acts"></span></div>
 <div class="fbar" id="fbar">
+  <button type="button" id="tmenu" class="tmenu" title="This table: header, tidy looks, totals, tidying up, copy, move" aria-haspopup="dialog">Table <span aria-hidden="true">▾</span></button>
   <svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18l-7 8.5v6l-4 2v-8z"/></svg>
   <span class="chips" id="chips"></span>
   <input type="text" id="filter" class="fq" placeholder="Filter this table: words, or column words like size&lt;20GB  tool:yes  -uncensored" aria-label="Filter this table" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" list="">
   <span class="fcount" id="fcount" aria-live="polite"></span>
   <button type="button" id="fhist" title="Recent and saved filters" aria-label="Recent and saved filters">▾</button>
-  <button type="button" id="fkeep" title="Keep only the rows that show: the others are deleted (you are asked first)">Keep only these</button>
+  <button type="button" id="fkeep" title="The rows that do not show are deleted (you are asked first)">Delete the other rows</button>
   <button type="button" id="fclear" class="sx" title="Clear the filter" aria-label="Clear the filter">✕</button>
+  <span class="state" id="state"></span>
 </div>
 <div class="sbar" id="bar" hidden></div>
 <main class="gridwrap" id="gw">
@@ -320,16 +459,17 @@ kbd { font: 12px var(--mono); padding: 1px 6px; border: 1px solid var(--line); b
   <textarea id="ed" class="cell-ed" hidden rows="1" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Cell"></textarea>
   <div class="hnd" id="h1" hidden></div><div class="hnd" id="h2" hidden></div>
   <div class="empty" id="empty" hidden></div>
+  <div class="toast" id="toast" role="status" hidden><span class="say" id="say"></span><span id="acts"></span><button type="button" class="tx2" id="sayx" aria-label="Close this message" title="Close">✕</button></div>
 </main>
 <div class="ebar" id="ebar" hidden>
   <span class="eref" id="eref"></span>
   <textarea id="etext" rows="2" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Cell text"></textarea>
   <button type="button" id="efx" class="icon" aria-label="Formulas" title="Formulas"><span class="fxi">ƒ</span></button>
-  <button type="button" id="ecancel">Cancel</button>
+  <button type="button" id="ecancel" aria-label="Cancel" title="Cancel">✕</button>
   <button type="button" id="edone" class="primary">Done</button>
 </div>
 <div class="shbar" id="shbar"></div>
-<footer class="foot" id="foot"><span id="pos"></span><span id="stats"></span><span class="grow"></span><span id="sync"></span><span id="kind"></span></footer>
+<footer class="foot" id="foot"><span id="pos"></span><span id="stats"></span><span class="grow"></span><span id="state2" class="state2"></span><span id="kind"></span></footer>
 <script>
 /* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
    copies it in, so never edit a copy). Talks to PC Relay 3 (accounts) on Jon's PC. The relay decides every request;
@@ -827,7 +967,7 @@ kbd { font: 12px var(--mono); padding: 1px 6px; border: 1px solid var(--line); b
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* apps.js 1.71 (built 2026-12-22 5:30 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.72 (built 2026-12-22 5:54 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -1157,7 +1297,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.71, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.72, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1326,6 +1466,7 @@ if (!window.WindowKit) {
      Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
      Shell.refresh()                  something shown here changed (the state, a setting)
    Before this file has come the page's copy of the loader keeps the calls and hands them over (apps-loader.js). */
 (function (root) {
@@ -1635,7 +1776,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     } else if (kind === "text") {
       const i = h("input", { type: "text", "aria-label": val(r.label), placeholder: r.placeholder || "" });
       i.addEventListener("change", () => put(i.value)); c.append(i); sync = () => { if (i.getRootNode().activeElement !== i) i.value = r.get() || ""; };
-    } else { const x = val(r.el); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
+    } else { const x = val(r.el); if (r.css) c.append(Object.assign(doc.createElement("style"), { textContent: r.css })); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
     const all = () => { const help = val(r.help); small.textContent = help || ""; small.hidden = !help; e.hidden = r.when ? !r.when() : false; sync(); };
     all();
     drawn.push({ e, sync: all });
@@ -1801,12 +1942,21 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     try {
       if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
       if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
-      const r = await root.fetch(pcAt.replace(/\/+$/, "") + "/relay/" + path, { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + (path[0] === "/" ? path : "/relay/" + path), { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
         headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
       let d = {};
       try { d = await r.json(); } catch (e) {}
       return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
     } catch (e) { return null; }
+  }
+  // Has the main admin muted notifications here or everywhere (the bell in Home Link; Settings, Notifications)? A page that
+  // rings by itself asks this first. No answer, another person, no Home Link: not muted.
+  async function quiet() {
+    const a = account();
+    if (!a || a.kind !== "main") return false;
+    const r = await Promise.race([ask("/svc/home-link/api/notify"), new Promise((f) => setTimeout(() => f(null), 2500))]);
+    const m = (r && r.ok && r.d.mute) || {}, on = (k) => !!k && (m[k] === true || m[k] > Date.now() / 1000);
+    return on("all") || on(r && r.d && r.d.here);
   }
   async function visit() {
     const a = account();
@@ -1865,7 +2015,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 
   const api = {
     VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
-    account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+    account: openAccount, quiet, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
   root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
@@ -1873,7 +2023,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.71: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.72: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1910,7 +2060,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.71";
+  const VERSION = "1.72";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -4222,12 +4372,13 @@ function plainText(v) {
 let sayTimer = 0;
 function say(text, action, ms) {
   const s = $("say"), a = $("acts");
-  s.textContent = text || "";
+  s.textContent = text || ""; $("toast").hidden = !text;
   a.replaceChildren(); delete a.dataset.paste;
   if (action) a.append(el("button", { type: "button", text: action.label, onclick: () => { action.run(); } }));
   clearTimeout(sayTimer);
-  if (text && ms !== 0) sayTimer = setTimeout(() => { if (s.textContent === text) { s.textContent = ""; a.replaceChildren(); } }, ms || 12000);
+  if (text && ms !== 0) sayTimer = setTimeout(() => { if (s.textContent === text) say(""); }, ms || 12000);
 }
+$("sayx").addEventListener("click", () => say(""));
 
 // ---- Menu: a click or tap off it only closes it (WEB-APP-CONVENTIONS.md 11) ---------------------------------------------
 let openMenu = null;
@@ -4312,13 +4463,14 @@ function windowBox(title, body, opts = {}) {
 
 // ---- Settings kept on this device -----------------------------------------------------------------------------------
 const PREFS_KEY = "tr-prefs";
-const prefs = Object.assign({ theme: "auto", ui: 100, portable: true, rowH: "normal", fontScale: 100 }, (() => { try { return JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch (e) { return {}; } })());
-function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {} applyPrefs(); }
-function applyPrefs() {
-  document.documentElement.dataset.theme = prefs.theme;
-  document.documentElement.style.setProperty("--ui", (16 * prefs.ui / 100) + "px");
+const prefs = Object.assign({ portable: true, rowH: "normal", fontScale: 100 }, (() => { try { return JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch (e) { return {}; } })());
+function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {} }
+// Light or dark and the size of everything are one choice for all programs now (app-kit\look.js): what was chosen here before is handed over once.
+if (window.CTLook && (prefs.theme || prefs.ui)) {
+  const now = CTLook.get(), o = {}; if ((prefs.theme === "light" || prefs.theme === "dark") && now.light === "auto") o.light = prefs.theme; if (prefs.ui && prefs.ui !== 100 && now.size === 100) o.size = prefs.ui;
+  delete prefs.theme; delete prefs.ui; savePrefs(); if (Object.keys(o).length) CTLook.set(o);
 }
-applyPrefs();
+const uiSize = () => (window.CTLook ? CTLook.size : 1);
 
 // ==== src/catalog.js ====
 // catalog.js: THE list of formula functions (FORMULAS.md). One entry per function; the finder, the hints, the search and
@@ -7905,23 +8057,16 @@ function draw() {
   }
   if (G.pins.length) { const p = G.pins.find((x) => x.tb === cur) || G.pins[0]; for (let k = 0; k < p.tb.hdr; k++) { const y = G.hh + k * G.rh; ctx.fillStyle = C.idxBg; ctx.fillRect(0, y, G.iw, G.rh); ctx.fillStyle = C.idxFg; ctx.fillText(String(p.tb.r0 + k + 1), G.iw / 2, y + G.rh / 2 + 0.5); ctx.fillStyle = C.line; ctx.fillRect(0, y + G.rh - 1, G.iw, 1); } }
   ctx.textAlign = "left";
-  // the sheet's own button in the corner
-  ctx.fillStyle = C.idxBg; ctx.fillRect(0, 0, G.iw, G.hh);
-  ctx.strokeStyle = C.idxFg; ctx.lineWidth = 1.4; const gx = G.iw / 2, gy = G.hh / 2, gr = Math.min(G.hh, G.iw) * 0.2;
-  ctx.beginPath(); ctx.arc(gx, gy, gr, 0, 6.3); ctx.stroke();
-  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; ctx.beginPath(); ctx.moveTo(gx + Math.cos(a) * gr * 1.35, gy + Math.sin(a) * gr * 1.35); ctx.lineTo(gx + Math.cos(a) * gr * 1.9, gy + Math.sin(a) * gr * 1.9); ctx.stroke(); }
+  // the corner: picks everything, as in every table program
+  ctx.fillStyle = C.idxBg; ctx.fillRect(0, 0, G.iw, G.hh); { const k = Math.min(G.hh, G.iw) * 0.42; ctx.fillStyle = C.faint; ctx.beginPath(); ctx.moveTo(G.iw - 4, G.hh - 4 - k); ctx.lineTo(G.iw - 4, G.hh - 4); ctx.lineTo(G.iw - 4 - k, G.hh - 4); ctx.fill(); }
   ctx.lineWidth = 1;
   ctx.fillStyle = C.line; ctx.fillRect(0, G.hh - 1, W, 1); ctx.fillRect(G.iw - 1, 0, 1, H);
-  // each table's gear, just outside its first cell
+  // each table's grip, just outside its first cell: a click picks the table, dragging it moves the table
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
   for (const tb of sh.tables()) {
-    const g = gearRect(tb); if (!g) continue;
-    ctx.fillStyle = tb === cur ? C.accent : C.paper; ctx.strokeStyle = tb === cur ? C.accent : C.idxFg; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(g.x + g.s / 2, g.y + g.s / 2, g.s / 2, 0, 6.3); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = tb === cur ? C.paper : C.idxFg; ctx.lineWidth = 1.2; const gr2 = g.s * 0.17, cx2 = g.x + g.s / 2, cy2 = g.y + g.s / 2;
-    ctx.beginPath(); ctx.arc(cx2, cy2, gr2, 0, 6.3); ctx.stroke();
-    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; ctx.beginPath(); ctx.moveTo(cx2 + Math.cos(a) * gr2 * 1.35, cy2 + Math.sin(a) * gr2 * 1.35); ctx.lineTo(cx2 + Math.cos(a) * gr2 * 1.9, cy2 + Math.sin(a) * gr2 * 1.9); ctx.stroke(); }
-    ctx.lineWidth = 1;
+    const g = gearRect(tb); if (!g) continue; const on = tb === cur, x = g.x + g.s / 2, y = g.y + g.s / 2;
+    ctx.fillStyle = on ? C.accent : C.paper; ctx.strokeStyle = on ? C.accent : C.idxFg; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, g.s / 2, 0, 6.3); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = on ? C.paper : C.idxFg; for (const dx of [-0.17, 0.17]) for (const dy of [-0.24, 0, 0.24]) { ctx.beginPath(); ctx.arc(x + dx * g.s, y + dy * g.s, g.s * 0.075, 0, 6.3); ctx.fill(); }
   }
   ctx.restore();
   positionEditor();
@@ -7930,7 +8075,7 @@ function draw() {
 function firstShown(r) { while (r < G.nr && G.sh.isHidden(r)) r++; return r; }
 function lastShown(r) { while (r > 0 && G.sh.isHidden(r)) r--; return r; }
 function gearRect(tb) {
-  const s = Math.round(16 * Math.max(0.9, Math.min(G.zoom, 1.4)));
+  const s = Math.round(16 * Math.max(0.95, Math.min(G.zoom, 1.4)));
   const a = cellRect(tb.r0, tb.c0);
   let x = a.x - s * 0.7, y = a.y - s * 0.7;
   if (visIndex(tb.r0) < Math.floor(scrollTopPx() / G.rh)) y = G.hh + 1;       // scrolled past its top: stays where it can be reached
@@ -8051,6 +8196,7 @@ function selectAll() {
   const last = Math.max(0, G.sh.usedRows() - 1), lc = Math.max(0, G.sh.usedCols() - 1);
   G.sel = { ranges: [{ r0: 0, c0: 0, r1: last, c1: lc, w: "all" }], r: 0, c: 0, er: last, ec: lc }; selectionChanged();
 }
+function selectSheet() { G.sel.ranges = [{ r0: 0, c0: 0, r1: 0, c1: 0, t: "table" }]; const last = Math.max(0, G.sh.usedRows() - 1), lc = Math.max(0, G.sh.usedCols() - 1); G.sel = { ranges: [{ r0: 0, c0: 0, r1: last, c1: lc, w: "all" }], r: 0, c: 0, er: last, ec: lc }; selectionChanged(); }
 // The rows a selection reaches, as a sorted list of visible rows (hidden ones are left alone)
 function selectedRows(q) { const out = []; for (let r = q.r0; r <= q.r1; r++) if (!G.sh.isHidden(r)) out.push(r); return out; }
 const runsOf = (list) => { const out = []; for (const x of list) { const l = out[out.length - 1]; if (l && x === l[1] + 1) l[1] = x; else out.push([x, x]); } return out; };
@@ -8088,8 +8234,8 @@ function startEdit(r, c, opts = {}) {
   const text = opts.initial !== undefined ? opts.initial : editText(raw);
   G.editing = { r, c, mode: opts.mode || (opts.initial !== undefined ? "enter" : "edit"), orig: raw, wasEmpty, ref: null, text0: opts.initial === undefined ? text : null };
   if (phoneMode) {
-    eBar.hidden = false; $("eref").textContent = cellName(r, c); eText.value = text; eText.focus();
-    eText.setSelectionRange(text.length, text.length); layoutEditBar();
+    eBar.hidden = false; $("eref").textContent = cellName(r, c); eText.value = text; document.body.classList.add("typing"); eText.focus();
+    eText.setSelectionRange(text.length, text.length); layoutEditBar(); requestAnimationFrame(() => requestAnimationFrame(() => { if (G.editing) { layout(); reveal(r, c); } }));      // the bars above went away: the cell stays in sight
   } else {
     edEl.hidden = false; edEl.value = text; edEl.focus();
     if (opts.initial === undefined && opts.select) edEl.select(); else edEl.setSelectionRange(text.length, text.length);
@@ -8124,7 +8270,7 @@ function commitEdit(move) {
   const e = G.editing; if (!e) return;
   G.editing = null;
   const el2 = inputEl(), text = closeBrackets(el2.value);
-  edEl.hidden = true; eBar.hidden = true; Finder.close();
+  edEl.hidden = true; eBar.hidden = true; document.body.classList.remove("typing"); Finder.close();
   sc.focus({ preventScroll: true });
   const nv = typedValue(text);
   const same = text === e.text0 || (nv === null && (e.orig === null || e.orig === "")) || nv === e.orig || (nv !== null && e.orig !== null && String(nv) === String(e.orig));
@@ -8135,7 +8281,7 @@ function commitEdit(move) {
 function closeBrackets(s) { if (s.charCodeAt(0) !== 61 || s.length < 2) return s; let open = 0, str = false; for (const ch of s) { if (ch === '"') str = !str; else if (!str) open += ch === "(" ? 1 : ch === ")" ? -1 : 0; } return !str && open > 0 && open < 20 && !/[,(;]\s*$/.test(s) ? s + ")".repeat(open) : s; }
 function cancelEdit() {
   if (!G.editing) return;
-  G.editing = null; edEl.hidden = true; eBar.hidden = true; Finder.close(); sc.focus({ preventScroll: true }); requestDraw();
+  G.editing = null; edEl.hidden = true; eBar.hidden = true; document.body.classList.remove("typing"); Finder.close(); sc.focus({ preventScroll: true }); requestDraw();
 }
 function afterEdit() { requestDraw(); if (typeof onBookChanged === "function") onBookChanged(); }
 edEl.addEventListener("input", () => { const e = G.editing; if (!e) return; positionEditor(); if (edEl.value.startsWith("=") && (e.wasEmpty || edEl.value.length > 1 && Finder.isOpen())) Finder.onType(edEl, e.wasEmpty); else Finder.close(); });
@@ -8343,10 +8489,10 @@ cv.addEventListener("pointerdown", (e) => {
     commitEdit();
   }
   sc.focus({ preventScroll: true });
-  if (h.k === "corner") { if (!touch || true) { e.preventDefault(); sheetMenu({ x: e.clientX, y: e.clientY }); } return; }
-  if (h.k === "gear") {            // a click opens the table's settings; dragging it moves the table (only from here)
+  if (h.k === "corner") { e.preventDefault(); selectSheet(); return; }
+  if (h.k === "gear") {            // a click picks the table; dragging it moves the table (only from here)
     e.preventDefault();
-    if (touch) { selectTable(h.tb); openTableBar(h.tb); return; }
+    if (touch) { selectTable(h.tb); return; }
     G.drag = { kind: "movetable", tb: h.tb, moved: false, x0: e.clientX, y0: e.clientY }; cv.setPointerCapture(e.pointerId); return;
   }
   if (h.k === "colresize") {
@@ -8411,8 +8557,8 @@ function dragTo(e) {
 function tipFor(h) {
   if (h.k === "sort") return "Sort by this column (click again to reverse; Shift+click: as the second one)";
   if (h.k === "funnel") return "Show only some values of this column";
-  if (h.k === "gear") return "Table settings (drag this to move the table)";
-  if (h.k === "corner") return "This sheet";
+  if (h.k === "gear") return "Pick the whole table; drag this to move it";
+  if (h.k === "corner") return "Pick the whole sheet (right-click: more)";
   if (h.k !== "cell" && h.k !== "hdr") return "";
   const sh = G.sh, raw = sh.get(h.r, h.c); if (raw === null) return "";
   G.book.activate();
@@ -8440,7 +8586,7 @@ function endDrag(e) {
   }
   if (d && d.kind === "movetable" && e.type === "pointerup") {
     const tb = G.sh.tables().find((t) => t.m.id === d.tb.m.id);
-    if (tb && !d.moved) { selectTable(tb); openTableBar(tb); }
+    if (tb && !d.moved) selectTable(tb);
     else if (tb && d.r !== undefined && (d.r !== tb.r0 || d.c !== tb.c0)) moveTableTo(tb, d.r, d.c);
   }
   requestDraw();
@@ -8463,13 +8609,13 @@ sc.addEventListener("wheel", (e) => {
   zoomBy(f, e.clientX, e.clientY);
 }, { passive: false });
 function zoomBy(f, cx, cy) {
-  const old = G.zoom, z = clamp(old * f, 0.4, 3);
+  const old = G.zoom, z = clamp(old * f, 0.4, 3.5);
   if (z === old) return;
   const rect = cv.getBoundingClientRect(), px = (cx === undefined ? rect.left + G.W / 2 : cx) - rect.left, py = (cy === undefined ? rect.top + G.H / 2 : cy) - rect.top;
   const ax = (px - G.iw + sc.scrollLeft) / old, ay = (py - G.hh + scrollTopPx()) / old;
   G.zoom = z; G.colDirty = true; layout();
   sc.scrollLeft = ax * z - (px - G.iw); sc.scrollTop = (ay * z - (py - G.hh)) / G.scale;
-  if (G.sh) G.sh.zoom = z;
+  if (G.sh) G.sh.zoom = z / uiSize();
   requestDraw(); markView();
 }
 function markView() { if (typeof onViewChanged === "function") onViewChanged(); }
@@ -8587,7 +8733,7 @@ function sheetMenu(at) {
   const sh = G.sh;
   menu(at, [
     { header: "This sheet" },
-    { label: "Select the whole sheet", keys: "Ctrl+A", run: () => { G.sel.ranges = [{ r0: 0, c0: 0, r1: 0, c1: 0 }]; selectAll(); selectAll(); } },
+    { label: "Select the whole sheet", keys: "Ctrl+A", run: selectSheet },
     { label: "Fit every column to its content", run: () => { for (let c = 0; c < sh.usedCols(); c++) sh.colW[c] = autoFitColumn(sh, c); G.colDirty = true; requestDraw(); markView(); } },
     { label: "Show all hidden rows and columns", disabled: !sh.hiddenR.size && !sh.hiddenC.size, run: showAllHidden },
     { label: "Add a sheet", run: addSheet },
@@ -8596,7 +8742,7 @@ function sheetMenu(at) {
     { label: "Row height: normal", checked: sh.rowH === "normal", run: () => { sh.rowH = "normal"; requestDraw(); markView(); } },
     { label: "Row height: tall (two lines)", checked: sh.rowH === "tall", run: () => { sh.rowH = "tall"; requestDraw(); markView(); } },
     { sep: 1 },
-    { label: "Zoom in", run: () => zoomBy(1.15) }, { label: "Zoom out", run: () => zoomBy(1 / 1.15) }, { label: "Zoom 100%", run: () => zoomBy(1 / G.zoom) },
+    { label: "Zoom in", run: () => zoomBy(1.15) }, { label: "Zoom out", run: () => zoomBy(1 / 1.15) }, { label: "Zoom 100%", run: () => zoomBy(uiSize() / G.zoom) },
   ]);
 }
 
@@ -8688,7 +8834,6 @@ function deletePicked(kind) {
   G.colDirty = true; const r = kind === "row" ? Math.min(p.list[0], Math.max(0, G.sh.usedRows() - 1)) : G.sel.r, c = kind === "col" ? Math.min(p.list[0], Math.max(0, G.sh.usedCols() - 1)) : G.sel.c;
   selectCell(r, c, true); afterEdit(); say(`Deleted ${plural(p.list.length, kind === "row" ? "row" : "column")}.`, { label: "Undo", run: doUndo }, 8000);
 }
-function formatPicked(kind) { const p = pickedLines("col"); if (!p) return; const f = Object.assign({}, p.tb.m.colFmt); for (const c of p.list) { const j = c - p.tb.c0; if (kind === "auto") delete f[j]; else f[j] = Object.assign({}, f[j], { kind }); } setMeta(p.tb, { colFmt: f }, "Format column"); widenForFormat(p.tb); requestDraw(); }
 const FORMATS = [["auto", "As it is"], ["number", "Number"], ["currency", "Money"], ["percent", "Percent"], ["size", "File size"], ["date", "Date"], ["time", "Time"], ["text", "Text"]];
 function moveRowBy(d) { const q = G.sel.ranges[0], tb = tableOfRows(q.r0, q.r1); if (!tb) { say("Pick rows of a table, without its header.", null, 4000); return; } const a = q.r0 - tb.bodyR0, b = q.r1 - tb.bodyR0, h = tb.bodyR1 - tb.bodyR0; if (d < 0 ? a > 0 : b < h) moveRowsTo(tb, a, b, d < 0 ? a - 1 : b + 2); }
 
@@ -8714,9 +8859,9 @@ function contextMenu(h, x, y, held) {
     ...(row ? insert(false) : col ? insert(true) : []),
     { label: "Clear, and split the table here", run: () => emptyRect(null, true) }, { sep: 1 },
     { label: "Fit the width to the content", run: fitPicked }, row ? null : { label: "Hide rows", run: () => hideSelected("row") }, col ? null : { label: "Hide columns", run: () => hideSelected("col") }, hid ? { label: "Show all hidden rows and columns", run: showAllHidden } : null, { sep: 1 },
-    ...(tb ? [{ label: "Select this table", run: () => selectTable(tb) }, { label: "Table settings…", run: () => openTableBar(tb) }] : []),
+    ...(tb ? [{ label: "Select this table", run: () => selectTable(tb) }, { label: "This table…", run: () => openTableBar(tb, at) }] : []),
   ];
-  if (col) items.push(...sort, tb ? { label: "Format…", run: () => { const now = (tb.m.colFmt[j] || {}).kind || "auto"; menu(at, FORMATS.map(([k, l]) => ({ label: l, checked: k === now, run: () => formatPicked(k) }))); } } : null, tb ? { sep: 1 } : null, ...clip, { sep: 1 }, ...insert(false), { label: "Hide", run: () => hideSelected("col") }, delCol, clear);
+  if (col) items.push(...sort, tb ? { label: "Format…", run: () => { const p = pickedLines("col"); openFormatPanel(tb, p && p.tb === tb && p.list.includes(tb.c0 + j) ? p.list.map((c) => c - tb.c0) : [j], at); } } : null, tb ? { sep: 1 } : null, ...clip, { sep: 1 }, ...insert(false), { label: "Hide", run: () => hideSelected("col") }, delCol, clear);
   else if (row) items.push(...clip, { sep: 1 }, ...insert(true), tb || tableOfRows(q.r0, q.r1) ? { label: "Move up", run: () => moveRowBy(-1) } : null, tb || tableOfRows(q.r0, q.r1) ? { label: "Move down", run: () => moveRowBy(1) } : null, { label: "Hide", run: () => hideSelected("row") }, delRow, clear);
   else {
     items.push(...clip, { sep: 1 });
@@ -8731,8 +8876,8 @@ function insertRowsAt(tb, r) { insertTableRows(G.book, tb, r, 1); if (tb.sh.fsig
 function fitPicked() { const cs = new Set(); for (const q of G.sel.ranges) for (let c = q.c0; c <= Math.min(q.c1, q.c0 + 500); c++) cs.add(c); for (const c of cs) G.sh.colW[c] = autoFitColumn(G.sh, c); G.colDirty = true; requestDraw(); markView(); }
 
 // ==== src/bars.js ====
-// bars.js: the bars around the grid: the filter box, the table settings bar, find and replace, the sheet tabs and Settings.
-// The settings bar and the formula finder open under the toolbar, never over half the screen, with the table still usable.
+// bars.js: what is around the grid: the filter box, the panel of a table, the format of a column, find and replace, the sheet tabs, Save as.
+// Find and the formula finder open under the toolbar, never over half the screen, with the table still usable.
 const barEl = $("bar");
 let barKind = "";
 function openBar(kind, node, onClose) {
@@ -8750,7 +8895,7 @@ function closeBar() {
   requestAnimationFrame(() => { resizeAll(); });
 }
 // Another tab or sheet comes on the screen: a bar that belongs to a table does not stay behind.
-function leaveBars() { if (barKind === "table" || barKind === "finder") closeBar(); }
+function leaveBars() { if (barKind === "finder") closeBar(); if (openMenu && openMenu.box.classList.contains("table")) closeMenu(); }
 function barHead(title, onX) {
   return el("div", { class: "bhead" }, el("span", { class: "bt", text: title }), el("span", { class: "grow" }), el("button", { type: "button", class: "sx", title: "Close", "aria-label": "Close", text: "✕", onclick: onX || closeBar }));
 }
@@ -8782,7 +8927,7 @@ function paintFilter(keepText) {
   }));
   const active = tb.m.filter || (tb.m.chips && tb.m.chips.length);
   if (active) { const f = filterRows(tb); fCount.textContent = `${f.shown.toLocaleString()} of ${f.total.toLocaleString()} rows`; } else { const n = Math.max(0, tb.bodyR1 - tb.bodyR0 + 1); fCount.textContent = `${n.toLocaleString()} ${n === 1 ? "row" : "rows"}`; }
-  $("fkeep").hidden = !active; $("fclear").hidden = !active;
+  fCount.classList.toggle("idle", !active); $("fkeep").hidden = !active; $("fclear").hidden = !active;
 }
 async function editChip(tb, i, at) {
   const ch = tb.m.chips[i], j = tb.colByName(ch.col); if (j >= 0) { const r = at.getBoundingClientRect(); openColPanel(tb, j, { x: r.left, y: r.bottom + 4 }); return; }
@@ -8839,68 +8984,69 @@ function focusFilter() { fIn.focus(); fIn.select(); }
 function onSelection() { const tb = currentTable(); if (tb && tb.m.id !== fTable) paintFilter(); else if (!tb && fTable) paintFilter(); }
 
 // ---- The table settings bar ----------------------------------------------------------------------------------------------------------
-function openTableBar(tb) {
+let tableOpen = new Set();            // the parts of the panel that were left open
+function openTableBar(tb, at) {
   tb = tb || currentTable(); if (!tb) { say("There is no table here yet."); return; }
   const id = tb.m.id, home = tb.sh;
-  // the table as it is now (rows and columns may have come or gone since the bar was opened), or null when it is gone
+  // the table as it is now (rows and columns may have come or gone since the panel was opened), or null when it is gone
   const live = () => (G.sh === home ? home.tables().find((t) => t.m.id === id) || null : null);
-  const withTable = (fn) => (...a) => { const t = live(); if (!t) { closeBar(); say("That table is not here any more.", null, 4000); return undefined; } return fn(t, ...a); };
-  const box = el("div", { class: "bsets" });
-  const head = barHead("Table settings: " + (live().headerText(0) ? `${live().w} columns, ${live().h.toLocaleString()} rows` : `${live().w} columns`), closeBar);
-  const check = (label, get, set, title) => { const cb = el("input", { type: "checkbox" }); cb.checked = !!get(); cb.addEventListener("change", withTable((t) => { set(t, cb.checked); rebuild(); })); return el("label", { class: "chk", title: title || "" }, cb, " " + label); };
-  const btn = (label, run, title) => el("button", { type: "button", class: "sb", text: label, title: title || "", onclick: withTable((t) => { run(t); }) });
-  const group = (name, ...kids) => el("div", { class: "grp" }, el("div", { class: "gn", text: name }), el("div", { class: "gb" }, ...kids));
-  const sel = (opts, cur, change) => { const s = el("select"); for (const [v, l] of opts) { const o = el("option", { value: v, text: l }); if (String(v) === String(cur)) o.selected = true; s.append(o); } s.addEventListener("change", withTable((t) => change(s.value, t))); return s; };
-  let shape = "";
-  const shapeOf = (t) => t.w + "|" + t.m.hdr + "|" + t.headerNames().join("\u0001");
+  const withTable = (fn) => (...a) => { const t = live(); if (!t) { closeMenu(); say("That table is not here any more.", null, 4000); return undefined; } return fn(t, ...a); };
+  const box = el("div", { class: "tpanel", id: "tpanel" });
+  const check = (label, get, set, hint) => { const cb = el("input", { type: "checkbox" }); cb.checked = !!get(); cb.addEventListener("change", withTable((t) => { set(t, cb.checked); rebuild(); })); return el("label", { class: "chk" }, cb, el("span", {}, label, hint ? el("span", { class: "hint", text: "  " + hint }) : null)); };
+  const btn = (label, run, stay) => el("button", { type: "button", class: "sb", text: label, onclick: withTable((t) => { if (!stay) closeMenu(); run(t); }) });
+  const part = (key, name, ...kids) => { const d = el("details", {}, el("summary", { text: name }), el("div", { class: "tin" }, ...kids)); d.open = tableOpen.has(key); d.addEventListener("toggle", () => { if (d.open) tableOpen.add(key); else tableOpen.delete(key); if (pop) pop.place(); }); return d; };
+  const sel = (opts, cur, change, label) => { const s = el("select", { "aria-label": label || "" }); for (const [v, l] of opts) { const o = el("option", { value: v, text: l }); if (String(v) === String(cur)) o.selected = true; s.append(o); } s.addEventListener("change", withTable((t) => change(s.value, t))); return s; };
+  let pop = null;
   function rebuild() {
-    const t = live(); if (!t) { closeBar(); return; }
-    const m = t.m; shape = shapeOf(t);
-    const colOpts = t.headerNames().map((n, i) => [i, n || colName(t.c0 + i)]);
-    let fmtCol = +(box.dataset.fc || 0); if (fmtCol >= t.w) fmtCol = 0;
-    const f = m.colFmt[fmtCol] || { kind: "auto" };
-    const setFmt = (patch, t) => { const nfm = Object.assign({}, m.colFmt); nfm[fmtCol] = Object.assign({}, f, patch); setMeta(t, { colFmt: nfm }, "Format column"); box.dataset.fc = fmtCol; rebuild(); };
-    const splitIn = el("input", { type: "text", value: box.dataset.sp || ",", size: 4, "aria-label": "Separator" }), joinIn = el("input", { type: "text", value: box.dataset.jn || " ", size: 4, "aria-label": "Join with" });
-    const splitCol = sel(colOpts, box.dataset.sc || 0, (v) => { box.dataset.sc = v; });
-    const joinBoxes = t.headerNames().map((n, i) => { const cb = el("input", { type: "checkbox", value: i }); return el("label", { class: "chk" }, cb, " " + (n || colName(t.c0 + i))); });
-    const body = el("div", { class: "gcols" },
-      group("Kind",
-        check("Has header row", () => m.hdr > 0, (t, v) => setMeta(t, { hdr: v ? Math.max(1, t.m.hdr) : 0 }, "Header row")),
-        m.hdr > 0 ? el("label", { class: "chk" }, "Header rows ", sel([[1, "1"], [2, "2"], [3, "3"]], m.hdr, (v, t) => { setMeta(t, { hdr: +v }, "Header rows"); rebuild(); })) : null,
-        check("Has row labels (first column)", () => m.rowLabels, (t, v) => setMeta(t, { rowLabels: v }, "Row labels")),
-        check("Totals row at the bottom", () => m.totals, (t, v) => setMeta(t, { totals: v }, "Totals row"))),
-      group("Looks",
-        check("Stripe rows", () => m.stripe, (t, v) => setMeta(t, { stripe: v }, "Stripe rows")),
-        check("Freeze the first column", () => m.freezeLabel, (t, v) => setMeta(t, { freezeLabel: v }, "Freeze the first column"), "It stays at the left while you scroll sideways"),
-        check("Freeze the header while scrolling", () => m.freezeHdr, (t, v) => setMeta(t, { freezeHdr: v }, "Freeze header")),
-        check("Wrap long text (tall rows)", () => m.wrap, (t, v) => { setMeta(t, { wrap: v }, "Wrap text"); if (v && G.sh.rowH !== "tall") { G.sh.rowH = "tall"; requestDraw(); } }),
-        el("label", { class: "chk" }, "Row height ", sel([["compact", "Compact"], ["normal", "Normal"], ["tall", "Tall"]], G.sh.rowH, (v) => { G.sh.rowH = v; requestDraw(); markView(); }))),
-      group("Format",
-        check("Magic format", () => m.magic, (t, v) => { setMeta(t, { magic: v }, "Magic format"); syncMagic(); }, "Numbers, sizes and dates tidied; header bold"),
-        el("div", { class: "row" }, "Column ", sel(colOpts, fmtCol, (v) => { box.dataset.fc = v; rebuild(); })),
-        el("div", { class: "row" }, sel([["auto", "As it is"], ["number", "Number"], ["percent", "Percent"], ["size", "File size"], ["date", "Date"], ["time", "Time"], ["currency", "Currency"], ["text", "Text"]], f.kind || "auto", (v, t) => setFmt({ kind: v }, t)),
-          " decimals ", sel([["", "auto"], [0, "0"], [1, "1"], [2, "2"], [3, "3"], [4, "4"]], f.dec == null ? "" : f.dec, (v, t) => setFmt({ dec: v === "" ? null : +v }, t)),
-          check("thousands", () => f.sep !== false, (t, v) => setFmt({ sep: v }, t)))),
-      group("Data",
+    const t = live(); if (!t) { closeMenu(); return; }
+    const m = t.m, top = box.scrollTop, colOpts = t.headerNames().map((n, i) => [i, n || colName(t.c0 + i)]);
+    const splitIn = el("input", { type: "text", value: box.dataset.sp || ",", size: 3, "aria-label": "Split at", oninput: (e) => { box.dataset.sp = e.target.value; } }), joinIn = el("input", { type: "text", value: box.dataset.jn === undefined ? " " : box.dataset.jn, size: 3, "aria-label": "Join with", oninput: (e) => { box.dataset.jn = e.target.value; } });
+    const splitCol = sel(colOpts, box.dataset.sc || 0, (v) => { box.dataset.sc = v; }, "Column to split");
+    const joinBoxes = t.headerNames().map((n, i) => { const cb = el("input", { type: "checkbox", value: i }); return el("label", { class: "chk in" }, cb, n || colName(t.c0 + i)); });
+    box.replaceChildren(
+      el("div", { class: "ch", text: `Table: ${plural(t.w, "column")}, ${plural(Math.max(0, t.bodyR1 - t.bodyR0 + 1), "row")}` }),
+      check("The first row holds the names", () => m.hdr > 0, (t, v) => setMeta(t, { hdr: v ? Math.max(1, t.m.hdr) : 0 }, "Header row")),
+      check("Tidy looks", () => m.magic, (t, v) => { if (v !== t.m.magic) toggleMagic(t); }, "numbers, sizes, dates"),
+      check("Totals in the last row", () => m.totals, (t, v) => setMeta(t, { totals: v }, "Totals row")),
+      check("The first column stays", () => m.freezeLabel, (t, v) => setMeta(t, { freezeLabel: v }, "Freeze the first column"), "while you scroll sideways"),
+      part("tidy", "Tidy up the data",
         btn("Trim spaces", (t) => { const n = mapTable(G.book, t, "Trim spaces", (v) => (typeof v === "string" && !(v.charCodeAt(0) === 61) ? v.trim().replace(/[ \t]{2,}/g, " ") : v)); afterEdit(); say(n ? `Tidied ${n.toLocaleString()} cells.` : "Nothing to trim.", null, 4000); }),
         btn("Remove duplicate rows", (t) => { const n = removeDuplicates(G.book, t); if (n) afterEdit(); say(n ? `Removed ${plural(n, "row")} that ${n === 1 ? "was" : "were"} exactly like an earlier one.` : "No two rows are exactly the same.", n ? { label: "Undo", run: doUndo } : null, 8000); }),
         btn("Fill empty cells down", (t) => { const n = fillDown(G.book, t, null); afterEdit(); say(n ? `Filled ${n.toLocaleString()} cells.` : "No empty cells under filled ones.", null, 4000); }),
-        el("div", { class: "row" }, btn("Split", (t) => { const n = splitColumn(G.book, t, +(splitCol.value || 0), splitIn.value || ","); afterEdit(); rebuild(); say(n ? `Split into ${n} columns.` : "Nothing to split there.", null, 4000); }), " column ", splitCol, " at ", splitIn),
-        el("div", { class: "row jr" }, btn("Join", (t) => { const cols = joinBoxes.map((l) => l.firstChild).filter((c) => c.checked).map((c) => +c.value); const n = joinColumns(G.book, t, cols, joinIn.value); afterEdit(); rebuild(); say(n ? `Joined ${n} columns.` : "Tick two or more columns to join.", null, 4000); }), " with ", joinIn, " ", ...joinBoxes)),
-      group("Table",
-        btn("Select all", selectTable),
-        btn("Copy as TSV", (t) => copyTable(t, "tsv")), btn("Copy as CSV", (t) => copyTable(t, "csv")), btn("Copy as Markdown", (t) => copyTable(t, "md")),
-        btn("Move…", moveTable), btn("Duplicate", duplicateTable),
-        btn("Open as its own tab", openTableAsTab), btn("Delete the table", deleteTable)),
-      group("Sort and filter",
-        btn("Revert sort", doRevertSort), btn("Clear filter", () => $("fclear").click()), btn("Save this filter…", saveFilterAs)));
-    box.replaceChildren(body);
+        el("div", { class: "tin" }, btn("Split", (t) => { const n = splitColumn(G.book, t, +(splitCol.value || 0), splitIn.value || ","); afterEdit(); say(n ? `Split into ${n} columns.` : "Nothing to split there.", null, 4000); }), splitCol, "at", splitIn),
+        el("div", { class: "tin" }, btn("Join", (t) => { const cols = joinBoxes.map((l) => l.firstChild).filter((c) => c.checked).map((c) => +c.value); const n = joinColumns(G.book, t, cols, joinIn.value); afterEdit(); say(n ? `Joined ${n} columns.` : "Tick two or more columns to join.", null, 4000); }), "with", joinIn, ...joinBoxes)),
+      part("table", "The whole table",
+        btn("Pick it", selectTable), btn("First order", () => doRevertSort()), btn("Save this filter…", saveFilterAs), btn("Move…", moveTable), btn("Duplicate", duplicateTable), btn("Open in its own tab", openTableAsTab),
+        btn("Copy as CSV", (t) => copyTable(t, "csv")), btn("Copy as TSV", (t) => copyTable(t, "tsv")), btn("Copy as Markdown", (t) => copyTable(t, "md")), btn("Delete the table", deleteTable)),
+      part("more", "Advanced",
+        m.hdr > 0 ? el("label", { class: "chk in" }, "Rows with names ", sel([[1, "1"], [2, "2"], [3, "3"]], m.hdr, (v, t) => { setMeta(t, { hdr: +v }, "Header rows"); rebuild(); }, "Rows with names")) : null,
+        check("The names stay at the top", () => m.freezeHdr, (t, v) => setMeta(t, { freezeHdr: v }, "Freeze header")),
+        check("The first column holds names too", () => m.rowLabels, (t, v) => setMeta(t, { rowLabels: v }, "Row labels")),
+        check("Stripes", () => m.stripe, (t, v) => setMeta(t, { stripe: v }, "Stripe rows")),
+        check("Long text on two lines", () => m.wrap, (t, v) => { setMeta(t, { wrap: v }, "Wrap text"); if (v && G.sh.rowH !== "tall") { G.sh.rowH = "tall"; requestDraw(); } }),
+        el("label", { class: "chk in" }, "Row height ", sel([["compact", "Compact"], ["normal", "Normal"], ["tall", "Tall"]], G.sh.rowH, (v) => { G.sh.rowH = v; requestDraw(); markView(); }, "Row height"))));
+    box.scrollTop = top;
   }
   rebuild();
-  openBar("table", el("div", {}, head, box));
-  barEl._refresh = () => { const t = live(); if (!t) closeBar(); else if (shapeOf(t) !== shape) rebuild(); };
+  const r = $("tmenu").getBoundingClientRect(); const shapeOf = (t) => t.w + "|" + t.m.hdr + "|" + t.headerNames().join("|"); let shape = shapeOf(tb);
+  pop = popup(at || { x: r.left, y: r.bottom + 4 }, box, () => { barEl._refresh = null; }); pop.box.classList.add("table"); pop.place();
+  barEl._refresh = () => { const t = live(); if (!t) closeMenu(); else if (shapeOf(t) !== shape) { shape = shapeOf(t); rebuild(); } };        // columns may come from another device
 }
-function syncMagic() { $("magic").setAttribute("aria-pressed", String(!!(currentTable() && currentTable().m.magic))); }
+$("tmenu").addEventListener("click", () => openTableBar());
+// The format of a column: from its header's menu
+function openFormatPanel(tb, cols, at) {
+  const id = tb.m.id, node = el("div", { class: "fpanel" });
+  const live = () => G.sh.tables().find((t) => t.m.id === id), set = (patch, clear) => { const t = live(); if (!t) return; const f = Object.assign({}, t.m.colFmt); for (const j of cols) if (clear) delete f[j]; else f[j] = Object.assign({ kind: "auto" }, f[j], patch); setMeta(t, { colFmt: f }, "Format column"); widenForFormat(t); requestDraw(); paint(); };
+  function paint() {
+    const t = live(); if (!t) return; const f = t.m.colFmt[cols[0]] || { kind: "auto" }, num = /^(number|percent|size|currency)$/.test(f.kind), dec = el("select", { "aria-label": "Digits after the point" }), sep = el("input", { type: "checkbox" });
+    for (const [v, l] of [["", "as needed"], [0, "0"], [1, "1"], [2, "2"], [3, "3"], [4, "4"]]) dec.append(el("option", { value: v, text: l })); dec.value = f.dec == null ? "" : f.dec; dec.addEventListener("change", () => set({ dec: dec.value === "" ? null : +dec.value }));
+    sep.checked = f.sep !== false; sep.addEventListener("change", () => set({ sep: sep.checked }));
+    node.replaceChildren(...[el("div", { class: "ch", text: cols.length > 1 ? `Format of ${cols.length} columns` : `Format of ${t.headerText(cols[0]) || colName(t.c0 + cols[0])}` }), ...FORMATS.map(([k, l]) => el("button", { type: "button", "aria-pressed": String((f.kind || "auto") === k), text: l, onclick: () => set({ kind: k }, k === "auto") })),
+      num ? el("label", { class: "chk" }, "Digits after the point ", dec) : null, num && f.kind !== "size" ? el("label", { class: "chk" }, sep, " 1,000 with a comma") : null].filter(Boolean));
+  }
+  paint(); popup(at, node);
+}
+function syncMagic() { /* the panel shows it */ }
 // columns wide enough for what they now show (widens only)
 function widenForFormat(tb) {
   const sh = tb.sh; G.book.activate();
@@ -8913,13 +9059,11 @@ function widenForFormat(tb) {
   }
   G.colDirty = true;
 }
-function toggleMagic() {
-  const tb = currentTable(); if (!tb) { say("There is no table here yet."); return; }
-  const on = !tb.m.magic;
-  setMeta(tb, { magic: on }, "Magic format"); syncMagic();
-  if (on) widenForFormat(tb);
-  say(on ? "Magic format is on: numbers, sizes and dates are tidied. Press Magic again to remove it." : "Magic format is off.", null, 5000);
-  if (barKind === "table") openTableBar(tb);
+// Tidy looks (it was called Magic): numbers, sizes and dates tidied, the names bold; the data stays as it is
+function toggleMagic(tb) {
+  tb = tb && tb.m ? tb : currentTable(); if (!tb) { say("There is no table here yet."); return; }
+  const on = !tb.m.magic; setMeta(tb, { magic: on }, "Tidy looks"); if (on) widenForFormat(tb);
+  say(on ? "Numbers, sizes and dates are shown tidied. The data stays as it is." : "The table is shown as it is.", null, 5000);
 }
 async function copyTable(tb, kind) {
   const rows = tb.sh.getBlock(tb.r0, tb.c0, tb.r1, tb.c1).map((r, i) => r.map((v, j) => { const x = BOOK.cellValue(tb.sh, tb.r0 + i, tb.c0 + j); return x === null ? "" : x instanceof XErr ? x.code : x; }));
@@ -9033,7 +9177,7 @@ function paintSheets() {
     t.addEventListener("contextmenu", (e) => { e.preventDefault(); menu({ x: e.clientX, y: e.clientY }, [{ label: "Rename", run: () => renameSheet(i) }, { label: "Delete this sheet", disabled: b.sheets.length < 2, run: () => deleteSheet(i) }]); });
     return t;
   }), el("button", { type: "button", class: "shtab add", title: "A new empty sheet", "aria-label": "A new sheet", text: "+", onclick: addSheet }));
-  bar.hidden = b.sheets.length < 2 && !prefs.alwaysSheets;
+  bar.hidden = b.sheets.length < 2 && !prefs.alwaysSheets && !(G.tab && G.tab.fmt === "xlsx");
   requestAnimationFrame(resizeAll);
 }
 function switchSheet(i) {
@@ -9061,32 +9205,60 @@ async function deleteSheet(i) {
   b.sheets.splice(i, 1); b.cur = Math.min(b.cur, b.sheets.length - 1); b.undoS = []; b.redoS = []; b.changed(); showSheet(); paintSheets(); afterEdit();
 }
 
-// ---- Settings (the gear) --------------------------------------------------------------------------------------------------------------------------
-function settingsWindow() {
-  const body = el("div", { class: "setbox" });
-  const row = (label, ctl, note) => el("div", { class: "srow2" }, el("label", {}, el("span", { class: "sl", text: label }), ctl), note ? el("div", { class: "snote", text: note }) : null);
-  const look = el("select", { "aria-label": "Look" }, el("option", { value: "auto", text: "Match the device" }), el("option", { value: "light", text: "Light" }), el("option", { value: "dark", text: "Dark" })); look.value = prefs.theme;
-  look.addEventListener("change", () => { prefs.theme = look.value; savePrefs(); readColors(); requestDraw(); });
-  const ui = el("select", { "aria-label": "Size of buttons and text" }); for (const v of [80, 90, 100, 115, 130, 150]) ui.append(el("option", { value: v, text: v + "%" })); ui.value = prefs.ui;
-  ui.addEventListener("change", () => { prefs.ui = +ui.value; savePrefs(); requestAnimationFrame(resizeAll); });
-  const fs = el("select", { "aria-label": "Size of the table's text" }); for (const v of [80, 90, 100, 115, 130, 150, 180]) fs.append(el("option", { value: v, text: v + "%" })); fs.value = prefs.fontScale;
-  fs.addEventListener("change", () => { prefs.fontScale = +fs.value; savePrefs(); widthCache.clear(); requestDraw(); });
-  const port = el("input", { type: "checkbox" }); port.checked = prefs.portable; port.addEventListener("change", () => { prefs.portable = port.checked; savePrefs(); });
-  const always = el("input", { type: "checkbox" }); always.checked = !!prefs.alwaysSheets; always.addEventListener("change", () => { prefs.alwaysSheets = always.checked; savePrefs(); paintSheets(); });
-  const logBox = el("pre", { class: "logbox" }); const fill = () => { logBox.textContent = logLines.slice(-200).map((l) => `${logTime(l.t)}  ${l.k}: ${l.m}`).join("\n") || "Nothing logged yet."; logBox.scrollTop = logBox.scrollHeight; }; fill();
-  body.append(
-    row("Look", look), row("Size of buttons and text", ui), row("Size of the table's text", fs),
-    row("Formulas: only functions that work everywhere", port, "On: Excel, Google Sheets and LibreOffice all have every function offered, and a saved file keeps its formulas. Off: Table reader's own extras too; saving then writes their results."),
-    row("Always show the sheet tabs", always),
-    el("div", { class: "srow2" }, el("div", { class: "sl", text: "Debug log" }), logBox, el("div", { class: "row" }, el("button", { type: "button", text: "Copy the log", onclick: async () => { try { await navigator.clipboard.writeText(logBox.textContent); say("Log copied.", null, 3000); } catch (e) { say("The browser would not let me copy."); } } }), el("button", { type: "button", text: "Clear the log", onclick: () => { logLines.length = 0; try { localStorage.removeItem(LOG_KEY); } catch (e) {} fill(); } }))),
-    el("div", { class: "snote", text: `${window.APP_VERSION} · built ${window.APP_BUILT}` + (performance.memory ? ` · memory ${Math.round(performance.memory.usedJSHeapSize / 1048576)} MB` : "") }));
-  windowBox("Settings", body);
+// ---- Save as: which kind of file, and what goes in ---------------------------------------------------------------------------------------------------------
+const SAVE_KINDS = [["csv", "CSV", "for every program"], ["xlsx", "Excel", "with its looks"], ["json", "JSON", "for programs"], ["md", "Markdown", "a table in a text"]];
+async function saveAsWindow() {
+  const t = active; if (!t || !t.book || t.loading) return; if (G.editing) commitEdit();
+  const ext = extOf(t.name), h = hiddenOf(t, "xlsx"), hid = h.rows + h.cols; let kind = t.fmt; const kinds = t.fmt === "tsv" ? [["tsv", "TSV", "as it is now"], ...SAVE_KINDS] : SAVE_KINDS;
+  const tick = (label, on, hint) => { const cb = el("input", { type: "checkbox" }); cb.checked = !!on; return [cb, el("label", { class: "hr" }, cb, el("span", {}, " " + label, hint ? el("small", { class: "hint", text: "  " + hint }) : null))]; };
+  const [only, onlyL] = tick("Only what shows", false, [h.rows ? plural(h.rows, "row") : "", h.cols ? plural(h.cols, "column") : ""].filter(Boolean).join(" and ") + (hid === 1 ? " does" : " do") + " not show now"), [vals, valsL] = tick("Results instead of formulas", t.opts.values), [form, formL] = tick("Numbers and dates written as they look", t.opts.formatted);
+  const box = el("div", { class: "kinds", role: "group", "aria-label": "Kind of file" }), paint = () => box.replaceChildren(...kinds.map(([k, l, d]) => el("button", { type: "button", "aria-pressed": String(k === kind), onclick: () => { kind = k; paint(); } }, l, el("small", { text: d })))); paint();
+  const node = el("div", {}, box, hid ? onlyL : null, valsL, formL);
+  const to = await ask("Save as", "", [{ label: "Cancel", value: null }, { label: "On this device", value: "device" }, { label: "Choose a place…", value: "cloud", primary: true }], node); if (!to) return;
+  t.opts.values = vals.checked; t.opts.formatted = form.checked; keepNow(t);
+  const same = kindForSave(t.name, t) === kind && !(kind === "xlsx" && !/^xls[xm]$/.test(ext)), name = same ? defaultFileName(t) : stemOf(defaultFileName(t)) + EXT_FOR[kind];
+  if (to === "device") return downloadCopy(name, only.checked && hid);
+  return saveFile(t, true, !!(only.checked && hid), name);
+}
+// ---- More, Settings and the person's circle: the shared shell (app-kit\SHELL.md) ------------------------------------------------------------------------------------
+const debugText = () => logLines.slice(-300).map((l) => `${logTime(l.t)}  ${l.k}: ${l.m}`).join("\n") || "Nothing logged yet.";
+function setupShell() {
+  const tb = () => currentTable();
+  Shell.setup({
+    app: APP, name: NAME, version: (window.APP_VERSION.match(/V\d[\d.]*/) || [""])[0], cloud, size: true,
+    more: () => [
+      { text: "Save as…", sub: "CSV, Excel, JSON, Markdown", run: saveAsWindow },
+      { text: "Save the looks with the file", sub: "For somebody else who opens it; your own are remembered", key: "Ctrl+Shift+S", run: () => saveState() },
+      "-",
+      { text: "Import into this file…", run: () => importFile($("open")) },
+      { text: "How this file is read…", run: howRead },
+      { text: "New table from the clipboard", run: tabFromClipboard },
+      { text: "Recently closed…", run: () => recentlyClosedMenu($("tabs")) },
+      "-",
+      { text: "Tidy looks", on: !!(tb() && tb().m.magic), run: () => toggleMagic() },
+      { text: "First order", sub: "As before sorting", off: tb() && tb().m.order ? false : "This table is not sorted", run: doRevertSort },
+      { text: "Go to a cell…", key: "Ctrl+G", run: goToCell },
+      { text: "This sheet…", sub: "Row height, a new sheet, hidden rows", run: () => { const r = $("sc").getBoundingClientRect(); sheetMenu({ x: r.left + 8, y: r.top + 8 }); } },
+      { text: "Zoom 100%", off: Math.abs(G.zoom / uiSize() - 1) < 0.01 ? "It is 100%" : false, run: () => zoomBy(uiSize() / G.zoom) },
+      { text: "Keys", run: keysWindow },
+    ],
+    lookRows: [{ kind: "amount", label: "Text in the table", min: 80, max: 180, step: 10, unit: "%", get: () => prefs.fontScale || 100, set: (v) => { prefs.fontScale = v; savePrefs(); widthCache.clear(); requestDraw(); }, def: 100 }],
+    settings: () => [
+      { title: "Formulas", rows: [{ kind: "switch", label: "Only functions every program has", help: "Excel, Google Sheets and LibreOffice know them all. Off: this program's own extras too; a file then gets their results.", get: () => prefs.portable, set: (v) => { prefs.portable = v; savePrefs(); }, def: true }] },
+      { title: "Sheets", advanced: true, rows: [{ kind: "switch", label: "Always show the sheet tabs", get: () => !!prefs.alwaysSheets, set: (v) => { prefs.alwaysSheets = v; savePrefs(); paintSheets(); }, def: false }] },
+    ],
+    debug: () => [
+      { kind: "button", about: `What this page did${performance.memory ? `. Memory: ${Math.round(performance.memory.usedJSHeapSize / 1048576)} MB` : ""}`, text: "Show the log", run: () => windowBox("What this page did", el("pre", { class: "logbox", text: debugText() })) },
+      { kind: "button", about: "For a repair", text: "Copy the log", run: async () => { try { await navigator.clipboard.writeText(debugText()); say("The log is copied.", null, 3000); } catch (e) { say("The browser would not let me copy."); } } },
+      { kind: "button", about: "Start the log anew", text: "Clear the log", run: () => { logLines.length = 0; try { localStorage.removeItem(LOG_KEY); } catch (e) {} } },
+    ],
+  });
 }
 const KEYS = [
   ["Moving", [["Arrows", "Move"], ["Ctrl+Arrow", "Jump to the next edge between data and empty"], ["Shift+Arrow", "Grow the selection"], ["Ctrl+Shift+Arrow", "Select to the edge"], ["Home, End, Ctrl+Home, Ctrl+End", "Row start, row end, A1, last cell"], ["Ctrl+G", "Go to a cell"], ["PageUp, PageDown", "A screen up or down"]]],
-  ["Selecting", [["Click, Ctrl+click, Shift+click", "A cell, add a cell, a box"], ["Click a header label", "That table's whole column"], ["Click a row label", "That table's whole row (when the table has row labels)"], ["Click a column letter or row number", "The whole sheet column or row"], ["Ctrl+A", "The table; again: the whole sheet"], ["Ctrl+Space, Shift+Space", "The column, the row"]]],
+  ["Selecting", [["Click, Ctrl+click, Shift+click", "A cell, add a cell, a box"], ["Click a header label", "That table's whole column"], ["Click the grip at a table's corner", "The whole table; drag it to move the table"], ["Drag picked row numbers or header labels", "Move rows or columns"], ["Click a row label", "That table's whole row (when the table has row labels)"], ["Click a column letter or row number", "The whole sheet column or row"], ["Ctrl+A", "The table; again: the whole sheet"], ["Ctrl+Space, Shift+Space", "The column, the row"]]],
   ["Editing", [["Type, F2, double-click", "Edit a cell"], ["Enter, Tab, Escape", "Done and move down, done and move right, cancel"], ["Alt+Enter", "A new line in a cell"], ["= in an empty cell", "Opens the formula finder"], ["Delete", "Whole rows or columns: removed, the table closes up. Anything else: emptied."], ["Backspace", "Empties the cells"], ["Ctrl+D, Ctrl+R", "Fill down, fill right"], ["Ctrl+Z, Ctrl+Y", "Undo, redo"]]],
-  ["Finding", [["Ctrl+F", "Find and replace"], ["Ctrl+Shift+F", "The filter box"], ["Ctrl+wheel, pinch", "Zoom the table"], ["Ctrl+O, Ctrl+S, Ctrl+Shift+S", "Open, save the file, save the state"]]],
+  ["Finding", [["Ctrl+F", "Find and replace"], ["Ctrl+Shift+F", "The filter box"], ["Ctrl+wheel, pinch", "Zoom the table"], ["Ctrl+O, Ctrl+S, Ctrl+Shift+S", "Open, save, save the looks with the file"]]],
 ];
 function keysWindow() {
   const box = el("div", { class: "keys" });
@@ -9280,13 +9452,13 @@ function cellCount(book) { let n = 0; for (const s of book.sheets) for (const r 
 function saveView() {
   const sh = G.sh; if (!sh) return;
   sh.view = { sel: JSON.parse(JSON.stringify(G.sel)), sx: sc.scrollLeft, sy: sc.scrollTop };
-  sh.zoom = G.zoom;
+  sh.zoom = G.zoom / uiSize();
 }
 function showSheet() {
   const b = G.book; if (!b) return;
   b.activate();
   const sh = b.sheet; G.sh = sh; if ($("acts").dataset.paste && PASTED && PASTED.sh !== sh) say("");      // the line about a paste belongs to its sheet
-  G.zoom = sh.zoom || 1; G.colDirty = true; G.mc.clear(); G.joined.clear();
+  G.zoom = (sh.zoom || 1) * uiSize(); G.colDirty = true; G.mc.clear(); G.joined.clear();
   if (!sh.fitted) { sh.fitted = true; autoFitSheet(sh); }
   const v = sh.view;
   if (v && v.sel && v.sel.ranges) G.sel = v.sel;
@@ -9325,23 +9497,20 @@ function onBookChanged(viewOnly) {
 function onViewChanged() { const t = active; if (t) { scheduleKeep(t); markChanged(t, 1); if (!isDirty(t)) rememberSoon(t); paintInfo(); } }
 function paintInfo() {
   const t = active; if (!t) return;
-  $("where").textContent = t.source === "cloud" ? "Cloud File Manager › " + (t.where || "…") : t.source === "device" ? "From this device: Save makes a copy in the Cloud File Manager" : "New table, not saved yet";
-  const st = $("state"), dirty = isDirty(t);
-  st.classList.toggle("unsaved", dirty);
+  const where = t.source === "cloud" ? "Cloud File Manager › " + (t.where || "…") : t.source === "device" ? "From this device: Save makes a copy in the Cloud File Manager" : "In no file yet: Save asks where to";
+  const st = $("state"), dirty = isDirty(t), told = [];
   let s;
   if (t.loading) s = "Opening…";
   else if (t.asleep) s = t.why ? "Not opened yet" : "";
   else if (t.big) s = dirty ? "Too big to be kept here: save it before you leave" : "Saved. Too big to be kept here while you change it: save now and then";
-  else if (dirty) s = t.source === "new" ? "Kept live here, not saved to a file yet" : "Changes kept live here, not saved to the file yet";
-  else s = t.source === "new" ? "" : t.savedAt ? `Saved ${clock(t.savedAt)}` : "Saved";
-  if (t.gone) s += "  ·  The file is not in the Cloud File Manager any more";
-  else if (t.elsewhere && dirty) s += "  ·  The file was changed somewhere else too: Save asks what to do";
-  if (t.localOnly && R.account() && t.book) s += "  ·  Only on this device: too big to follow you";
-  else if (dirty && FOLLOW.offline && R.account()) s += "  ·  The PC is away: this waits here for your other devices";
-  st.textContent = s;
+  else if (dirty) s = t.source === "new" ? "Not in a file yet" : "Not saved yet";
+  else s = t.source === "new" ? "" : t.source === "device" ? "" : t.savedAt ? `Saved ${dayAnd(t.savedAt)}` : "Saved";
+  if (t.gone) told.push("The file is not in the Cloud File Manager any more"); else if (t.elsewhere && dirty) told.push("Changed somewhere else too: Save asks what to do");
+  if (t.localOnly && R.account() && t.book) told.push("Only on this device: too big to follow you"); else if (dirty && FOLLOW.offline && R.account()) told.push("The PC is away: this waits here for your other devices");
+  st.textContent = [s, ...told].filter(Boolean).join(" · "); st.classList.toggle("unsaved", dirty); st.classList.toggle("told", told.length > 0 || t.big); $("state2").textContent = t.big ? "" : s; $("state2").classList.toggle("unsaved", dirty);
+  st.title = where + (dirty ? "\nYour changes are kept in this browser all the time; Save writes them into the file." : ""); $("name").title = where + "\nClick to rename it"; $("save").title = (t.source === "cloud" && t.writable !== false ? `Save into ${t.name}` : "Save: you choose the place") + " (Ctrl+S)";
   const sheet = G.sh;
   $("kind").textContent = sheet ? `${sheet.usedRows().toLocaleString()} rows × ${sheet.usedCols()} columns · ${t.fmt.toUpperCase()}` : "";
-  $("savestate").classList.toggle("alert", false);
 }
 function paintName() { const n = $("name"); if (document.activeElement !== n) n.value = active ? active.name : ""; n.placeholder = "Name this table"; document.title = (active ? active.name + " - " : "") + NAME; }
 function updateTools() {
@@ -9837,7 +10006,8 @@ const stemOf = (name) => name.replace(/\.[A-Za-z0-9]{1,10}$/, "");
 function kindForSave(name, t) { const k = kindOfName(name); return k === "sheet" ? "xlsx" : k === "state" || k === "text" ? (t && extOf(name) === t.ext0 && t.fmt !== "xlsx" ? t.fmt : "csv") : k; }
 // Save writes every row and column, also those a filter or Hide keeps off the screen. onlyShown (Save as, from the ⋯ menu): a file with
 // only what shows.
-async function saveFile(t = active, forceAs = false, onlyShown = false) {
+// name: what Save as offers (its ending says which kind of file)
+async function saveFile(t = active, forceAs = false, onlyShown = false, offer = "") {
   if (!t || t.loading || saving || !t.book) return false;
   if (t !== active) await activate(t);
   if (G.editing) commitEdit();
@@ -9865,9 +10035,9 @@ async function saveFile(t = active, forceAs = false, onlyShown = false) {
         t.fileId = now.ref.id; folder = now.ref.parent; if (inPlace) name = now.ref.name;                             // renamed or moved meanwhile
       }
     } else {
-      const p = await savePick(onlyShown ? defaultFileName(t).replace(/(\.[A-Za-z0-9]{1,6})$/, " (what shows)$1") : defaultFileName(t), t.typed && !onlyShown);
+      const first = offer || defaultFileName(t), p = await savePick(onlyShown ? first.replace(/(\.[A-Za-z0-9]{1,6})$/, " (what shows)$1") : first, t.typed && !onlyShown && !offer);
       if (!p) return false;
-      name = p.name; if (!/\.[A-Za-z0-9]{1,6}$/.test(name)) name += EXT_FOR[t.fmt] || ".csv";
+      name = p.name; if (!/\.[A-Za-z0-9]{1,6}$/.test(name)) name += (offer && /\.[A-Za-z0-9]{1,6}$/.exec(offer) || [EXT_FOR[t.fmt] || ".csv"])[0];
       folder = p.folderId; conflict = p.replace ? "replace" : "ask";
       if (kindOfName(name) === "sheet" && extOf(name) !== "xlsx" && !(extOf(name) === "xlsm" && t.keep && t.keep.xlsx && extOf(t.name) === "xlsm")) { note = `I can write .xlsx files, not .${extOf(name)}.`; name = stemOf(name) + ".xlsx"; conflict = "ask"; }
     }
@@ -9914,12 +10084,12 @@ async function saveFile(t = active, forceAs = false, onlyShown = false) {
   }
 }
 function failed(why) { say(`Not saved: ${String(why || "Cloud File Manager is off.").replace(/\.$/, "")}. Your table is kept on this device.`, { label: "Save a copy on this device", run: downloadCopy }, 20000); log("file", "not saved: " + why); }
-async function downloadCopy() {
+async function downloadCopy(name, onlyShown) {
   const t = active; if (!t || !t.book) return;
-  try { await needBytes(t); } catch (e) { say(e.message + '.', null, 10000); return; }
-  const name = defaultFileName(t), enc = await encodeTab(t, kindForSave(name, t), true, name);
-  downloadBlob(enc.blob, defaultFileName(t));
-  say("A copy was sent to your downloads." + (enc.note ? " " + enc.note : ""), null, 6000);
+  try { await needBytes(t); } catch (e) { say(e.message + ".", null, 10000); return; }
+  name = typeof name === "string" && name ? name : defaultFileName(t); const kind = kindForSave(name, t), enc = await encodeTab(t, kind, !onlyShown, name); if (kind === "xlsx" && !/\.xls[xm]$/i.test(name)) name = stemOf(name) + ".xlsx";
+  downloadBlob(enc.blob, name);
+  say(`${name} went to your downloads.` + (enc.note ? " " + enc.note : ""), null, 6000);
 }
 function downloadBlob(blob, name) {
   const a = el("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove();
@@ -10259,37 +10429,14 @@ const blurAfter = (fn) => (e) => { if (e.detail > 0) e.currentTarget.blur(); fn(
 $("new").addEventListener("click", blurAfter(() => newTab()));
 $("open").addEventListener("click", (e) => openChooser(e.currentTarget));
 $("save").addEventListener("click", blurAfter(() => saveFile()));
-$("savestate").addEventListener("click", blurAfter(() => saveState()));
-$("magic").addEventListener("click", blurAfter(toggleMagic));
 $("undo").addEventListener("click", blurAfter(doUndo));
 $("redo").addEventListener("click", blurAfter(doRedo));
-$("revert").addEventListener("click", blurAfter(doRevertSort));
 $("find").addEventListener("click", blurAfter(() => (barKind === "find" ? closeBar() : openFind(false))));
-$("gear").addEventListener("click", blurAfter(settingsWindow));
 $("fx").addEventListener("click", blurAfter(() => {
   if (!G.sh) return;
   if (!G.editing) startEdit(G.sel.r, G.sel.c, { mode: "edit" });
   if (G.editing) Finder.open(inputEl());
 }));
-$("more").addEventListener("click", (e) => menu(e.currentTarget, [
-  { label: "Save as…", run: () => saveFile(active, true) },
-  { label: "Save only what shows, as…", disabled: !(active && active.book && (() => { const h = hiddenOf(active, "xlsx"); return h.rows + h.cols; })()), run: () => saveFile(active, true, true) },
-  { label: "Save the looks with the file", keys: "Ctrl+Shift+S", run: () => saveState() },
-  { label: "Save a copy on this device", run: downloadCopy },
-  { label: "Write the formatted text when saving", checked: !!(active && active.opts.formatted), run: () => { if (active) { active.opts.formatted = !active.opts.formatted; keepNow(active); say(active.opts.formatted ? "Saving will write the numbers, sizes and dates as they look." : "Saving will write the data as it is.", null, 5000); } } },
-  { label: "Write formulas as their results when saving", checked: !!(active && active.opts.values), run: () => { if (active) { active.opts.values = !active.opts.values; keepNow(active); say(active.opts.values ? "Saving will write results instead of formulas." : "Saving will keep formulas as formulas.", null, 5000); } } },
-  { sep: 1 },
-  { label: "Import into this file…", run: () => importFile($("more")) },
-  { label: "How this file is read…", run: howRead },
-  { label: "New tab from the clipboard", run: tabFromClipboard },
-  { label: "Recently closed…", run: () => recentlyClosedMenu($("more")) },
-  { sep: 1 },
-  { label: "Magic format", run: toggleMagic },
-  { label: "Revert sort", run: doRevertSort },
-  { label: "Go to cell", keys: "Ctrl+G", run: goToCell },
-  { label: "Zoom 100%", run: () => zoomBy(1 / G.zoom) },
-  { label: "Keys", run: keysWindow },
-]));
 async function tabFromClipboard() {
   try { const o = await readClipboard(); if (!o.text.trim() && !o.html) { say("The clipboard is empty."); return; } const t = newTab(); Object.assign(t, { name: "Pasted table" }); pasteClip(o.text, o.html, o.compact); paintName(); renderTabs(); }
   catch (e) { say("The browser would not let me read the clipboard: open a new tab and press Ctrl+V on it."); }
@@ -10338,7 +10485,8 @@ mayWrite = () => one.mine;
 (async () => {
   registerCatalog();
   readColors();
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); requestDraw(); });
+  let size = uiSize(); if (window.CTLook) CTLook.on(() => { readColors(); if (G.sh && size !== uiSize()) { G.zoom = G.zoom / size * uiSize(); G.colDirty = true; } size = uiSize(); requestAnimationFrame(resizeAll); });
+  setupShell();
   const started = cloud.start();
   await one.take();                       // before the storage is read: the tab that had it writes first
   await startTabs();
@@ -10349,7 +10497,7 @@ mayWrite = () => one.mine;
   await handleHash();
   checkElsewhere(active); followNow("start");
   sc.focus({ preventScroll: true });
-  window.TR = { M: { mapTable, removeDuplicates, fillDown, splitColumn, joinColumns, insertTableRows, insertTableCols, deleteTableRows, deleteTableCols, deleteSheetRows, deleteSheetCols, keepOnlyShown, moveTableCols, revertSort, findBlocks, placeTable, renameInFormulas }, setLimit: (n) => { CELL_LIMIT = n; }, ensureAccount, dropTab, closeTab, activate, openCloud, FOLLOW, followNow, rememberLook, lookFor, viewOf, wake, renameTab, openColPanel, moveRowsTo, moveTableRows, deletePicked, pinnedHeads, doSortColumn, setMeta, hideSelected, showAllHidden, fillDownSelection, insertRowsAt, columnValues, R, cloud, saveView, setZoom: (z) => { zoomBy(z / G.zoom); layout(); }, xy: (r, c) => { const rc = cellRect(r, c), b = cv.getBoundingClientRect(); return { x: b.left + rc.x + rc.w / 2, y: b.top + rc.y + rc.h / 2 }; }, pasteRows, copyData, contextMenu, hitInfo, gearRect, G, tabs, get active() { return active; }, Book, Sheet, openDevice, newTab, saveFile, saveState, readTableFile, parseDelimited, parseValue, runFormula, CATALOG, FUNCS, Finder, filterRows, sortTable, startEdit, commitEdit, selectCell, doDelete, doBackspace, doUndo, doRedo, applyFilterText, openTableBar, closeBar, encodeTab, loadInto, keepNow, checkElsewhere, kindForSave, howRead, look: cellLook, readXlsx, writeXlsx, Zip, importBytes, sheetFrom, lookId, pasteClip, blockFromHtml, textRows, htmlOfCopy, setCopied: (d) => { CLIP = d; }, putLooks, Rng, compileFormula, doImport, putBlockAt, readBookFile, showZ, lookAt, displayText, encodeText, decodeBytes, saveSession, keepAllNow, Store, openFind, fx: (text) => { G.book.activate(); const r = runFormula(text, G.sh, 0, 0); return r instanceof XErr ? r.code : r instanceof Arr ? r.a : r; } };
+  window.TR = { M: { mapTable, removeDuplicates, fillDown, splitColumn, joinColumns, insertTableRows, insertTableCols, deleteTableRows, deleteTableCols, deleteSheetRows, deleteSheetCols, keepOnlyShown, moveTableCols, revertSort, findBlocks, placeTable, renameInFormulas }, setLimit: (n) => { CELL_LIMIT = n; }, ensureAccount, dropTab, closeTab, activate, openCloud, FOLLOW, followNow, rememberLook, lookFor, viewOf, wake, renameTab, openColPanel, openFormatPanel, saveAsWindow, toggleMagic, doRevertSort, uiSize, line: () => [$("state").textContent, $("say").textContent, $("state").title].join(" | "), moveRowsTo, moveTableRows, deletePicked, pinnedHeads, doSortColumn, setMeta, hideSelected, showAllHidden, fillDownSelection, insertRowsAt, columnValues, R, cloud, saveView, setZoom: (z) => { zoomBy(z / G.zoom); layout(); }, xy: (r, c) => { const rc = cellRect(r, c), b = cv.getBoundingClientRect(); return { x: b.left + rc.x + rc.w / 2, y: b.top + rc.y + rc.h / 2 }; }, pasteRows, copyData, contextMenu, hitInfo, gearRect, G, tabs, get active() { return active; }, Book, Sheet, openDevice, newTab, saveFile, saveState, readTableFile, parseDelimited, parseValue, runFormula, CATALOG, FUNCS, Finder, filterRows, sortTable, startEdit, commitEdit, selectCell, doDelete, doBackspace, doUndo, doRedo, applyFilterText, openTableBar, closeBar, encodeTab, loadInto, keepNow, checkElsewhere, kindForSave, howRead, look: cellLook, readXlsx, writeXlsx, Zip, importBytes, sheetFrom, lookId, pasteClip, blockFromHtml, textRows, htmlOfCopy, setCopied: (d) => { CLIP = d; }, putLooks, Rng, compileFormula, doImport, putBlockAt, readBookFile, showZ, lookAt, displayText, encodeText, decodeBytes, saveSession, keepAllNow, Store, openFind, fx: (text) => { G.book.activate(); const r = runFormula(text, G.sh, 0, 0); return r instanceof XErr ? r.code : r instanceof Arr ? r.a : r; } };
   window.TR_READY = true;
 })();
 })();
