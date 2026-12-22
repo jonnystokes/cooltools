@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1024 and 2026-12-22 4:21 AM appear. -->
+     Book reader V1.0.1035 and 2026-12-22 4:40 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1024</title>
+<title>Book reader V1.0.1035</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1024";
-  window.APP_BUILT = "2026-12-22 4:21 AM";
-  window.APP_NOTE = "Nothing gets lost: a second tab leaves a running import alone; an Update asks before chapters go (Add these / Keep both / Replace) and says where your place is; the place belongs to the tab and device that moved last, whatever its clock says; two books of one name keep a place each; your name for a book stays; 7 Little Robots.txt is cut at its headings";
+  window.APP_VERSION = "Book reader V1.0.1035";
+  window.APP_BUILT = "2026-12-22 4:40 AM";
+  window.APP_NOTE = "Texts come in right: words like R2D2, H2O and 20 degrees are read, FBI and NASA too, accents and Vietnamese or Romanian words as well; EPUBs keep all their chapters; Chinese books get their chapters, their order and their characters; one paragraph per line stays one paragraph; a numbered book opens at its beginning on a new device";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1138,7 +1138,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <!-- The cloud kit's indicator (file-manager\kit\cloud-kit.js): a dot and a few words, the same in every program. On a
        phone only the dot shows (base.css): its words are said once on the message line when they change (cloud.js). -->
   <cloud-status id="cloudstat"></cloud-status>
-  <div class="verbar" data-v="Book reader V1.0.1024" data-at="1797942090204" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1035" data-at="1797943219322" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -2291,29 +2291,55 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 // number); the rest is paragraphs split by blank lines, kept as they are (Jon's book reads exactly as
 // before). Since the library (2026-10-20) a book may also be: a folder of plain text files (one chapter
 // per file, in natural name order, the file name as the title) or ONE text file (split at its "Chapter"
-// heading lines when it has two or more, else one chapter, or parts by size when asked). Plain
-// documents get two fixes, never chapter files: a file with almost no blank lines reads one line per
-// paragraph, and hard-wrapped lines (Gutenberg style) are joined when asked (looksWrapped says when).
+// heading lines when it has two or more, else one chapter, or parts by size when asked). A file with
+// almost no blank lines reads one line per paragraph (chapter files too since 2026-12-22, from six lines
+// up: BR-13); hard-wrapped lines (Gutenberg style) are joined when asked, plain documents only
+// (looksWrapped says when). Chinese and Japanese books (2026-12-22, BR-10): 第十二章 as a number in a file's
+// name and as a heading, the order of such names, volumes (第一卷) as groups, two characters to a word.
 //   number(name) / isChapter(name) / nameTitle(name) / parse(name, text)   chapter files (as before)
 //   isText(name)            .txt, .text, .md
-//   natural(a, b)           name order: "2" before "10", case ignored
+//   natural(a, b)           name order: "2" before "10", 第二章 before 第十章, case ignored
 //   group(paths, root)      which files make which book (top-level folders), each in natural order; root = loose files
 //   topFolder(paths)        the deepest folder every path shares
 //   md(text) / mdSplit(text, opts)   a .md file read with the Markdown kit: what is spoken and what is shown
 //   softenMd(text)          Markdown marks stripped: only for one-line names now (plain), the kit reads the files
-//   numbered(names)         every name starts with a number
+//   numbered(names)         every name starts with a number (or 第…章, each another one)
 //   looksWrapped(text)      hard-wrapped lines?
 //   paragraphs(text, join)  a plain document's paragraphs
-//   split(text, opts)       one file to chapters: { chapters: [{ title, paras, n }], how, numbered }
+//   heading(line)           is this line a chapter heading? { n, part?, volume? } or null
+//   split(text, opts)       one file to chapters: { chapters: [{ title, paras, n, sec? }], how, numbered }
 (function chapterJs() {
   const NUMBER = /^\s*(\d+(?:\.\d+)?)/;      // "12" or "12.5" (an interlude between 12 and 13; "12.txt" is still 12)
   const TEXT_FILE = /\.txt$/i;
   const ANY_TEXT = /\.(txt|text|md)$/i;
 
-  // The chapter number from a file name (with or without its folders), or null.
+  // ---- Chinese and Japanese chapter names (BR-10, 2026-12-22) ---------------------------------------
+  // 第十二章, 第12章, 第一百零三回, 第5話: the chapter's number, in Chinese numerals (or wide digits) as in ours.
+  const CN = "0-9０-９零〇○一二两兩三四五六七八九十百千万", CN_CHAPTER = "[章回节節话話]";
+  const CN_DIGIT = { "零": 0, "〇": 0, "○": 0, "一": 1, "二": 2, "两": 2, "兩": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9 }, CN_UNIT = { "十": 10, "百": 100, "千": 1000 };
+  function cnNumber(s) {
+    s = s.normalize("NFKC");
+    if (!/[十百千万]/.test(s)) return Number(Array.from(s, (ch) => (ch in CN_DIGIT ? CN_DIGIT[ch] : ch)).join(""));      // 12, 一〇五
+    let all = 0, part = 0, d = 0;
+    for (const ch of s) {
+      if (ch in CN_UNIT) { part += (d || 1) * CN_UNIT[ch]; d = 0; }
+      else if (ch === "万") { all += (part + d) * 10000; part = d = 0; }
+      else d = ch in CN_DIGIT ? CN_DIGIT[ch] : Number(ch);
+    }
+    return all + part + d;
+  }
+  const CN_NAME = new RegExp(`^(?:\\s*正文)?\\s*第\\s*([${CN}]+)\\s*${CN_CHAPTER}`);
+  const BEFORE = "楔子|序章|序言|序幕|序|引子|前言|プロローグ", AFTER = "尾声|尾聲|终章|終章|大结局|エピローグ", EXTRA = "番外|后记|後記|あとがき";      // a prologue, an epilogue, what comes after it
+  const CN_PROLOGUE = new RegExp(`^\\s*(?:${BEFORE})(?=[\\s:：]|$)`);
+  // A name as it is sorted: 第十一章 as 第11章, a prologue before the first chapter, an epilogue and extras after the last.
+  const HAN = /[\u{3040}-\u{9FFF}]/u, CN_ANY = new RegExp(`第\\s*([${CN}]+)\\s*(?=[章回节節话話卷部集篇冊册])`, "g");
+  const CN_ENDS = [[new RegExp(`(^|[\\\\/])(?=\\s*(?:${BEFORE})(?:[\\s:：.]|$))`), "$1第0章"], [new RegExp(`(^|[\\\\/])(?=\\s*(?:${AFTER}))`), "$1第999999998章"], [new RegExp(`(^|[\\\\/])(?=\\s*(?:${EXTRA}))`), "$1第999999999章"]];
+  const sortName = (p) => (HAN.test(p) ? CN_ENDS.reduce((s, [re, to]) => s.replace(re, to), p.replace(CN_ANY, (m, n) => "第" + cnNumber(n))) : p);
+
+  // The chapter number from a file name (with or without its folders), or null; a Chinese or Japanese prologue is 0.
   function number(name) {
-    const m = NUMBER.exec(base(name));
-    return m ? Number(m[1]) : null;
+    const b = base(name), m = NUMBER.exec(b), cn = m ? null : CN_NAME.exec(b);
+    return m ? Number(m[1]) : cn ? cnNumber(cn[1]) : CN_PROLOGUE.test(b.replace(/\.[^.]*$/, "")) ? 0 : null;
   }
 
   // The file name without its folders.
@@ -2321,11 +2347,11 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return String(name || "").split(/[\\/]/).pop();
   }
 
-  // Is this a chapter file by name: a .txt with a leading number?
+  // Is this a chapter file by name: a .txt with a chapter number?
   function isChapter(name) {
     return TEXT_FILE.test(base(name)) && number(name) !== null;
   }
-  const isText = (name) => ANY_TEXT.test(base(name));
+  const isText = (name) => ANY_TEXT.test(base(name)) && !base(name).startsWith("._");      // "._1.txt": a Mac's hidden twin of the file
   const stem = (name) => base(name).replace(/\.[^.]*$/, "").trim();
 
   // The file name as a title: no folders, no extension, no leading number and separators.
@@ -2342,7 +2368,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const nl = body.indexOf("\n");
     const first = (nl < 0 ? body : body.slice(0, nl)).trim();
     const rest = nl < 0 ? "" : body.slice(nl + 1);
-    const paras = rest.split(/\n[ \t]*\n/).map((p) => p.replace(/[ \t]+\n/g, "\n").trim()).filter(Boolean);
+    const paras = isInLines(rest) ? inLines(rest) : inBlocks(rest);
     return { n, title: first || nameTitle(name) || `Chapter ${n}`, paras };
   }
 
@@ -2350,8 +2376,14 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // One collator for every compare: localeCompare with options makes a new one each call (2,406 paths took
   // 150 ms of the page that way; bigimport's 200 ms rule).
   const collator = typeof Intl !== "undefined" && Intl.Collator ? new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }) : null;
-  const natural = (a, b) => (collator ? collator.compare(String(a), String(b)) : String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" }));
-  const numbered = (names) => names.length > 0 && names.every((x) => number(x) !== null);
+  const natural = (a, b) => { a = sortName(String(a)); b = sortName(String(b)); return collator ? collator.compare(a, b) : a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }); };
+  // Chapter files, by their names: every one has a number; numbers in Chinese or Japanese names must differ too (volumes
+  // may each begin again at 第一章).
+  function numbered(names) {
+    const ns = names.map(number);
+    if (!ns.length || ns.includes(null)) return false;
+    return names.every((x) => NUMBER.test(base(x))) || new Set(ns).size === ns.length;
+  }
 
   // paths: relative paths ("Folder/Sub/1.txt" or "1.txt"). A folder every path shares is stripped
   // (a folder pick, a zip with one wrapper folder). Then each top-level sub-folder is one book, and
@@ -2651,69 +2683,138 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 
   // ---- Plain documents ----------------------------------------------------------------------------
   // Hard-wrapped (Project Gutenberg style): paragraphs between blank lines, and 70 % or more of the
-  // text lines are 50-80 characters long (20 lines at least).
-  function looksWrapped(text) {
+  // text lines are 50-80 characters long (20 lines at least, or `least`).
+  function looksWrapped(text, least = 20) {
     const lines = clean(text).split("\n").map((l) => l.trim()).filter(Boolean);
-    if (lines.length < 20) return false;
+    if (lines.length < least || lines.filter((l) => HAN.test(l)).length > lines.length / 2) return false;      // (Chinese paragraphs are that long by themselves)
     const mid = lines.filter((l) => l.length >= 50 && l.length <= 80).length;
     return mid / lines.length >= 0.7;
   }
-  // Paragraphs split at blank lines; a file with almost no blank lines (fewer than one per 30 text
-  // lines) reads one line per paragraph; join = true joins a paragraph's wrapped lines with a space.
+  // Paragraphs split at blank lines (a line of wide or no-break spaces is blank too); a file with almost no blank lines
+  // (fewer than one per 30 text lines), or one whose paragraphs are moved in with wide spaces, reads one line per
+  // paragraph; join = true joins a paragraph's wrapped lines with a space.
+  const BLANK_LINE = /\n[^\S\n]*\n/;
+  const movedIn = (lines) => lines.length >= 3 && lines.filter((l) => /^\u{3000}/u.test(l)).length >= 0.6 * lines.length;
+  const inLines = (body) => body.split("\n").map((l) => l.trim()).filter(Boolean);
+  const inBlocks = (body) => body.split(BLANK_LINE).map((p) => p.replace(/[ \t]+\n/g, "\n").trim()).filter(Boolean);
+  function perLine(body, least) {
+    const lines = body.replace(/^\s*\n|\s+$/g, "").split("\n"), text = lines.filter((l) => l.trim());
+    return movedIn(text) || (text.length >= least && lines.length - text.length < text.length / 30);
+  }
+  const isInLines = (body) => perLine(body, 6) && !looksWrapped(body, 6);      // one chapter: six lines are enough to tell (BR-13)
   function paragraphs(text, join) {
     const body = clean(text);
-    const lines = body.split("\n");
-    const textLines = lines.filter((l) => l.trim()).length, blanks = lines.length - textLines;
-    if (textLines >= 30 && blanks < textLines / 30) return lines.map((l) => l.trim()).filter(Boolean);
-    const paras = body.split(/\n[ \t]*\n/).map((p) => p.replace(/[ \t]+\n/g, "\n").trim()).filter(Boolean);
+    if (perLine(body, 30)) return inLines(body);
+    const paras = inBlocks(body);
     return join ? paras.map((p) => p.replace(/\s*\n\s*/g, " ")) : paras;
   }
 
+  // ---- Headings -----------------------------------------------------------------------------------
   // A heading line: 80 characters or fewer; "Chapter 12", "Ch. 12", "CHAPTER XII", "Chapter Twelve"
   // (a title may follow after : - . or a space), or Prologue / Epilogue / Interlude / Foreword /
-  // Preface / Afterword alone. Gives { n } (the arabic or Roman number, else null) or null.
-  const ROMAN = /^[IVXLCDM]+$/i;
-  const romanValue = (s) => { const v = { i: 1, v: 5, x: 10, l: 50, c: 100, d: 500, m: 1000 }; let t = 0; s = s.toLowerCase(); for (let i = 0; i < s.length; i++) { const a = v[s[i]], b = v[s[i + 1]] || 0; t += a < b ? -a : a; } return t; };
+  // Preface / Afterword alone. A sentence is none (BR-21): "Chapter after chapter went by.", "Chapter 3 was the longest."
+  // Chinese and Japanese (BR-10): 第十二章 朋友, 第5話, 楔子, 尾声, 番外一; 第二卷 (a volume: { volume: true }); 第一卷 第三章
+  // ({ part: "第一卷" }). Gives { n } (the arabic, Roman or Chinese number, else null) or null.
+  const ROMAN = /^(?=[IVXLC])(?:XC|XL|L?X{0,3}|C{1,3}(?:XC|XL|L?X{0,3}))(?:IX|IV|V?I{0,3})(?![\w'’])/i;
+  const romanValue = (s) => { const v = { i: 1, v: 5, x: 10, l: 50, c: 100 }; let t = 0; s = s.toLowerCase(); for (let i = 0; i < s.length; i++) { const a = v[s[i]], b = v[s[i + 1]] || 0; t += a < b ? -a : a; } return t; };
+  const TO19 = "one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen";
+  const WORD_NUMBER = new RegExp(`^(?:the\\s+)?(?:zero|(?:(?:one|two|three|a)[\\s-]hundred(?:[\\s-]and)?[\\s-])?(?:(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[\\s-]?(?:${TO19}))?|${TO19})|(?:one|two|three|a)[\\s-]hundred|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|final|[a-z])(?![\\w'’])`, "i");
+  const CN_LINE = new RegExp(`^(?:正文)?\\s*(第\\s*[${CN}]+\\s*[卷部集篇冊册])?[\\s:：]*第\\s*([${CN}]+)\\s*(${CN_CHAPTER})(.*)$`);
+  const CN_VOLUME = new RegExp(`^第\\s*[${CN}]+\\s*(?:卷|部(?!分)|集|篇|冊|册)(?:$|[\\s:：、.．·-].*$)`);
+  const CN_NAMED = new RegExp(`^(?:(?:${BEFORE}|${AFTER}|${EXTRA}|幕间|幕間)|番外篇?\\s*[${CN}]+)(?:$|[\\s:：].*$)`);
+  const CN_SENTENCE = /[，。！？；]/;
+  function asianHeading(l) {
+    if (!HAN.test(l) || l.length > 40) return null;
+    const m = CN_LINE.exec(l);
+    if (m) {
+      const [, part, n, unit, rest] = m;
+      if (rest && !/^[\s:：、.．·\-—（(【《「]/.test(rest) && (CN_SENTENCE.test(rest) || !/[章话話]/.test(unit))) return null;      // 第一章讲的是…。, 第一节课
+      return part ? { n: cnNumber(n), part } : { n: cnNumber(n) };
+    }
+    return CN_VOLUME.test(l) ? { n: null, volume: true } : CN_NAMED.test(l) ? { n: null } : null;
+  }
   function heading(line) {
     const l = line.trim();
     if (!l || l.length > 80) return null;
     if (/^(prologue|epilogue|interlude|foreword|preface|afterword)\b[.:]?\s*$/i.test(l)) return { n: null };
-    const m = /^(?:chapter|ch\.?)\s+(\S+?)(?:[.:\-–—]|\s|$)/i.exec(l);
-    if (!m) return null;
-    const w = m[1].replace(/[.:,]$/, "");
-    if (/^\d+(?:\.\d+)?$/.test(w)) return { n: Number(w) };
-    if (ROMAN.test(w)) return { n: romanValue(w) };
-    if (/^[a-z-]+$/i.test(w)) return { n: null };
-    return null;
+    const m = /^(?:chapter|ch\.?)\s+(\S.*)$/i.exec(l);
+    if (!m) return asianHeading(l);
+    const what = /^\d+(?:\.\d+)?(?![\w'’])/.exec(m[1]) || ROMAN.exec(m[1]) || WORD_NUMBER.exec(m[1]);
+    if (!what) return null;
+    const after = m[1].slice(what[0].length);
+    if (/^\s+\p{Ll}/u.test(after) && /[.!?…]["'”’]?$/.test(after)) return null;           // goes on as a sentence does
+    return { n: /^\d/.test(what[0]) ? Number(what[0]) : ROMAN.test(what[0]) ? romanValue(what[0]) : null };
+  }
+
+  // The headings of one file: [{ line, n, title, part?, volume? }]. A heading follows a blank line or another heading; right
+  // under a line of text it counts when the file has no blank lines, or when its number is the next one and a blank line follows.
+  function headings(lines, noBlanks) {
+    const out = [];
+    let next = null;
+    for (let i = 0; i < lines.length; i++) {
+      const h = lines[i].trim() && heading(lines[i]);
+      if (!h) continue;
+      const last = out[out.length - 1];
+      const free = noBlanks || i === 0 || !lines[i - 1].trim() || (last && last.line === i - 1);
+      if (!free && !(h.n !== null && h.n === next && !(lines[i + 1] || "").trim())) continue;
+      out.push(Object.assign({ line: i, title: lines[i].trim() }, h));
+      if (h.n !== null) next = h.n + 1;
+    }
+    return out;
+  }
+  // How many of the first headings are a contents list: one of them comes again further on, and nothing is written under
+  // any before that (the text under the last of them belongs to the front pages).
+  function contentsList(heads, bodyOf) {
+    const key = (h) => (h.n !== null ? "n" + h.n : h.title.toLowerCase().replace(/[\s.·…]*\d*$/, ""));
+    let empty = 0;                                          // the first headings with nothing under them
+    while (empty < heads.length && !bodyOf(empty).some((l) => l.trim())) empty++;
+    for (let k = 0; k < empty; k++) {
+      const again = heads.findIndex((h, j) => j > k && key(h) === key(heads[k]));
+      if (again > 0) return again <= empty + 1 ? again : 0;
+    }
+    return 0;
   }
 
   // One file to chapters. opts: { title (the book's, for a title page and a one-chapter file), join,
   // parts (cut a long file with no headings into parts of about 5,000 words) }. Gives { chapters:
-  // [{ title, paras, n }], how: a plain line for the log, numbered }.
+  // [{ title, paras, n, sec? }], how: a plain line for the log, numbered }. sec: the volume (第一卷) a chapter is in, for the
+  // Index's groups; a volume with text of its own before its first chapter is a chapter too.
   const PART_WORDS = 5000, PARTS_FROM = 8000;
-  const countWords = (s) => (s.match(/\S+/g) || []).length;
+  // Words; about two Chinese or Japanese characters to a word (BR-10), counted in one pass (a file may be 25 MB).
+  function countWords(s) {
+    if (!HAN.test(s)) return (s.match(/\S+/g) || []).length;
+    let han = 0, words = 0, inWord = false;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c >= 0x3040 && c <= 0x9FFF) { han++; inWord = false; }
+      else if ((c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || (c >= 0xC0 && c < 0x2000)) { if (!inWord) words++; inWord = true; }
+      else if (c !== 39 && c !== 0x2019 && c !== 45) inWord = false;
+    }
+    return words + Math.ceil(han / 2);
+  }
   function split(text, opts) {
     const o = Object.assign({ title: "Document", join: false, parts: false }, opts);
-    const body = clean(text);
-    const lines = body.split("\n");
-    const heads = [];
-    for (let i = 0; i < lines.length; i++) {
-      if (i > 0 && lines[i - 1].trim()) continue;
-      const h = heading(lines[i]);
-      if (h) heads.push({ line: i, n: h.n, title: lines[i].trim() });
-    }
+    const body = clean(text), lines = body.split("\n"), noBlanks = perLine(body, 6);
+    const parasOf = (ls) => { const b = ls.join("\n"); return noBlanks || isInLines(b) ? inLines(b) : paragraphs(b, o.join); };
+    const all = headings(lines, noBlanks);
+    const bodyOf = (list, k) => lines.slice(list[k].line + 1, k + 1 < list.length ? list[k + 1].line : lines.length);
+    const list = contentsList(all, (k) => bodyOf(all, k)), heads = all.slice(list);
     if (heads.length >= 2) {
       const chapters = [];
-      const before = lines.slice(0, heads[0].line).join("\n");
-      if (before.trim()) chapters.push({ title: o.title, paras: paragraphs(before, o.join), n: null });
+      const before = lines.slice(0, all[0].line).concat(list ? ["", ...bodyOf(all, list - 1)] : []);
+      if (before.some((l) => l.trim())) chapters.push({ title: o.title, paras: parasOf(before), n: null });
+      const front = chapters.length, volumes = heads.some((h) => h.volume || h.part);
+      let sec = "";
       heads.forEach((h, k) => {
-        const end = k + 1 < heads.length ? heads[k + 1].line : lines.length;
-        chapters.push({ title: h.title, paras: paragraphs(lines.slice(h.line + 1, end).join("\n"), o.join), n: h.n });
+        const paras = parasOf(bodyOf(heads, k));
+        if (h.volume) { sec = h.title; if (!paras.length) return; }
+        const ch = { title: h.title, paras, n: h.n };
+        if (volumes) ch.sec = h.part || sec;
+        chapters.push(ch);
       });
-      const nums = heads.map((h) => h.n);
-      const rising = nums.every((n, k) => typeof n === "number" && (k === 0 || n > nums[k - 1]));
-      const isNumbered = rising && chapters.length === heads.length;      // a title page or an unnumbered heading: chapters go by place
-      return { chapters, how: `split at ${heads.length} heading lines ("${heads[0].title}" …)${before.trim() ? " plus the text before the first" : ""}`, numbered: isNumbered };
+      const nums = chapters.map((c) => c.n);
+      const rising = nums.every((n, k) => typeof n === "number" && (k === 0 || n > nums[k - 1]));      // a title page or an unnumbered heading: chapters go by place
+      return { chapters, how: `split at ${heads.length} heading lines ("${heads[0].title}" …)${list ? ` (a contents list of ${list} lines at the front left out)` : ""}${front ? " plus the text before the first" : ""}`, numbered: rising };
     }
     const paras = paragraphs(body, o.join);
     const words = countWords(body);
@@ -2971,25 +3072,38 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 // landmarks / page-list blocks always go. Footnotes: a note reference (<a epub:type="noteref">, a link in
 // <sup>, a link whose text is a bare number or mark, a bare number in <sup>) is removed from the text; the
 // note bodies (epub:type footnote / endnote / rearnote, class footnote, an <aside>, or the target of a
-// reference) are dropped (opts.footnotes "skip", default) or read at the end of their chapter ("end").
+// reference) are dropped (opts.footnotes "skip", default) or read at the end of their chapter ("end"). A contents page
+// that links plain numbers looks the same, so what it points at is never a note, nor is anything the TOC names, an element
+// with a heading in it, or one of over 3,000 characters (BR-3, 2026-12-22); targets are kept per file (path#id). A small
+// raised figure after a number or a unit is a power (5², 20 m²), not a note's mark; readings beside characters (<rt>) go.
 // Spine items with linear="no" are not read (said in `info`). DRM: META-INF/encryption.xml naming a content
 // file, or any method but font obfuscation, or META-INF/rights.xml → refused with a plain message.
 (function epubJs() {
   const SHY = String.fromCharCode(173), NBSP = String.fromCharCode(160);
-  const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", shy: "", ensp: " ", emsp: " ", thinsp: " ", zwnj: "", zwj: "",
+  // The entities a book may use: the 96 of Latin-1 by their place, Greek letters, common signs; then the ones said otherwise.
+  const row = (from, names) => names.split(" ").map((n, i) => [n, String.fromCharCode(from + i)]);
+  const SIGNS = Object.fromEntries([...row(160, "nbsp iexcl cent pound curren yen brvbar sect uml copy ordf laquo not shy reg macr deg plusmn sup2 sup3 acute micro para middot cedil sup1 ordm raquo frac14 frac12 frac34 iquest "
+      + "Agrave Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times Oslash Ugrave Uacute Ucirc Uuml Yacute THORN szlig "
+      + "agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute icirc iuml eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml yacute thorn yuml"),
+    ...row(913, "Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Iota Kappa Lambda Mu Nu Xi Omicron Pi Rho"), ...row(931, "Sigma Tau Upsilon Phi Chi Psi Omega"),
+    ...row(945, "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigmaf sigma tau upsilon phi chi psi omega"), ...row(8592, "larr uarr rarr darr harr")]);
+  Object.assign(SIGNS, { minus: "−", infin: "∞", ne: "≠", le: "≤", ge: "≥", asymp: "≈", sum: "∑", radic: "√", hearts: "♥", spades: "♠", clubs: "♣", diams: "♦", lsaquo: "‹", rsaquo: "›", permil: "‰", oline: "‾", circ: "ˆ", tilde: "˜", fnof: "ƒ", Yuml: "Ÿ", frasl: "/" });
+  const OLD_CODES = "€ ‚ƒ„…†‡ˆ‰Š‹Œ Ž  ‘’“”•–—˜™š›œ žŸ";       // &#146;: an old book's Windows-1252 codes 128-159
+  const NAMED = Object.assign(SIGNS, { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", shy: "", ensp: " ", emsp: " ", thinsp: " ", zwnj: "", zwj: "",
     mdash: "—", ndash: "–", hellip: "…", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", sbquo: "‚", bdquo: "„", laquo: "«", raquo: "»",
     copy: "©", reg: "®", trade: "™", deg: "°", middot: "·", bull: "•", dagger: "†", Dagger: "‡", sect: "§", para: "¶", times: "×", divide: "÷",
     pound: "£", euro: "€", yen: "¥", cent: "¢", frac12: "½", frac14: "¼", frac34: "¾", iexcl: "¡", iquest: "¿", prime: "′", Prime: "″",
     eacute: "é", egrave: "è", ecirc: "ê", euml: "ë", aacute: "á", agrave: "à", acirc: "â", auml: "ä", atilde: "ã", aring: "å", aelig: "æ",
     iacute: "í", igrave: "ì", icirc: "î", iuml: "ï", oacute: "ó", ograve: "ò", ocirc: "ô", ouml: "ö", otilde: "õ", oslash: "ø", uacute: "ú",
     ugrave: "ù", ucirc: "û", uuml: "ü", ntilde: "ñ", ccedil: "ç", szlig: "ß", yacute: "ý", yuml: "ÿ", Eacute: "É", Agrave: "À", Ccedil: "Ç",
-    Ouml: "Ö", Uuml: "Ü", Auml: "Ä", AElig: "Æ", oelig: "œ", OElig: "Œ", scaron: "š", Scaron: "Š" };
+    Ouml: "Ö", Uuml: "Ü", Auml: "Ä", AElig: "Æ", oelig: "œ", OElig: "Œ", scaron: "š", Scaron: "Š" });
   const dec = (s) => (s.includes("&") ? s.replace(/&(#x([0-9a-fA-F]+)|#(\d+)|([A-Za-z][A-Za-z0-9]*));/g, (m, _, hx, dn, name) => {
-    if (hx || dn) { const n = hx ? parseInt(hx, 16) : Number(dn); return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : ""; }
+    if (hx || dn) { const n = hx ? parseInt(hx, 16) : Number(dn); if (n > 127 && n < 160) return OLD_CODES[n - 128]; return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : ""; }
     return name in NAMED ? NAMED[name] : m;
   }) : s);
   const norm = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const same = (a, b) => norm(a).toLowerCase().replace(/[^a-z0-9]+/g, "") === norm(b).toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const letters = (s) => norm(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");      // of any alphabet (BR-10: every Chinese title was "the same")
+  const same = (a, b) => letters(a) === letters(b);
 
   // ---- Paths ----------------------------------------------------------------------------------------------
   const dirOf = (p) => (p.includes("/") ? p.slice(0, p.lastIndexOf("/") + 1) : "");
@@ -3115,12 +3229,21 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   const BLOCK = new Set(["p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "li", "blockquote", "pre", "section", "article", "aside", "header", "footer",
     "nav", "figure", "figcaption", "table", "tr", "td", "th", "ul", "ol", "dl", "dt", "dd", "hr", "body", "main", "details", "summary", "address", "center", "caption", "thead", "tbody", "tfoot"]);
   const SKIP = new Set(["head", "svg", "math", "script", "style", "title", "img", "video", "audio", "object", "iframe", "canvas", "noscript"]);
+  const READING = new Set(["rt", "rp", "rtc"]);                                         // the small readings beside Japanese and Chinese characters: not read, the characters are
+  // A small raised figure as a power, or "": after 10, a number of at most three figures, a unit or one letter (5², m², x³).
+  const RAISED = { "-": "⁻", "−": "⁻", "+": "⁺" };
+  function power(before, s) {
+    const m = /^\s*([-−+]?\d{1,2})\s*$/.exec(s), b = /(?:^|[^\p{L}\p{N}.,])(?:(10)|\d?[.,]?\d{1,2}|[\d.,]*(?:mm|cm|km|ft|in|mi|mc|[a-hj-z]))$/iu.exec(before);
+    return m && b && (b[1] || m[1] === "2" || m[1] === "3") ? Array.from(m[1], (ch) => RAISED[ch] || "⁰¹²³⁴⁵⁶⁷⁸⁹"[ch]).join("") : "";
+  }
   const REF = /^\s*[[(]?\s*(?:\d{1,3}|[a-z]|[ivxl]{1,4}|[*†‡§¶#]{1,3})\s*[\])]?\s*$/i;
   const BACK = /^[\s↩↵←⏎^]+$/;
   // refIds: the ids of the note references met so far in the book (shared by every file, in reading order): a link
-  // that points back at one of them is a footnote's back-link, never a reference (external-input-bug-find 10).
-  function page(src, refIds = new Set()) {
-    const out = { blocks: [], title: "", links: 0, linkChars: 0, textChars: 0, targets: new Set() };
+  // that points back at one of them is a footnote's back-link, never a reference (external-input-bug-find 10). path: this
+  // file's name in the zip; ids are kept as "path#id". targets: Map(key -> true when the link says it is a note's).
+  function page(src, refIds = new Set(), path = "") {
+    const out = { blocks: [], title: "", links: 0, linkChars: 0, refs: 0, refChars: 0, textChars: 0, targets: new Map() };
+    const keyOf = (href) => { const r = /^[a-z][\w+.-]*:/i.test(href) ? { frag: "" } : resolve(dirOf(path), href); return r.frag ? `${r.path || path}#${r.frag}` : ""; };
     const stack = [];          // { tag, id, note, front, drop, pre, list }
     const caps = [];           // open <a> / <sup> / <title> captures: { tag, href, type, text, cls }
     let cur = [], kind = "p", level = 0, pending = [], dropcap = false, listN = 0;
@@ -3176,19 +3299,26 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
           let text = c.text;
           if (tag === "title") { if (!out.title) out.title = norm(text); continue; }
           if (tag === "a") {
-            const frag = c.href.includes("#") ? c.href.slice(c.href.indexOf("#") + 1) : "";
+            const frag = keyOf(c.href);
             // A numbered link inside a note, or one pointing back at a reference's own id, is the note's way back
             // (InDesign: <a href="#footnote-000-backlink">1</a>; Google Docs: <a href="#ftnt_ref1">[1]</a>): dropped,
             // and its target (the reference inside the story paragraph) never makes that paragraph a note.
             if (frag && !/noteref|doc-noteref/.test(c.type) && (refIds.has(frag) || (nearest("note") && (c.sup || REF.test(text))))) continue;
             const ref = /noteref|doc-noteref/.test(c.type) || (frag && (c.sup || c.supRef || REF.test(text)));
-            if (ref) { if (frag) out.targets.add(frag); if (c.id) refIds.add(c.id); continue; }
+            if (ref) {
+              if (frag) out.targets.set(frag, out.targets.get(frag) || /noteref/.test(c.type));
+              if (c.id) refIds.add(`${path}#${c.id}`);
+              out.refs++; out.refChars += text.replace(/\s+/g, "").length;
+              continue;
+            }
             if (/backlink|doc-backlink/.test(c.type) || (frag && BACK.test(text))) continue;
             if (c.href && !/^\s*$/.test(text)) { out.links++; out.linkChars += text.replace(/\s+/g, "").length; }
           } else if (tag === "sup") {
+            const up = caps[caps.length - 1], pow = up && up.tag === "a" ? "" : power(up ? up.text : (table && table.cell ? table.cell : cur).slice(-3).join(""), text);
+            if (pow) { emit(pow); continue; }
             // A mark dropped inside a link (<a href="#n1"><sup>1</sup></a>) makes that link a reference all the same,
             // so its footnote is known (external-input-bug-find 20).
-            if (REF.test(text) && !/^\s*[a-z]\s*$/i.test(text)) { const up = caps[caps.length - 1]; if (up && up.tag === "a") up.supRef = true; continue; }
+            if (REF.test(text) && !/^\s*[a-z]\s*$/i.test(text)) { if (up && up.tag === "a") up.supRef = true; continue; }
           }
           else if (tag === "span" || tag === "b" || tag === "strong" || tag === "i" || tag === "em" || tag === "big" || tag === "font") {
             if (c.drop && /^\s*[A-Za-z]\s*$/.test(text) && !cur.length && !caps.length) dropcap = true;
@@ -3214,7 +3344,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       if (/\b(footnote|endnote|rearnote)s?\b/.test(ty + " " + cls) || (/\bnote\b/.test(ty) && !/noteref/.test(ty)) || /doc-(foot|end)note/.test(ty) || tag === "aside") fr.note = true;
       if (/\b(toc|copyright-page|doc-toc)\b/.test(ty)) fr.front = true;
       if (tag === "nav" && /landmarks|page-list|doc-pagelist/.test(ty)) fr.navlist = true;
-      if (SKIP.has(tag)) fr.drop = true;
+      if (SKIP.has(tag) || READING.has(tag)) fr.drop = true;
       if (tag === "ul" || tag === "ol" || tag === "dl") fr.list = ++listN;
       const drop = /drop|initial|lettrine|first-?letter|\bcap\b/.test(cls);
       if (tag === "a" || tag === "sup" || tag === "title" || (drop && /^(span|b|strong|i|em|big|font)$/.test(tag))) {
@@ -3269,6 +3399,20 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return { title: b.pkg.title, author: b.pkg.author, spine: b.pkg.spine.length };
   }
 
+  // The blocks the note references point at: Set(block). Never a chapter (BR-3): not what the TOC names, nor, unless the
+  // link itself says it is a note's, an element with a heading in it or one of over 3,000 characters. count: once per note.
+  function noteBlocks(pages, targets, tree, count) {
+    const at = new Map(), out = new Set(), named = new Set();
+    for (const pg of pages) for (const bl of pg.blocks) for (const id of new Set(bl.ids.concat(bl.within))) { const k = `${pg.path}#${id}`; if (targets.has(k)) { if (!at.has(k)) at.set(k, []); at.get(k).push(bl); } }
+    (function walk(nodes) { for (const n of nodes) { if (n.frag) named.add(`${n.path}#${n.frag}`); walk(n.children); } })(tree);
+    for (const [k, list] of at) {
+      if (named.has(k) || (!targets.get(k) && (list.some((bl) => bl.kind === "h") || list.reduce((n, bl) => n + bl.text.length, 0) > 3000))) continue;
+      count();
+      for (const bl of list) out.add(bl);
+    }
+    return out;
+  }
+
   async function read(blob, opts) {
     const o = Object.assign({ skipFront: true, footnotes: "skip", title: "", progress: null, breathe: null }, opts);
     const b = await open(blob), pkg = b.pkg, info = [], skipped = [];
@@ -3289,7 +3433,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     for (const g of pkg.guide.concat(landmarks)) if (!g.frag && /\b(cover|toc|copyright-page|doc-toc|doc-cover)\b/.test(g.type)) frontByGuide.set(g.path, g.type.split(/\s+/).find((x) => /cover|toc|copyright/.test(x)));
     const tocNames = new Map();
     (function walk(nodes) { for (const n of nodes) { if (n.path && !n.frag && /^(table of )?contents$|^copyright/i.test(n.label)) tocNames.set(n.path, n.label); walk(n.children); } })(tree);
-    const targets = new Set(), refIds = new Set();
+    const targets = new Map(), refIds = new Set();
     let filesRead = 0, notLinear = 0, notText = 0;
     for (const ref of pkg.spine) {
       const it = pkg.items.get(ref.id);
@@ -3297,14 +3441,15 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       if (!ref.linear) { notLinear++; continue; }
       if (!/xhtml|html|xml/.test(it.type) && !/\.x?html?$/i.test(it.path)) { notText++; continue; }
       if (!b.has(it.path)) { info.push(`"${it.path}" is in the spine but not in the zip: skipped`); continue; }
-      const pg = page(await b.text(it.path), refIds);
+      const pg = page(await b.text(it.path), refIds, it.path);
       pg.path = it.path;
-      for (const x of pg.targets) targets.add(x);
+      const links = pg.links + pg.refs, linkChars = pg.linkChars + pg.refChars;      // a contents page may link plain numbers
       const stem = it.path.split("/").pop().replace(/\.[^.]*$/, "");
       pg.why = it.path === pkg.nav ? "the contents page (the nav document)" : frontByGuide.has(it.path) ? `the ${frontByGuide.get(it.path).replace("doc-", "").replace("toc", "contents").replace("-page", "")} page (the guide says so)`
         : tocNames.has(it.path) ? `"${tocNames.get(it.path)}" in the contents` : /(^|[-_. ])(toc|contents|copyright)([-_. ]|$)/i.test(stem) ? `the file name (${stem})`
-        : pg.links >= 3 && pg.textChars < 4000 && pg.linkChars / Math.max(1, pg.textChars) >= 0.5 ? `a short page of ${pg.links} links`
+        : links >= 3 && pg.textChars < 4000 && linkChars / Math.max(1, pg.textChars + pg.refChars) >= 0.5 ? `a short page of ${links} links`
         : pg.textChars < 2500 && /copyright|©|all rights reserved/i.test(pg.blocks.map((x) => x.text).join("\n")) ? "a short page saying copyright" : "";
+      if (!pg.why) for (const [k, sure] of pg.targets) targets.set(k, targets.get(k) || sure);      // what a contents page points at is no note
       pages.push(pg);
       filesRead++;
       if (o.progress) o.progress(filesRead, 0);
@@ -3314,12 +3459,14 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     if (notText) info.push(`${notText} spine item${notText === 1 ? "" : "s"} not XHTML, skipped`);
     // The blocks in reading order, front matter and notes marked
     const blocks = [];
+    let refs = 0;
+    const notesAt = noteBlocks(pages, targets, tree, () => { refs++; });
     for (const pg of pages) {
       const front = o.skipFront && !!pg.why;
       let kept = 0;
       for (const bl of pg.blocks) {
         bl.file = pg.path; bl.fileTitle = pg.title;
-        if (!bl.note && (bl.ids.some((x) => targets.has(x)) || bl.within.some((x) => targets.has(x)))) bl.note = true;
+        if (notesAt.has(bl)) bl.note = true;
         const fa = frontAnchors.get(pg.path);
         if (fa && (bl.ids.some((x) => fa.has(x)) || bl.within.some((x) => fa.has(x)))) bl.front = true;
         bl.skip = bl.navlist || (o.skipFront && (front || bl.front));   // a landmarks / page-list nav never reads; toc / copyright blocks and pages by the choice
@@ -3386,7 +3533,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     }
     // The chapters
     const chapters = [];
-    let empty = [], notes = 0, refs = targets.size;
+    let empty = [], notes = 0;
     cuts.forEach((c, k) => {
       const end = k + 1 < cuts.length ? cuts[k + 1].at : blocks.length;
       const own = blocks.slice(c.at, end).filter((x) => !x.skip);
@@ -3437,7 +3584,8 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 //   nine eight two three; January 2025 -> January twenty twenty-five (years only in a clear date);
 //   300 BC -> three hundred B C; $5.2M -> five point two million dollars; 30km -> thirty kilometers;
 //   x2 -> times two; -10 -> minus ten; 007 -> zero zero seven; 3D -> three D; 20-year-old keeps its
-//   hyphens. Roman numerals have no digits and are left alone.
+//   hyphens; 12/22/2026 and 2026-12-22 -> December twenty-second twenty twenty-six; 555-1234 -> five five five, one two
+//   three four. Roman numerals have no digits and are left alone.
 (function () {
   const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
     "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
@@ -3523,6 +3671,17 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return parts.length === 1 ? parts[0] : parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1];
   }
 
+  // A date in figures -> "December twenty-second twenty twenty-six", or "" when it is none. American order; a first number
+  // over 12 can only be the day.
+  function date(y, m, d) {
+    if (+m > 12 && +d <= 12) [m, d] = [d, m];
+    if (+m < 1 || +m > 12 || +d < 1 || +d > 31) return "";
+    return `${MONTHS.split("|")[+m - 1]} ${ordinal(d)} ${y.length === 4 ? year(y) : +y ? (+y < 10 ? "oh " : "") + under100(+y) : "two thousand"}`;
+  }
+  // A phone number's groups, digit by digit. 300-1000 (both end in 0) and 980-1066 (years close together) are ranges.
+  const phone = (groups) => groups.filter(Boolean).map(digits).join(", ");
+  const isRange = (a, b, before) => ((/0$/.test(a) && /0$/.test(b)) || (+b >= 1000 && +b - +a <= 300)) && !/(?:call|phone|dial|number|text)\W*(?:\w+\W+)?$/i.test(before);
+
   const NAMED = { "1/2": "one half", "1/3": "one third", "2/3": "two thirds", "1/4": "one quarter", "3/4": "three quarters" };
   function fraction(n, d, asWords) {
     n = Number(n); d = Number(d);
@@ -3575,6 +3734,12 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     t = t.replace(re(`\\b(${MONTHS})\\s+(\\d{4})\\b`), (_, mon, yr) => `${mon} ${year(yr)}`);
     t = t.replace(/\b([Yy]ear)\s+(\d{4})\b/g, (_, w, yr) => `${w} ${year(yr)}`);
     t = t.replace(/\b(\d{3,4})\s?(AD|BC|BCE|CE)\b/g, (_, yr, era) => `${year(yr)} ${era.split("").join(" ")}`);
+
+    // Dates in figures: 12/22/2026, 12/22/26, 2026-12-22; phone numbers: 1-800-555-1234, (555) 123-4567, 555-1234
+    t = t.replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})\b/g, (all, m, d, y) => { const w = date(y, m, d); return w ? sp(w) : all; });
+    t = t.replace(/\b(\d{4})-(\d{2})-(\d{2})\b(?!-)/g, (all, y, m, d) => { const w = +m <= 12 ? date(y, m, d) : ""; return w ? sp(w) : all; });
+    t = t.replace(/(^|[^\w.,/-])(\+?)(?:(\d{1,2})[ .-])?(?:\((\d{3})\) ?|(\d{3})[ .-])(\d{3})[ .-](\d{4})(?![\w-])/g, (all, pre, plus, land, a, b, c, d) => (!plus && !a && /\d \d/.test(all) ? all : pre + sp((plus ? "plus " : "") + phone([land, a || b, c, d]))));
+    t = t.replace(/(^|[^\w.,/-])(\d{3})-(\d{4})(?![\w,%-]|\.\d)/g, (all, pre, a, b, at, s) => (isRange(a, b, s.slice(Math.max(0, at - 24), at + pre.length)) ? all : pre + sp(phone([a, b]))));
 
     // Decades: 1990s, '90s, 20s
     t = t.replace(/(^|[^\w.])['’]?(\d{0,2}\d0)['’]?s\b/g, (_, pre, d) => pre + sp(plural(d.length === 4 ? year(d) : cardinal(d))));
@@ -3640,8 +3805,8 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 // removed, as written, each once); TEXT.speech(text, opts) just the text; TEXT.speakable(text) says
 // whether a piece makes any sound (letters or digits); TEXT.options(SETTINGS) builds opts from the
 // settings. The stored book is never changed: all of this happens at speaking time. The rules, in
-// order: watermarks (word by word, then the lead-in phrases: TEXT.RULES holds the built-in lists, the
-// Watermark rules setting may replace them), <Item> brackets, footnote marks [1], underscores,
+// order: accents joined to their letters, signs (℃, №, 5²), watermarks (word by word, then the lead-in phrases: TEXT.RULES holds the built-in lists, the
+// Watermark rules setting may replace them; real words that look like junk stay either way), <Item> brackets, footnote marks [1], underscores,
 // scraper glue ("3!I think"), sound effects (~BOOM~ -> "Boom!"), ALL-CAPS words read as ordinary
 // words, the comma after a speech verb ("said, spreading"), numbers to words (numbers.js), the
 // spelling replacements, and a full stop when the piece ends without one.
@@ -3699,7 +3864,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       "/[a-z][0-9]/i",                          // a letter followed by a digit: ker1, B1n
     ],
     keep: [
-      "novel", "novels", "novella", "novellas", "novelist", "novelists", "novelty", "novelties", "novelistic",
+      "novel", "novels", "novella", "novellas", "novelist", "novelists", "novelty", "novelties", "novelistic", "novelette", "novelettes", "novela", "novelas", "novelle", "novellen", "novelă",
       "/^[x×][0-9]+$/i",                        // x2, x10
       "/^[a-z]+[(]s[)]?$/i",                    // item(s) (the bare word loses its closing bracket)
     ],
@@ -3762,12 +3927,57 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       }),
       bad,
     };
+    // For the real words (below), with the built-in lists and with edited ones:
+    c.codeRules = new Set(c.words.filter((r) => r.test("qz7")));    // the rules about any letter with a digit after it
+    c.promo = new Set(lines(rules.phrases === undefined ? RULES.phrases : rules.phrases).join(" ").toLowerCase().match(/[a-z]{4,}/g) || []);   // the words of the sites' own lines ("updated", "visit")
     compiled.set(rules, c);
     if (bad.length && typeof g.log === "function") g.log("text", `watermark rules not usable: ${bad.join("; ")}`);
     return c;
   }
 
-  const bareOf = (w) => w.replace(/^[^\p{L}\p{N}#$€£+-]+|[^\p{L}\p{N}%]+$/gu, "");
+  // ---- Real words that look like junk to the lists (BR-7, 2026-12-22) ------------------------------
+  // The lists were made for one site's disguised names; other books hold R2D2, H2O, −5, Nguyễn, hǎo and Brașov. These stay
+  // whatever the lists say (an edited list too), unless the word spells a site once its extra marks are gone.
+  // A code: capitals with digits (C3PO, D1-3-2, GV-K990, F16s), a name with a number (Windows10), a version (v2.5), one small
+  // letter with a number (i7, b12; not "e1", the end of a disguised "novel"), a few other small ones.
+  const CODE = /^(?:[A-Z0-9]+(?:[-./][A-Z0-9]+)*s?|[A-Z][a-z]{3,}[0-9]{1,4}|v[0-9]+(?:[.][0-9]+)*|(?!e1$)[a-z][1-9][0-9]{0,2})$/;
+  const SMALL_CODES = new Set("mp3 mp3s mp4 mp4s h2o co2 o2 x86 x64 p2p b2b md5 utf8 h264 h265".split(" "));
+  const isCode = (w) => w.replace(/['’][sS]$/, "").split(/[-/]/).every((p) => CODE.test(p) || SMALL_CODES.has(p) || !/[a-z][0-9]/i.test(p));
+  // Figures and signs without letters (−5, ≤), a Greek unit (5Ω, 80μm), a Greek letter alone or with a word (α, ω_ω, κ-complete).
+  const FIGURES = /^(?=.*[\d−≈≠≡≤≥∞√∑])[\d\p{P}\p{Sc}+<=>^|~×÷±−∙√∑∏∆∂∫∞≈≠≡≤≥]+$/u;
+  const UNIT = /^[\d.,]*[kM]?(?:Ω|μ[A-Za-z]{1,2})$/u, GREEK = /^(?:[\p{sc=Greek}ℵ][\p{No}\d]*|[A-Za-z]{3,})$/u;
+  // Latin letters whose mark is part of the letter, as the plain letter they look like (to see a site's name behind them).
+  const LOOKS = { "ə": "e", "ɛ": "e", "ǝ": "e", "ɔ": "o", "ɓ": "b", "ƀ": "b", "ɗ": "d", "đ": "d", "ƒ": "f", "ƙ": "k", "ƥ": "p", "ƴ": "y", "ƈ": "c", "ɳ": "n", "ŋ": "n", "ɾ": "r", "ɱ": "m", "ı": "i", "ł": "l", "ø": "o" };
+  const unmarked = (w) => w.normalize("NFD").replace(/\p{M}/gu, "");
+  const plainOf = (w) => Array.from(unmarked(w), (ch) => LOOKS[ch.toLowerCase()] || ch).join("");
+  const LATIN_WORD = /^[\p{sc=Latin}\p{M}'’-]+$/u, PLAIN_WORD = /^[A-Za-zÀ-ÿĀ-ſẞ'’-]+$/;
+  const LOOSE = /\p{L}\p{M}+/gu, TONED = /^[aeioumn][\u{300}-\u{304}\u{30C}\u{323}]+$/iu;   // marks no letter of their own exists for: only tone marks on a vowel, m or n (Yoruba), never "S̈"
+  const SITE = /novel|freeweb|webn|panda/i;
+  // A word of a language with extra marks: plain letters with marks, and without them no site's name or line. marks: this
+  // chapter is in such a language (marked() below), so its other letters (ə, ɓ) are real too.
+  function isForeign(w, c, marks) {
+    const plain = LATIN_WORD.test(w) ? plainOf(w) : "";
+    if (!plain || SITE.test(plain) || c.words.some((r) => r.test(plain))) return false;
+    return !!marks || (PLAIN_WORD.test(unmarked(w)) && !c.promo.has(plain.toLowerCase()) && (w.match(LOOSE) || []).every((x) => TONED.test(x.normalize("NFD"))));
+  }
+  // w: a word holding a letter of the Characters list; bare: without the marks around it.
+  function isReal(w, bare, c, marks) {
+    if (!c.chars.test(bare)) return FIGURES.test(w);
+    return FIGURES.test(w) || UNIT.test(bare) || bare.split(/[-_/]/).every((p) => GREEK.test(p) && !SITE.test(p)) || isForeign(bare, c, marks);
+  }
+  // Is this chapter in a language with letters the Characters list calls junk? Eight such words at least, and one word in twenty.
+  function marked(paras, rules) {
+    const c = compile(rules);
+    let all = 0, odd = 0;
+    if (c.chars) for (const p of paras || []) for (const w of String(p).normalize("NFC").split(/\s+/)) {
+      if (!LETTER.test(w)) continue;
+      all++;
+      if (c.chars.test(w) && isForeign(bareOf(w), c, true)) odd++;
+    }
+    return odd >= 8 && odd >= all / 20;
+  }
+
+  const bareOf = (w) => w.replace(/^[^\p{L}\p{N}#$€£+-]+|[^\p{L}\p{M}\p{N}%]+$/gu, "");
   // Is this (the bare word, possessive gone) a real word on the keep list? A hyphenated word is kept
   // when each part is kept or matches no words pattern.
   function kept(bare, c) {
@@ -3777,27 +3987,27 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   }
   // Is this word (as written, between spaces) a watermark? In Chinese, Japanese or Korean text the odd characters are ordinary
   // (，！？、 are its marks, and a whole paragraph has no space in it): there only the words rules apply, to words with none of its letters.
-  function junk(w, c, asian) {
+  function junk(w, c, asian, marks) {
     c = c && c.words ? c : compile(c);
     if (asian && CJK.test(w)) return false;
-    if (!asian && c.chars && c.chars.test(w)) return true;
     const bare = bareOf(w);
-    return c.words.some((r) => r.test(w) || r.test(bare)) && !kept(bare, c);
+    if (!asian && c.chars && c.chars.test(w) && !isReal(w, bare, c, marks)) return true;
+    return c.words.some((r) => (r.test(w) || r.test(bare)) && !(c.codeRules.has(r) && isCode(bare))) && !kept(bare, c);
   }
 
   // The watermark stage: junk words go (a real word of three or more letters glued in front of one is
   // kept: "spoke.<site>"; two letters would also rescue the "eb." of "eb.n\ovel"), then the phrases
   // that led up to them. Every removal is pushed to `skipped` (once each).
-  function skipWatermarks(t, c, skipped, asian) {
+  function skipWatermarks(t, c, skipped, asian, marks) {
     const seen = new Set(skipped);
     const note = (w) => { if (!seen.has(w)) { seen.add(w); skipped.push(w); } };
     const kept = [];
     for (const w of t.split(/\s+/)) {
       if (!w) continue;
-      if (!junk(w, c, asian)) { kept.push(w); continue; }
+      if (!junk(w, c, asian, marks)) { kept.push(w); continue; }
       note(w);
       const glued = /^(~[^~]+~|[\p{L}'’-]{3,}[.?!…]+["'”’]?)(.+)$/u.exec(w);
-      if (glued && !junk(glued[1], c, asian)) kept.push(glued[1]);
+      if (glued && !junk(glued[1], c, asian, marks)) kept.push(glued[1]);
       kept.push(GONE);
     }
     // A mark with no letters between two removed words (", " in "ραпdα -n૦νe| , c૦m") was part of them.
@@ -3806,6 +4016,15 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     for (const re of c.phrases) t = t.replace(re, (m) => { const shown = m.split(GONE).join(" ").replace(/\s+/g, " ").trim(); if (shown) note(shown); return " "; });
     return t.split(GONE).join(" ");
   }
+
+  // ---- Signs a voice has no word for ----------------------------------------------------------------
+  // 20℃ is said as 20°C, № 5 as number 5, ™ not at all, 5² and 20 m² as squared, 10⁶ as to the power of 6 (a small figure
+  // after a word is a note's mark: left alone).
+  const SQUARED = /(?<=(?:^|[^\p{L}\p{N}])(?:[\d.,]*\d|\d*(?:[a-z]|mm|cm|km|ft|in|mi|mc)))\s?([²³])(?!\p{N})/giu;
+  const RAISED = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const signs = (t) => (/[℃℉№™℠]/.test(t) ? t.replace(/℃/g, "°C").replace(/℉/g, "°F").replace(/№\s?(?=\d)/g, "number ").replace(/(?<=[\p{L}\p{N}])[™℠]/gu, "") : t);
+  const powers = (t) => (/[⁰¹²³⁴-⁹]/.test(t) ? t.replace(SQUARED, (_, x) => (x === "²" ? " squared" : " cubed"))
+    .replace(/(?<=\d)(⁻?)([⁰¹²³⁴-⁹]{1,2})/g, (_, minus, x) => ` to the power of ${minus ? "minus " : ""}${Array.from(x, (ch) => RAISED.indexOf(ch)).join("")}`) : t);
 
   // ---- Sound effects: ~BOOM~, ~SHUA~SHUA~, or one capitalised word repeated (BOOM BOOM) ------------
   // said as words: "Boom!", "Shua, shua!". A shouted sentence in capitals is not an effect (capsDown).
@@ -3816,7 +4035,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     else if (/^~[^~\s]+(?:~\s*[^~\s]+)+~?$/.test(s)) words = s.split("~").map((x) => x.trim()).filter(Boolean);
     else if (/^[A-Z]{3,}(?:[ -][A-Z]{3,})*[.!]*$/.test(s)) {
       words = s.replace(/[.!]+$/, "").split(/[ -]/);
-      if (new Set(words).size > 1) words = null;
+      if (new Set(words).size > 1 || isAbbreviation(words[0], "", "")) words = null;
     }
     if (!words || !words.length || !words.some((w) => LETTER.test(w))) return t;
     const out = words.map((w) => (w === w.toUpperCase() ? w.toLowerCase() : w)).join(", ");
@@ -3825,15 +4044,28 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 
   // ---- ALL-CAPS words as ordinary words --------------------------------------------------------
   // "YOU DID WHAT?" goes to the voice in lower case (it stumbles on capitals); a sentence start keeps
-  // its capital, "I'LL" keeps its I. Left alone: the abbreviations below, Roman numerals of I V X, and a
-  // word right after a number ("9 AM", "300 BC").
-  const CAPS_KEEP = new Set(["VIP", "WSA", "OK", "TV", "DNA", "CEO", "USA", "UK"]);
+  // its capital, "I'LL" keeps its I. Left alone: Roman numerals of I V X, a word right after a number ("9 AM", "300 BC"),
+  // the letters of a code ("GV-K990"), a rank ("SSS-rank"), and abbreviations (BR-26, 2026-12-22): the ones below, and two
+  // to five letters without a vowel (FTL, CCTV; also LED and UPS) between words that are not capitals. A list, not a rule, for those with a
+  // vowel: a book full of HONG, DENG and HUA would have its sounds spelled out.
+  const CAPS_KEEP = new Set(("VIP WSA OK TV DNA CEO USA UK "
+    + "ABC ADHD AFK AI AKA AOE API ASAP ATM BBC BBQ BIOS CFO CIA CIO CNN CPR CPU CTO DIY DJ DOA DVD ECG EEG EKG EMP EMT ESP ETA EU EXP FAQ FBI FIFA GIF GMO GPA GPS GPU GUI HIV HR HTML HUD IBM ICBM ICU ID IED IMF IOU IPO IQ IRS "
+    + "ISBN ISO ISP JFK JPEG KFC LAPD LCD LLC MBA MMO MMORPG MRI NASA NATO NBA NBC NGO NHS NPC NSA NYC NYPD OCD OMG PDF PHD PR PSA PTSD PVE PVP RNA RPG SMS SOS SSD SUV TNT UAV UFO UI UN UNESCO UNICEF URL USB UV VPN VR "
+    + "WIFI WTF WWI WWII XO XP YMCA").split(" "));
   const ROMAN = /^X{0,3}(?:IX|IV|V?I{0,3})$/;
+  const NO_VOWEL = /^[B-DF-HJ-NP-TV-XZ]{2,5}$/;
+  const NOISE = /([FHMNRSZ])\1|^(?:[BCGKPS]R|[CGPST]H|CK|MR|MRS|MS|DR|ST|JR|SR|VS|MT|LT|SGT|CPT|H?RN?GH|NGH|HM+|HMP[FH]|PST|PSH+T?|SHT|TSK|TCH|PF+T?|ZT)$/;   // sounds (GRRR, BZZT, HMPH), and the ones a voice says as words (MR, DR)
+  function isAbbreviation(w, before, after) {
+    if (CAPS_KEEP.has(w)) return true;
+    if (w === "US") return /\b[Tt]he\s$/.test(before);
+    if (/^S{2,3}$/.test(w)) return /^[- ](?:rank|level|grade|tier|class)/i.test(after);
+    return (w === "LED" || w === "UPS" || (NO_VOWEL.test(w) && !NOISE.test(w))) && !/[A-Z]{2,}[^A-Za-z0-9]*$/.test(before) && !/^[^A-Za-z0-9]*[A-Z]{2,}/.test(after);
+  }
   function capsDown(t) {
     return t.replace(/(^|[^A-Za-z0-9])([A-Z][A-Z'’]*[A-Z])(?![A-Za-z0-9])/g, (m, pre, w, at, all) => {
-      if (CAPS_KEEP.has(w) || ROMAN.test(w)) return m;
-      const before = all.slice(0, at + pre.length);
-      if (/\d\s?$/.test(before)) return m;
+      const before = all.slice(0, at + pre.length), after = all.slice(at + m.length);
+      if (ROMAN.test(w) || /\d(?:\s?|-)$/.test(before) || /^-[A-Z]*\d/.test(after)) return m;
+      if (isAbbreviation(w.replace(/['’]S$/, ""), before, after)) return pre + w.replace(/(['’])S$/, "$1s");
       let low = w.toLowerCase();
       const b = before.replace(/[\s"'”’)\]~*-]+$/, "");
       if (/^i['’]/.test(low)) low = "I" + low.slice(1);
@@ -3903,14 +4135,14 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   function clean(raw, opts) {
     const o = Object.assign({}, DEFAULTS, opts);
     const skipped = [];
-    let t = String(raw == null ? "" : raw).replace(ZERO_WIDTH, "").replace(/&nbsp;/gi, " ");
+    let t = signs(String(raw == null ? "" : raw).normalize("NFC").replace(ZERO_WIDTH, "").replace(/&nbsp;/gi, " "));   // NFC: "e" + accent (as Macs store it) is one letter
     const cjk = isAsian(t), asian = cjk || !!o.lang;
-    if (o.skipWatermarks) t = skipWatermarks(t, compile(o.rules), skipped, asian);
+    if (o.skipWatermarks) t = skipWatermarks(t, compile(o.rules), skipped, asian, o.marks);
     if (asian) {   // the steps below are about English: numbers as English words, capitals, speech verbs
       t = replacements(t.replace(/[~_<>]/g, " ").replace(/\[\d{1,2}\]/g, ""), o.spelling).replace(/\s+/g, " ").trim();
       return { text: speakable(t) ? (cjk ? asianStop(t) : endStop(t)) : t, skipped };
     }
-    t = t.replace(/_/g, " ").replace(/\[\d{1,2}\]/g, "")
+    t = powers(t).replace(/_/g, " ").replace(/\[\d{1,2}\]/g, "")
       .replace(/([a-z0-9][!?])(?=[A-Z])/g, "$1 ")
       .replace(/(^|\s)<\s(?=\d)/g, "$1less than ").replace(/(^|\s)>\s(?=\d)/g, "$1more than ")
       .replace(/[<>]/g, " ");
@@ -3925,7 +4157,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   }
 
   g.TEXT = {
-    RULES, compile, junk, effects, capsDown, speechComma, replacements, endStop, speakable, options, clean,
+    RULES, VERBS, compile, junk, marked, effects, capsDown, speechComma, replacements, endStop, speakable, options, clean,
     speech: (raw, opts) => clean(raw, opts).text,
   };
 })();
@@ -3949,7 +4181,8 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 // PIECES.chunks(speech) cuts a piece's speech into the chunks the voice makes it in (step 5c): whole
 // sentences packed up to CHUNK characters, a chunk under CHUNK_MIN merged into its shorter neighbour
 // when that stays under CHUNK + CHUNK_MIN / 2; a chunk never breaks a sentence (an over-long one stays
-// whole). The piece stays one piece on the page and in the stream; the player makes the chunks in
+// whole), and the small tag after a closing speech mark ("…?" asked the cat.) never starts one: it goes with the speech
+// before it (2026-12-22). The piece stays one piece on the page and in the stream; the player makes the chunks in
 // parallel and appends each as it is ready.
 // Other languages (2026-12-20, OTHER-LANGUAGES.md; the Voice Kit's rule): each piece has a `lang`, the language of its
 // script (null for Latin letters: the reading voice's own; "zh", "ja", "ko", "ru" ...), and a paragraph span that mixes
@@ -4156,11 +4389,12 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const skipped = [], seen = new Set();
     const items = [];
     const junk = o.langs ? junkOf(o.text) : null;
+    if (junk && TEXT.marked && TEXT.marked(paras, o.text && o.text.rules)) o.text = Object.assign({}, o.text, { marks: true });   // a language with extra letters (Azerbaijani): its words are no junk
     const make = (para, from, to, shown, title, lang) => {
       const c = TEXT.clean(shown, lang ? Object.assign({}, o.text, { lang }) : o.text);
       for (const w of c.skipped) if (!seen.has(w)) { seen.add(w); skipped.push(w); }
       if (!c.text && c.skipped.length && TEXT.speakable(shown)) return null;      // only a watermark: nothing to read
-      const spoken = c.skipped.reduce((s, w) => s.split(w).join(" "), shown);     // the words that count: not the watermarks
+      const spoken = c.skipped.reduce((s, w) => s.split(w).join(" "), c.skipped.length ? shown.normalize("NFC") : shown);     // the words that count: not the watermarks
       const p = { chapter: ch.c != null ? ch.c : ch.n, parts: [{ para, from, to, text: shown, speech: c.text, words: words(spoken) }], lang: lang || null };
       if (title) p.title = true;
       return finish(p);
@@ -4209,12 +4443,33 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 
   const split = (piece) => piece.parts.map((part) => finish({ chapter: piece.chapter, parts: [part], lang: piece.lang || null, ...(piece.title ? { title: true } : {}) }));
 
+  // For the chunks: the sentences, each small tag after a closing speech mark joined to its speech, whatever the size (up to
+  // TAG_ROOM characters in all, for a tag that runs on and on). A tag starts with a small letter, or names who speaks
+  // ("Lin Mu asked."); in Chinese and Japanese with a word of saying close by.
+  const TAG_ROOM = 300, SPEECH_END = /["'”’」』]$/;
+  const ASIAN_TAG = /^(?:と|って|[^。！？，、：；“「『]{0,12}?[说道问喊叫答笑叹吼説問])/;
+  let namedTag = null;
+  function isTag(s) {
+    if (/^\p{Ll}/u.test(s) || ASIAN_TAG.test(s)) return true;
+    if (!namedTag && globalThis.TEXT && TEXT.VERBS) namedTag = new RegExp(`^(?:[^\\s,.!?]+\\s+){1,4}(?:${TEXT.VERBS})\\b`);
+    return !!namedTag && s.length <= 60 && namedTag.test(s);
+  }
+  function withTags(t, spans) {
+    const out = [];
+    for (const s of spans) {
+      const last = out[out.length - 1];
+      if (last && s.to - last.from <= TAG_ROOM && SPEECH_END.test(t.slice(last.from, last.to)) && isTag(t.slice(s.from, s.to))) last.to = s.to;
+      else out.push({ from: s.from, to: s.to });
+    }
+    return out;
+  }
+
   // The chunks of a speech text: [{ from, to, text }] in its characters (one chunk when it fits).
   function chunks(speech, max) {
     const t = String(speech || ""), lim = limit(speech, max || CHUNK), min = Math.round(lim / 2);
     const whole = trim(t, 0, t.length);
     if (!whole) return [];
-    const out = whole.to - whole.from <= lim ? [whole] : pack(t, sentences(t), lim, null);
+    const out = whole.to - whole.from <= lim ? [whole] : pack(t, withTags(t, sentences(t)), lim, null);
     for (let i = 0; i < out.length && out.length > 1; i++) {
       if (out[i].to - out[i].from >= min) continue;
       const prev = out[i - 1], next = out[i + 1];
@@ -4389,10 +4644,13 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 // deflated entries only, no encryption. Zip64 is read throughout (a Voice_data.zip with every voice
 // passes 4 GB): the zip64 end record and each entry's zip64 sizes and offset. ZIP.source is this file
 // as text, so a worker can run it too (book.js's import worker). Node 18+ has Blob, Response and
-// DecompressionStream too, so the tests run this as it is.
+// DecompressionStream too, so the tests run this as it is. ZIP.decode(bytes) gives a text file's text whatever it is
+// written in, ZIP.sniff(bytes) names that from its first piece (a file read in pieces: book.js). A Mac's hidden files
+// ("__MACOSX/", "._x.txt", ".DS_Store") are not listed.
 (function zipJs() {
   const EOCD = 0x06054b50, EOCD64 = 0x06064b50, EOCD64_LOCATOR = 0x07064b50, CENTRAL = 0x02014b50, LOCAL = 0x04034b50;
   const MAX32 = 0xFFFFFFFF;
+  const HIDDEN = /(?:^|\/)(?:__MACOSX\/|\._|\.DS_Store$)/;      // what a Mac puts beside the files of its zips: never listed (BR-23)
   const utf8 = new TextDecoder();
   const view = async (blob, start, end) => new DataView(await blob.slice(start, end).arrayBuffer());
 
@@ -4438,7 +4696,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
         size: dir.getUint32(p + 24, true), offset: dir.getUint32(p + 42, true), dir: name.endsWith("/") };
       if (e.csize === MAX32 || e.size === MAX32 || e.offset === MAX32) zip64(dir, p + 46 + nameLen, extraLen, e);
       if (e.csize === MAX32 || e.size === MAX32 || e.offset === MAX32) throw new Error(`"${name}" has zip64 sizes but no zip64 field to give them`);
-      list.push(e);
+      if (!HIDDEN.test(name)) list.push(e);
       p += 46 + nameLen + extraLen + commentLen;
     }
     return list;
@@ -4468,18 +4726,46 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // The same as bytes, for decode() (book.js's import: a chapter file's encoding is sniffed, D17).
   const bytes = async (blob, entry) => { const part = await raw(blob, entry); return entry.method === 0 ? part.arrayBuffer() : new Response(part.stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer(); };
   const gunzipBytes = (blob) => new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-  // Text from bytes: a byte-order mark says UTF-8 / UTF-16; else UTF-8 when the bytes are valid UTF-8,
-  // else Windows-1252 (Notepad's old "ANSI"), said by the caller. Gives { text, enc, why }.
+  // ---- What a text file is written in ----------------------------------------------------------------
+  // sniff(bytes): { label (for TextDecoder), enc (its name for people), bom (bytes to leave out at the start), why }, also
+  // from the first piece of a big file (cut anywhere). A byte-order mark says it; bytes of zero are UTF-16 without one
+  // (BR-23); valid UTF-8 is UTF-8; then Chinese GB18030 when it reads as real Chinese (BR-10); else Windows-1252.
+  const ANSI = { label: "windows-1252", enc: "Windows-1252", bom: 0, why: "it is not valid UTF-8" };
+  const COMMON = new Set("的一是不了在人有我他这這中大来來上个個到说說们們为為子和你地出道也时時年得就那要下以生会會自着去之过過家学學对對可她里裡后後小么麼心多天而能好都然没沒日于於起还還发發成事只作当當想看文无無开開手十用主行方又如前所本见見经經头頭面同三已老从從动動两兩知样樣现現分将將外但身些与與高意进進把法此第章回，。、：；！？“”「」");
+  const SAMPLE = 4000;      // characters looked at
+  const share = (s, ok) => { let n = 0; for (const ch of s) if (ok(ch)) n++; return s.length ? n / s.length : 0; };
+  const isCommon = (ch) => COMMON.has(ch);
+  const isHan = (ch) => ch >= "一" && ch <= "鿿";
+  const decodeAs = (label, b, fatal) => { try { return new TextDecoder(label, { fatal }).decode(b, { stream: true }); } catch (e) { return null; } };   // stream: a character cut at the end is no error
+  // UTF-16 without its mark: the byte order that gives plain letters or common Chinese; "" when neither does (no text at all).
+  function utf16Order(b) {
+    const part = b.subarray(0, 2 * SAMPLE), plain = (ch) => (ch >= " " && ch <= "~") || ch === "\n" || ch === "\r" || isCommon(ch);
+    const [le, be] = ["utf-16le", "utf-16be"].map((l) => share(decodeAs(l, part.subarray(0, part.length & ~1), false) || "", plain));
+    return Math.max(le, be) < 0.2 ? "" : le >= be ? "utf-16le" : "utf-16be";
+  }
+  function sniff(buf) {
+    const b = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    if (b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF) return { label: "utf-8", enc: "UTF-8", bom: 3, why: "" };
+    if ((b[0] === 0xFF && b[1] === 0xFE) || (b[0] === 0xFE && b[1] === 0xFF)) return { label: b[0] === 0xFF ? "utf-16le" : "utf-16be", enc: "UTF-16", bom: 2, why: "it starts with a UTF-16 byte-order mark" };
+    const order = b.subarray(0, 2 * SAMPLE).includes(0) ? utf16Order(b) : "";
+    if (order) return { label: order, enc: "UTF-16", bom: 0, why: "every other byte is a zero, as in UTF-16" };
+    if (decodeAs("utf-8", b, true) !== null) return { label: "utf-8", enc: "UTF-8", bom: 0, why: "" };
+    const zh = decodeAs("gb18030", b, true);
+    if (zh) {
+      const odd = zh.replace(/[\x00-\x7F]+/g, "").slice(0, SAMPLE);       // the Chinese characters and marks alone
+      if (share(odd, isHan) >= 0.5 && share(odd, isCommon) >= 0.15) return { label: "gb18030", enc: "GB18030", bom: 0, why: "it is not valid UTF-8, and it reads as Chinese" };
+    }
+    return ANSI;
+  }
+  // Text from bytes: { text, enc, why } (the caller says it when it is not UTF-8).
   function decode(buf) {
     const b = new Uint8Array(buf);
-    if (b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF) return { text: utf8.decode(b.subarray(3)), enc: "UTF-8", why: "" };
-    if (b[0] === 0xFF && b[1] === 0xFE) return { text: new TextDecoder("utf-16le").decode(b.subarray(2)), enc: "UTF-16", why: "it starts with a UTF-16 byte-order mark" };
-    if (b[0] === 0xFE && b[1] === 0xFF) return { text: new TextDecoder("utf-16be").decode(b.subarray(2)), enc: "UTF-16", why: "it starts with a UTF-16 byte-order mark" };
-    try { return { text: new TextDecoder("utf-8", { fatal: true }).decode(b), enc: "UTF-8", why: "" }; }
-    catch (e) { return { text: new TextDecoder("windows-1252").decode(b), enc: "Windows-1252", why: "it is not valid UTF-8" }; }
+    if (b[0] < 0xEF && !b.subarray(0, 2 * SAMPLE).includes(0)) { try { return { text: new TextDecoder("utf-8", { fatal: true }).decode(b), enc: "UTF-8", why: "" }; } catch (e) {} }   // nearly every file: read once
+    const k = sniff(b);
+    return { text: new TextDecoder(k.label).decode(b.subarray(k.bom)), enc: k.enc, why: k.why };
   }
 
-  globalThis.ZIP = { entries, raw, read, stream, gunzip, bytes, gunzipBytes, decode, source: "(" + zipJs.toString() + ")();" };
+  globalThis.ZIP = { entries, raw, read, stream, gunzip, bytes, gunzipBytes, decode, sniff, ANSI, source: "(" + zipJs.toString() + ")();" };
 })();
 </script>
 <script>
@@ -4933,6 +5219,16 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return row;
   }
 
+  // The text of n chapters from position i on, read in one go and not kept here: [{ c, title, text }] (cast.js: the names of
+  // the whole book, a few chapters at a time).
+  async function some(i, n) {
+    const list = index.slice(i, i + n), out = [];
+    const put = (k, e, r) => { out[k] = { c: e.c, title: e.title || "", text: (r && r.text) || [] }; };
+    if (current && current.temp) { list.forEach((e, k) => put(k, e, temp && temp.get(e.c))); return out; }
+    await tx(["text"], "readonly", (t) => { list.forEach((e, k) => { const q = t.get([e.g, e.c]); q.onsuccess = () => put(k, e, q.result); }); });
+    return out;
+  }
+
   // ---- The import job (BUGS 30: reading and parsing 2,406 files froze the Pixel's page for 7.2 s) ----
   // Reads every source, makes chapters by the book's kind and writes the records a batch per
   // transaction under job.g. It runs in a classic blob worker with zip.js and chapter.js as source text
@@ -4980,7 +5276,9 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     // into the store (or the quick read's memory) a batch at a time. Gives the number of chapters made.
     const STREAM_FROM = job.streamFrom || 50e6, BIG_CHAPTER = 50000, STREAM = {};   // (streamFrom: the tests' smaller size, hooks.streamFrom)
     const streamable = (s) => job.kind === "split" && s.kind !== "zip" && s.kind !== "gz" && s.file && s.file.size > STREAM_FROM;
-    async function streamSplit(s, enc) {
+    async function streamSplit(s, kind) {
+      const again = !!kind;                      // the second reading: it began as UTF-8, and a later piece was not
+      if (!kind) kind = ZIP.sniff(await s.file.slice(0, 1e6).arrayBuffer());
       const rd = s.file.stream().getReader();
       let dec = null, rest = "", held = "", prevBlank = true, heads = 0, made = 0, words = 0;
       const memFrom = mem ? mem.length : 0, madeC = [];       // undone when the file turns out not to be UTF-8 and is read again
@@ -5018,7 +5316,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
             return;
           }
           cur.lines.push(l);
-          if (!blank) { const w = (l.match(/\S+/g) || []).length; words += w; allWords += w; }
+          if (!blank) { const w = CHAPTER.countWords(l); words += w; allWords += w; }
           if (blank && !inCode && words >= partWords()) { const t = cur.title, hd = cur.heading, p = cur.parts; await flush(); cur = { lines: [], title: t, n: null, heading: hd, parts: p + 1 }; }
           return;
         }
@@ -5033,27 +5331,25 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
           }
         }
         cur.lines.push(l);
-        if (!blank) { const w = (l.match(/\S+/g) || []).length; words += w; allWords += w; }
-        if (blank && words >= partWords()) { const t = cur.title, hd = cur.heading, p = cur.parts; await flush(); cur = { lines: [], title: t, n: null, heading: hd, parts: p + 1 }; }
+        if (!blank) { const w = CHAPTER.countWords(l); words += w; allWords += w; }
+        if (words >= (blank ? 1 : 1.5) * partWords()) { const t = cur.title, hd = cur.heading, p = cur.parts; await flush(); cur = { lines: [], title: t, n: null, heading: hd, parts: p + 1 }; }
         prevBlank = blank;
       };
       for (;;) {
         const { value, done } = await rd.read();
         if (done) break;
         let b = value;
-        if (!dec) {
-          if (!enc && b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF) b = b.subarray(3);
-          dec = new TextDecoder(enc === "Windows-1252" ? "windows-1252" : "utf-8", { fatal: !enc });
-        }
+        if (!dec) { b = b.subarray(kind.bom); dec = new TextDecoder(kind.label, { fatal: kind.label === "utf-8" && !again }); }
         let t;
         try { t = dec.decode(b, { stream: true }); }
         catch (e) {
-          if (enc) throw e;
+          if (again || kind.label !== "utf-8") throw e;
           rd.cancel().catch(() => {});
           if (mem) mem.length = memFrom;
           for (const c of madeC) seen.delete(c);
           size = 0;
-          return streamSplit(s, "Windows-1252");
+          const k = ZIP.sniff(value.subarray(value.indexOf(10) + 1));       // from the piece it stumbled on
+          return streamSplit(s, k.label === "utf-8" ? ZIP.ANSI : k);
         }
         bytesIn += value.length;
         t = held + t;
@@ -5070,7 +5366,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       for (const l of tail.split("\n")) await line(l);
       await flush();
       if (batch.length) await put(batch);
-      if (enc) recoded.push(`"${s.name}" was read as ${enc || encName} (it is not valid UTF-8)`);
+      if (kind.enc !== "UTF-8") recoded.push(`"${s.name}" was read as ${kind.enc} (${kind.why})`);
       how = heads >= 2 ? `read in pieces (${(s.file.size / 1e6).toFixed(0)} MB): split at ${heads} heading lines, long chapters in parts` : `read in pieces (${(s.file.size / 1e6).toFixed(0)} MB): no heading lines; ${allWords.toLocaleString("en-US")} words cut into ${made} parts of about ${CHAPTER.PART_WORDS.toLocaleString("en-US")} words`;
       // Parts made without headings are named "Part k of N" now that N is known (the index entry's title is the one shown).
       if (heads < 2) for (const e of seen.values()) if (/^Part \d+$/.test(e.title)) e.title = `${e.title} of ${made}`;
@@ -5172,7 +5468,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
           if (job.kind === "split") {
             const r = CHAPTER.split(t, { title: job.title, join: job.join, parts: job.parts });
             numbered = r.numbered; how = r.how;
-            r.chapters.forEach((ch, q) => { recs.push(add(numbered ? ch.n : q + 1, ch.n, ch.title, ch.paras, s.name, !/^Part \d+ of \d+$/.test(ch.title))); });
+            r.chapters.forEach((ch, q) => { recs.push(add(numbered ? ch.n : q + 1, ch.n, ch.title, ch.paras, s.name, !/^Part \d+ of \d+$/.test(ch.title), ch.sec ? { sec: ch.sec, short: ch.title } : undefined)); });
             post({ done: 0, chapters: recs.length });
           } else if (job.kind === "numbered") {
             const ch = CHAPTER.parse(s.name, t);
@@ -5270,6 +5566,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   function likeStored(s, row) {
     if (!row || row.kind !== "numbered" || s.numbered || s.sections || s.epub) return;
     const own = s.sources.filter((x) => CHAPTER.number(x.name) !== null), out = s.sources.filter((x) => CHAPTER.number(x.name) === null);
+    if (out.some((x) => /番外|尾[声聲]|终章|終章|后记|後記|楔子|序章|epilogue|prologue|interlude|afterword|foreword|bonus|extra/i.test(x.name))) return;      // a chapter with no number, not a stray file
     if (!out.length || own.length < 5 || out.length > Math.max(3, own.length * 0.05) || !CHAPTER.numbered(own.map((x) => x.name))) return;
     s.sources = own; s.paths = own.map((x) => x.name); s.files = own.length;
     s.sources.forEach((src, i) => { src.c = i + 1; });
@@ -5750,8 +6047,10 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // the Information / Preface / Copyright pages are skipped (they stay in the book and the Index); none:
   // the first chapter. A light check, on purpose. Gives { i, why } for the log.
   const ONE = /^\s*(?:(?:chapter|ch\.?|part)\s*(?:1|one)\b|1(?![\d,]|\.\d))/i;
+  // In a numbered book only among the first 30: far on, a title that begins with "1" is not its beginning (BR-27: a new
+  // device opened a 4,000-chapter book at chapter 2,953).
   function startAt() {
-    for (let i = 0; i < index.length; i++) {
+    for (let i = 0; i < (numbered() ? Math.min(30, index.length) : index.length); i++) {
       const e = index[i];
       if (ONE.test(e.short || "") || ONE.test(e.title || "")) return { i, why: `the first chapter named like Chapter 1 ("${e.short || e.title}")` };
     }
@@ -5774,7 +6073,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     info: (i) => index[i] || null,                 // { c, n, title, paras, g, sec?, short?, era?, heads? } from the index, nothing loaded
     index: () => index,
     indexOf: (c) => (byC.has(c) ? byC.get(c) : -1),
-    label, chapter, all, warm, load, findPlace, putPos, open: openBook, rename, remove, setAcross, plan, importBook, stopImport, pos, setPos, posOf, readKey, hooks, kept, startAt, chapterOne: (t) => ONE.test(t),
+    label, chapter, all, some, warm, load, findPlace, putPos, open: openBook, rename, remove, setAcross, plan, importBook, stopImport, pos, setPos, posOf, readKey, hooks, kept, startAt, chapterOne: (t) => ONE.test(t),
     // A quick read (opener.js): read without storing, show what was read, and no book in hand with br1-current untouched.
     readTemp, openTemp, rest, isQuick,
     // Several tabs (2026-12-22): on(fn): fn("others", { open }) and fn("full") (above, "Several tabs of the reader"); refresh()
@@ -6037,12 +6336,12 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   async function show(i, where) {
     if (!BOOK.count) return;
     i = Math.max(0, Math.min(BOOK.count - 1, i));
-    const token = ++showing;
+    const token = ++showing, was = BOOK.info(i);
     let rec = null;
     try { rec = await BOOK.chapter(i); } catch (e) { log("error", `${BOOK.label(i)} would not load`, e); say(`${BOOK.label(i)} could not be read from storage: ${e.message}`); return; }
     if (token !== showing) return;
     // Its text is gone because another tab has just updated the book: the page is on its way to the new copy (BOOK.on below).
-    if (!rec && !BOOK.quick) { const e = BOOK.info(i); if ((await BOOK.refresh().catch(() => false)) || !BOOK.row || (e && !(BOOK.row.gens || []).includes(e.g))) return; }
+    if (!rec && !BOOK.quick && ((await BOOK.refresh().catch(() => false)) || !BOOK.row || (was && !(BOOK.row.gens || []).includes(was.g)))) return;
     if (!rec) { say(`${BOOK.label(i)} of "${BOOK.title}" is missing from storage. Add the book again (it replaces the stored copy and keeps your place).`, 15000); log("error", `${BOOK.label(i)} of "${BOOK.title}" is missing from storage`); return; }
     cur = i;
     curRec = rec;
@@ -7803,7 +8102,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
    origin, local file pages), and refuses to run inside any other site (location.ancestorOrigins). */
 (function (root) {
   "use strict";
-  const VERSION = 5;
+  const VERSION = 4;
   const MIN_W = 320, MIN_H = 220, MARGIN = 8, HEAD = 40;
   const SHEET = "(max-width: 640px), (max-height: 480px) and (pointer: coarse)";
   const KEY = "wk-win:";
@@ -8029,7 +8328,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
           else if (d.type === "error") end(reject, new Error(d.why || "The file manager could not give the files."));
         };
         const req = { wk: 1, type: "pick", version: VERSION, accept: accepts(o.accept), multiple: !!o.multiple, files: o.files !== false, folder: o.folder || false,
-          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60), refs: !!o.refs,
+          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60),
           keep: o.keep && o.keep.label ? { label: String(o.keep.label).slice(0, 80) } : null, start: String(o.start || "").slice(0, 400) };
         if (save) Object.assign(req, { accept: [], multiple: false, files: false, folder: false, keep: null, save });
         win.post(req, [ch.port2]);
@@ -8051,7 +8350,6 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return { kind: "save", folderId: s(d.folderId), folder: s(d.folder), path: s(d.path), name: s(d.name), replace: !!d.replace };
   }
   function result(d) {
-    if (d.kind === "refs") return { kind: "refs", items: Array.isArray(d.items) ? d.items : [], keep: !!d.keep }; // refs: what was chosen, not its content
     const files = Array.isArray(d.files) ? d.files : [];
     const paths = Array.isArray(d.paths) ? d.paths : files.map((f) => f.name);
     const ids = files.map((f, i) => (Array.isArray(d.ids) && typeof d.ids[i] === "string" ? d.ids[i] : ""));
@@ -8092,15 +8390,11 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // Escape the page inside did not use: the window closes (the page's own listeners run first, on document).
   root.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.defaultPrevented && autoEscape && inWindow) child.escape(); });
 
-  // A phone's sheet is a step of its own in the history (Back closes it). When someone leaves through the sheet to another
-  // program that step stays behind, and coming back here Back did nothing at first: the page goes over it (kit 5, FM-34).
-  try { if (history.state && history.state.wkSheet) history.back(); } catch (e) {}
-
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* apps-button.js 1.62, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.64, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -8111,9 +8405,129 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
    test page, PC Relay's own window), when the live file cannot be loaded (offline: an error comes at once), or when it
    has not come after 4 seconds. Whichever runs first serves; the other sees window.AppsKit and stands aside.
    While the live button loads, the place of <apps-button> is kept, so the bar does not jump.
-   The live button runs on the page's own window kit (window-kit.js 3, in the page): it must keep working with it. */
+   The live button runs on the page's own window kit (window-kit.js 3, in the page): it must keep working with it.
+   Since 2026-12-22 two more things come with the button, in the same file: the look all programs share (look.js, at once,
+   so a page is light or dark before it is seen) and the shell (shell.js: More, Settings, the circle, menus, "Can't reach
+   Jon's desktop"). A page may call Shell.setup(...) right away: until the live file is there the calls are kept here. */
+/* look.js: the look all programs share on a device: light or dark, and the size of everything (Jon's go of 2026-12-22,
+   "one way for all"). ONE source: Projects\app-kit\look.js. It travels in two ways, and the first one there serves:
+     - app-kit\dist\look-head.html, which a program's build pastes at the END of its <head>, after its styles
+       (at its LOOK mark): then the page is right from the first picture on;
+     - inside the Apps button's files (dist\apps.js, dist\apps-button.js, the live apps/button.js): then a page that was
+       not built again follows too, a moment after it has loaded.
+   Kept in this browser: localStorage "ct-look" = {"light": "auto" | "light" | "dark", "size": 100}. Nothing kept: the
+   device's own choice and 100%.
+
+   A page needs no change to follow light or dark: when a person chose one, the page's own "prefers-color-scheme" rules
+   and window.matchMedia answer as if the device had chosen it. For a page that wants to know: <html data-look="dark">
+   (always there, "light" or "dark"), CTLook.dark, CTLook.on(fn).
+   The size is only offered: --ct-size on <html> (1 = 100%) and CTLook.size; a page decides what it does with it
+   (most: zoom, or a factor in its own sizes) and tells the shell that it does (shell.js, size: true).
+
+     CTLook.get()  { light, size }     CTLook.set({ light: "dark" })     CTLook.on(fn)  fn({ light, size, dark })
+     CTLook.dark   true or false       CTLook.size   1.15                CTLook.apply() after adding styles by hand   */
 (function (root) {
   "use strict";
+  if (root.CTLook || !root.document) return;
+  const KEY = "ct-look", doc = root.document, html = doc.documentElement, subs = new Set();
+  const real = root.matchMedia ? root.matchMedia.bind(root) : null;
+  const device = real ? real("(prefers-color-scheme: dark)") : { matches: false };
+  const SIZES = [70, 150];
+  let now = read();
+  function read() {
+    let j = null;
+    try { j = JSON.parse(root.localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const light = j && (j.light === "light" || j.light === "dark") ? j.light : "auto", n = j && Number(j.size);
+    return { light, size: n >= SIZES[0] && n <= SIZES[1] ? Math.round(n) : 100 };
+  }
+  const isDark = () => (now.light === "auto" ? !!device.matches : now.light === "dark");
+
+  // ---- window.matchMedia answers for the look, not for the device (only the plain question; everything else is the
+  // browser's own answer) ----
+  const lists = [];
+  if (real) {
+    root.matchMedia = function (q) {
+      const m = /^\s*\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)\s*$/i.exec(String(q));
+      if (!m) return real(q);
+      const want = m[1].toLowerCase() === "dark", fns = new Set();
+      const list = {
+        media: String(q), onchange: null, get matches() { return isDark() === want; },
+        addEventListener(t, fn) { if (t === "change" && fn) fns.add(fn); }, removeEventListener(t, fn) { fns.delete(fn); },
+        addListener(fn) { if (fn) fns.add(fn); }, removeListener(fn) { fns.delete(fn); }, dispatchEvent() { return true; },
+        _tell() { const e = { matches: list.matches, media: list.media, type: "change" }; for (const fn of [...fns, list.onchange]) if (fn) try { typeof fn === "function" ? fn.call(list, e) : fn.handleEvent(e); } catch (x) { console.error(x); } },
+      };
+      lists.push(list);
+      return list;
+    };
+  }
+
+  // ---- the page's own "@media (prefers-color-scheme: ...)" rules: their question is replaced by a yes or a no ----
+  const was = new Map();   // rule -> its own words
+  const YES = "(min-width: 0px)", NO = "(max-width: 0px)", ASK = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi;
+  function rules(list, dark) {
+    for (const r of list) {
+      if (r.media && r.cssRules) {
+        const own = was.has(r) ? was.get(r) : r.media.mediaText;
+        if (/prefers-color-scheme/i.test(own)) {
+          was.set(r, own);
+          const text = now.light === "auto" ? own : own.replace(ASK, (_, w) => ((w.toLowerCase() === "dark") === dark ? YES : NO));
+          if (r.media.mediaText !== text) r.media.mediaText = text;
+        }
+      }
+      if (r.cssRules && r.cssRules.length) rules(r.cssRules, dark);
+    }
+  }
+  function sheets(where, dark) { for (const s of [...where.styleSheets, ...(where.adoptedStyleSheets || [])]) { let l = null; try { l = s.cssRules; } catch (e) {} if (l) rules(l, dark); } }
+  function apply() {
+    const dark = isDark();
+    html.dataset.look = dark ? "dark" : "light";
+    html.style.setProperty("--ct-size", String(now.size / 100));
+    // (color-scheme: the browser's own parts, and light-dark() in a page's colours)
+    if (now.light === "auto") html.style.removeProperty("color-scheme"); else html.style.setProperty("color-scheme", now.light, "important");
+    if (now.light !== "auto" || was.size) sheets(doc, dark);
+  }
+  let told = "";
+  function changed() {
+    apply();
+    const key = JSON.stringify([isDark(), now]);
+    if (key === told) return;
+    const darkWas = told ? JSON.parse(told)[0] : null;
+    told = key;
+    if (darkWas !== isDark()) for (const l of lists) l._tell();
+    for (const fn of subs) try { fn(api.get()); } catch (e) { console.error(e); }
+  }
+  const api = root.CTLook = {
+    KEY, SIZES,
+    get: () => ({ light: now.light, size: now.size, dark: isDark() }),
+    get dark() { return isDark(); },
+    get size() { return now.size / 100; },
+    set(o) {
+      const next = Object.assign({}, now, o || {});
+      try { if (next.light === "auto" && next.size === 100) root.localStorage.removeItem(KEY); else root.localStorage.setItem(KEY, JSON.stringify({ light: next.light, size: next.size })); } catch (e) {}
+      now = { light: next.light === "light" || next.light === "dark" ? next.light : "auto", size: Math.max(SIZES[0], Math.min(SIZES[1], Math.round(Number(next.size) || 100))) };
+      changed();
+    },
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    apply,
+  };
+  apply();
+  told = JSON.stringify([isDark(), now]);
+  root.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) { now = read(); changed(); } });   // another tab
+  if (device.addEventListener) device.addEventListener("change", changed);
+  doc.addEventListener("visibilitychange", () => { if (!doc.hidden) changed(); });   // (a page in the background hears of a change late or never)
+  // styles that come later (a window's, a part of the page made by script)
+  if (root.MutationObserver) new MutationObserver((list) => {
+    if (now.light === "auto") return;
+    for (const m of list) for (const n of m.addedNodes) if (n.nodeName === "STYLE" || n.nodeName === "LINK") { if (n.nodeName === "LINK") n.addEventListener("load", apply); apply(); return; }
+  }).observe(doc.head || html, { childList: true, subtree: true });
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", () => { if (now.light !== "auto") apply(); });
+})(typeof window !== "undefined" ? window : globalThis);
+(function (root) {
+  "use strict";
+  if (!root.Shell) {
+    const q = [], S = root.Shell = { q };
+    for (const n of ["setup", "refresh", "settings", "menu", "window", "away", "back", "gate", "account", "close", "closeMenu"]) S[n] = (...a) => { q.push([n, a]); };
+  }
   if (root.AppsKit || root.__appsKitLoading) return;
   root.__appsKitLoading = true;
   const SITE = "https://jonnystokes.github.io/cooltools/";
@@ -8123,7 +8537,486 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   function builtIn() {
     if (ran || root.AppsKit) return;
     ran = true;
-/* apps-button.js 1.62: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* shell.js: the parts every program of Cool tools shows in the same way (Jon's go of 2026-12-22, "one way for all";
+   system-review\cool-tools-settings.md, section 6). ONE source: Projects\app-kit\shell.js. It is inside the Apps button's
+   files, so a page has it as soon as it has the button, and on the live site it is the LIVE one (apps/button.js): a
+   change here reaches every program when the Apps kit is published. So: only add, never change what a call means.
+   How to use it, with examples: Projects\app-kit\SHELL.md.
+
+     <shell-end></shell-end>          the last thing in the bar's first row: More (three dots), Settings (gear), the circle
+     Shell.setup({ app, name, relay | cloud | state, more, settings, sound, size, lookRows, debug, version, account })
+     Shell.menu(anchor, items)        a menu; a press beside it only closes it
+     Shell.settings(part?)            opens the settings (part: a title to scroll to)
+     Shell.window(title, element)     a small window of the program's own ("Keys")
+     Shell.away(box, { why, retry })  "Can't reach Jon's desktop", the same words everywhere;  Shell.back(box)
+     Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
+     Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
+     Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.refresh()                  something shown here changed (the state, a setting)
+   Before this file has come the page's copy of the loader keeps the calls and hands them over (apps-loader.js). */
+(function (root) {
+  "use strict";
+  const stub = root.Shell;
+  if (stub && stub.VERSION) return;
+  const VERSION = 1, doc = root.document, SITE = "https://jonnystokes.github.io/cooltools/";
+  if (!doc || !root.customElements) return;
+  const L = () => root.CTLook;
+  const phone = () => root.matchMedia("(max-width: 640px), (max-height: 480px) and (pointer: coarse)").matches;
+  let O = {}, relayOff = [];
+
+  // ---- small helpers -----------------------------------------------------------------------------------------------
+  function h(spec, props, ...kids) {   // h("div.row#id", { text, on: { click } }, ...children)
+    const m = /^([a-z0-9-]+)((?:[.#][\w-]+)*)$/i.exec(spec), e = doc.createElement(m[1]);
+    for (const part of m[2].match(/[.#][\w-]+/g) || []) part[0] === "." ? e.classList.add(part.slice(1)) : (e.id = part.slice(1));
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === "text") e.textContent = v; else if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
+      else if (["value", "checked", "disabled", "hidden"].includes(k)) e[k] = v; else e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat(3)) if (kid !== null && kid !== undefined && kid !== false) e.append(kid instanceof Node ? kid : String(kid));
+    return e;
+  }
+  const ICON = {
+    more: '<circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/>',
+    gear: '<path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm9 4.9v-2.6l-2.5-.5a6.8 6.8 0 0 0-.7-1.6l1.4-2.1-1.8-1.8-2.1 1.4a6.8 6.8 0 0 0-1.6-.7L13.3 3h-2.6l-.5 2.4a6.8 6.8 0 0 0-1.6.7L6.500 4.700 4.700 6.500l1.400 2.100a6.800 6.800 0 0 0-.7 1.600L3 10.700v2.600l2.400.5c.2.6.4 1.100.7 1.600l-1.400 2.100 1.800 1.800 2.100-1.400c.5.300 1 .5 1.600.7l.5 2.400h2.600l.5-2.400c.6-.2 1.100-.4 1.600-.7l2.100 1.400 1.800-1.800-1.400-2.100c.3-.5.5-1 .7-1.600Z" fill-rule="evenodd"/>',
+    person: '<circle cx="12" cy="8.300" r="4"/><path d="M4.200 20.500c.6-4.300 3.800-6.700 7.800-6.700s7.200 2.400 7.800 6.700z"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    tick: '<path d="M5 12.500 10 17.500 19 7" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>',
+    next: '<path d="M9.500 5 16 12l-6.500 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  };
+  function icon(name, size) { const s = h("span.i"); s.innerHTML = `<svg viewBox="0 0 24 24" width="${size || 22}" height="${size || 22}" fill="currentColor" aria-hidden="true">${ICON[name] || ""}</svg>`; return s; }
+
+  const CSS = `
+:host{all:initial;color:inherit;font:15px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.s{--bg:var(--shell-bg,#fff);--fg:var(--shell-fg,#171c28);--mut:var(--shell-muted,#586174);--line:var(--shell-line,#dce1ea);--soft:var(--shell-soft,#f1f3f8);--acc:var(--shell-accent,#2f5fd0);--accfg:var(--shell-accent-text,#fff);--off:#9aa3b2;--ok:#17a34a;--wait:#e08a00;--bad:#d13a34;color-scheme:light}
+.s.d{--bg:var(--shell-bg,#171b22);--fg:var(--shell-fg,#e7ecf3);--mut:var(--shell-muted,#a0a9b8);--line:var(--shell-line,#303845);--soft:var(--shell-soft,#222834);--acc:var(--shell-accent,#84a2ff);--accfg:var(--shell-accent-text,#0b1020);--off:#6f7887;--ok:#35b56a;--wait:#f2b33d;--bad:#f0645c;color-scheme:dark}
+*{box-sizing:border-box}button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+.i{display:grid;place-items:center;flex:none}.i svg{display:block}
+:is(button,select,input,summary,[tabindex]):focus-visible{outline:2px solid var(--acc,#2f5fd0);outline-offset:2px}
+.b{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.b:hover:not(:disabled){border-color:var(--acc)}.b.main{background:var(--acc);border-color:var(--acc);color:var(--accfg)}.b.small{min-height:36px;padding:0 12px;font-size:.92em}
+.b.armed{background:var(--wait);border-color:var(--wait);color:#171107}`;
+  const END = `
+:host{display:inline-flex;flex:none;margin-left:auto;vertical-align:middle}
+.end{display:inline-flex;align-items:center;gap:2px;color:inherit}
+.ib{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:var(--shell-h,40px);height:var(--shell-h,40px);border-radius:10px;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ib::after{content:"";position:absolute;inset:calc((var(--shell-h,40px) - 44px)/2) 0}
+.ib:hover,.ib[aria-expanded=true]{background:rgba(127,127,127,.18)}.ib:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.me{margin-left:4px}.av{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font:700 15px/1 "Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.av.none{background:rgba(127,127,127,.35);color:inherit}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dot{position:absolute;right:calc(50% - 18px);bottom:calc(50% - 18px);width:12px;height:12px;border-radius:50%;background:var(--off);box-shadow:0 0 0 2px var(--shell-bar,var(--ring,#fff))}
+.d{--ring:#171b22}.dot.ok,.dot.busy{background:var(--ok)}.dot.wait{background:var(--wait)}.dot.bad{background:var(--bad)}.dot.busy{animation:p 1s ease-in-out infinite alternate}@keyframes p{to{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.dot.busy{animation:none}}`;
+  const LAYER = `
+:host{position:fixed;inset:0;z-index:2147481600;pointer-events:none}
+.shield{position:fixed;inset:0;pointer-events:auto}
+.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
+.mi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.mi:hover,.mi:focus-visible{background:var(--soft)}.mi[aria-disabled=true]{opacity:.45;cursor:default}.mi .t{flex:1;min-width:0;overflow-wrap:anywhere}.mi .t small{display:block;color:var(--mut);font-size:.85em}.mi .k{color:var(--mut);font-size:.85em;white-space:nowrap}.mi .i{width:20px;color:var(--acc)}
+@media (pointer:coarse){.mi .k{display:none}}
+.sep{height:1px;margin:6px 8px;background:var(--line)}.mh{padding:8px 12px 4px;color:var(--mut);font-size:.82em;font-weight:650}
+.who{width:min(320px,calc(100vw - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who .n{font-size:1.15em;font-weight:700;overflow-wrap:anywhere}.who .st{display:flex;align-items:baseline;gap:8px;margin:12px 0 14px;color:var(--mut)}.who .st i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.who .st .ok,.who .st .busy{background:var(--ok)}.who .st .wait{background:var(--wait)}.who .st .bad{background:var(--bad)}.who .btns{display:grid;gap:8px}`;
+  const PANEL = `
+:host{position:fixed;inset:0;z-index:2147481500;pointer-events:none}
+.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw - 16px));max-height:calc(100vh - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
+.p.sheet{inset:0;width:auto;max-height:none;border:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+.ph{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 6px 0 18px;border-bottom:1px solid var(--line)}.p.sheet .ph{padding-top:env(safe-area-inset-top)}
+.ph h2{flex:1;margin:0;font-size:1.12em;font-weight:700}.x{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;cursor:pointer}.x:hover{background:var(--soft)}
+.pb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 22px}`;
+  const ROWS = `
+section{padding:14px 0 4px}section+section{border-top:1px solid var(--line)}
+h3{margin:0 0 2px;font-size:1em;font-weight:700}.sn{margin:0 0 4px;color:var(--mut);font-size:.87em}
+.r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px 0;min-height:48px}.r .l{flex:1 1 9em;min-width:0}.r .l b{font-weight:600}.r .l small{display:block;color:var(--mut);font-size:.87em;overflow-wrap:anywhere}.r .c{flex:0 1 auto;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;max-width:100%}
+.r.wide .c{flex:1 1 100%;justify-content:flex-start}.r.note{min-height:0;padding:4px 0;color:var(--mut);font-size:.9em}
+.sw{all:unset;box-sizing:border-box;position:relative;flex:none;width:52px;height:30px;border-radius:99px;background:var(--off);cursor:pointer;transition:background .15s}.sw::before{content:"";position:absolute;inset:-7px -4px}.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.35);transition:left .15s}.sw[aria-checked=true]{background:var(--ok)}.sw[aria-checked=true]::after{left:25px}.sw:disabled{opacity:.45;cursor:default}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:100%}.seg button{all:unset;box-sizing:border-box;min-height:40px;padding:0 13px;display:grid;place-items:center;cursor:pointer;font-weight:500;font-size:.95em}.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--acc);color:var(--accfg);font-weight:650}.seg button:focus-visible{outline:2px solid var(--fg);outline-offset:-3px}
+select,input[type=text]{min-height:42px;max-width:100%;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.am{display:flex;align-items:center;gap:10px;flex:1 1 100%}.r.amount .c{flex:1 1 12em}.am input{flex:1;min-width:90px;height:32px;margin:0;accent-color:var(--acc)}.am output{min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
+.pk{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:42px;padding:0 6px 0 13px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}.pk span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk:hover{border-color:var(--acc)}
+.norm{margin:4px 0 8px}details.adv{border-top:1px solid var(--line);margin-top:8px}details.adv>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:52px;font-weight:700;cursor:pointer;color:var(--acc)}details.adv>summary::-webkit-details-marker{display:none}details.adv>summary .i{transition:transform .12s}details.adv[open]>summary .i{transform:rotate(90deg)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-size:.9em}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}`;
+  const AWAY = `
+:host{display:block}.w{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:min(60vh,420px);padding:24px;text-align:center;color:var(--fg);background:transparent}
+.w i{width:22px;height:22px;border-radius:50%;background:var(--off)}.w h2{margin:4px 0 0;font-size:1.35em;font-weight:700}.w p{margin:0;max-width:30em;color:var(--mut)}.w .b{margin-top:8px}
+.line{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--fg)}.line i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.line span{flex:1;min-width:0}`;
+
+  const dark = () => (O.dark !== undefined ? !!O.dark : L() ? L().dark : root.matchMedia("(prefers-color-scheme: dark)").matches);
+  const themed = new Set();   // every ".s" box on the page: light or dark with the look
+  function box(cls) { const e = h("div.s" + (cls ? "." + cls : "")); e.classList.toggle("d", dark()); themed.add(e); return e; }
+  const paint = () => { for (const e of themed) { if (e.isConnected || e.keep) e.classList.toggle("d", dark()); else themed.delete(e); } };
+  function layer(css, name) {
+    const host = h("div", { class: "shell-" + name }), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + css }), b);
+    // (its keys are its own: a page that takes Space or Enter on document must not take them from a control in here)
+    host.addEventListener("keydown", (e) => { if (e.key !== "Escape") e.stopPropagation(); });
+    (doc.fullscreenElement || doc.body).append(host);
+    return { host, sr, b };
+  }
+
+  // ---- who is at this browser, and how the PC is ----------------------------------------------------------------------
+  const hue = (s) => { let n = 0; for (const c of String(s)) n = (n * 31 + c.codePointAt(0)) % 360; return n; };
+  const KIND = { main: "Main admin", admin: "Admin", guest: "Guest" };
+  function account() {
+    const R = relay();
+    if (R && R.account) return R.account();
+    try { return JSON.parse(root.localStorage.getItem("relay-account") || "null"); } catch (e) { return null; }
+  }
+  const relay = () => O.relay || (O.cloud && O.cloud.relay) || null;
+  const nameOf = (a) => (!a ? "" : a.kind === "guest" && !/\d/.test(a.name) && a.number ? "guest " + a.number : a.name);
+  function avatar(a, cls) {
+    const e = h("span.av" + (cls || ""));
+    if (!a) { e.classList.add("none"); e.append(icon("person", 20)); return e; }
+    e.style.setProperty("--hue", hue(a.id || a.name));
+    e.append(a.kind === "guest" ? "G" : (Array.from(String(nameOf(a)).trim())[0] || "?").toUpperCase());
+    const base = relay() && relay().base;
+    if (base && a.id) {
+      let v = ""; try { v = root.localStorage.getItem("relay-picture") || ""; } catch (x) {}
+      const img = new Image(); img.alt = ""; img.onload = () => { if (img.naturalWidth) e.append(img); };
+      img.src = `${base}/svc/files/picture/${encodeURIComponent(a.id)}?v=${encodeURIComponent(v)}`;
+    }
+    return e;
+  }
+  const pcName = () => { const R = relay(), n = R && R.pcName ? R.pcName() : ""; return n && n !== "your PC" ? n : "Jon's desktop"; };
+  // { tone: "ok" | "busy" | "wait" | "bad" | "off" | "", words }
+  function state() {
+    if (typeof O.state === "function") return O.state() || { tone: "", words: "" };
+    if (O.cloud && O.cloud.state) { const s = O.cloud.state; return { tone: s.tone || "off", words: (s.words || []).join(" ") }; }
+    const R = relay(), s = R && R.status ? R.status.state : "";
+    if (!R) return { tone: "", words: "" };
+    if (s === "connected" || s === "ready") return { tone: "ok", words: "Connected to " + pcName() };
+    if (s === "starting") return { tone: "busy", words: R.status.why || "Starting…" };
+    if (s === "off") return { tone: "off", words: away.words({ kind: "off", info: R.status.info }).head };
+    if (s === "offline") return { tone: "off", words: `Can't reach ${pcName()}.` };
+    if (s === "reload") return { tone: "wait", words: "This page is out of date: reload it." };
+    return R._me ? { tone: "ok", words: "Connected to " + pcName() } : { tone: "off", words: "Not connected yet" };
+  }
+  function openAccount() {
+    if (O.account) return O.account();
+    if (O.cloud && O.cloud.account) return O.cloud.account();
+    const live = root.location.href.startsWith(SITE) || /^https?:\/\/(127\.0\.0\.1|localhost)/.test(root.location.href);
+    const url = live ? new URL("../settings/account.html", root.location.href.split("#")[0]).href : SITE + "settings/account.html";
+    if (root.WindowKit) root.WindowKit.open(url, { title: "Account", name: "account", width: 440, height: 660 }); else root.open(url, "_blank", "noopener");
+  }
+  function whoCard(anchor) {
+    const a = account(), s = state();
+    const go = (words, main) => h("button.b" + (main ? ".main" : ""), { type: "button", text: words, on: { click: () => { closeMenu(); openAccount(); } } });
+    const card = h("div.who", null, h("div.top", null, avatar(a), h("div", null, h("div.n", { text: a ? nameOf(a) : "Not signed in" }), a && KIND[a.kind] ? h("div", { text: KIND[a.kind], style: "color:var(--mut);font-size:.9em" }) : null)),
+      s.words ? h("div.st", null, h("i." + (s.tone || "off")), h("span", { text: s.words })) : h("div", { style: "height:14px" }),
+      h("div.btns", null, !a ? go("Sign in", true) : a.kind === "guest" ? go("Set up user", true) : go("Account", true)));
+    popup(anchor, card);
+  }
+
+  // ---- menus --------------------------------------------------------------------------------------------------------
+  let open = null;   // { l, anchor }
+  function closeMenu(pressed) {
+    if (!open) return;
+    const m = open; open = null;
+    if (m.anchor && m.anchor.setAttribute) m.anchor.setAttribute("aria-expanded", "false");
+    if (m.stop) m.stop();
+    if (pressed) { m.panel.remove(); setTimeout(() => m.l.host.remove(), 1500); } else m.l.host.remove();
+    if (!pressed && m.back && m.back.focus) try { m.back.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function popup(anchor, content, at) {
+    const same = open && open.anchor === anchor;
+    closeMenu();
+    if (same) return null;
+    const l = layer(LAYER, "layer"), shield = h("div.shield"), panel = h("div.menu", { tabindex: "-1" }, content), eat = (e) => { e.preventDefault(); e.stopPropagation(); };
+    // the rule for every menu (Jon, 2026-11-12): a press beside it only closes it. The layer stays until that press's
+    // click has come and been stopped: a click goes to whatever is under the finger when it lifts.
+    shield.addEventListener("pointerdown", (e) => { eat(e); closeMenu(true); });
+    for (const t of ["pointerup", "mousedown", "touchstart"]) shield.addEventListener(t, eat, { passive: false });
+    shield.addEventListener("click", (e) => { eat(e); closeMenu(); l.host.remove(); });
+    shield.addEventListener("contextmenu", (e) => { eat(e); closeMenu(); l.host.remove(); });
+    l.b.append(shield, panel);
+    const place = () => {
+      const W = root.innerWidth, H = root.innerHeight, r = at ? { left: at.x, right: at.x, top: at.y, bottom: at.y } : anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
+      const w = panel.offsetWidth, hh = panel.offsetHeight, right = r.left + r.right > W;
+      panel.style.left = Math.max(8, Math.min(right ? r.right - w : r.left, W - w - 8)) + "px";
+      panel.style.top = Math.max(8, r.bottom + 6 + hh <= H - 8 ? r.bottom + 6 : r.top - hh - 6 >= 8 ? r.top - hh - 6 : H - hh - 8) + "px";
+    };
+    const key = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMenu(); return; }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const all = [...panel.querySelectorAll(".mi:not([aria-disabled=true]), button.b")], i = all.indexOf(l.sr.activeElement);
+      if (all.length) { e.preventDefault(); e.stopPropagation(); all[(i + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length].focus(); }
+    };
+    root.addEventListener("keydown", key, true);
+    root.addEventListener("resize", closeSoon);
+    const back = doc.activeElement;
+    open = { l, panel, anchor, back: back && back !== doc.body ? back : null, stop() { root.removeEventListener("keydown", key, true); root.removeEventListener("resize", closeSoon); } };
+    if (anchor && anchor.setAttribute) anchor.setAttribute("aria-expanded", "true");
+    place();
+    const first = panel.querySelector(".mi:not([aria-disabled=true]), button.b");
+    (first || panel).focus({ preventScroll: true });
+    return panel;
+  }
+  const closeSoon = () => closeMenu();
+  // items: { text, sub, key, on (a tick), off (cannot be used now), run }, "-" (a line), { head: "words" }; null is left out
+  function menu(anchor, items, at) {
+    const kids = [];
+    for (const it of (typeof items === "function" ? items() : items) || []) {
+      if (!it) continue;
+      if (it === "-") { if (kids.length && !kids[kids.length - 1].classList.contains("sep")) kids.push(h("div.sep")); continue; }
+      if (it.head) { kids.push(h("div.mh", { text: it.head })); continue; }
+      const tick = it.on !== undefined;
+      kids.push(h("button.mi", { type: "button", role: tick ? "menuitemcheckbox" : "menuitem", "aria-checked": tick ? String(!!it.on) : null, "aria-disabled": it.off ? "true" : null, title: typeof it.off === "string" ? it.off : null,
+        on: { click: () => { if (it.off) return; closeMenu(); if (it.run) it.run(); } } },
+      tick ? (it.on ? icon("tick", 18) : h("span.i")) : null, h("span.t", null, it.text, typeof it.off === "string" ? h("small", { text: it.off }) : it.sub ? h("small", { text: it.sub }) : null), it.key ? h("span.k", { text: it.key }) : null));
+    }
+    while (kids.length && kids[kids.length - 1].classList.contains("sep")) kids.pop();
+    const list = h("div", { role: "menu" }, kids);
+    return popup(anchor, list, at);
+  }
+
+  // ---- windows of the page itself: the settings, "Keys" -------------------------------------------------------------
+  // On a computer at the right, under the bar, open until closed (so a change is seen while it is made); on a phone a
+  // sheet over everything, and the phone's Back closes it (a step in the history that never stays behind).
+  let win = null;
+  function openWindow(title, body, o) {
+    o = o || {};
+    if (win) win.close();
+    const l = layer(PANEL + ROWS, "panel"), back = doc.activeElement;
+    const p = h("div.p", { role: "dialog", "aria-label": title, tabindex: "-1" }, h("div.ph", null, h("h2", { text: title }), h("button.x", { type: "button", "aria-label": "Close", title: "Close (Escape)", on: { click: () => me.close() } }, icon("close"))), h("div.pb", null, body));
+    l.b.append(p);
+    let step = false;
+    const place = () => {
+      const sheet = phone();
+      p.classList.toggle("sheet", sheet);
+      if (sheet) { p.style.cssText = ""; if (!step) try { root.history.pushState(Object.assign({}, root.history.state, { shellSheet: 1 }), ""); step = true; } catch (e) {} return; }
+      const a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom + 8 : 60, root.innerHeight - 260);
+      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? root.innerWidth - a.right - 40 : 8) + "px"; p.style.maxHeight = root.innerHeight - Math.max(8, top) - 8 + "px";
+    };
+    const pop = () => { if (step && !(root.history.state && root.history.state.shellSheet)) { step = false; me.close(); } };
+    const key = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !open && !(root.WindowKit && root.WindowKit.windows.length)) { e.preventDefault(); me.close(); } };
+    const me = win = {
+      el: p, title, close() {
+        if (win !== me) return;
+        win = null;
+        root.removeEventListener("resize", place); root.removeEventListener("popstate", pop); root.removeEventListener("keydown", key);
+        l.host.remove();
+        if (step && root.history.state && root.history.state.shellSheet) root.history.back();
+        if (o.anchor) o.anchor.setAttribute("aria-expanded", "false");
+        if (back && back.focus && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {}
+        if (o.onClose) o.onClose();
+      },
+    };
+    root.addEventListener("resize", place); root.addEventListener("popstate", pop); root.addEventListener("keydown", key);
+    if (o.anchor) o.anchor.setAttribute("aria-expanded", "true");
+    place();
+    p.focus({ preventScroll: true });
+    return me;
+  }
+
+  // ---- the settings ---------------------------------------------------------------------------------------------------
+  // A row: { kind, label, help, get(), set(v), when(), def }; kinds: switch, choice, amount, pick, button, text, note, custom.
+  let drawn = [];   // the rows on the screen: { sync() }
+  const val = (x, ...a) => (typeof x === "function" ? x(...a) : x);
+  function row(r) {
+    if (!r) return null;
+    if (r instanceof Node) return r;
+    if (typeof r === "string") r = { kind: "note", text: r };
+    const kind = r.kind || (r.options ? "choice" : r.max !== undefined ? "amount" : r.run ? "button" : r.el ? "custom" : "switch");
+    const small = h("small"), label = h("div.l", null, h("b", { text: val(r.label) || "" }), small), c = h("div.c");
+    const e = h("div.r." + kind + (r.wide ? ".wide" : ""), null, kind === "note" || (kind === "custom" && !r.label) ? null : label, c);
+    let sync = () => {};
+    const put = async (v) => { try { await r.set(v); } catch (x) { console.error(x); } refresh(); };
+    if (kind === "note") { e.replaceChildren(val(r.text)); sync = () => { e.textContent = val(r.text); }; }
+    else if (kind === "switch") {
+      const b = h("button.sw", { type: "button", role: "switch", "aria-label": val(r.label) });
+      b.addEventListener("click", () => put(b.getAttribute("aria-checked") !== "true"));
+      label.addEventListener("click", () => { if (!b.disabled) b.click(); });
+      c.append(b); sync = () => { b.setAttribute("aria-checked", String(!!r.get())); b.disabled = !!val(r.off); };
+    } else if (kind === "choice") {
+      const opts = val(r.options), short = !r.list && opts.length <= 4 && opts.reduce((n, o) => n + String(o[1]).length, 0) <= 38;
+      if (short) {
+        const seg = h("div.seg", { role: "group", "aria-label": val(r.label) }, opts.map(([v, words]) => { const b = h("button", { type: "button", text: words, on: { click: () => put(v) } }); b.v = v; return b; }));
+        c.append(seg); sync = () => { const now = r.get(); for (const b of seg.children) { b.setAttribute("aria-pressed", String(b.v === now)); b.disabled = !!val(r.off); } };
+      } else {
+        const s = h("select", { "aria-label": val(r.label) }, opts.map(([v, words], i) => h("option", { value: String(i), text: words })));
+        s.addEventListener("change", () => put(opts[Number(s.value)][0]));
+        c.append(s); sync = () => { s.value = String(opts.findIndex((o) => o[0] === r.get())); s.disabled = !!val(r.off); };
+      }
+    } else if (kind === "amount") {
+      const words = (v) => (r.show ? r.show(v) : v + (r.unit || "")), i = h("input", { type: "range", min: r.min, max: r.max, step: r.step || 1, "aria-label": val(r.label) }), o = h("output");
+      let mine = false;
+      i.addEventListener("input", () => { mine = true; o.textContent = words(Number(i.value)); if (r.live) r.set(Number(i.value)); });
+      i.addEventListener("change", () => { mine = false; put(Number(i.value)); });
+      c.append(h("div.am", null, i, o)); sync = () => { if (mine) return; i.value = r.get(); o.textContent = words(r.get()); i.disabled = !!val(r.off); };
+    } else if (kind === "pick") {
+      const t = h("span"), b = h("button.pk", { type: "button", on: { click: () => r.run(b) } }, t, icon("next", 18));
+      c.append(b); sync = () => { t.textContent = val(r.value) || "Choose…"; b.disabled = !!val(r.off); };
+    } else if (kind === "button") {
+      const b = h("button.b.small", { type: "button", text: val(r.text) || val(r.label) });
+      if (r.twice) twice(b, r.twice, () => { r.run(b); refresh(); }); else b.addEventListener("click", () => { r.run(b); refresh(); });
+      if (!r.text) label.querySelector("b").textContent = val(r.about) || "";
+      c.append(b); sync = () => { b.disabled = !!val(r.off); };
+    } else if (kind === "text") {
+      const i = h("input", { type: "text", "aria-label": val(r.label), placeholder: r.placeholder || "" });
+      i.addEventListener("change", () => put(i.value)); c.append(i); sync = () => { if (i.getRootNode().activeElement !== i) i.value = r.get() || ""; };
+    } else { const x = val(r.el); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
+    const all = () => { const help = val(r.help); small.textContent = help || ""; small.hidden = !help; e.hidden = r.when ? !r.when() : false; sync(); };
+    all();
+    drawn.push({ e, sync: all });
+    return e;
+  }
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function section(s) {
+    const rows = (val(s.rows) || []).filter(Boolean), e = h("section", { "data-part": s.title || "" }, s.title ? h("h3", { text: s.title }) : null, s.note ? h("p.sn", { text: s.note }) : null, rows.map(row));
+    const defs = rows.filter((r) => r.def !== undefined && r.set && r.get);
+    if (defs.length || s.reset) {
+      const b = h("button.b.small.norm", { type: "button", text: "Back to normal", on: { click: async () => { for (const r of defs) if (!same(r.get(), r.def)) await r.set(r.def); if (s.reset) await s.reset(); refresh(); } } });
+      e.append(b);
+      drawn.push({ e: b, sync: () => { b.hidden = !(s.changed ? s.changed() : defs.some((r) => (!r.when || r.when()) && !same(r.get(), r.def))); } });
+      drawn[drawn.length - 1].sync();
+    }
+    return e;
+  }
+  function lookPart() {
+    const rows = [];
+    if (O.light !== false && L()) rows.push({ kind: "choice", label: "Light or dark", options: [["auto", "Automatic"], ["light", "Light"], ["dark", "Dark"]], get: () => L().get().light, set: (v) => L().set({ light: v }), def: "auto" });
+    if (O.size && L()) rows.push({ kind: "amount", label: "Size of everything", min: L().SIZES[0], max: L().SIZES[1], step: 5, unit: "%", get: () => L().get().size, set: (v) => L().set({ size: v }), def: 100 });
+    const shared = rows.length;
+    rows.push(...(val(O.lookRows) || []));
+    return rows.length ? { title: "Look", note: shared ? (shared > 1 ? "Light or dark and the size count for all programs on this device." : "Light or dark counts for all programs on this device.") : "", rows } : null;
+  }
+  function debugPart() {
+    const facts = [["This program", `${O.name || doc.title} ${val(O.version) || (root.AppsKit && root.AppsKit.version ? root.AppsKit.version.own : "")}`.trim()], ["Apps kit", root.AppsKit ? root.AppsKit.VERSION : ""],
+      ["Signed in as", (() => { const a = account(); return a ? nameOf(a) + (KIND[a.kind] ? ` (${KIND[a.kind].toLowerCase()})` : "") : "nobody"; })()], ["State", state().words]].filter((f) => f[1]);
+    return { title: "Debug", rows: [h("dl", null, facts.map(([k, v]) => [h("dt", { text: k }), h("dd", { text: v })]))].concat(val(O.debug) || []) };
+  }
+  function body() {
+    drawn = [];
+    const own = (val(O.settings) || []).filter(Boolean), sound = O.sound ? (() => { const s = val(O.sound); return Array.isArray(s) ? { title: "Sound and voice", rows: s.filter((r) => !(r && r.advanced)), adv: s.filter((r) => r && r.advanced) } : s && s.rows ? Object.assign({ title: "Sound and voice" }, s) : null; })() : null;
+    const front = [lookPart(), sound, ...own.filter((s) => !s.advanced)].filter(Boolean), deep = [...(sound && sound.adv && sound.adv.length ? [{ title: "Sound and voice", rows: sound.adv }] : []), ...own.filter((s) => s.advanced), debugPart()];
+    return [front.map(section), h("details.adv", null, h("summary", null, icon("next", 18), "Advanced"), deep.map(section))];
+  }
+  function settings(part, anchor) {
+    if (win && win.isSettings && !part) { win.close(); return null; }
+    const a = anchor || gearOf(), w = openWindow("Settings", body(), { anchor: a });
+    w.isSettings = true;
+    if (part) { const e = [...w.el.querySelectorAll("[data-part]")].find((x) => x.dataset.part === part); if (e) { const d = e.closest("details"); if (d) d.open = true; e.scrollIntoView({ block: "start" }); } }
+    return w;
+  }
+  const gearOf = () => { for (const e of doc.querySelectorAll("shell-end")) if (e.offsetParent !== null || e.getClientRects().length) return e._gear; return null; };
+  function rowsElement(sections) {   // a page's own settings, in the page (the Settings program)
+    const host = h("div"), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + ROWS + ".s section:first-child{padding-top:0}" }), b);
+    b.append(...(Array.isArray(sections) && sections.length && (sections[0].rows || sections[0].title) ? sections : [{ rows: sections }]).map(section));
+    return host;
+  }
+
+  // ---- a second tap ----------------------------------------------------------------------------------------------------
+  function twice(btn, words, fn) {
+    const own = btn.textContent;
+    let until = 0, t = 0;
+    const calm = () => { until = 0; clearTimeout(t); btn.textContent = own; btn.classList.remove("armed"); };
+    btn.addEventListener("click", (e) => {
+      const now = Date.now();
+      if (now < until - 2500) return;   // (the second half of a double click)
+      if (now < until) { calm(); fn(e); return; }
+      until = now + 3000; btn.textContent = words; btn.classList.add("armed"); clearTimeout(t); t = setTimeout(calm, 3000);
+    });
+    return btn;
+  }
+
+  // ---- the PC is away, or may not be used -------------------------------------------------------------------------------
+  function away(where, o) {
+    o = o || {};
+    back(where);
+    const w = away.words(o), host = h("div", { class: "shell-away" }), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + AWAY }), b);
+    const btn = o.retry ? h("button.b" + (o.line ? ".small" : ""), { type: "button", text: "Try again", on: { click: async () => { btn.disabled = true; try { await o.retry(); } finally { btn.disabled = false; } } } }) : null;
+    // line: true = something is on the screen already and stays: one line above it
+    b.append(o.line ? h("div.line", { role: "status" }, h("i"), h("span", { text: w.head }), btn) : h("div.w", { role: "status" }, h("i"), h("h2", { text: w.head }), h("p", { text: w.text }), btn));
+    o.line ? where.prepend(host) : where.append(host);
+    return host;
+  }
+  // o: what relay-client answered ({ why, kind, info, status }), or nothing
+  away.words = (o) => {
+    o = o || {};
+    const pc = pcName(), self = o.retry === undefined && !o.waits ? "" : " Trying again by itself.";
+    if (o.kind === "offline" || root.navigator.onLine === false) return { head: "No internet here.", text: "This device is offline." + self };
+    if (o.kind === "off" && o.info && o.info.on === false) return { head: `PC Relay is switched off on ${pc}.`, text: "It is switched on at the computer." + self };
+    if (o.kind === "reload") return { head: "This page is out of date.", text: "Reload it." };
+    return { head: `Can't reach ${pc}.`, text: "It may be off or asleep, or there is no internet here." + self };
+  };
+  function back(where) { for (const e of [...where.children]) if (e.classList.contains("shell-away")) e.remove(); }
+  // need: "signin" (nobody is signed in), "right" (this person may not), "offer" (the PC does not offer it)
+  function gate(where, o) {
+    back(where);
+    const a = account(), what = o.program || O.name || "this", pc = pcName(), main = a && a.kind === "main";
+    const T = o.need === "signin" ? { head: `Sign in to use ${what}.`, text: "", btn: "Sign in" }
+      : o.need === "right" && !main ? { head: `${nameOf(a) || "You"} may not use ${what}.`, text: "Jon can allow it in Settings.", btn: "Switch user" }
+      : { head: `${what} is not running on ${pc}.`, text: main ? "It is not in PC Relay's list of programs, or it is switched off there (Settings, Programs)." : "Try again later.", btn: "" };
+    const host = h("div", { class: "shell-away" }), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + AWAY }), b);
+    b.append(h("div.w", { role: "status" }, h("h2", { text: T.head }), T.text ? h("p", { text: T.text }) : null, T.btn ? h("button.b.main", { type: "button", text: T.btn, on: { click: openAccount } }) : o.retry ? h("button.b", { type: "button", text: "Try again", on: { click: o.retry } }) : null));
+    where.append(host);
+    return host;
+  }
+
+  // ---- <shell-end> -----------------------------------------------------------------------------------------------------
+  const ends = new Set();
+  class End extends HTMLElement {
+    constructor() {
+      super();
+      const sr = this.attachShadow({ mode: "open" });
+      this._b = box("end"); this._b.keep = true;
+      this._more = h("button.ib.more", { type: "button", "aria-label": "More", title: "More", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => menu(this._more, O.more) } }, icon("more"));
+      this._gear = h("button.ib.gear", { type: "button", "aria-label": "Settings", title: "Settings", "aria-haspopup": "dialog", "aria-expanded": "false", on: { click: () => settings("", this._gear) } }, icon("gear"));
+      this._me = h("button.ib.me", { type: "button", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => whoCard(this._me) } });
+      this._b.append(this._more, this._gear, this._me);
+      sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + END }), this._b);
+      for (const t of ["keydown", "keypress", "keyup"]) sr.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
+    }
+    connectedCallback() { ends.add(this); this.draw(); }
+    disconnectedCallback() { ends.delete(this); }
+    draw() {
+      const a = account(), s = state(), items = O.more ? (typeof O.more === "function" ? null : O.more) : [];
+      this._more.hidden = !O.more || (items && !items.length);
+      this._gear.hidden = O.settings === false;
+      this._me.hidden = O.person === false;
+      const who = JSON.stringify([a, relay() && relay().base, (() => { try { return root.localStorage.getItem("relay-picture"); } catch (e) { return ""; } })()]);
+      if (who !== this._who) { this._who = who; for (const x of this._me.querySelectorAll(".av")) x.remove(); this._me.prepend(avatar(a)); }
+      let dot = this._me.querySelector(".dot");
+      if (!s.tone) { if (dot) dot.remove(); } else { if (!dot) this._me.append(dot = h("span.dot")); dot.className = "dot " + s.tone; }
+      const words = (a ? nameOf(a) : "Not signed in") + (s.words ? " · " + s.words : "");
+      this._me.title = words; this._me.setAttribute("aria-label", "You: " + words);
+    }
+  }
+
+  function refresh() {
+    paint();
+    for (const e of ends) e.draw();
+    drawn = drawn.filter((r) => r.e.isConnected || !r.e.parentNode);
+    for (const r of drawn) try { r.sync(); } catch (e) { console.error(e); }
+  }
+  function setup(o) {
+    O = Object.assign({}, O, o || {});
+    for (const off of relayOff) try { off(); } catch (e) {}
+    relayOff = [];
+    const R = relay();
+    if (R && R.on) relayOff.push(R.on("account", refresh), R.on("status", refresh));
+    if (O.cloud && O.cloud.on) { const off = O.cloud.on("state", refresh); if (typeof off === "function") relayOff.push(off); }
+    refresh();
+  }
+  root.addEventListener("storage", (e) => { if (e.key === "relay-picture" || e.key === "relay-account" || e.key === null) refresh(); });
+  if (L()) L().on(() => refresh());
+  root.addEventListener("online", refresh); root.addEventListener("offline", refresh);
+
+  const api = {
+    VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
+    account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+  };
+  const waiting = (stub && stub.q) || [];
+  root.Shell = stub ? Object.assign(stub, api) : api;
+  delete root.Shell.q;
+  if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
+  for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
+})(typeof window !== "undefined" ? window : globalThis);
+/* apps-button.js 1.64: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -8160,7 +9053,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.62";
+  const VERSION = "1.64";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -8487,7 +9380,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   if (!href.startsWith(SITE) || !root.document || !root.customElements) { builtIn(); return; }
   try {
     const keep = root.document.createElement("style");
-    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}";
+    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}shell-end:not(:defined){display:inline-block;flex:none;margin-left:auto;width:128px;height:var(--shell-h,40px)}";
     (root.document.head || root.document.documentElement).appendChild(keep);
     const s = root.document.createElement("script");
     s.src = LIVE;
@@ -8500,7 +9393,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* cloud-kit.js 2: every program opens and saves through the Cloud File Manager with this one script.
+/* cloud-kit.js 1: every program opens and saves through the Cloud File Manager with this one script.
    ONE source: Projects\file-manager\kit\cloud-kit.js. A program's build copies it in after relay-client.js (3) and
    window-kit.js; never edit a copy. How to use it, with an example to copy: kit\CLOUD-KIT.md.
 
@@ -8515,11 +9408,6 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
      await cloud.rename(doc, "Garage");   await cloud.list();
      await cloud.data.get("settings");    await cloud.data.set("settings", value);    // small things that follow the person
      <cloud-status></cloud-status>                 // the dot and the few words, in the program's bar
-     // a program that works on people's own files (the Text editor, the Table reader):
-     const [f] = (await cloud.files.open({ anchor: button, accept: [".txt"] })) || [];   // { ref } or { file }
-     const got = await cloud.files.load(f.ref);    // { ok, ref, size, stream(), bytes() }
-     const r = await cloud.files.save(got.ref, text);   // asks when it was changed elsewhere; r.ref is the new version
-     await cloud.files.saveAs(text, { name: "New file.txt" });
 
    What it holds to (each has a test in test\cloud-kit.test.mjs):
    - A save goes into this browser first (IndexedDB "cloud-kit"), then to the cloud as that day's file. The cloud off,
@@ -8533,8 +9421,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
    Nothing here throws for a failure it expects: results carry ok and why, and cloud.state says where things stand. */
 (function (root) {
   "use strict";
-  const VERSION = 2;
-  const F_SINGLE = 16 * 1048576, F_PIECE = 8 * 1048576; // a file goes up in one request, or in pieces
+  const VERSION = 1;
   const DB = "cloud-kit", SEP = "\n", HIGH = String.fromCharCode(0xffff);
   const SAVE_AFTER = 1500, SAVE_MAX = 8000, SEEN_EVERY = 60000, RETRY = [5000, 10000, 20000, 30000], NOTE_MS = 15000, KEEP_DOCS = 12;
   const KEY = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}$/;
@@ -8554,17 +9441,6 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     clashTab: (n) => `“${n}” was changed in another tab too. Both versions are kept.`,
     taken: (n) => `There is already a document named “${n}”.`,
     savedAs: (was, now) => `Saved as “${now}”: there is already a document named “${was}”.`,
-    fileGone: "That file is not in the Cloud File Manager any more.", fileChanged: "The file was changed meanwhile.", noRight: "You may not change this file.",
-    lost: "The PC lost part of the file on the way. Save again.", nameTaken: (n) => `There is already a file named “${n}”.`,
-    // the question every program asks when a file is not what it was (files.save, files.saveAs): the answer that loses nothing first
-    ask: {
-      changed: { title: (n) => `“${n}” was changed`, text: (when) => `It was changed ${when || "meanwhile"}, on another device or by another program, after you opened it here.`,
-        rows: () => [["keep", "Keep both", "Yours is saved beside it, with a number in its name"], ["replace", "Replace it", "Yours takes its place; the other one goes into the trash"], ["theirs", "Open that one", "Yours is not saved"], ["", "Cancel", ""]] },
-      gone: { title: (n) => `“${n}” is not there any more`, text: () => "It was deleted after you opened it here.",
-        rows: () => [["replace", "Save it there again", ""], ["", "Cancel", "Then you can choose Save as"]] },
-      exists: { title: (n) => `“${n}” is there already`, text: () => "It appeared in that folder just now.",
-        rows: () => [["keep", "Keep both", "Yours gets a number in its name"], ["replace", "Replace it", "The one there goes into the trash"], ["", "Cancel", ""]] },
-    },
     cantOpen: (n, why) => `${n ? `“${n}”` : "That file"} could not be opened${why ? ": " + why : "."}`,
   };
 
@@ -8611,42 +9487,6 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     if (/^(\.|~\$)/.test(n) || /\.(tmp|part|partial|crdownload)$/i.test(n) || /^(desktop\.ini|thumbs\.db)$/i.test(n)) return "That name cannot be used. Choose another.";
     if (/^(con|prn|aux|nul|conin\$|conout\$|com\d|lpt\d)$/i.test(n.split(".")[0].trim())) return "Windows keeps that name for itself. Choose another.";
     return "";
-  }
-  // a file's name: as badName, but longer ones are fine
-  const badFile = (n) => (n.length > 80 && n.length <= 255 ? badName(n.slice(-80)) : badName(n));
-  // ---- files (kit 2): small pieces ----
-  const versionOf = (etag) => { const x = String(etag || "").replace(/^W\//, "").replace(/"/g, ""), m = /^(.+-.+)-[0-9a-f]{8}$/.exec(x); return m ? m[1] : x; };
-  const uid24 = () => Array.from(root.crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
-  const whenText = (ms) => {
-    const d = new Date(ms), time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-    return d.toDateString() === new Date().toDateString() ? `at ${time}` : `on ${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} at ${time}`;
-  };
-  // the PC's answer about a file (item/<id>, an upload, a list) as the ref a program keeps
-  function refOf(d, signed) {
-    const it = d.item || {}, f = d.folder || null, path = String(it.path || it.name || ""), up = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
-    const where = (signed ? up || "Your files" : "Shared Folder" + (up ? "/" + up : "")).split("/").join(" › "); // a visitor's paths begin inside the Shared Folder
-    return { id: it.id || "", name: it.name || "", path, parent: it.parent || (f && f.id) || "", folder: f, where, size: it.size || 0, mtime: it.mtime || 0, version: it.version || "", writable: d.writable === undefined ? null : !!d.writable };
-  }
-  // what is saved, a piece at a time: take(n) gives the next n bytes (fewer at the end). text, bytes, a Blob, or { size, pieces }
-  async function sourceOf(what) {
-    if (what && !isBlob(what) && typeof what === "object" && what.pieces) {
-      const p = typeof what.pieces === "function" ? what.pieces() : what.pieces, it = (p[Symbol.asyncIterator] || p[Symbol.iterator]).call(p);
-      let left = null, at = 0;
-      return { size: what.size, async take(n) {
-        const out = new Uint8Array(n);
-        let fill = 0;
-        while (fill < n) {
-          if (!left || at >= left.length) { const s = await it.next(); if (s.done) break; left = s.value; at = 0; continue; }
-          const k = Math.min(n - fill, left.length - at);
-          out.set(left.subarray(at, at + k), fill);
-          fill += k; at += k;
-        }
-        return fill === n ? out : out.subarray(0, fill);
-      } };
-    }
-    const b = isBlob(what) ? what : new Blob([what]);
-    let at = 0;
-    return { size: b.size, async take(n) { const p = b.slice(at, at + n); at += p.size; return p; } };
   }
   function unique(name, taken) { // taken: lower-case names
     if (!taken.has(lower(name))) return name;
@@ -8825,8 +9665,6 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       this._tries = 0;
       this.state = { cloud: "checking", why: "", account: this.R.account(), saving: false, kept: 0, savedAt: 0, device: true, problem: "", signIn: false, unsaved: false, notice: "" };
       Object.assign(this.state, wordsFor(this.state));
-      this.files = { open: (o) => this._fileOpen(o), load: (id, o) => this._fileLoad(id, o), info: (id) => this.start().then(() => this._fileInfo(id)), save: (ref, what, o) => this._fileSave(ref, what, o),
-        saveAs: (what, o) => this._fileSaveAs(what, o), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder) };
       this.data = { get: (k) => this._dataGet(k), set: (k, v) => this._dataSet(k, v), update: (k, fn) => this._dataUpdate(k, fn) };
     }
 
@@ -8858,14 +9696,6 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       if (this._told.has(text) || !this._started) return;
       this._told.add(text);
       this._notice(text);
-    }
-    // Work that is on this device only: the browser is asked to keep it (without that it may clear it when the disk is
-    // full, and an iPhone after about a week without a visit). Asked once, and only when there is such work.
-    _persist() {
-      const s = root.navigator && root.navigator.storage;
-      if (this._persisted || !s || !s.persist) return;
-      this._persisted = true;
-      s.persisted().then((p) => p || s.persist()).catch(() => {});
     }
     _away() { return !!this._leaving || hidden(); }
     _owner() { const a = this.R.account(); return (a && a.id) || ""; }
@@ -9307,7 +10137,6 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       await this.start();
       const r = this._reach ? await this._push(doc) : { kind: "later" };
       const up = r.kind === "saved" || r.kind === "same";
-      if (!up && w.ok) this._persist();
       if (!up && !w.ok) { this._set({ unsaved: true }); this._refused(); } // neither the cloud nor this browser has it
       await this._count();
       if (!up) this._later();
@@ -9629,223 +10458,6 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       return root.WindowKit.open(this.accountPage, { title: W.account, name: "account", width: 440, height: 660 });
     }
 
-    // ---- files: any file of the Cloud File Manager, opened and saved in its place (kit 2, 2026-12-22) ----
-    // For a program that works on people's own files (the Text editor, the Table reader), not on documents of its own.
-    // A file is known by its ref: { id, name, path, parent, folder, where, size, mtime, version, writable }. version is the
-    // one that was opened: a save replaces the file only while it is still that one, else the person is asked.
-    // Nothing here throws: { ok: false, kind, why } says what went wrong. kind: "off" (the PC does not answer), "gone",
-    // "no-right", "cancelled" (the person closed the question or the chooser), "stopped" (o.signal), "theirs" (the person
-    // wants the other version: ref is it), or the PC's own word.
-
-    // info: a file by its id, as it is at this moment (an id from before a rename or a move gives the file with its new one).
-    async _fileInfo(id) {
-      const r = await this.R.call("files", "item/" + q(id), { timeout: 15000, cache: "no-store" });
-      if (!r.ok) return this._fileFail(r);
-      return { ok: true, ref: refOf(r.data, !!this._owner()), moved: !!r.data.moved };
-    }
-    _fileFail(r) {
-      if (r.status === 404) return { ok: false, kind: "gone", status: 404, why: sentence(r.why) || W.fileGone };
-      if (r.status === 401 || r.status === 403) return { ok: false, kind: r.kind === "private" ? "private" : "no-right", status: r.status, why: sentence(r.why) };
-      if (isLater(r)) { this._down(r.why); return { ok: false, kind: "off", status: r.status || 0, why: sentence(r.why) || W.off }; }
-      return { ok: false, kind: r.kind || "refused", status: r.status, why: sentence(r.why) || W.notInCloud, data: r.data };
-    }
-    // load: a file's content. { ok, ref, size, type, stream(), bytes({ onProgress }) }: stream() as often as wanted (each one
-    // reads it again), bytes() the whole of it. o.signal stops it.
-    async _fileLoad(id, o) {
-      o = o || {};
-      id = typeof id === "object" && id ? id.id : String(id || "").replace(/^#?open=/, "").split("/")[0];
-      if (!/^[0-9a-f]{20}$/.test(id)) return { ok: false, kind: "gone", why: W.fileGone };
-      await this.start();
-      const get = () => this.R.fetch("files", "file/" + id, { cache: "no-store", signal: o.signal });
-      let res, info;
-      try { [res, info] = await Promise.all([get(), this._fileInfo(id)]); }
-      catch (e) {
-        if (o.signal && o.signal.aborted) return { ok: false, kind: "stopped", why: "" };
-        this._down("");
-        return { ok: false, kind: "off", why: W.off };
-      }
-      if (!res.ok) { const j = await res.json().catch(() => null); return this._fileFail({ status: res.status, kind: (j && (j.kind || j.code)) || "", why: (j && j.why) || `the PC answered ${res.status}` }); }
-      const name = nameIn(res.headers.get("Content-Disposition")) || W.untitled, size = Number(res.headers.get("Content-Length")) || 0;
-      const ref = Object.assign({ id, name, path: name, parent: "", folder: null, where: "", mtime: 0, writable: null }, info.ok ? info.ref : {}, { size, version: versionOf(res.headers.get("ETag")) });
-      this._recent(ref.id, ref.name);
-      let first = res;
-      const stream = async () => {
-        const r = first || (await get());
-        first = null;
-        if (!r.ok) throw new Error(W.fileGone);
-        if (versionOf(r.headers.get("ETag")) !== ref.version) throw Object.assign(new Error(W.fileChanged), { kind: "changed" });
-        return r.body;
-      };
-      const bytes = async (b) => {
-        b = b || {};
-        const rd = (await stream()).getReader(), parts = [];
-        let got = 0, timer = 0, silent = false;
-        const arm = () => { clearTimeout(timer); timer = setTimeout(() => { silent = true; rd.cancel().catch(() => {}); }, 60000); }; // a minute without a byte: the connection is dead
-        try {
-          for (;;) {
-            arm();
-            const s = await rd.read();
-            if (silent) throw new Error("The PC stopped sending.");
-            if (s.done) break;
-            parts.push(s.value); got += s.value.length;
-            if (b.onProgress) b.onProgress(size ? got / size : 0, got, size);
-          }
-        } finally { clearTimeout(timer); }
-        if (size && got < size) throw new Error("The connection broke before the whole file was here."); // never a part of a file taken for all of it
-        const out = new Uint8Array(got);
-        let at = 0;
-        for (const p of parts) { out.set(p, at); at += p.length; }
-        return out;
-      };
-      return { ok: true, ref, size, type: res.headers.get("Content-Type") || "", stream, bytes };
-    }
-    // open: the same small chooser as cloud.open (Cloud File Manager, This device), for files as they are. A list, one entry
-    // for each: { ref } (load it with cloud.files.load) or { file } (from this device). null: closed.
-    async _fileOpen(o) {
-      o = o || {};
-      await this.start();
-      const accept = accepts(o.accept || []);
-      const rows = [{ id: "cloud", label: W.cloud, sub: this._reach ? "" : W.isOff, off: !this._reach, run: () => this._filePick(o, accept) },
-        { id: "file", label: W.device, run: () => pickFiles(false, accept, !!o.multiple).then((fs) => (fs && fs.length ? fs.map((file) => ({ file })) : null)) }];
-      return (await menu(o.anchor, rows)) || null;
-    }
-    async _filePick(o, accept) {
-      let got;
-      try {
-        got = await root.WindowKit.pick(this.fileManager, { app: this.app, host: this.name || document.title, accept, multiple: !!o.multiple, refs: true, start: typeof o.start === "string" ? o.start : "" });
-      } catch (e) { this._notice(W.cantOpen("", String((e && e.message) || e))); return null; }
-      if (!got) return null;
-      if (got.kind === "refs") return got.items.map((it) => ({ ref: Object.assign(refOf({ item: it }, !!this._owner()), { writable: null }) }));
-      return (got.files || []).map((file, i) => ({ file, ref: got.ids && got.ids[i] ? { id: got.ids[i], name: file.name, size: file.size } : undefined })); // a File Manager from before kit 2
-    }
-    // save: into the file it came from. what: text, bytes, a Blob, or { size, pieces } for something made piece by piece:
-    // pieces gives an iterable of Uint8Arrays (a function, so that it can be asked again), size is their exact sum.
-    // o: { onProgress(fraction), signal, empty: true (it is meant to be empty), ask }. { ok, ref (its new version), kept }.
-    // Changed elsewhere meanwhile: the person is asked, Keep both first (kept: true, and ref is the new file beside it).
-    async _fileSave(ref, what, o) {
-      o = o || {};
-      if (!ref || !ref.id) return { ok: false, kind: "gone", why: W.fileGone };
-      await this.start();
-      this._work(1);
-      try {
-        const now = await this._fileInfo(ref.id), base = ref.version || "";
-        if (!now.ok && now.kind !== "gone") return now;
-        let at = now.ok ? now.ref : ref, conflict = "replace", over = base || at.version, r = null;
-        if (now.ok && at.writable === false) return { ok: false, kind: "no-right", why: W.noRight };
-        if (!now.ok || (base && at.version !== base)) r = { kind: "changed", data: now.ok ? { version: at.version, modified: at.mtime, size: at.size } : { gone: true } };
-        for (let round = 0; round < 12; round++) {
-          if (r && r.kind === "changed") {
-            const gone = !!r.data.gone, say = await this._ask(o, gone ? "gone" : "changed", at.name, r.data);
-            if (say !== "keep" && say !== "replace") {
-              if (r.uid) this.R.call("files", "upload?uid=" + r.uid, { method: "DELETE", timeout: 10000 });
-              if (say === "theirs") { const t = await this._fileInfo(at.id); return t.ok ? { ok: false, kind: "theirs", ref: t.ref, why: "" } : t; }
-              return { ok: false, kind: "cancelled", why: "" };
-            }
-            conflict = say; over = say === "replace" && !gone ? r.data.version : "";
-            if (r.final) r = await this._fileFinish(r.uid, conflict, over);
-            else r = await this._upload(at.parent, at.name, what, Object.assign({}, o, { conflict, base: over }));
-          } else r = await this._upload(at.parent, at.name, what, Object.assign({}, o, { conflict, base: over }));
-          if (r.ok) return this._fileSaved(r.item, conflict === "keep");
-          if (r.kind !== "changed") return r;
-        }
-        return { ok: false, kind: "refused", why: W.fileChanged };
-      } finally { this._work(-1); }
-    }
-    _fileSaved(item, kept) {
-      this._set({ savedAt: Date.now(), problem: "" });
-      this._recent(item.id, item.name);
-      return { ok: true, ref: refOf({ item, writable: true }, !!this._owner()), kept: !!kept, why: "" };
-    }
-    // saveAs: the person chooses a folder and a name (the File Manager's Save as), then it is saved there. o.name: the name
-    // offered; o.fixed: the person typed it already. Nobody signed in: a guest is made first, so there is a place to save.
-    async _fileSaveAs(what, o) {
-      o = o || {};
-      await this.start();
-      if (!this._reach) await this._check();
-      if (!this._reach) return { ok: false, kind: "off", why: sentence(this.state.why) || W.off };
-      if (!this._owner() && !(await this._guest()).ok) return { ok: false, kind: "no-right", why: W.signIn };
-      let at;
-      try { at = await root.WindowKit.pick(this.fileManager, { app: this.app, host: this.name || document.title, save: { name: o.name || W.untitled, fixed: !!o.fixed } }); }
-      catch (e) { return { ok: false, kind: "refused", why: sentence((e && e.message) || e) }; }
-      if (!at) return { ok: false, kind: "cancelled", why: "" };
-      this._work(1);
-      try {
-        let conflict = at.replace ? "replace" : "ask", r = await this._upload(at.folderId, at.name, what, Object.assign({}, o, { conflict }));
-        if (r.kind === "exists") { // it appeared there while the person was choosing
-          conflict = await this._ask(o, "exists", at.name, {});
-          if (conflict !== "keep" && conflict !== "replace") { if (r.uid) this.R.call("files", "upload?uid=" + r.uid, { method: "DELETE", timeout: 10000 }); return { ok: false, kind: "cancelled", why: "" }; }
-          r = r.final ? await this._fileFinish(r.uid, conflict, "") : await this._upload(at.folderId, at.name, what, Object.assign({}, o, { conflict }));
-        }
-        return r.ok ? this._fileSaved(r.item, conflict === "keep") : r;
-      } finally { this._work(-1); }
-    }
-    async _fileRename(ref, name) {
-      await this.start();
-      const why = badFile(String(name || "").trim());
-      if (why) return { ok: false, kind: "bad-name", why };
-      const r = await this.R.call("files", "rename", { method: "POST", json: { id: ref.id, name: String(name).trim() }, timeout: 30000 });
-      if (!r.ok) return r.kind === "exists" ? { ok: false, kind: "exists", why: W.nameTaken(String(name).trim()) } : this._fileFail(r);
-      return { ok: true, ref: refOf({ item: r.data.item, writable: true }, !!this._owner()), why: "" };
-    }
-    async _fileList(folder) {
-      await this.start();
-      const r = await this.R.call("files", "list?folder=" + q(folder || "root"), { timeout: 30000 });
-      if (!r.ok) return this._fileFail(r);
-      return { ok: true, folder: r.data.folder, items: r.data.items || [], writable: r.data.writable !== false };
-    }
-    async _fileFinish(uid, conflict, base) {
-      const r = await this.R.call("files", "upload/finish?" + new URLSearchParams(Object.assign({ uid, conflict }, base ? { base } : {})), { method: "POST", json: {}, timeout: 60000 });
-      if (r.ok && r.data && r.data.item) return { ok: true, item: r.data.item };
-      if (r.status === 409 && (r.kind === "changed" || r.kind === "exists")) return { ok: false, kind: r.kind, data: r.data || {}, uid, final: true };
-      return this._fileFail(r);
-    }
-    // _upload: the bytes into the folder `to` as `name`: in one request up to 16 MB, else 8 MB at a time. A connection that
-    // breaks is asked about and goes on from the byte the PC has. With the PC away a small save says so after some seconds;
-    // one that is under way keeps trying for two minutes.
-    async _upload(to, name, what, o) {
-      const src = await sourceOf(what), total = src.size, one = total <= F_SINGLE ? total : F_PIECE, uid = uid24();
-      const len = (p) => (isBlob(p) ? p.size : p.byteLength), stop = () => !!(o.signal && o.signal.aborted);
-      let offset = 0, piece = await src.take(one), have = 0, since = 0, wait = 500; // have: how much of this piece the PC has
-      const halt = () => { this.R.call("files", "upload?uid=" + uid, { method: "DELETE", timeout: 10000 }); return { ok: false, kind: "stopped", why: "" }; };
-      const next = async () => { offset += len(piece); have = 0; if (o.onProgress) o.onProgress(total ? offset / total : 1); piece = await src.take(Math.min(one, total - offset)); };
-      const got = async (n) => { // the PC has n bytes: what is still to send
-        if (n < offset || n > offset + len(piece)) return false;
-        have = n - offset;
-        if (have === len(piece) && offset + have < total) await next();
-        return true;
-      };
-      for (;;) {
-        if (stop()) return halt();
-        const p = { uid, to, path: name, offset: offset + have, total, mtime: o.mtime || Date.now() };
-        if (o.conflict) p.conflict = o.conflict;
-        if (o.base) p.base = o.base;
-        if (o.empty) p.empty = 1;
-        const body = have ? (isBlob(piece) ? piece.slice(have) : piece.subarray(have)) : piece;
-        const r = await this.R.call("files", "upload?" + new URLSearchParams(p), { method: "PUT", body: new Blob([body]), timeout: 300000, signal: o.signal });
-        const d = r.data || {};
-        if (r.ok && d.done) return d.item ? { ok: true, item: d.item } : { ok: false, kind: "refused", why: W.notInCloud };
-        if (r.ok && d.received != null) { since = 0; wait = 500; if (await got(d.received)) continue; return { ok: false, kind: "refused", why: W.lost }; }
-        if (stop()) return halt();
-        if (r.status === 409 && (r.kind === "changed" || r.kind === "exists")) return { ok: false, kind: r.kind, data: d, uid, final: !!d.final };
-        if (r.status === 409 && d.received != null) { if (await got(d.received)) continue; return { ok: false, kind: "refused", why: W.lost }; }
-        if (!isLater(r)) return this._fileFail(r);
-        const t = Date.now();
-        since = since || t;
-        if (t - since > (offset + have ? 120000 : 5000)) return this._fileFail(Object.assign({}, r, { status: 0 }));
-        await new Promise((res) => setTimeout(res, wait));
-        wait = Math.min(8000, wait * 2);
-        const s = await this.R.call("files", "upload?uid=" + uid, { timeout: 5000, cache: "no-store" });
-        if (s.ok && s.data) { if (s.data.done) return { ok: true, item: s.data.item }; if (!(await got(s.data.received || 0))) return { ok: false, kind: "refused", why: W.lost }; }
-        else if (s.status === 404) { if (offset) return { ok: false, kind: "refused", why: W.lost }; have = 0; }
-      }
-    }
-    // _ask: the one question every program asks: what: "changed", "gone" or "exists". "keep", "replace", "theirs" or null.
-    _ask(o, what, name, d) {
-      if (o.ask) return Promise.resolve(o.ask(what, { name, modified: d.modified || 0, size: d.size || 0, version: d.version || "" }));
-      const A = W.ask[what], when = d.modified ? whenText(d.modified) : "";
-      return askBox(A.title(name), A.text(when), A.rows(name));
-    }
-
     // ---- data: small values that follow the person (settings, places) ----
     _vkey(owner, key) { return this.app + SEP + owner + SEP + key; }
     _vjob(key, fn) { // one at a time per key, in the order asked
@@ -10055,67 +10667,14 @@ button:disabled{cursor:default;opacity:.55;background:none}
       if (first) first.focus({ preventScroll: true });
     });
   }
-  // askBox: one question in the middle of the page (at the bottom of a phone), a big button for each answer, the first one
-  // the safe one and ready for Enter. Escape, or a tap beside it: null, and nothing happens. The same in every program.
-  function askBox(title, text, rows) {
-    return new Promise((resolve) => {
-      const host = document.createElement("div"), back = document.activeElement;
-      host.className = "cloud-kit-ask";
-      const sh = host.attachShadow({ mode: "open" });
-      sh.innerHTML = `<style>
-.v{position:fixed;inset:0;z-index:2147481600;display:grid;place-items:center;padding:12px;background:rgba(8,12,22,.5);touch-action:none}
-.b{box-sizing:border-box;width:min(440px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border-radius:16px;background:var(--cloud-bg,#fff);color:var(--cloud-fg,#171c28);border:1px solid var(--cloud-line,rgba(15,23,42,.16));box-shadow:0 20px 60px rgba(0,0,0,.35);font:15px/1.4 "Segoe UI",system-ui,-apple-system,sans-serif}
-.v.dark .b{background:var(--cloud-bg,#1b2130);color:var(--cloud-fg,#e8ecf6);border-color:var(--cloud-line,rgba(255,255,255,.18))}
-h2{margin:0 0 8px;font-size:18px;line-height:1.25;overflow-wrap:anywhere}p{margin:0 0 14px;opacity:.85}
-button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;width:100%;min-height:48px;margin-top:8px;padding:8px 14px;border-radius:10px;border:1px solid rgba(127,127,127,.35);cursor:pointer;font-weight:600}
-button:hover{background:rgba(127,127,127,.16)}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
-button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{background:#1d4fd0}
-.s{font-weight:400;font-size:13px;opacity:.85}.s:empty{display:none}
-@media (max-width:560px){.v{place-items:end center;padding:0}.b{width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
-</style><div class="v${isDark() ? " dark" : ""}"><div class="b" role="alertdialog" aria-modal="true" aria-labelledby="t" aria-describedby="x"><h2 id="t"></h2><p id="x"></p></div></div>`;
-      const box = sh.querySelector(".b"), veil = sh.querySelector(".v"), opened = Date.now();
-      sh.querySelector("h2").textContent = title;
-      sh.querySelector("p").textContent = text;
-      const end = (v) => {
-        document.removeEventListener("keydown", keys, true);
-        host.remove();
-        if (back && back.focus && document.contains(back)) try { back.focus({ preventScroll: true }); } catch (e) {}
-        resolve(v || null);
-      };
-      rows.forEach((r, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.dataset.id = r[0];
-        if (!i) b.className = "m";
-        b.innerHTML = '<span class="l"></span><span class="s"></span>';
-        b.querySelector(".l").textContent = r[1];
-        b.querySelector(".s").textContent = r[2] || "";
-        b.addEventListener("click", () => end(r[0]));
-        box.appendChild(b);
-      });
-      veil.addEventListener("click", (e) => { if (e.target === veil && Date.now() - opened > 400) end(null); });
-      const keys = (e) => { // the page underneath hears no key while the question stands
-        const list = Array.from(box.querySelectorAll("button")), i = list.indexOf(sh.activeElement);
-        e.stopPropagation();
-        if (e.key === "Escape") { e.preventDefault(); return end(null); }
-        if (e.key === "Tab" || e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const back = e.key === "ArrowUp" || e.shiftKey; list[(i + (back ? list.length - 1 : 1)) % list.length].focus(); }
-        else if ((e.key === "Enter" || e.key === " ") && i >= 0) { e.preventDefault(); if (!e.repeat) list[i].click(); }
-        else if (!e.ctrlKey && !e.metaKey) e.preventDefault();
-      };
-      document.addEventListener("keydown", keys, true);
-      document.body.appendChild(host);
-      box.querySelector("button").focus({ preventScroll: true });
-    });
-  }
   // the browser's own picker for this device: a file, or a folder (the browser has two pickers)
-  function pickFiles(folder, accept, multiple) {
+  function pickFiles(folder, accept) {
     return new Promise((resolve) => {
       for (const old of document.querySelectorAll("input.cloud-kit-file")) old.remove();
       const inp = document.createElement("input");
       inp.type = "file";
       inp.className = "cloud-kit-file";
       inp.style.display = "none";
-      if (multiple) inp.multiple = true;
       if (folder) inp.webkitdirectory = true;
       else if (accept.length && !accept.includes("*")) inp.accept = accept.join(",");
       inp.addEventListener("change", () => { const files = Array.from(inp.files || []); inp.remove(); resolve(files); });
