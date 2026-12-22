@@ -1,4 +1,4 @@
-/* voice-story.js 2.6.1: any text read as a story (Projects\voice-kit\src\story.js, with Projects\director). After voice-kit.js. */
+/* voice-story.js 2.6.2: any text read as a story (Projects\voice-kit\src\story.js, with Projects\director). After voice-kit.js. */
 (function () { const kit = globalThis.PIECES;
 // numbers.js: numbers to words, British style, for the text sent to the voice (a voice reading digits
 // guesses, and guesses differently each time). NUMBERS.speak(text) spells every number by its shape
@@ -717,6 +717,8 @@
 
   function finish(p) {
     p.id = p.chapter + ":" + p.parts.map((x) => `${x.para}:${x.from}-${x.to}`).join("+");
+    // Its place in the chapter in one line, growing from piece to piece (the title before the first paragraph): the player's recast needs it.
+    const a = p.parts[0], z = p.parts[p.parts.length - 1]; p.from = (a.para + 1) * 1e6 + a.from; p.to = (z.para + 1) * 1e6 + z.to;
     p.text = p.parts.map((x) => x.text).join(" ");
     p.speech = p.parts.map((x) => x.speech).filter(Boolean).join(" ");
     p.words = p.parts.reduce((n, x) => n + x.words, 0);
