@@ -104,6 +104,7 @@ apps-button { --apps-sep: var(--line); --apps-h: 40px; }  /* the Apps button's p
 .btn.danger.solid { background: var(--danger); border-color: var(--danger); color: #fff; }
 .btn.ghost { border-color: transparent; background: none; }
 .btn:disabled { opacity: .45; cursor: default; }
+.btn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .btn.small { height: 30px; padding: 0 10px; font-size: 13px; }
 .btn.bare { width: 40px; padding: 0; color: var(--muted); }
 
@@ -195,6 +196,11 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 .row .badge { display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px; border-radius: 10px; background: var(--priv-soft); color: var(--priv); font-size: 11.5px; font-weight: 650; flex: none; }
 .row .badge svg { width: 12px; height: 12px; }
 .row .badge.inherited { background: none; padding: 0 2px; }
+.row .badge.people { background: var(--people-soft); color: var(--people); }
+.row .from-who { color: var(--muted); font-weight: 500; font-size: 13px; }
+.row .hit { flex: 1; min-width: 0; color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row:has(.hit) .name-text { flex: none; max-width: 45%; }
+mark { background: var(--priv-soft); color: var(--text); border-radius: 3px; padding: 0 1px; }
 .row .sub { display: none; }
 .row .size, .row .when, .row .from { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .row .size { text-align: right; }
@@ -213,9 +219,9 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 .row.way .name-text { font-weight: 650; flex: none; }
 .row.way .ico { width: 28px; height: 28px; color: var(--shared); }
 .row.way .way-text { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.row.way-users, .row.way-guests { background: var(--people-soft); box-shadow: inset 4px 0 0 var(--people); }
-.row.way-users:hover, .row.way-guests:hover { background: var(--people-soft-2); }
-.row.way-users .ico, .row.way-guests .ico { color: var(--people); }
+.row.way-users, .row.way-guests, .row.way-withme { background: var(--people-soft); box-shadow: inset 4px 0 0 var(--people); }
+.row.way-users:hover, .row.way-guests:hover, .row.way-withme:hover { background: var(--people-soft-2); }
+.row.way-users .ico, .row.way-guests .ico, .row.way-withme .ico { color: var(--people); }
 
 .empty { display: grid; place-items: center; text-align: center; padding: 64px 24px; color: var(--muted); }
 .empty svg { width: 56px; height: 56px; color: var(--line); margin-bottom: 10px; }
@@ -278,6 +284,13 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 .vers .ver-text small { font-size: 13px; }
 .vers .btn.small { height: 36px; font-size: 14px; }
 .vers .btn.small.bare { width: 36px; padding: 0; }
+
+.given h3 { margin: 16px 0 2px; font-size: 15px; color: var(--text); }
+.given h3:first-child { margin-top: 0; }
+.names { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+.names .btn.small { height: 34px; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 16px; margin: 4px 0 0; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
 
 .toasts { position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%); z-index: 70; display: flex; flex-direction: column; gap: 8px; align-items: center; width: min(560px, calc(100vw / var(--ct-size, 1) - 24px)); pointer-events: none; }
 .toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px 11px 16px; border-radius: 12px; background: #1f2633; color: #f1f4fa; box-shadow: var(--shadow-lg); animation: pop .16s ease-out; }
@@ -362,13 +375,14 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   .row .ico { grid-row: 1 / 3; grid-column: 2; width: 28px; height: 28px; }
   .row .name { grid-column: 3; grid-row: 1; }
   .row .sub { display: block; grid-column: 3; grid-row: 2; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row .size, .row .when, .row .from, .row.way .way-text { display: none; }
+  .row .size, .row .when, .row .from, .row.way .way-text, .row .hit { display: none; }
+  .row:has(.hit) .name-text { flex: 0 1 auto; max-width: 100%; }
   .row .more, .row > span:last-child { grid-column: 4; grid-row: 1 / 3; }
   .row .more { opacity: 1; width: 44px; height: 44px; }
   .row.focus { box-shadow: none; }
   .row.way { height: calc(var(--row) + 6px); }
   .row.way.focus { box-shadow: inset 4px 0 0 var(--shared); }
-  .row.way-users.focus, .row.way-guests.focus { box-shadow: inset 4px 0 0 var(--people); }
+  .row.way-users.focus, .row.way-guests.focus, .row.way-withme.focus { box-shadow: inset 4px 0 0 var(--people); }
   .list-label { padding: 10px 12px 4px; }
   .list { padding-bottom: 24px; }
 
@@ -427,7 +441,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 .list.gallery .row.sel { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
 .list.gallery .row.focus { box-shadow: 0 0 0 2px var(--accent); }
 .list.gallery .row.way { background: var(--shared-soft); border-color: transparent; }
-.list.gallery .row.way-users, .list.gallery .row.way-guests { background: var(--people-soft); }
+.list.gallery .row.way-users, .list.gallery .row.way-guests, .list.gallery .row.way-withme { background: var(--people-soft); }
 .list.gallery .pic { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; aspect-ratio: 1; max-height: var(--tile-max, 100vh); background: var(--surface-2); overflow: hidden; }
 .list.gallery .row.way .pic, .list.gallery .row.sel .pic { background: transparent; }
 .list.gallery .pic > .thumb { width: 100%; height: 100%; border-radius: 0; }
@@ -441,7 +455,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 .list.gallery .cap .name-text { font-weight: 600; font-size: 14px; flex: 0 1 auto; }
 .list.gallery .cap .sub { display: block; grid-column: 1; grid-row: 2; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .list.gallery .cap .more { grid-column: 2; grid-row: 1 / 3; opacity: .75; width: 36px; height: 36px; }
-.list.gallery .way-text { display: none; }
+.list.gallery .way-text, .list.gallery .hit { display: none; }
 
 /* the picture viewer */
 .viewer { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; background: rgba(8, 10, 16, .94); color: #f2f4fa; outline: none; user-select: none; -webkit-user-select: none; animation: thumb-in .14s ease-out; }
@@ -455,6 +469,18 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 .v-stage { position: relative; flex: 1; min-height: 0; margin: 0 0 env(safe-area-inset-bottom); display: grid; place-items: center; touch-action: none; }
 .v-stage > img { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .v-under { filter: blur(6px); opacity: .55; }
+/* films, sound, PDFs, texts */
+.v-media { max-width: 100%; max-height: 100%; outline: none; }
+video.v-media { width: 100%; height: 100%; object-fit: contain; }
+.v-sound { display: grid; justify-items: center; gap: 18px; width: min(560px, 92%); text-align: center; overflow-wrap: anywhere; }
+.v-sound svg { width: 84px; height: 84px; color: #b79bff; }
+.v-sound audio { width: 100%; }
+.v-doc { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+.v-text { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; background: var(--surface); color: var(--text); outline: none; user-select: text; -webkit-user-select: text; touch-action: pan-y; }
+.v-text pre { margin: 0 auto; max-width: 980px; padding: 18px 20px 60px; font: 14px/1.55 Consolas, ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
+.v-text p { margin: 0; padding: 0 20px 40px; text-align: center; color: var(--muted); }
+.viewer[data-kind=text] .v-stage, .viewer[data-kind=pdf] .v-stage { touch-action: pan-y; }
+.viewer[data-kind=text] .v-arrow, .viewer[data-kind=pdf] .v-arrow { top: auto; bottom: 16px; translate: none; height: 54px; }
 .v-stage.loading::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, transparent, #7cb0ff, transparent) 0 0 / 40% 100% no-repeat; animation: v-run 1.1s linear infinite; }
 @keyframes v-run { from { background-position: -60% 0; } to { background-position: 160% 0; } }
 .v-arrow { position: absolute; top: 50%; translate: 0 -50%; width: 54px; height: 76px; display: grid; place-items: center; border: 0; border-radius: 14px; background: rgba(20, 24, 36, .5); color: #fff; }
@@ -484,7 +510,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 }
 
 </style>
-<script>/* app-kit look.js 1.76 */
+<script>/* app-kit look.js 1.84 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -632,7 +658,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1"/></symbol>
 </svg>
-<div id="app" class="app" data-build="V2.0.109">
+<div id="app" class="app" data-build="V2.0.114">
   <header class="top">
     <div class="top-row">
       <!-- The Apps button (Projectspp-kit, WEB-APP-CONVENTIONS.md): top left, before everything, its separator built in;
@@ -669,7 +695,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 </div>
 <input type="file" id="pick-files" multiple hidden>
 <input type="file" id="pick-folder" webkitdirectory multiple hidden>
-<script>window.FM_BUILD = { version: "V2.0.109", built: "2026-12-22 11:25 AM", at: 1797967534420, note: "earlier versions of a file: look, bring back; the trash has no rows for them" };</script>
+<script>window.FM_BUILD = { version: "V2.0.114", built: "2026-12-22 12:01 PM", at: 1797969703214, note: "search inside texts and in one folder; sharing with one person; links one can end; zips unpacked and made on the PC; films, sound, PDFs and texts in the page; details; a trash that can empty itself (off)" };</script>
 <script>
 // ---- relay-client.js ----
 /* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
@@ -1503,7 +1529,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps-button.js ----
-/* apps-button.js 1.76, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.84, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1672,6 +1698,8 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
      Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.last("The robot's garden", "#open=<id>")   what is open, for "Last used" on the start page (null: nothing)
+     Shell.app                        Cool tools as an app: .can (the browser offers it), .install(), .here (it runs as one), .on(fn)
      Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
      Shell.look()                     the part Look, for a page that shows it among its own (Settings, This device)
      Shell.refresh()                  something shown here changed (the state, a setting)
@@ -2218,6 +2246,28 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     l.b.append(h("div.shade", null, card));
     (phone() ? card : inp).focus({ preventScroll: true });
   }
+  // ---- Cool tools as an app on this device (2026-12-22): its own icon, no address bar, opens without internet ------------
+  // sw.js keeps the last copy of what was used (its first lines say the one rule: the newest version comes first). The
+  // browser's own offer to install is caught and shown where somebody looks for it (the start page, Settings: This device),
+  // never by itself.
+  let offer = null, taken = false;   // taken: accepted on this page (the browser may offer it once more before it is done)
+  const appSubs = new Set(), tellApp = () => { for (const fn of appSubs) try { fn(); } catch (e) { console.error(e); } };
+  const app = {
+    get can() { return !!offer && !taken; },
+    get here() { return root.matchMedia("(display-mode: standalone)").matches || root.navigator.standalone === true; },
+    async install() { const o = offer; if (!o) return false; offer = null; o.prompt(); const r = await o.userChoice.catch(() => null); taken = !!(r && r.outcome === "accepted"); tellApp(); return taken; },
+    on(fn) { appSubs.add(fn); return () => appSubs.delete(fn); },
+  };
+  root.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); offer = e; tellApp(); });
+  root.addEventListener("appinstalled", () => { offer = null; tellApp(); });
+  function asApp() {
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    if (framed || !root.location.href.startsWith(SITE)) return;
+    if (!doc.querySelector('link[rel="manifest"]')) { const l = doc.createElement("link"); l.rel = "manifest"; l.href = SITE + "manifest.webmanifest"; doc.head.append(l); }
+    if (root.navigator.serviceWorker) root.navigator.serviceWorker.register(SITE + "sw.js").catch((e) => console.warn("sw.js: " + e.message));
+  }
+  if (doc.readyState === "complete") asApp(); else root.addEventListener("load", asApp);
+
   // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
   function used() {
     let framed = true; try { framed = root.self !== root.top; } catch (e) {}
@@ -2228,11 +2278,20 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     keep("ct-used", Object.fromEntries(Object.entries(all).filter(([, t]) => Number(t) > 0).sort((a, b) => b[1] - a[1]).slice(0, 40)));
   }
   if (root.location && root.location.href.startsWith(SITE)) { if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", used); else used(); }
+  // "Continue" (Jon's list): a program says what is open in it, in a few words, and the start page shows them under its picture
+  // in "Last used". Kept in this browser with the person's id: the next person who signs in here never sees them.
+  // at: what the program's address needs to open just that ("#open=<id>"); without it the program opens as it does by itself.
+  function last(words, at) {
+    const id = O.app; if (!id || !root.location.href.startsWith(SITE)) return;
+    const all = kept("ct-last"), who = String((kept("relay-account") || {}).id || "");
+    if (!words) delete all[id]; else all[id] = { t: String(words).slice(0, 80), a: /^[#?]/.test(at || "") ? String(at).slice(0, 300) : "", w: who };
+    keep("ct-last", all);
+  }
   if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
 
   const api = {
     VERSION, look: lookPart, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
-    account: openAccount, quiet, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+    account: openAccount, quiet, app, last, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
   root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
@@ -2240,7 +2299,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.76: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.84: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -2277,7 +2336,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.76";
+  const VERSION = "1.84";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -2405,14 +2464,16 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     let ok = false, loadT = 0, slowT = 0, box = null;
     const st = { win, href };
     const why = () => (navigator.onLine === false ? "offline" : "noload");
-    const fail = (kind) => { if (!ok && current === st) show(kind); };
+    // (a device says "online" a moment before the net really works: then it tries a few times more by itself)
+    let more = 0;
+    const fail = (kind) => { if (ok || current !== st) return; show(kind); if (more > 0 && kind === "noload") { more--; setTimeout(() => { if (!ok && current === st) retry(); }, 1500); } };
     const arm = () => {
       clearTimeout(slowT);
       slowT = setTimeout(() => fail(why()), 20000);
       if (navigator.onLine === false) fail("offline");
     };
     const onLoad = () => { clearTimeout(loadT); loadT = setTimeout(() => fail(why()), 2500); };
-    const onOnline = () => { if (box && box.isConnected && !ok) retry(); };
+    const onOnline = () => { if (box && box.isConnected && !ok) { more = 4; retry(); } };
     function show(kind) {
       if (!box) {
         box = document.createElement("div");
@@ -2843,15 +2904,16 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     });
   }
 
-  // POST /copy streams progress lines (NDJSON), then {"type":"done","results":[...]}.
-  async function copy(body, onProgress, signal) {
-    const r = await raw("POST", "copy", { json: body, signal });
+  // A request that answers line by line (NDJSON) while it works, its last line {"type":"done", ...}: a copy, a zip, a search in texts.
+  // onLine gets each line; an error in the last one is thrown.
+  async function lines(path, body, onLine, signal) {
+    const r = await raw(body ? "POST" : "GET", path, body ? { json: body, signal } : { signal });
     if (!r.ok) throw errOf(r, await r.json().catch(() => ({})));
     const rd = r.body.getReader(), dec = new TextDecoder();
     let buf = "", last = null;
     for (;;) {
       let step;
-      try { step = await rd.read(); } catch (e) { throw new ApiError(signal && signal.aborted ? "Stopped." : "The connection broke during the copy; the list shows what arrived.", { net: true, aborted: signal && signal.aborted }); }
+      try { step = await rd.read(); } catch (e) { throw new ApiError(signal && signal.aborted ? "Stopped." : "The connection broke while the PC worked; the list shows what there is.", { net: true, aborted: signal && signal.aborted }); }
       if (step.done) break;
       buf += dec.decode(step.value, { stream: true });
       let i;
@@ -2859,12 +2921,14 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
         const line = buf.slice(0, i); buf = buf.slice(i + 1);
         if (!line.trim()) continue;
         try { last = JSON.parse(line); } catch (e) { continue; }
-        if (last.type === "progress" && onProgress) onProgress(last);
+        if (onLine) onLine(last);
       }
     }
-    if (!last || last.type !== "done") throw new ApiError("The PC stopped answering during the copy; the list shows what arrived.", { net: true });
+    if (!last || last.type !== "done") throw new ApiError("The PC stopped answering; the list shows what there is.", { net: true });
+    if (last.error) throw new ApiError(FM.sentence(last.why || last.error), { code: last.kind || "", data: last });
     return last;
   }
+  const copy = (body, onProgress, signal) => lines("copy", body, (l) => { if (l.type === "progress" && onProgress) onProgress(l); }, signal);
 
   // The events stream (changed folders, only ones this person may see), kept open while the page is; backoff
   // 1 s .. 30 s while it fails. restart(): again with the browser's present pass (after the account changed).
@@ -2915,12 +2979,13 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     seen: () => c().seen(),                           // "this program is open": once a minute while the page shows
     info: () => json("GET", "info"),
     list: (id, signal) => json("GET", "list?folder=" + encodeURIComponent(id || "root"), { signal }),
-    search: (q, signal) => json("GET", "search?q=" + encodeURIComponent(q), { signal }),
+    search: (q, signal, where) => json("GET", "search?q=" + encodeURIComponent(q) + (where ? "&in=" + where : ""), { signal }),
+    searchText: (q, onLine, signal, where) => lines("search/text?q=" + encodeURIComponent(q) + (where ? "&in=" + where : ""), null, onLine, signal),
     trash: () => json("GET", "trash"),
     apps: () => json("GET", "apps", { timeout: 15000 }),                                    // the one list of programs
     storage: () => json("GET", "me/storage", { timeout: 15000 }),                           // { bytes, files, low, limit? }
     post: (path, body, opts) => json("POST", path, Object.assign({ json: body || {}, timeout: 120000 }, opts || {})),
-    copy, blob, put, events, json, raw,
+    copy, lines, blob, put, events, json, raw,
     uploadStatus: (uid) => json("GET", "upload?uid=" + encodeURIComponent(uid)),
     uploadCancel: (uid) => json("DELETE", "upload?uid=" + encodeURIComponent(uid)).catch(() => null),
     uploadFinish: (uid, conflict) => json("POST", "upload/finish?" + new URLSearchParams({ uid, conflict })),
@@ -3494,7 +3559,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
         const left = t.speed > 0 && t.total ? (t.total - t.loaded) / t.speed : NaN;
         return [t.note || of, t.note ? "" : FM.rate(t.speed), isFinite(left) && !t.note ? FM.secs(left) + " left" : ""].filter(Boolean).join(" · ");
       }
-      case "done": return `${t.kind === "up" ? "Uploaded" : t.kind === "copy" ? "Copied" : "Downloaded"}${t.where ? " to " + t.where : ""} · ${FM.size(t.total || t.loaded)}${t.took > 0.5 ? " in " + FM.secs(t.took) : ""}`;
+      case "done": return `${t.kind === "up" ? "Uploaded" : t.kind === "copy" ? t.did || "Copied" : "Downloaded"}${t.where ? " to " + t.where : ""} · ${FM.size(t.total || t.loaded)}${t.took > 0.5 ? " in " + FM.secs(t.took) : ""}`;
       case "skipped": return "Skipped: it was already there";
       case "handed": return t.note || "In your browser's downloads";
       case "cancelled": return "Cancelled";
@@ -3526,12 +3591,12 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     let title;
     if (act.length) {
       const kinds = new Set(act.map((t) => t.kind));
-      const what = kinds.size > 1 ? "Transferring" : act[0].kind === "up" ? "Uploading" : act[0].kind === "copy" ? "Copying" : "Downloading";
+      const what = kinds.size > 1 ? "Transferring" : act[0].kind === "up" ? "Uploading" : act[0].kind === "copy" ? act[0].doing || "Copying" : "Downloading";
       const left = speed > 0 ? (tot - got) / speed : NaN;
-      title = `${what} ${FM.plural(act.length, "file")} · ${pct}%${speed > 0 ? " · " + FM.rate(speed) : ""}${isFinite(left) ? " · " + FM.secs(left) + " left" : ""}`;
+      title = `${what}${act[0].doing && kinds.size === 1 ? "" : " " + FM.plural(act.length, "file")} · ${pct}%${speed > 0 ? " · " + FM.rate(speed) : ""}${isFinite(left) ? " · " + FM.secs(left) + " left" : ""}`;
     } else {
       const done = list.filter((t) => t.state === "done" || t.state === "handed").length;
-      title = errs ? `${FM.plural(errs, "transfer")} failed${done ? `, ${done} done` : ""}` : `Done: ${ups.length ? FM.plural(ups.filter((t) => t.state === "done").length, "upload") : ""}${ups.length && downs.length ? ", " : ""}${downs.length ? FM.plural(downs.filter((t) => t.state === "done" || t.state === "handed").length, "download") : ""}`;
+      title = errs ? `${FM.plural(errs, "transfer")} failed${done ? `, ${done} done` : ""}` : ["Done", [ups.length ? FM.plural(ups.filter((t) => t.state === "done").length, "upload") : "", downs.length ? FM.plural(downs.filter((t) => t.state === "done" || t.state === "handed").length, "download") : ""].filter(Boolean).join(", ")].filter(Boolean).join(": ");
     }
     const head = h("div.tr-head", { role: "button", tabindex: "0", "aria-expanded": String(!collapsed), title: collapsed ? "Show the transfers" : "Hide the list" },
       icon(act.some((t) => t.kind === "up") || (!act.length && ups.length >= downs.length) ? "upload" : "download"), h("span.tr-title", { text: title }));
@@ -3700,10 +3765,12 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     me: { account: null },   // the browser's account: { id, name, kind, number }, or null for a visitor
     rights: { shared: false, private: false, everyone: false },   // from the PC: change the Shared Folder, see private things, Users and Guests
     writable: false,         // this person may change things in the folder shown (the PC's word)
-    version: "", storage: null, trashBytes: 0, trashVersions: null,   // the files program's version; { bytes, low, limit }; the trash's size
+    version: "", storage: null, trashBytes: 0, trashVersions: null, trashDays: 0,   // the files program's version; { bytes, low, limit }; the trash's size
     conn: { state: "wait", why: "Connecting…" },
     pick: null, picking: null,   // a program is choosing (pick.js): its request, the hand-over
     loading: false, refreshing: false, error: null,
+    find: { texts: FM.store.get("find-texts", false), here: false, at: null },   // a search: inside texts too; only in the folder at ({ id, name })
+    found: null,             // how far the search inside texts is: { looked, of, hits, more, big, done }
     notes: {},               // one-line notices by name: { text, bad }
     cache: new Map(),
   });
@@ -3724,16 +3791,17 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if ((it && it.kind === "shared") || p === "Shared Folder" || p.startsWith("Shared Folder/")) return "shared";
     if (it && (it.kind === "users" || it.kind === "guests")) return "people";
     if (/^(users|guests)(\/|$)/i.test(p)) return "other";
+    if ((it && it.kind === "withme") || /^Shared with you(\/|$)/.test(p)) return "withme"; // what others share with this person
     return "home";
   };
-  const zoneOk = (it) => { const z = FM.zone(it); return z === "home" || (z === "shared" && S.rights.shared && (!it.private || S.rights.private)) || (z === "other" && S.rights.everyone); };
+  const zoneOk = (it) => { const z = FM.zone(it); return z === "home" || (z === "shared" && S.rights.shared && (!it.private || S.rights.private)) || (z === "other" && S.rights.everyone) || (z === "withme" && !!it.can_change && it.parent !== "withme"); };
   // rename it, move it away, delete it
   FM.canChange = (it) => {
     if (!it || it.tid || it.locked || it.kind || !S.me.account || S.pick) return false;
     return S.view === "folder" ? S.writable : zoneOk(it);
   };
   // put things into this folder (a drop on its row)
-  FM.canWriteInto = (it) => !!it && it.dir && !it.locked && !!S.me.account && it.kind !== "users" && it.kind !== "guests" && zoneOk(it);
+  FM.canWriteInto = (it) => !!it && it.dir && !it.locked && !!S.me.account && !WAYS[it.kind] && (zoneOk(it) || (FM.zone(it) === "withme" && !!it.can_change));
   // make a folder private or public: folders of the Shared Folder only, with both rights
   FM.canMark = (it) => !!it && it.dir && !it.kind && !it.locked && S.rights.shared && S.rights.private && FM.zone(it) === "shared" && !S.pick;
   // served to anyone by its own plain link (anything else needs this browser's pass, or a ticket)
@@ -3753,13 +3821,13 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   FM.tickable = (it) => {
     if (!it) return false;
     if (it.tid) return true;
-    if (it.locked || it.kind === "shared" || it.kind === "users" || it.kind === "guests") return false;
+    if (it.locked || WAYS[it.kind]) return false;
     if (S.pick && S.pick.save) return false; // saving: a click takes the name, there is nothing to tick
     if (S.pick) return it.dir ? !!S.pick.folder : fits(it);
     return true;
   };
 
-  const RANK = { shared: 0, users: 1, guests: 2 };
+  const RANK = { shared: 0, withme: 1, users: 2, guests: 3 };
   function sorted(items) {
     if (S.view === "trash") return items.slice().sort((a, b) => b.deleted - a.deleted);
     const { key: k, dir } = S.sort;
@@ -3785,7 +3853,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (S.view === "trash") return S.rights.everyone
       ? { zone: "trash", icon: "trash", title: "Trash", text: "what everyone deleted" }
       : { zone: "trash", icon: "trash", title: "Trash", text: "what you deleted" };
-    if (S.view === "search") return { zone: "search", icon: "search", title: "Search", text: `“${S.q}” in everything you can see` };
+    if (S.view === "search") return { zone: "search", icon: "search", title: "Search", text: `“${S.q}” in ${S.find.here && S.find.at ? `“${S.find.at.name}”` : "everything you can see"}${S.find.texts && FM.has("3.8") ? ", inside texts too" : ""}` };
     const cr = S.crumbs || [];
     let at = -1;
     for (let i = cr.length - 1; i >= 0; i--) if (cr[i].kind) { at = i; break; }
@@ -3797,18 +3865,37 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     }
     if (c.kind === "users") return { zone: "people", icon: "people", title: "Users", text: "every user's own files" };
     if (c.kind === "guests") return { zone: "people", icon: "guests", title: "Guests", text: "every guest's own files" };
+    if (c.kind === "withme") return { zone: "other", icon: "people", title: "Shared with you", text: cr.length <= at + 1 ? "by one other person" : S.writable ? "you may change what is in here" : "to look at and download" };
     if (at === 0 && S.me.account) return { zone: "home", icon: "person", title: "Your files", text: S.me.account.name, mine: true };
     return { zone: "other", icon: "person", title: FM.owned(c.name), text: "" };
   }
   FM.place = place;
 
+  function sharedBadge(it) {
+    if (it.from && it.parent === "withme") return h("span.badge.inherited.from-who", { text: `from ${it.from}` });
+    return it.shared_with ? h("span.badge.people", { title: `Shared with ${it.shared_with.join(", ")}` }, icon("people"), it.shared_with.length === 1 ? it.shared_with[0] : String(it.shared_with.length)) : null;
+  }
+  // a found line with the words looked for marked
+  function marked(text) {
+    const words = (S.q.toLowerCase().match(/"[^"]+"|\S+/g) || []).map((w) => w.replace(/"/g, "").trim()).filter(Boolean), l = text.toLowerCase(), out = [];
+    let at = 0;
+    while (at < text.length) {
+      let best = -1, len = 0;
+      for (const w of words) { const i = l.indexOf(w, at); if (i >= 0 && (best < 0 || i < best || (i === best && w.length > len))) { best = i; len = w.length; } }
+      if (best < 0) break;
+      out.push(text.slice(at, best), h("mark", { text: text.slice(best, best + len) }));
+      at = best + len;
+    }
+    return [...out, text.slice(at)];
+  }
   function privBadge(it) {
     if (!it.private || it.locked) return null;
     if (it.own_private) return h("span.badge", { title: "Private: only people with the right see it" }, icon("lock"), "Private");
     if (it.dir) return h("span.badge.inherited", { title: `Private because it is inside “${it.priv_from || "a private folder"}”` }, icon("lock"));
     return null;
   }
-  const WAYS = { shared: "Everyone can see these files", users: "Every user's own files", guests: "Every guest's own files" };
+  const WAYS = { shared: "Everyone can see these files", withme: "What others share with you alone", users: "Every user's own files", guests: "Every guest's own files" };
+  FM.WAYS = WAYS;
   const parentPath = (it) => { const p = String(it.path || "").split("/"); p.pop(); return p.length ? p.join(" › ") : topName(); };
   FM.parentPath = parentPath;
   const fromText = (it) => it.from || topName();
@@ -3844,6 +3931,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (it.kind === "shared") return icon("shared", "ico shared");
     if (it.kind === "users") return icon("people", "ico people");
     if (it.kind === "guests") return icon("guests", "ico people");
+    if (it.kind === "withme") return icon("shared", "ico people");
     if (it.kind === "home" || it.home) return icon("person", "ico person");
     if (!it.dir && !it.tid) { // a file one of Jon's programs owns shows that program's icon
       const p = FM.apps.owner(it.name);
@@ -3886,16 +3974,16 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const check = FM.tickable(it)
       ? h("button.check", { type: "button", role: "checkbox", "aria-checked": String(S.sel.has(id)), "aria-label": `Select ${it.name}`, tabindex: "-1" }, icon("check"))
       : h("span.nocheck");
-    const name = h("div.name", null, h("span.name-text", { text: it.name, title: it.path || it.name }), way ? h("span.way-text", { text: WAYS[it.kind] }) : privBadge(it));
+    const name = h("div.name", null, h("span.name-text", { text: it.name, title: it.path || it.name }), way ? h("span.way-text", { text: WAYS[it.kind] }) : privBadge(it), way ? null : sharedBadge(it), it.hit ? h("span.hit", { title: it.hit }, ...marked(it.hit)) : null);
     if (gallery()) { el.append(...cardParts(it, check, name)); return el; }
-    el.append(check, signFor(it), name, h("span.sub", { text: subLine(it) }));
+    el.append(check, signFor(it), name, it.hit ? h("span.sub", null, ...marked(it.hit)) : h("span.sub", { text: subLine(it) }));
     if (S.view === "trash") {
       const who = S.rights.everyone && it.by_name ? ` · by ${it.by_name}` : "";
       el.append(h("span.from", { text: fromText(it) + (it.versions ? ` · with ${FM.plural(it.versions, "earlier version")}` : ""), title: fromText(it) }), h("span.size", { text: it.dir ? `${FM.plural(it.files || 0, "file")} · ${FM.size(it.size)}` : FM.size(it.size) }), h("span.when", { text: FM.when(it.deleted) + who }), h("span"));
       return el;
     }
     if (S.view === "search") el.append(h("span.from", { text: parentPath(it), title: parentPath(it) }));
-    el.append(h("span.size", { text: it.locked ? "" : it.unreadable ? "cannot be read" : it.dir ? `${FM.plural(it.files || 0, "file")} · ${FM.size(it.size)}` : FM.size(it.size) }));
+    el.append(h("span.size", { text: it.locked ? "" : it.kind === "withme" ? FM.plural(it.files || 0, "thing") : it.unreadable ? "cannot be read" : it.dir ? `${FM.plural(it.files || 0, "file")} · ${FM.size(it.size)}` : FM.size(it.size) }));
     el.append(h("span.when", { text: it.locked || way ? "" : FM.when(it.mtime) }));
     el.append(way || it.locked ? h("span") : h("button.more", { type: "button", "aria-label": `More for ${it.name}`, title: "More", tabindex: "-1", data: { act: "more" } }, icon("dots")));
     return el;
@@ -3919,7 +4007,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
 
   function emptyEl() {
-    if (S.view === "search") return h("div.empty", null, h("div", null, icon("search"), h("div.empty-title", { text: "Nothing matches" }), h("div", { text: `No name has “${S.q}” in it.` })));
+    if (S.view === "search") return h("div.empty", null, h("div", null, icon("search"), h("div.empty-title", { text: "Nothing matches" }), h("div", { text: `No name${S.find.texts && FM.has("3.8") ? " and no text" : ""} has “${S.q}” in it${S.find.here && S.find.at ? ` in “${S.find.at.name}”` : ""}.` }),
+      !S.find.texts && FM.has("3.8") ? h("button.btn", { type: "button", data: { act: "findtexts" }, style: "margin-top: 14px" }, icon("text"), "Look inside texts too") : null));
     if (S.view === "trash") return h("div.empty", null, h("div", null, icon("trash"), h("div.empty-title", { text: "The trash is empty" })));
     const box = h("div", null, icon("folder"), h("div.empty-title", { text: "This folder is empty" }));
     if (S.writable && !S.pick) box.append(h("div", { text: FM.isPhone() ? "Press Upload to add files." : "Drop files here, or press Upload." }));
@@ -4190,6 +4279,11 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       if (n) kids.push(tb("restore", "restore", "Restore", { primary: true }), tb("purge", "trash", "Delete forever", { danger: true }));
       else kids.push(tb("empty", "trash", "Empty trash", { disabled: !S.items.length && !(S.trashVersions && S.trashVersions.items), danger: true }));
       if (!phone) { kids.push(h("span.grow")); if (n) kids.push(countEnd()); kids.push(refreshBtn()); }
+    } else if (S.view === "search" && !n && !S.clip) {
+      const sw = (act, ic, label, on, title) => { const b = tb(act, ic, label, { title }); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); return b; };
+      kids.push(backBtn());
+      if (FM.has("3.8")) kids.push(sw("findtexts", "text", "Inside texts", S.find.texts, "Look inside text files too, not only at names"), S.find.at ? sw("findhere", "folder", phone ? "Only here" : `Only in “${S.find.at.name}”`, S.find.here, `Only in “${S.find.at.name}”`) : null);
+      if (!phone) kids.push(...tail());
     } else if (S.clip) {
       // something is picked up to move or copy: go to the folder, then Paste here
       kids.push(backBtn());
@@ -4230,7 +4324,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const sel = FM.selected();
     let left;
     if (S.view === "trash") left = `${FM.plural(S.items.length, "item")} · ${FM.size(S.items.reduce((a, i) => a + (i.size || 0), 0))}`;
-    else if (S.view === "search") left = S.loading ? "Searching…" : `${FM.plural(S.items.length, "match", "matches")}${S.more ? " (the first 300)" : ""}`;
+    else if (S.view === "search") left = S.loading && !S.found ? "Searching…" : `${FM.plural(S.items.length, "match", "matches")}${S.more ? " (the first 300 names)" : ""}${!S.found ? "" : S.loading ? ` · looking inside texts${S.found.of ? `: ${S.found.looked.toLocaleString("en-US")} of ${S.found.of.toLocaleString("en-US")}` : "…"}` : ` · looked inside ${FM.plural(S.found.looked, "text")}${S.found.more ? ", stopped at 200 finds" : ""}${S.found.big ? `; ${FM.plural(S.found.big, "text")} of more than 32 MB left out` : ""}`}`;
     else if (S.folder) {
       const real = S.items.filter((i) => !WAYS[i.kind]);
       const dirs = real.filter((i) => i.dir).length, files = real.length - dirs;
@@ -4303,6 +4397,9 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
 // The picture is the file itself, full quality, given to the browser as an address, so it is seen coming in on a slow
 // connection (over the small copy the page already has). When it is all there the next picture is fetched, then the one
 // before. Everything fetched is kept until the page closes: no limit (Jon, 2026-12-19: none until it proves needed).
+// Since 2026-12-22 also films, sound, PDFs and texts, so nothing has to go to a tab of its own (slow on a phone). The arrows stay
+// with one kind: pictures and films; sound; PDFs and texts. An earlier version of a file and a file in the trash (both have a
+// tid) are looked at here too. What this browser cannot show says so, with Download and Open in a new tab.
 "use strict";
 (function () {
   const { h, icon } = FM;
@@ -4311,21 +4408,38 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   const $ = (s) => el.querySelector(s);
   const T = () => FM.thumbs;
   const now = () => pics[at];
+  const TEXT_MOST = 2e6; // so much of a text is shown; the rest is said
+  // what kind of view a file gets ("" = none)
+  const PLAIN = /^(txt|text|md|markdown|log|csv|tsv|json|js|mjs|ts|css|py|go|rs|c|cpp|h|cs|java|kt|rb|php|sh|bat|cmd|ps1|psm1|ahk|sql|ini|cfg|conf|toml|yml|yaml|xml|srt|vtt|lrc|tex|diff|patch|nfo|reg|properties|gitignore|env|voice)$/;
+  function kindOf(it) {
+    if (!it || it.dir || it.locked || (!it.id && !it.tid)) return "";
+    if (it.id ? T().isPicture(it) : T().shows(it)) return "picture";
+    const e = FM.ext(it.name), k = FM.kind(it);
+    if (k === "video" || k === "audio") return k;
+    if (k === "pdf") return navigator.pdfViewerEnabled === false ? "" : "pdf"; // a phone's browser downloads it instead: its own tab says so better
+    return PLAIN.test(e) ? "text" : "";
+  }
+  const FAMILY = { picture: "seen", video: "seen", audio: "heard", pdf: "read", text: "read" };
+  // a click on it comes here: every kind above that no program of the one list owns (those open in their program)
+  const takes = (it) => !!kindOf(it) && !FM.apps.owner(it.name);
+  const keyOf = (it) => (it.tid ? "t:" + it.tid : T().keyOf(it));
+  const hidden = (it) => kindOf(it) === "picture" && T().hidden(it);
+  const linkTo = async (it, inline) => (it.tid ? FM.api.client.url("files", (await FM.api.json("POST", "ticket", { json: { version: it.tid, inline } })).url) : FM.api.link([it], { inline }));
 
   function entry(it, ahead) {
-    const k = T().keyOf(it);
+    const k = keyOf(it);
     let e = full.get(k);
     if (e && !e.failed) return e;
     e = { img: h("img.v-full", { alt: it.name, draggable: false, decoding: "async" }), done: false, failed: false, key: k };
     full.set(k, e);
-    const finish = (bad) => { if (e.done || e.failed || full.get(k) !== e) return; if (bad) e.failed = true; else e.done = true; if (el) { if (now() && T().keyOf(now()) === k) showState(e); fetchNext(); } };
+    const finish = (bad) => { if (e.done || e.failed || full.get(k) !== e) return; if (bad) e.failed = true; else e.done = true; if (el) { if (now() && keyOf(now()) === k) showState(e); fetchNext(); } };
     e.img.addEventListener("load", () => finish(false));
     e.img.addEventListener("error", () => finish(true));
     (async () => {
       try {
         let url;
         if (T().shows(it)) {
-          url = await FM.api.link([it], { inline: true });
+          url = await linkTo(it, true);
           if (ahead) url += (url.includes("?") ? "&" : "?") + "ahead=1"; // fetched before it is looked at: not an "open" in Activity
         } else { // a kind no browser draws (HEIC, TIFF, camera raw): the PC's biggest copy
           const b = await T().fetchCopy(it, T().BIGGEST);
@@ -4339,16 +4453,16 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
   // a picture still coming in that is not the one looked at: stopped, so the one looked at gets the whole connection
   function stopOthers() {
-    const k = T().keyOf(now());
+    const k = keyOf(now());
     for (const [x, e] of full) if (x !== k && !e.done) { full.delete(x); e.img.removeAttribute("src"); }
   }
   function fetchNext() {
-    const cur = full.get(T().keyOf(now()));
+    const cur = full.get(keyOf(now()));
     if (!cur || !(cur.done || cur.failed)) return;
     for (const i of [at + 1, at - 1]) {
       const it = pics[i];
-      if (!it || T().hidden(it)) continue;
-      const e = full.get(T().keyOf(it));
+      if (!it || kindOf(it) !== "picture" || hidden(it)) continue;
+      const e = full.get(keyOf(it));
       if (e && (e.done || e.failed)) continue;
       if (!e) entry(it, true);
       return; // one at a time: the next, then the one before
@@ -4361,16 +4475,52 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const why = $(".v-fail"); if (why) why.remove();
     if (e.failed) stage.append(h("div.v-fail", null, h("b", { text: "This picture could not be shown." }), h("span", { text: "Try Download, or open it in a new tab." })));
   }
+  // a film, sound, a PDF or a text: made when it is looked at, gone when it is left
+  async function other(it, kind, stage) {
+    const k = keyOf(it), still = () => !!el && now() && keyOf(now()) === k;
+    const wrong = (why) => { if (!still()) return; stage.classList.remove("loading"); stage.append(h("div.v-fail", null, h("b", { text: why }), h("span", { text: "Try Download, or open it in a new tab." }))); };
+    stage.classList.add("loading");
+    try {
+      if (kind === "text") {
+        const r = await FM.api.client.fetch("files", it.tid ? "version/" + it.tid : "file/" + it.id, { headers: { Range: `bytes=0-${TEXT_MOST - 1}` }, cache: "no-store", timeout: 60000 });
+        if (r.status !== 416 && !r.ok) throw new Error();
+        const b = r.status === 416 ? new ArrayBuffer(0) : await r.arrayBuffer(), set = /charset=([\w-]+)/i.exec(r.headers.get("content-type") || "");
+        if (!still()) return;
+        let text; try { text = new TextDecoder(set ? set[1] : "utf-8").decode(b); } catch (e) { text = new TextDecoder().decode(b); }
+        const cut = it.size > TEXT_MOST;
+        stage.replaceChildren(h("div.v-text", { tabindex: "0" }, h("pre", { text }), cut ? h("p", { text: `This is the beginning (${FM.size(TEXT_MOST)} of ${FM.size(it.size)}). Download it to see all of it.` }) : text ? null : h("p", { text: "This file is empty." })));
+        stage.classList.remove("loading");
+        stage.firstChild.focus({ preventScroll: true });
+        return;
+      }
+      const url = await linkTo(it, true);
+      if (!still()) return;
+      if (kind === "pdf") {
+        const f = h("iframe.v-doc", { title: it.name, src: url });
+        f.addEventListener("load", () => stage.classList.remove("loading"));
+        stage.replaceChildren(f);
+        return;
+      }
+      const m = h(kind + ".v-media", { controls: true, src: url, autoplay: true, playsinline: true, preload: "metadata" });
+      m.addEventListener("loadeddata", () => stage.classList.remove("loading"));
+      m.addEventListener("error", () => { if (still() && m.isConnected) { m.remove(); wrong(kind === "video" ? "This browser cannot play this film." : "This browser cannot play this sound."); } });
+      stage.replaceChildren(...[kind === "audio" ? h("div.v-sound", null, icon("audio"), h("b", { text: it.name }), m) : m]);
+    } catch (e) { wrong(kind === "text" ? "This text could not be read." : "This could not be shown."); }
+  }
   function show(i) {
     at = Math.max(0, Math.min(pics.length - 1, i));
-    const it = now(), stage = $(".v-stage"), k = T().keyOf(it);
+    const it = now(), stage = $(".v-stage"), k = keyOf(it), kind = kindOf(it);
+    for (const m of stage.querySelectorAll("video, audio")) { m.pause(); m.removeAttribute("src"); m.load(); } // the one before: silent at once, and its connection ends
+    el.dataset.kind = kind;
+    if (it.when) $(".v-count").hidden = true;
     $(".v-name").textContent = it.name; $(".v-name").title = it.name;
     $(".v-count").textContent = `${at + 1} of ${pics.length}`;
-    $(".v-size").textContent = FM.size(it.size);
+    $(".v-size").textContent = it.when ? `${FM.size(it.size)} · as it was ${FM.when(it.when).replace(/^(Today|Yesterday)/, (w) => w.toLowerCase())}` : FM.size(it.size);
     $(".v-prev").disabled = at === 0; $(".v-next").disabled = at === pics.length - 1;
     stage.classList.remove("loading");
     stopOthers();
-    if (T().hidden(it) && !uncovered.has(k)) {
+    if (kind !== "picture") { stage.replaceChildren(); other(it, kind, stage); return; }
+    if (hidden(it) && !uncovered.has(k)) {
       stage.replaceChildren(h("button.v-cover", { type: "button", on: { click: (e) => { e.stopPropagation(); uncovered.add(k); show(at); } } }, icon("lock"), h("span", { text: "Private picture" }), h("b", { text: "Show" })));
       return;
     }
@@ -4380,34 +4530,42 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     fetchNext();
   }
   const step = (d) => { if (pics[at + d]) show(at + d); };
-  const openTab = () => FM.ops.open(now());
-  const save = () => FM.ops.download([now()]);
+  const openTab = async () => {
+    const it = now();
+    if (!it.tid && !FM.apps.owner(it.name)) return FM.ops.open(it);
+    const w = window.open("about:blank", "_blank"); // the file itself, not the program that owns its kind; asked for in the click, filled a moment later
+    try { const url = await linkTo(it, true); if (w) { try { w.opener = null; } catch (e) {} w.location.replace(url); } else location.assign(url); } catch (e) { if (w) w.close(); FM.ops.fail(e, "It could not be opened", { action: "open", items: [it] }); }
+  };
+  const save = async () => { const it = now(); if (!it.tid) return FM.ops.download([it]); try { FM.navigateDownload(await linkTo(it, false)); } catch (e) { FM.ops.fail(e, "It could not be downloaded", { action: "download", items: [it] }); } };
 
   function open(it) {
     if (el) return;
-    pics = FM.sorted().filter(T().isPicture);
-    let i = pics.findIndex((p) => p.id === it.id);
-    if (i < 0) { pics = [it]; i = 0; } // one of a program's recent files
-    uncovered.add(T().keyOf(it));      // clicked on purpose: shown, whatever its name
+    const family = FAMILY[kindOf(it)];
+    if (!family) return;
+    pics = it.when ? [it] : FM.sorted().filter((p) => FAMILY[kindOf(p)] === family); // an earlier version stands alone
+    let i = pics.findIndex((p) => keyOf(p) === keyOf(it));
+    if (i < 0) { pics = [it]; i = 0; } // not in the list shown
+    uncovered.add(keyOf(it));      // clicked on purpose: shown, whatever its name
     const btn = (cls, ic, label, act) => h("button." + cls, { type: "button", title: label, "aria-label": label, on: { click: (e) => { e.stopPropagation(); act(); } } }, icon(ic));
-    el = h("div.viewer", { role: "dialog", "aria-modal": "true", "aria-label": "Picture", tabindex: "-1" },
+    el = h("div.viewer", { role: "dialog", "aria-modal": "true", "aria-label": "Look at a file", tabindex: "-1" },
       h("div.v-bar", null, h("span.v-count"), h("span.v-names", null, h("span.v-name"), h("span.v-size")),
-        btn("v-btn.v-tab", "open", "Open in a new tab", openTab), h("button.v-btn.v-down", { type: "button", title: "Download, full quality (D)", on: { click: save } }, icon("download"), h("span", { text: "Download" })), btn("v-btn.v-close", "close", "Close (Escape)", close)),
+        btn("v-btn.v-tab", "open", "Open in a new tab", openTab), h("button.v-btn.v-down", { type: "button", title: "Download (D)", on: { click: save } }, icon("download"), h("span", { text: "Download" })), btn("v-btn.v-close", "close", "Close (Escape)", close)),
       h("div.v-stage"), btn("v-arrow.v-prev", "back", "Previous (left arrow)", () => step(-1)), btn("v-arrow.v-next", "chev", "Next (right arrow)", () => step(1)));
     const stage = $(".v-stage");
     // a click beside the picture closes it, as beside a dialog; on the picture it does nothing
     stage.addEventListener("click", (e) => { if (e.target === stage && !drag) close(); });
     el.addEventListener("contextmenu", (e) => {
+      if (e.target.closest && e.target.closest(".v-text, video, audio")) return; // the browser's own: copy, picture in picture
       e.preventDefault();
-      FM.ui.menu([{ icon: "open", text: "Open in a new tab", act: openTab }, { icon: "download", text: "Download, full quality", act: save }, { icon: "link", text: "Copy link", act: () => FM.ops.copyLink(now()) }], { x: e.clientX, y: e.clientY });
+      FM.ui.menu([{ icon: "open", text: "Open in a new tab", act: openTab }, { icon: "download", text: "Download", act: save }, ...(now().tid ? [] : [{ icon: "link", text: "Copy link", act: () => FM.ops.copyLink(now()) }])], { x: e.clientX, y: e.clientY });
     });
-    stage.addEventListener("pointerdown", (e) => { drag = e.pointerType === "touch" && e.isPrimary ? { x: e.clientX, y: e.clientY } : null; });
+    stage.addEventListener("pointerdown", (e) => { drag = e.pointerType === "touch" && e.isPrimary && !(e.target.closest && e.target.closest("video, audio")) ? { x: e.clientX, y: e.clientY } : null; });
     stage.addEventListener("pointerup", (e) => {
       const d = drag; drag = null;
       if (!d) return;
       const dx = e.clientX - d.x, dy = e.clientY - d.y;
       if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
-      else if (dy > 90 && dy > 1.5 * Math.abs(dx)) close();
+      else if (dy > 90 && dy > 1.5 * Math.abs(dx) && kindOf(now()) !== "text") close(); // (a text is scrolled so)
     });
     document.body.append(el);
     if (!FM.embedded) { history.pushState(Object.assign({}, history.state, { viewer: 1 }), ""); pushed = true; } // a phone's Back closes it
@@ -4418,8 +4576,11 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (!el) return;
     const it = now();
     stopOthers();
+    for (const m of el.querySelectorAll("video, audio")) { m.pause(); m.removeAttribute("src"); m.load(); }
     el.remove(); el = null; pushed = false;
-    FM.S.focus = it.id; FM.view.sel(); FM.view.focusRow(it.id); // the list is where the viewer was left
+    if (it.when) return; // back to the box it was opened from
+    const id = it.id || it.tid;
+    FM.S.focus = id; FM.view.sel(); FM.view.focusRow(id); // the list is where the viewer was left
     document.querySelector(".list").focus({ preventScroll: true });
   }
   function close() {
@@ -4431,13 +4592,15 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   // before the page's own listener (app.js): these steps are the viewer's
   addEventListener("popstate", (e) => { if (swallow) { swallow--; e.stopImmediatePropagation(); } else if (el) { e.stopImmediatePropagation(); hide(); } });
   addEventListener("keydown", (e) => {
-    if (!el || FM.ui.busy) return;
-    const k = e.key;
+    if (!el || document.querySelector(".menu") || (FM.ui.busy && !now().when)) return;
+    const k = e.key, media = el.querySelector("video, audio"), text = el.querySelector(".v-text");
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (k === "Tab") return;
     if ((k === "Enter" || k === " ") && e.target.closest && e.target.closest("button")) { e.stopPropagation(); return; }
     e.stopPropagation();
+    if (text && /^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(k)) return; // the text scrolls
     if (k === "Escape") close();
+    else if (media && k === " ") { if (media.paused) media.play().catch(() => {}); else media.pause(); }
     else if (k === "ArrowLeft") step(-1);
     else if (k === "ArrowRight" || k === " ") step(1);
     else if (k === "Home") show(0);
@@ -4446,7 +4609,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     else return;
     e.preventDefault();
   }, true);
-  FM.viewer = { open, close, get isOpen() { return !!el; }, get state() { return { at, count: pics.length, kept: [...full].map(([k, e]) => [k, e.done]) }; } };
+  FM.viewer = { open, close, takes, can: (it) => !!kindOf(it), kindOf, get isOpen() { return !!el; }, get state() { return { at, count: pics.length, kept: [...full].map(([k, e]) => [k, e.done]) }; } };
 })();
 
 // ---- ops.js ----
@@ -4832,7 +4995,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const link = (v, inline) => FM.api.json("POST", "ticket", { json: { version: v.tid, inline } }).then((t) => FM.api.client.url("files", t.url));
     const wrong = (e, what) => fail(e, what, { action: "versions", items: [it] });
     const btn = (icon, text, act, bare) => { const b = FM.h("button.btn.small" + (bare ? ".bare" : ""), { type: "button", title: bare ? text : null, "aria-label": bare ? text : null }, icon ? FM.icon(icon) : null, bare ? null : FM.h("span", { text })); b.addEventListener("click", () => act(b)); return b; };
-    const look = async (v) => { try { tab(await link(v, true), it.name); } catch (e) { wrong(e, "It could not be opened"); } };
+    const look = async (v) => { if (FM.viewer.can(it)) return FM.viewer.open({ tid: v.tid, name: v.name || it.name, size: v.size, mtime: v.modified, when: v.modified }); try { tab(await link(v, true), it.name); } catch (e) { wrong(e, "It could not be opened"); } };
     const save = async (v) => { try { FM.navigateDownload(await link(v, false)); } catch (e) { wrong(e, "It could not be downloaded"); } };
     const back = async (v, base) => {
       const b = await FM.api.post("version/back", { tid: v.tid, base });
@@ -4897,13 +5060,148 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const url = FM.api.client.url("files", t.url);
     const what = t.public
       ? `The download link for “${it.name}” is copied. It is a lasting link: it works as long as the file stays in the Shared Folder and public.`
-      : `The download link for “${it.name}” is copied. It works until ${new Date(t.expires).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} (4 hours), for anyone who has it.`;
+      : `The download link for “${it.name}”${it.dir ? " (as a zip)" : ""} is copied. It works until ${new Date(t.expires).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} (4 hours), for anyone who has it.`;
     let copied = false;
     try { await navigator.clipboard.writeText(url); copied = true; } catch (e) {}
-    if (copied) return toast(what, { ms: 12000 });
+    const week = t.id ? { actionText: "Make it a week", action: async () => { try { const x = await FM.api.post("links/extend", { id: t.id, hours: 168 }); toast(`The link for “${it.name}” works until ${FM.when(x.expires)}. More › Links and sharing ends it.`, { ms: 9000 }); } catch (e) { fail(e, "It could not be made longer", { action: "link", items: [it] }); } } } : {};
+    if (copied) return toast(what, Object.assign({ ms: 12000 }, week));
     window.prompt(what.replace(" is copied.", " could not be copied by itself: copy it from here."), url);
   }
   FM.ops = { copyLink, fail, account, newFolder, newFile, rename, del, pickUp, paste, moveTo, setPrivate, download, open, openWith, openMany, openTabs, restore, purge, emptyTrash, versions, askConflicts, asking };
+})();
+
+// ---- more.js ----
+// more.js (files 3.8.0): what one does with files now and then: unpack a zip and make one on the PC itself, the details of a
+// thing, links one has given out (seen, made to last, ended), and sharing with one person. The PC decides who may do what; each
+// box here says in one line what it means.
+"use strict";
+(function () {
+  const S = FM.S, { h, icon } = FM;
+  const toast = (t, o) => FM.ui.toast(t, o), fail = (...a) => FM.ops.fail(...a);
+  const low = (ms) => FM.when(ms).replace(/^(Today|Yesterday)/, (w) => w.toLowerCase());
+  // a small button in a row of a box; bare: the sign alone
+  function small(text, act, ic) {
+    const b = h("button.btn.small", { type: "button" }, ic ? icon(ic) : null, h("span", { text }));
+    b.addEventListener("click", () => act(b));
+    return b;
+  }
+  const line = (name, sub, ...kids) => h("div.ver", null, h("div.ver-text", null, h("b", { text: name }), h("small", { text: sub })), ...kids);
+
+  // ---- zips on the PC: nothing travels ---------------------------------------------------------------------------------
+  function long(name, did, doing, total, path, body, done) {
+    const t = FM.transfers.add({ kind: "copy", name, did, doing, total, run: async (tr) => {
+      const r = await FM.api.lines(path, body, (p) => { if (p.type === "progress") { tr.progress(p.bytes, p.total); if (p.total_files > 1) tr.say(`${FM.size(p.bytes)} of ${FM.size(p.total)} · ${p.files} of ${p.total_files} files`); } }, tr.ac.signal);
+      await FM.app.reload({ select: [r.item && r.item.id] });
+      done(r);
+      return {};
+    } });
+    return t.done;
+  }
+  const canUnpack = (it) => !!it && !it.dir && !it.locked && !it.tid && FM.ext(it.name) === "zip" && !!S.me.account && S.me.account.kind !== "guest" && !S.pick && FM.has("3.8");
+  function unpack(it) {
+    const here = S.view === "folder" && S.writable;
+    return long(it.name, "Unpacked", "Unpacking", it.size, "unpack", { id: it.id, to: here ? S.folder.id : "root" }, (r) => {
+      const more = [r.left_out ? `${FM.plural(r.left_out, "hidden or temporary thing")} left out.` : "", r.renamed ? `${FM.plural(r.renamed, "name")} changed, because Windows cannot have ${r.renamed === 1 ? "it" : "them"}.` : ""].filter(Boolean).join(" ");
+      toast(`Unpacked ${FM.plural(r.files, "file")} into “${r.item ? r.item.name : "a new folder"}”${here ? "" : " in your files"}.${more ? " " + more : ""}`, r.item ? { action: () => FM.app.go(r.item.id), actionText: "Open", ms: 9000 } : {});
+    });
+  }
+  const canPack = (sel) => sel.length > 0 && S.view === "folder" && S.writable && !S.pick && FM.has("3.8") && sel.every((i) => !i.locked && !i.kind);
+  function pack(sel) {
+    const name = sel.length === 1 ? sel[0].name.replace(sel[0].dir ? /$^/ : /\.[^.]+$/, "") : S.crumbs.length > 1 ? S.folder.name : "Files";
+    return long(name + ".zip", "Made", "Making a zip", sel.reduce((a, i) => a + (i.size || 0), 0), "pack", { ids: sel.map((i) => i.id), to: S.folder.id, name: name + ".zip" }, (r) => {
+      const left = (r.left || []).length;
+      toast(`Made “${r.item ? r.item.name : name + ".zip"}”: ${FM.plural(r.files, "file")}, ${FM.size(r.item ? r.item.size : 0)}.${left ? ` Without ${r.left.slice(0, 2).join(", ")}${left > 2 ? ` and ${left - 2} more` : ""}: the PC could not read ${left === 1 ? "it" : "them"}.` : ""}`, { bad: left > 0 });
+    });
+  }
+
+  // ---- the details of one thing ------------------------------------------------------------------------------------------
+  async function details(it) {
+    let r;
+    try { r = await FM.api.json("GET", `item/${it.id}?details=1`); }
+    catch (e) { return fail(e, "Its details could not be read", { action: "details", items: [it] }); }
+    const x = r.item, exact = `${FM.size(x.size)}${x.size >= 1000 ? ` (${x.size.toLocaleString("en-US")} bytes)` : ""}`, at = String(x.path || "").split("/").slice(0, -1);
+    const facts = [
+      ["Kind", x.dir ? "Folder" : `${FM.kindName(x)}${FM.ext(x.name) ? ` (.${FM.ext(x.name)})` : ""}`],
+      ["Place", at.length ? at.join(" › ") : FM.topName()],
+      ["Size", exact],
+      x.dir ? ["In it", `${FM.plural(x.files || 0, "file")}, ${FM.plural(r.folders || 0, "folder")}`] : null,
+      ["Changed", FM.when(x.mtime)],
+      r.made ? ["On the PC since", FM.when(r.made)] : null,
+      r.versions ? ["Earlier versions", String(r.versions)] : null,
+      r.shared_with ? ["Shared with", r.shared_with.join(", ")] : null,
+      x.private ? ["Private", "Only people with the right see it"] : FM.zone(it) === "shared" ? ["Who sees it", "Everybody"] : null,
+      r.disk ? ["On the PC", r.disk] : null,
+    ].filter(Boolean);
+    const dl = h("dl.facts", null, ...facts.flatMap(([k, v]) => [h("dt", { text: k }), h("dd", { text: v })]));
+    const acts = [{ text: "Close", value: true, primary: true }];
+    if (r.disk) acts.unshift({ text: "Copy the PC's path", value: "disk" });
+    const a = await FM.ui.dialog({ title: x.name, body: [dl], actions: acts });
+    if (a && a.value === "disk") navigator.clipboard.writeText(r.disk).then(() => toast("The path is copied."), () => window.prompt("Copy it from here:", r.disk));
+  }
+
+  // ---- sharing with one person ---------------------------------------------------------------------------------------------
+  const canShare = (it) => !!it && !it.locked && !it.tid && !it.kind && !S.pick && !!S.me.account && S.me.account.kind !== "guest" && FM.has("3.8") && (FM.zone(it) === "home" || (FM.zone(it) === "other" && S.rights.everyone));
+  const mayWord = (w) => (w ? "may change it" : "may look at it");
+  async function share(it) {
+    let all;
+    const read = async () => { all = await FM.api.json("GET", "shares"); };
+    try { await read(); } catch (e) { return fail(e, "What is shared could not be read", { action: "share", items: [it] }); }
+    let box = null;
+    const list = h("div.vers"), names = h("div.names");
+    const draw = () => {
+      const mine = all.by_me.filter((x) => x.item.id === it.id);
+      list.replaceChildren(...mine.map((x) => line(x.to, mayWord(x.write), small("End", async () => { try { await FM.api.post("share/end", { id: x.id }); await read(); draw(); FM.app.reload(); } catch (e) { fail(e, "It could not be ended", { action: "share", items: [it] }); } }))));
+      const had = new Set(mine.map((x) => x.to));
+      names.replaceChildren(...all.people.filter((n) => !had.has(n)).slice(0, 12).map((n) => small(n, () => { const i = box.querySelector("input[type=text]"); i.value = n; i.dispatchEvent(new Event("input")); i.focus(); }, "person")));
+    };
+    draw();
+    const r = await FM.ui.dialog({ title: `Share “${it.name}” with one person`, body: [`They find it under “Shared with you” in their files. ${it.dir ? "They see everything in it, also what you put there later." : ""}`, list, names], ref: (d) => { box = d.box; },
+      input: { label: "The person's name", placeholder: "The person's name" }, check: { text: it.dir ? "They may add, change and delete in it too" : "They may change it too", checked: false },
+      actions: [{ text: "Close", value: false }, { text: "Share", value: true, primary: true }],
+      validate: async (name) => {
+        if (!name.trim()) return "With whom? Type the name of their account.";
+        try { await FM.api.post("share", { id: it.id, to: name.trim(), write: box.querySelector(".d-check input").checked }); return ""; } catch (e) { return e.message; }
+      } });
+    if (!r) return;
+    FM.app.reload();
+    toast(`“${it.name}” is shared with ${r.text.trim()}: they ${mayWord(r.checked)}.`);
+  }
+
+  // ---- links and sharing: everything given out, in one place -----------------------------------------------------------------
+  async function given() {
+    const box = h("div.vers.given", null, h("p", { text: "Looking…" }));
+    const act = (path, body, what) => async (b) => { b.disabled = true; try { await FM.api.post(path, body); } catch (e) { fail(e, what, { action: "links" }); } await draw(); if (path === "share/end") FM.app.reload(); };
+    async function draw() {
+      let l, s;
+      try { [l, s] = await Promise.all([FM.api.json("GET", "links"), FM.api.json("GET", "shares")]); }
+      catch (e) { box.replaceChildren(h("p", { text: e.message })); return; }
+      const out = [h("h3", { text: "Links you gave out" })];
+      for (const x of l.links) {
+        const long = x.expires - Date.now() > 2 * 864e5;
+        out.push(line(x.name, `${x.item ? "" : "the file is gone · "}works until ${low(x.expires)} · ${x.uses ? `used ${x.uses === 1 ? "once" : `${x.uses} times`}, last ${low(x.last)}` : "not used yet"}`,
+          long ? null : small("For a week", act("links/extend", { id: x.id, hours: 168 }, "It could not be made longer")), small("End now", act("links/end", { id: x.id }, "It could not be ended"))));
+      }
+      if (!l.links.length) out.push(h("p", { text: "None that works now. “Copy link” in a file's menu makes one." }));
+      out.push(h("h3", { text: "What you share with one person" }));
+      for (const x of s.by_me) out.push(line(x.item.name, `with ${x.to}, who ${mayWord(x.write)}`, small("End", act("share/end", { id: x.id }, "It could not be ended"))));
+      if (!s.by_me.length) out.push(h("p", { text: "Nothing. “Share with…” is in the menu of your own files and folders." }));
+      if (s.with_me.length) {
+        out.push(h("h3", { text: "What others share with you" }));
+        for (const x of s.with_me) out.push(line(x.item.name, `from ${x.from}: you ${mayWord(x.write)}`, small("Give it back", act("share/end", { id: x.id }, "It could not be given back"))));
+      }
+      box.replaceChildren(...out.filter(Boolean));
+    }
+    draw();
+    await FM.ui.dialog({ title: "Links and sharing", body: [box], actions: [{ text: "Close", value: true, primary: true }] });
+  }
+  // a share somebody has given this person: given back, from its row's menu
+  async function giveBack(it) {
+    try {
+      const s = await FM.api.json("GET", "shares"), x = s.with_me.find((q) => q.item.id === it.id);
+      if (x && (await FM.ui.confirm(`Give “${it.name}” back?`, [`It goes from your list. It stays with ${x.from}, who can share it with you again.`], "Give it back"))) { await FM.api.post("share/end", { id: x.id }); FM.app.reload(); }
+    } catch (e) { fail(e, "It could not be given back", { action: "share", items: [it] }); }
+  }
+  FM.more = { canUnpack, unpack, canPack, pack, details, canShare, share, given, giveBack };
 })();
 
 // ---- upload.js ----
@@ -5510,6 +5808,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
 
   async function load(id, o = {}) {
     const my = ++seq;
+    toTrash = 0;
     S.loading = true;
     if (!o.quiet) FM.view.render();
     try {
@@ -5625,7 +5924,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   async function reload(o = {}) {
     // something changed (an action here, or the PC said so): what is stored and the trash's size follow a moment later
     clearTimeout(infoTimer); infoTimer = setTimeout(info, 1200);
-    if (S.view === "trash") return showTrash(true);
+    if (S.view === "trash" || toTrash) return showTrash(true);
     if (S.view === "search") return runSearch(S.q);
     return load(S.folder ? S.folder.id : "root", Object.assign({ quiet: true }, o));
   }
@@ -5655,6 +5954,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       const can = Array.isArray(i.can) ? i.can : [];
       S.version = i.version || "";
       S.trashBytes = i.trash ? i.trash.bytes : 0;
+      S.trashDays = (i.trash && i.trash.days) || 0;
       S.rights = { shared: !!i.shared_writable, private: can.includes("files.private"), everyone: can.includes("files.everyone") };
       S.storage = st && typeof st.bytes === "number" ? { bytes: st.bytes, low: !!st.low, limit: st.limit || 0, guest: st.guest_limit || 0, trash: st.trash || 0 } : null;
       S.notes.space = S.storage && S.storage.low && S.storage.limit ? { text: `The PC is low on space: for now each person can store ${FM.size(S.storage.limit)}.` } : null;
@@ -5673,6 +5973,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   function accountChanged() {
     S.me.account = FM.api.account();
     if (!relaunch) { seq++; S.items = []; S.folder = null; S.crumbs = []; S.writable = false; S.sel.clear(); S.clip = null; S.error = null; S.loading = true; S.view = S.view === "trash" ? "folder" : S.view; }
+    document.querySelectorAll(".toast").forEach((t) => t.remove());
     FM.view.render(); // nothing of the person before left on the screen
     clearTimeout(acctTimer);
     acctTimer = setTimeout(applyAccount, 80);
@@ -5712,18 +6013,39 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     }
   }
   async function runSearch(q) {
+    if (S.view !== "search") S.find.at = S.view === "folder" && S.folder && S.crumbs.length > 1 ? { id: S.folder.id, name: S.folder.name } : null; // where it was begun
+    if (!S.find.at) S.find.here = false;
     q = q.trim();
     if (!q) { closeSearch(); return; }
     if (searchAc) searchAc.abort();
     searchAc = new AbortController();
-    const my = ++seq;
-    S.view = "search"; S.q = q; S.loading = true;
+    const my = ++seq, ac = searchAc, where = S.find.here && S.find.at ? S.find.at.id : "", texts = S.find.texts && FM.has("3.8");
+    S.view = "search"; S.q = q; S.loading = true; S.found = null;
     try {
-      const r = await FM.api.search(q, searchAc.signal);
+      const r = await FM.api.search(q, ac.signal, where);
       if (my !== seq) return;
-      S.items = r.items; S.more = r.more; S.loading = false; S.error = null;
+      S.items = r.items; S.more = r.more; S.loading = texts; S.error = null;
       const ids = new Set(S.items.map((i) => i.id));
       for (const k of [...S.sel]) if (!ids.has(k)) S.sel.delete(k);
+      if (texts) S.found = { looked: 0, of: 0, hits: 0 };
+      FM.view.render();
+      if (!texts) return;
+      // and inside texts: each one is shown as it is found
+      let soon = 0;
+      const draw = () => { if (!soon) soon = setTimeout(() => { soon = 0; if (my === seq) FM.view.render(); }, 200); };
+      await FM.api.searchText(q, (l) => {
+        if (my !== seq) return;
+        if (l.type === "progress") { S.found.looked = l.looked; S.found.of = l.of; FM.view.renderStatus(); return; }
+        if (l.type === "done") { Object.assign(S.found, { looked: l.looked, more: l.more, big: l.big, done: true }); return; }
+        if (l.type !== "hit") return;
+        S.found.hits++;
+        const it = S.items.find((i) => i.id === l.item.id);
+        S.items = it ? S.items.map((i) => (i === it ? Object.assign({}, i, { hit: l.text, hitLine: l.line }) : i)) : S.items.concat(Object.assign(l.item, { hit: l.text, hitLine: l.line }));
+        draw();
+      }, ac.signal, where);
+      if (my !== seq) return;
+      clearTimeout(soon);
+      S.loading = false;
       FM.view.render();
     } catch (e) {
       if (e.aborted || my !== seq) return;
@@ -5733,11 +6055,18 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       FM.view.render();
     }
   }
+  // the two switches of a search: inside texts too (kept on this device), and only in the folder it was begun in
+  function findIn(what) {
+    if (what === "texts") { S.find.texts = !S.find.texts; FM.store.set("find-texts", S.find.texts); } else S.find.here = !S.find.here;
+    runSearch(S.q || $("#q").value);
+  }
 
   // ---- the trash: what this person deleted (everything, for those with everyone's files) ---------------------------------
+  let toTrash = 0; // asked for and not here yet: a change in the folder shown does not take the page back to it
   async function showTrash(quiet) {
     if (!S.me.account || S.pick) return;
     const my = ++seq;
+    toTrash = my; clearTimeout(reloadTimer);
     if (!quiet) { S.loading = true; FM.view.render(); }
     try {
       const r = await FM.api.trash();
@@ -5748,6 +6077,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       for (const k of [...S.sel]) if (!ids.has(k)) S.sel.delete(k);
       FM.view.render();
     } catch (e) { S.loading = false; FM.view.render(); FM.ops.fail(e, "The trash could not be opened", { action: "trash-list" }); }
+    finally { if (toTrash === my) toTrash = 0; }
   }
 
   // ---- ticking ---------------------------------------------------------------------------------------------------------
@@ -5782,7 +6112,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       if (FM.tickable(it)) return tick(it.id);
       return FM.ui.toast(`${S.pick.name} cannot open that kind of file.`, { ms: 4000 });
     }
-    if (FM.thumbs.isPicture(it) && !FM.apps.owner(it.name)) return FM.viewer.open(it); // a picture: big, over the page
+    if (FM.viewer.takes(it)) return FM.viewer.open(it); // a picture, a film, sound, a PDF, a text no program owns: big, over the page
     FM.ops.open(it);
   }
   // Enter. On several ticked rows: in the trash they are restored; else each opens in its own new tab. One row: what
@@ -5815,16 +6145,18 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   function changesFor(sel, a) {
     const out = changeItems(sel, a);
     if (S.view === "search" && a.one) out.push({ icon: "folder", text: "Show in its folder", act: () => reveal(a.one) });
+    if (FM.more.canShare(a.one)) out.push({ icon: "people", text: "Share with…", act: () => FM.more.share(a.one) });
+    if (FM.more.canPack(sel)) out.push({ icon: "archive", text: "Make a zip here", act: () => FM.more.pack(sel) });
     return out;
   }
   function itemMenu(at, list) {
     const sel = (list || FM.selected()).filter(Boolean), one = sel.length === 1 ? sel[0] : null, n = sel.length;
-    if (!n || sel.some((i) => i.locked || i.kind === "shared" || i.kind === "users" || i.kind === "guests")) return;
+    if (!n || sel.some((i) => i.locked || FM.WAYS[i.kind])) return;
     const head = { head: one ? one.name : `${n} selected` };
-    if (S.view === "trash") return FM.ui.menu([head, { icon: "restore", text: "Restore", act: () => FM.ops.restore(sel) }, { icon: "trash", text: "Delete forever", danger: true, act: () => FM.ops.purge(sel) }], at);
+    if (S.view === "trash") return FM.ui.menu([head, one && !one.dir && FM.has("3.7") && FM.viewer.can(one) ? { icon: "open", text: "Look at it", act: () => FM.viewer.open(one) } : null, { icon: "restore", text: "Restore", act: () => FM.ops.restore(sel) }, { icon: "trash", text: "Delete forever", danger: true, act: () => FM.ops.purge(sel) }], at);
     const a = FM.allow(sel), items = [head];
     if (S.pick) { // a program is choosing: a look at the file, nothing that changes anything
-      if (one && !one.dir) items.push({ icon: "open", text: "Look at it in a new tab", act: () => FM.ops.open(one) });
+      if (one && !one.dir) items.push(FM.viewer.can(one) ? { icon: "open", text: "Look at it", act: () => FM.viewer.open(one) } : { icon: "open", text: "Look at it in a new tab", act: () => FM.ops.open(one) });
       if (a.download) items.push({ icon: "download", text: one && !one.dir ? "Download" : "Download as a zip", act: () => FM.ops.download(sel) });
       return FM.ui.menu(items, at);
     }
@@ -5833,15 +6165,21 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       // Open does what a click does. "Open with": the other programs of the one list that can open this kind of file.
       const own = FM.apps.owner(one.name);
       items.push({ icon: "open", text: "Open", key: "Enter", act: () => activate(one) });
-      if (FM.thumbs.isPicture(one) && !own) items.push({ icon: "link", text: "Open in a new tab", act: () => FM.ops.open(one) });
+      if (FM.viewer.can(one)) items.push(own ? { icon: "info", text: "Look at it", act: () => FM.viewer.open(one) } : { icon: "link", text: "Open in a new tab", act: () => FM.ops.open(one) });
       for (const p of FM.apps.openers(one.name)) if (p !== own) items.push({ img: FM.apps.icon(p.id, 48), icon: "open", text: `Open with ${p.name}`, act: () => FM.ops.openWith(one, p) });
     }
     if (n > 1 && a.open) items.push({ icon: "open", text: `Open ${n} in new tabs`, key: "Enter", act: () => FM.ops.openTabs(sel) });
     if (a.download) items.push({ icon: "download", text: n > 1 || (one && one.dir) ? "Download as a zip" : "Download", key: "D", act: () => FM.ops.download(sel) });
-    if (a.download && one && !one.dir) items.push({ icon: "link", text: "Copy link", act: () => FM.ops.copyLink(one) });
+    if (a.download && one && !one.kind && (!one.dir || FM.has("3.8"))) items.push({ icon: "link", text: "Copy link", act: () => FM.ops.copyLink(one) });
+    if (FM.more.canShare(one)) items.push({ icon: "people", text: "Share with…", act: () => FM.more.share(one) });
     if (S.view === "search" && one) items.push({ icon: "folder", text: "Show in its folder", act: () => reveal(one) });
-    const ch = changeItems(sel, a);
+    const ch = changeItems(sel, a), zip = [];
     if (ch.length) items.push("-", ...ch);
+    if (FM.more.canUnpack(one)) zip.push({ icon: "archive", text: S.view === "folder" && S.writable ? "Unpack here" : "Unpack into your files", act: () => FM.more.unpack(one) });
+    if (FM.more.canPack(sel)) zip.push({ icon: "archive", text: "Make a zip here", act: () => FM.more.pack(sel) });
+    if (one && !one.kind && FM.has("3.8")) zip.push({ icon: "info", text: "Details", act: () => FM.more.details(one) });
+    if (one && S.folder && S.folder.id === "withme" && S.view === "folder") zip.push({ icon: "restore", text: "Give it back", act: () => FM.more.giveBack(one) });
+    if (zip.length) items.push("-", ...zip);
     if (a.del) items.push("-", { icon: "trash", text: "Delete", key: "Delete", danger: true, act: () => FM.ops.del(sel) });
     FM.ui.menu(items, at);
   }
@@ -5884,10 +6222,17 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       !S.error && S.items.some(FM.tickable) ? { text: "Select All", key: "Ctrl+A", run: selectAll } : null,
       phone || S.error ? { text: "Refresh", run: retry } : null,
       S.me.account && S.view !== "trash" && !S.error ? { text: S.trashBytes ? `Trash (${FM.size(S.trashBytes)})` : "Trash", run: () => showTrash() } : null,
+      S.me.account && S.me.account.kind !== "guest" && !S.error && FM.has("3.8") ? { text: "Links and sharing", run: FM.more.given } : null,
       phone ? null : { text: "Keys", key: "?", run: FM.keys.help },
     ];
   }
   const settings = () => [
+    !S.me.account || !FM.has("3.8") ? null : { title: "Trash", rows: [
+      { kind: "choice", list: true, label: "It empties itself", options: [[0, "Never"], [30, "After 30 days"], [60, "After 60 days"], [180, "After half a year"]], get: () => S.trashDays || 0, def: 0,
+        help: "What you deleted longer ago than that is then gone for good. Of a file's earlier versions the newest one stays.",
+        set: async (v) => { try { S.trashDays = (await FM.api.post("trash/days", { days: v })).days; } catch (e) { FM.ops.fail(e, "It was not changed", { action: "trash-days" }); } } },
+      { kind: "button", about: () => (S.trashBytes ? `It holds ${FM.size(S.trashBytes)}` : "It is empty"), text: "Open the trash", run: () => { Shell.close(); showTrash(); } },
+    ] },
     !S.me.account && !S.showPrivate ? null : { title: "Pictures", advanced: true, rows: [
       { kind: "switch", label: "Show private pictures (xxx)", help: "Pictures whose name starts with xxx. Off: a grey box until it is clicked.", get: () => !!S.showPrivate, def: false,
         set: (v) => { S.showPrivate = v; FM.store.set("show-private", v); FM.view.render(); } },
@@ -5928,10 +6273,11 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   const ACTS = {
     up, prev: back, refresh: refreshList, retry, account: () => FM.ops.account(),
     newfolder: FM.ops.newFolder, newfile: FM.ops.newFile, upload: () => FM.upload.choose(false),
-    download: () => FM.ops.download(FM.selected()), open: () => { const s = FM.selected(); if (s.length === 1 && FM.thumbs.isPicture(s[0])) activate(s[0]); else FM.ops.openMany(s); }, delete: () => FM.ops.del(FM.selected()),
+    download: () => FM.ops.download(FM.selected()), open: () => { const s = FM.selected(); if (s.length === 1 && FM.viewer.takes(s[0])) activate(s[0]); else FM.ops.openMany(s); }, delete: () => FM.ops.del(FM.selected()),
     paste: FM.ops.paste, clipcancel: () => { S.clip = null; FM.view.render(); },
     restore: () => FM.ops.restore(FM.selected()), purge: () => FM.ops.purge(FM.selected()), empty: FM.ops.emptyTrash,
     morebtn: (b) => moreMenu(b), newmenu: (b) => newMenu(b), viewmenu: (b) => viewMenu(b), zoomin: () => FM.view.zoom(1), zoomout: () => FM.view.zoom(-1), search: openSearch, selectall: selectAll, unselect: () => { S.sel.clear(); FM.view.render(); },
+    findtexts: () => findIn("texts"), findhere: () => findIn("here"),
     use: () => FM.pick.use(), pickstop: () => FM.pick.stop(), savehere: () => FM.pick.saveHere(),
   };
 
@@ -6121,7 +6467,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       const f = m.folders || [];
       for (const id of f) S.cache.delete(id);
       const mine = S.view === "folder" && S.folder && (f.includes(S.folder.id) || S.items.some((i) => f.includes(i.id)));
-      if (mine || S.view === "search") { clearTimeout(reloadTimer); reloadTimer = setTimeout(() => reload(), 150); }
+      if (mine || (S.view === "search" && !S.find.texts)) { clearTimeout(reloadTimer); reloadTimer = setTimeout(() => reload(), 150); }
     });
   }
 
