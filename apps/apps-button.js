@@ -1,4 +1,4 @@
-/* apps-button.js 1.68, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.71, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -226,16 +226,16 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:
   const LAYER = `
 :host{position:fixed;inset:0;z-index:2147481600;pointer-events:none}
 .shield{position:fixed;inset:0;pointer-events:auto}
-.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
+.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw / var(--z,1) - 16px));max-height:calc(100vh / var(--z,1) - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
 .mi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border-radius:8px;cursor:pointer;touch-action:manipulation}
 .mi:hover,.mi:focus-visible{background:var(--soft)}.mi[aria-disabled=true]{opacity:.45;cursor:default}.mi .t{flex:1;min-width:0;overflow-wrap:anywhere}.mi .t small{display:block;color:var(--mut);font-size:.85em}.mi .k{color:var(--mut);font-size:.85em;white-space:nowrap}.mi .i{width:20px;color:var(--acc)}
 @media (pointer:coarse){.mi .k{display:none}}
 .sep{height:1px;margin:6px 8px;background:var(--line)}.mh{padding:8px 12px 4px;color:var(--mut);font-size:.82em;font-weight:650}
-.who{width:min(320px,calc(100vw - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who{width:min(320px,calc(100vw / var(--z,1) - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .who .n{font-size:1.15em;font-weight:700;overflow-wrap:anywhere}.who .st{display:flex;align-items:baseline;gap:8px;margin:12px 0 14px;color:var(--mut)}.who .st i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.who .st .ok,.who .st .busy{background:var(--ok)}.who .st .wait{background:var(--wait)}.who .st .bad{background:var(--bad)}.who .btns{display:grid;gap:8px}`;
   const PANEL = `
 :host{position:fixed;inset:0;z-index:2147481500;pointer-events:none}
-.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw - 16px));max-height:calc(100vh - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
+.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw / var(--z,1) - 16px));max-height:calc(100vh / var(--z,1) - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
 .p.sheet{inset:0;width:auto;max-height:none;border:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
 .ph{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 6px 0 18px;border-bottom:1px solid var(--line)}.p.sheet .ph{padding-top:env(safe-area-inset-top)}
 .ph h2{flex:1;margin:0;font-size:1.12em;font-weight:700}.x{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;cursor:pointer}.x:hover{background:var(--soft)}
@@ -267,8 +267,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     // (its keys are its own: a page that takes Space or Enter on document must not take them from a control in here)
     host.addEventListener("keydown", (e) => { if (e.key !== "Escape") e.stopPropagation(); });
     (doc.fullscreenElement || doc.body).append(host);
+    b.style.setProperty("--z", String(zoomAt(host)));
     return { host, sr, b };
   }
+  // A page that zooms its body ("Size of everything") zooms these layers too: what is measured on the screen
+  // (getBoundingClientRect, innerWidth, a pointer's place) is divided by it before it becomes a place in here.
+  const zoomAt = (e) => (e && e.currentCSSZoom) || parseFloat(root.getComputedStyle(doc.body).zoom) || 1;
 
   // ---- who is at this browser, and how the PC is ----------------------------------------------------------------------
   const hue = (s) => { let n = 0; for (const c of String(s)) n = (n * 31 + c.codePointAt(0)) % 360; return n; };
@@ -346,7 +350,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     shield.addEventListener("contextmenu", (e) => { eat(e); closeMenu(); l.host.remove(); });
     l.b.append(shield, panel);
     const place = () => {
-      const W = root.innerWidth, H = root.innerHeight, r = at ? { left: at.x, right: at.x, top: at.y, bottom: at.y } : anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
+      const z = zoomAt(l.host), W = root.innerWidth / z, H = root.innerHeight / z, m = anchor && anchor.getBoundingClientRect && !at ? anchor.getBoundingClientRect() : null;
+      const r = at ? { left: at.x / z, right: at.x / z, top: at.y / z, bottom: at.y / z } : m ? { left: m.left / z, right: m.right / z, top: m.top / z, bottom: m.bottom / z } : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
       const w = panel.offsetWidth, hh = panel.offsetHeight, right = r.left + r.right > W;
       panel.style.left = Math.max(8, Math.min(right ? r.right - w : r.left, W - w - 8)) + "px";
       panel.style.top = Math.max(8, r.bottom + 6 + hh <= H - 8 ? r.bottom + 6 : r.top - hh - 6 >= 8 ? r.top - hh - 6 : H - hh - 8) + "px";
@@ -400,13 +405,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       const sheet = phone();
       p.classList.toggle("sheet", sheet);
       if (sheet) { p.style.cssText = ""; if (!step) try { root.history.pushState(Object.assign({}, root.history.state, { shellSheet: 1 }), ""); step = true; } catch (e) {} return; }
-      const a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom + 8 : 60, root.innerHeight - 260);
-      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? root.innerWidth - a.right - 40 : 8) + "px"; p.style.maxHeight = root.innerHeight - Math.max(8, top) - 8 + "px";
+      const z = zoomAt(l.host), W = root.innerWidth / z, H = root.innerHeight / z, a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom / z + 8 : 60, H - 260);
+      l.b.style.setProperty("--z", String(z));
+      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? W - a.right / z - 40 : 8) + "px"; p.style.maxHeight = H - Math.max(8, top) - 8 + "px";
     };
     const pop = () => { if (step && !(root.history.state && root.history.state.shellSheet)) { step = false; me.close(); } };
     const key = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !open && !(root.WindowKit && root.WindowKit.windows.length)) { e.preventDefault(); me.close(); } };
     const me = win = {
-      el: p, title, close() {
+      el: p, title, place, close() {
         if (win !== me) return;
         win = null;
         root.removeEventListener("resize", place); root.removeEventListener("popstate", pop); root.removeEventListener("keydown", key);
@@ -604,6 +610,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 
   function refresh() {
     paint();
+    if (win && !phone()) win.place();
     for (const e of ends) e.draw();
     drawn = drawn.filter((r) => r.e.isConnected || !r.e.parentNode);
     for (const r of drawn) try { r.sync(); } catch (e) { console.error(e); }
@@ -621,17 +628,93 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (L()) L().on(() => refresh());
   root.addEventListener("online", refresh); root.addEventListener("offline", refresh);
 
+  // ---- at each visit, on the live site: this device's mark, and "Please choose a password" ----------------------------
+  // Jon's rules of 2026-12-22 (PC Relay 3.6): somebody without a password signs in only on a device the PC knows, by a
+  // mark the browser keeps (localStorage "relay-mark", never deleted). A page with a new relay client fetches it by itself;
+  // for all others this does, once. And who has no password is asked for one, in a friendly way: at most once a day
+  // ("ct-askpw": { id, until }), never while somebody types or a window is open; "Later" is always there.
+  const kept = (k) => { try { return JSON.parse(root.localStorage.getItem(k) || "null") || {}; } catch (e) { return {}; } };
+  const keep = (k, v) => { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const HOUR = 3600000, MIN = 5;
+  let pcAt = "";
+  async function ask(path, json) {   // one request to the PC, as this browser's person: { status, d } or null
+    const pass = kept("relay-pass").pass, app = O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");
+    try {
+      if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
+      if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + "/relay/" + path, { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+        headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
+      let d = {};
+      try { d = await r.json(); } catch (e) {}
+      return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
+    } catch (e) { return null; }
+  }
+  async function visit() {
+    const a = account();
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    if (framed || !a || !kept("relay-pass").pass || !root.location.href.startsWith(SITE) || /\/account\.html/.test(root.location.pathname)) return;
+    if (!kept("relay-mark").mark && !(kept("ct-nomark").until > Date.now())) {
+      const r = await ask("mark", {});
+      if (r && r.ok && r.d.mark) { if (!kept("relay-mark").mark) keep("relay-mark", { mark: r.d.mark, at: Date.now() }); }
+      else if (r) keep("ct-nomark", { until: Date.now() + HOUR });   // (a relay before 3.6 does not know the request)
+    }
+    const last = kept("ct-askpw");
+    if ((a.kind !== "user" && a.kind !== "admin") || (last.id === a.id && last.until > Date.now())) return;
+    const r = await ask("me");
+    if (!r || !r.ok || !r.d.min_password) return;   // the PC is away, or an older relay: the next visit
+    if (!r.d.ask_password) { keep("ct-askpw", { id: a.id, until: Date.now() + 6 * HOUR }); return; }
+    const calm = () => { let e = doc.activeElement; while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement; return !doc.hidden && !win && !open && !(root.WindowKit && root.WindowKit.windows.length) && !(e && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.isContentEditable) && (e.value || e.textContent)) && !doc.querySelector("dialog[open]"); };
+    for (let i = 0; i < 120; i++) { if (calm()) return passwordCard(a); await new Promise((f) => setTimeout(f, 5000)); }
+  }
+  const CARD = `
+:host{position:fixed;inset:0;z-index:2147483000}
+.shade{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:14px;background:rgba(8,12,22,.55);overflow:auto}
+.card{width:min(460px,100%);padding:24px;border-radius:18px;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45);font-size:18px;outline:none}
+.card h2{margin:0 0 10px;font-size:25px;line-height:1.2}.card p{margin:0 0 14px}.card .n{font-size:16px;color:var(--mut)}
+.pw{position:relative;margin:0 0 12px}.pw input{width:100%;height:56px;padding:0 92px 0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px}
+.pw input:focus{border-color:var(--acc);outline:none}.pw button{position:absolute;right:6px;top:8px;height:40px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--acc);font-weight:650;font-size:17px}
+.say{min-height:1.4em;margin:0 0 8px!important;color:var(--bad,#d23b3b);font-weight:600}.say:empty{min-height:0;margin:0!important}
+.two{display:flex;gap:10px}.two .b{flex:1;min-height:54px;font-size:18px}`;
+  function passwordCard(a) {
+    const l = layer(CARD, "ask"), back = doc.activeElement;
+    const later = () => { keep("ct-askpw", { id: a.id, until: Date.now() + 20 * HOUR }); done(); };
+    const done = () => { l.host.remove(); if (back && back.focus && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {} };
+    const inp = h("input", { type: "password", "aria-label": "Your new password", autocomplete: "new-password", autocapitalize: "none", spellcheck: "false", maxlength: "200" });
+    const show = h("button", { type: "button", text: "Show", on: { click: () => { const on = inp.type === "password"; inp.type = on ? "text" : "password"; show.textContent = on ? "Hide" : "Show"; inp.focus(); } } });
+    const say = h("p.say", { role: "status" }), save = h("button.b.main", { type: "submit", text: "Save" });
+    const form = h("form", null, h("div.pw", null, inp, show), h("p.n", { text: "5 letters or numbers, or more. Jon can see this password, so take one you don't use anywhere else." }), say,
+      h("div.two", null, h("button.b", { type: "button", text: "Later", on: { click: later } }), save));
+    const card = h("div.card", { role: "dialog", "aria-modal": "true", "aria-label": "Please choose a password", tabindex: "-1" }, h("h2", { text: "Please choose a password" }),
+      h("p", { text: `Hello ${a.name}! With a password you can sign in on any phone or computer, and nobody else can use your name.` }), form);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (inp.value.length < MIN) { say.textContent = inp.value ? "That is too short: take 5 letters or numbers, or more." : "Type a password first."; inp.focus(); return; }
+      save.disabled = true; say.textContent = "";
+      const r = await ask("me", { password: inp.value });
+      save.disabled = false;
+      if (!r || !r.ok) { say.textContent = (r && r.d.why) || `${pcName()} did not answer. Try again, or press Later.`; return; }
+      keep("ct-askpw", { id: a.id, until: Date.now() + 24 * HOUR });
+      card.replaceChildren(h("h2", { text: "Thank you!" }), h("p", { text: "From now on you sign in with your name and this password." }), h("div.two", null, h("button.b.main", { type: "button", text: "Good", on: { click: done } })));
+      card.querySelector("button").focus();
+    });
+    // (its keys are not the page's: a letter typed here is no command there; Escape = Later)
+    for (const t of ["keydown", "keypress", "keyup"]) card.addEventListener(t, (e) => { e.stopPropagation(); if (t === "keydown" && e.key === "Escape") { e.preventDefault(); if (card.contains(form)) later(); else done(); } });
+    l.b.append(h("div.shade", null, card));
+    (phone() ? card : inp).focus({ preventScroll: true });
+  }
+  if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
+
   const api = {
     VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
     account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
-  root.Shell = stub ? Object.assign(stub, api) : api;
+  root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
   delete root.Shell.q;
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.68: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.71: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -668,7 +751,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.68";
+  const VERSION = "1.71";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.

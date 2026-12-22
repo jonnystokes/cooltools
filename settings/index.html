@@ -465,8 +465,31 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
 }
 @media (max-height: 480px) and (max-width: 760px) { .rail button { font-size: 0.62em; min-height: 42px; gap: 1px; } }
 
+/* who waits for the main admin's yes */
+#waiting { border: 2px solid var(--accent); margin-bottom: 14px; }
+.waitrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 0; }
+.waitrow + .waitrow { border-top: 1px solid var(--line); }
+.waitwho { flex: 1 1 15em; min-width: 0; }
+.waitwho .l1 { font-weight: 700; font-size: 1.1em; overflow-wrap: anywhere; }
+.waitwho .l2 { overflow-wrap: anywhere; }
+.waitwho .l2.dim { color: var(--muted); font-size: 0.85em; }
+.waitwho .say:empty { display: none; }
+.waitbtns { display: flex; gap: 8px; }
+.waitbtns button { min-width: 84px; }
+#rail .count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); font-size: 0.78em; font-weight: 700; line-height: 22px; text-align: center; margin-left: auto; }
+/* a person's password */
+.fact.wide { grid-column: 1 / -1; order: 9; }
+.pwtools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.pwtools form.line { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+.pwtools input { flex: 1 1 11em; min-width: 0; }
+.pwtools > .small.muted { flex: 1 1 100%; }
+.pwshown { flex: 1 1 100%; padding: 8px 12px; border-radius: 10px; background: var(--soft, rgba(127,127,127,.14)); font: 600 1.3em/1.3 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
+.devrow .devout { margin-left: auto; }
+#guestgb { width: 7em; }
+@media (max-width: 760px) { .rail button { position: relative; } #rail .count { position: absolute; top: 3px; right: 5px; min-width: 19px; height: 19px; line-height: 19px; padding: 0 5px; border-radius: 10px; font-size: 11px; } }
+
 </style>
-<script>/* app-kit look.js 1.68 */
+<script>/* app-kit look.js 1.71 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -573,7 +596,7 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
   <apps-button app="settings" stack="560"></apps-button>
   <h1 id="title">Settings</h1>
   <shell-end></shell-end>
-  <div class="verbar" data-v="V2.0.52" data-at="1797944496737" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="V2.0.57" data-at="1797946206144" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1095,7 +1118,7 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps.js ----
-/* apps.js 1.68 (built 2026-12-22 5:01 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.71 (built 2026-12-22 5:30 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -1224,6 +1247,9 @@ if (!window.WindowKit) {
     };
     function layout() {
       const sheet = isSheet();
+      // a page that follows "Size of everything" by zooming its body: the window stays as it is (the page inside follows by itself)
+      const z = document.body.currentCSSZoom || parseFloat(getComputedStyle(document.body).zoom) || 1;
+      el.style.zoom = z === 1 ? "" : String(1 / z);
       el.classList.toggle("wk-sheet", sheet);
       el.classList.toggle("wk-maxed", maxed && !sheet);
       maxBtn.innerHTML = maxed ? ICON.restore : ICON.max;
@@ -1422,7 +1448,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.68, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.71, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1650,16 +1676,16 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:
   const LAYER = `
 :host{position:fixed;inset:0;z-index:2147481600;pointer-events:none}
 .shield{position:fixed;inset:0;pointer-events:auto}
-.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
+.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw / var(--z,1) - 16px));max-height:calc(100vh / var(--z,1) - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
 .mi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border-radius:8px;cursor:pointer;touch-action:manipulation}
 .mi:hover,.mi:focus-visible{background:var(--soft)}.mi[aria-disabled=true]{opacity:.45;cursor:default}.mi .t{flex:1;min-width:0;overflow-wrap:anywhere}.mi .t small{display:block;color:var(--mut);font-size:.85em}.mi .k{color:var(--mut);font-size:.85em;white-space:nowrap}.mi .i{width:20px;color:var(--acc)}
 @media (pointer:coarse){.mi .k{display:none}}
 .sep{height:1px;margin:6px 8px;background:var(--line)}.mh{padding:8px 12px 4px;color:var(--mut);font-size:.82em;font-weight:650}
-.who{width:min(320px,calc(100vw - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who{width:min(320px,calc(100vw / var(--z,1) - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .who .n{font-size:1.15em;font-weight:700;overflow-wrap:anywhere}.who .st{display:flex;align-items:baseline;gap:8px;margin:12px 0 14px;color:var(--mut)}.who .st i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.who .st .ok,.who .st .busy{background:var(--ok)}.who .st .wait{background:var(--wait)}.who .st .bad{background:var(--bad)}.who .btns{display:grid;gap:8px}`;
   const PANEL = `
 :host{position:fixed;inset:0;z-index:2147481500;pointer-events:none}
-.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw - 16px));max-height:calc(100vh - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
+.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw / var(--z,1) - 16px));max-height:calc(100vh / var(--z,1) - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
 .p.sheet{inset:0;width:auto;max-height:none;border:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
 .ph{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 6px 0 18px;border-bottom:1px solid var(--line)}.p.sheet .ph{padding-top:env(safe-area-inset-top)}
 .ph h2{flex:1;margin:0;font-size:1.12em;font-weight:700}.x{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;cursor:pointer}.x:hover{background:var(--soft)}
@@ -1691,8 +1717,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     // (its keys are its own: a page that takes Space or Enter on document must not take them from a control in here)
     host.addEventListener("keydown", (e) => { if (e.key !== "Escape") e.stopPropagation(); });
     (doc.fullscreenElement || doc.body).append(host);
+    b.style.setProperty("--z", String(zoomAt(host)));
     return { host, sr, b };
   }
+  // A page that zooms its body ("Size of everything") zooms these layers too: what is measured on the screen
+  // (getBoundingClientRect, innerWidth, a pointer's place) is divided by it before it becomes a place in here.
+  const zoomAt = (e) => (e && e.currentCSSZoom) || parseFloat(root.getComputedStyle(doc.body).zoom) || 1;
 
   // ---- who is at this browser, and how the PC is ----------------------------------------------------------------------
   const hue = (s) => { let n = 0; for (const c of String(s)) n = (n * 31 + c.codePointAt(0)) % 360; return n; };
@@ -1770,7 +1800,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     shield.addEventListener("contextmenu", (e) => { eat(e); closeMenu(); l.host.remove(); });
     l.b.append(shield, panel);
     const place = () => {
-      const W = root.innerWidth, H = root.innerHeight, r = at ? { left: at.x, right: at.x, top: at.y, bottom: at.y } : anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
+      const z = zoomAt(l.host), W = root.innerWidth / z, H = root.innerHeight / z, m = anchor && anchor.getBoundingClientRect && !at ? anchor.getBoundingClientRect() : null;
+      const r = at ? { left: at.x / z, right: at.x / z, top: at.y / z, bottom: at.y / z } : m ? { left: m.left / z, right: m.right / z, top: m.top / z, bottom: m.bottom / z } : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
       const w = panel.offsetWidth, hh = panel.offsetHeight, right = r.left + r.right > W;
       panel.style.left = Math.max(8, Math.min(right ? r.right - w : r.left, W - w - 8)) + "px";
       panel.style.top = Math.max(8, r.bottom + 6 + hh <= H - 8 ? r.bottom + 6 : r.top - hh - 6 >= 8 ? r.top - hh - 6 : H - hh - 8) + "px";
@@ -1824,13 +1855,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       const sheet = phone();
       p.classList.toggle("sheet", sheet);
       if (sheet) { p.style.cssText = ""; if (!step) try { root.history.pushState(Object.assign({}, root.history.state, { shellSheet: 1 }), ""); step = true; } catch (e) {} return; }
-      const a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom + 8 : 60, root.innerHeight - 260);
-      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? root.innerWidth - a.right - 40 : 8) + "px"; p.style.maxHeight = root.innerHeight - Math.max(8, top) - 8 + "px";
+      const z = zoomAt(l.host), W = root.innerWidth / z, H = root.innerHeight / z, a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom / z + 8 : 60, H - 260);
+      l.b.style.setProperty("--z", String(z));
+      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? W - a.right / z - 40 : 8) + "px"; p.style.maxHeight = H - Math.max(8, top) - 8 + "px";
     };
     const pop = () => { if (step && !(root.history.state && root.history.state.shellSheet)) { step = false; me.close(); } };
     const key = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !open && !(root.WindowKit && root.WindowKit.windows.length)) { e.preventDefault(); me.close(); } };
     const me = win = {
-      el: p, title, close() {
+      el: p, title, place, close() {
         if (win !== me) return;
         win = null;
         root.removeEventListener("resize", place); root.removeEventListener("popstate", pop); root.removeEventListener("keydown", key);
@@ -2028,6 +2060,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 
   function refresh() {
     paint();
+    if (win && !phone()) win.place();
     for (const e of ends) e.draw();
     drawn = drawn.filter((r) => r.e.isConnected || !r.e.parentNode);
     for (const r of drawn) try { r.sync(); } catch (e) { console.error(e); }
@@ -2045,17 +2078,93 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (L()) L().on(() => refresh());
   root.addEventListener("online", refresh); root.addEventListener("offline", refresh);
 
+  // ---- at each visit, on the live site: this device's mark, and "Please choose a password" ----------------------------
+  // Jon's rules of 2026-12-22 (PC Relay 3.6): somebody without a password signs in only on a device the PC knows, by a
+  // mark the browser keeps (localStorage "relay-mark", never deleted). A page with a new relay client fetches it by itself;
+  // for all others this does, once. And who has no password is asked for one, in a friendly way: at most once a day
+  // ("ct-askpw": { id, until }), never while somebody types or a window is open; "Later" is always there.
+  const kept = (k) => { try { return JSON.parse(root.localStorage.getItem(k) || "null") || {}; } catch (e) { return {}; } };
+  const keep = (k, v) => { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const HOUR = 3600000, MIN = 5;
+  let pcAt = "";
+  async function ask(path, json) {   // one request to the PC, as this browser's person: { status, d } or null
+    const pass = kept("relay-pass").pass, app = O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");
+    try {
+      if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
+      if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + "/relay/" + path, { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+        headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
+      let d = {};
+      try { d = await r.json(); } catch (e) {}
+      return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
+    } catch (e) { return null; }
+  }
+  async function visit() {
+    const a = account();
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    if (framed || !a || !kept("relay-pass").pass || !root.location.href.startsWith(SITE) || /\/account\.html/.test(root.location.pathname)) return;
+    if (!kept("relay-mark").mark && !(kept("ct-nomark").until > Date.now())) {
+      const r = await ask("mark", {});
+      if (r && r.ok && r.d.mark) { if (!kept("relay-mark").mark) keep("relay-mark", { mark: r.d.mark, at: Date.now() }); }
+      else if (r) keep("ct-nomark", { until: Date.now() + HOUR });   // (a relay before 3.6 does not know the request)
+    }
+    const last = kept("ct-askpw");
+    if ((a.kind !== "user" && a.kind !== "admin") || (last.id === a.id && last.until > Date.now())) return;
+    const r = await ask("me");
+    if (!r || !r.ok || !r.d.min_password) return;   // the PC is away, or an older relay: the next visit
+    if (!r.d.ask_password) { keep("ct-askpw", { id: a.id, until: Date.now() + 6 * HOUR }); return; }
+    const calm = () => { let e = doc.activeElement; while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement; return !doc.hidden && !win && !open && !(root.WindowKit && root.WindowKit.windows.length) && !(e && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.isContentEditable) && (e.value || e.textContent)) && !doc.querySelector("dialog[open]"); };
+    for (let i = 0; i < 120; i++) { if (calm()) return passwordCard(a); await new Promise((f) => setTimeout(f, 5000)); }
+  }
+  const CARD = `
+:host{position:fixed;inset:0;z-index:2147483000}
+.shade{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:14px;background:rgba(8,12,22,.55);overflow:auto}
+.card{width:min(460px,100%);padding:24px;border-radius:18px;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45);font-size:18px;outline:none}
+.card h2{margin:0 0 10px;font-size:25px;line-height:1.2}.card p{margin:0 0 14px}.card .n{font-size:16px;color:var(--mut)}
+.pw{position:relative;margin:0 0 12px}.pw input{width:100%;height:56px;padding:0 92px 0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px}
+.pw input:focus{border-color:var(--acc);outline:none}.pw button{position:absolute;right:6px;top:8px;height:40px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--acc);font-weight:650;font-size:17px}
+.say{min-height:1.4em;margin:0 0 8px!important;color:var(--bad,#d23b3b);font-weight:600}.say:empty{min-height:0;margin:0!important}
+.two{display:flex;gap:10px}.two .b{flex:1;min-height:54px;font-size:18px}`;
+  function passwordCard(a) {
+    const l = layer(CARD, "ask"), back = doc.activeElement;
+    const later = () => { keep("ct-askpw", { id: a.id, until: Date.now() + 20 * HOUR }); done(); };
+    const done = () => { l.host.remove(); if (back && back.focus && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {} };
+    const inp = h("input", { type: "password", "aria-label": "Your new password", autocomplete: "new-password", autocapitalize: "none", spellcheck: "false", maxlength: "200" });
+    const show = h("button", { type: "button", text: "Show", on: { click: () => { const on = inp.type === "password"; inp.type = on ? "text" : "password"; show.textContent = on ? "Hide" : "Show"; inp.focus(); } } });
+    const say = h("p.say", { role: "status" }), save = h("button.b.main", { type: "submit", text: "Save" });
+    const form = h("form", null, h("div.pw", null, inp, show), h("p.n", { text: "5 letters or numbers, or more. Jon can see this password, so take one you don't use anywhere else." }), say,
+      h("div.two", null, h("button.b", { type: "button", text: "Later", on: { click: later } }), save));
+    const card = h("div.card", { role: "dialog", "aria-modal": "true", "aria-label": "Please choose a password", tabindex: "-1" }, h("h2", { text: "Please choose a password" }),
+      h("p", { text: `Hello ${a.name}! With a password you can sign in on any phone or computer, and nobody else can use your name.` }), form);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (inp.value.length < MIN) { say.textContent = inp.value ? "That is too short: take 5 letters or numbers, or more." : "Type a password first."; inp.focus(); return; }
+      save.disabled = true; say.textContent = "";
+      const r = await ask("me", { password: inp.value });
+      save.disabled = false;
+      if (!r || !r.ok) { say.textContent = (r && r.d.why) || `${pcName()} did not answer. Try again, or press Later.`; return; }
+      keep("ct-askpw", { id: a.id, until: Date.now() + 24 * HOUR });
+      card.replaceChildren(h("h2", { text: "Thank you!" }), h("p", { text: "From now on you sign in with your name and this password." }), h("div.two", null, h("button.b.main", { type: "button", text: "Good", on: { click: done } })));
+      card.querySelector("button").focus();
+    });
+    // (its keys are not the page's: a letter typed here is no command there; Escape = Later)
+    for (const t of ["keydown", "keypress", "keyup"]) card.addEventListener(t, (e) => { e.stopPropagation(); if (t === "keydown" && e.key === "Escape") { e.preventDefault(); if (card.contains(form)) later(); else done(); } });
+    l.b.append(h("div.shade", null, card));
+    (phone() ? card : inp).focus({ preventScroll: true });
+  }
+  if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
+
   const api = {
     VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
     account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
-  root.Shell = stub ? Object.assign(stub, api) : api;
+  root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
   delete root.Shell.q;
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.68: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.71: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -2092,7 +2201,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.68";
+  const VERSION = "1.71";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -2477,6 +2586,8 @@ const ICONS = {
   trash: "M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13",
   copy: "M8.5 8.5h11v11h-11zM5 15.5H4.5v-11h11V5",
   close: "M6 6l12 12M18 6 6 18",
+  wait: "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 7.5V12l3 2.2",
+  eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
   ai: "M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 10h4v4h-4z",
 };
 S.icon = (name, size) => {
@@ -3782,10 +3893,13 @@ S.every = (ms, fn, wanted) => {
 // program access. A person's detail: rights by address (their networks with a tick each, and All), names for
 // networks, overrides, devices. Under More (levels.js): the level table, the program-access table and, only at the
 // computer, the main admin's password.
+// Since 2026-12-22 (relay 3.6, Jon's rules): who waits for his yes stands on top (a new account, or a new device of
+// somebody without a password), and only the main admin answers; he can look up a person's password after typing his own
+// again (it shows for 30 seconds), give a new one, and sign out one device; "New people and guests" says who may join.
 "use strict";
 (function () {
   const { h, clear } = S;
-  const P = (S.people = { list: [], levels: null, byId: (id) => P.list.find((p) => p.id === id) || null });
+  const P = (S.people = { list: [], waiting: [], levels: null, byId: (id) => P.list.find((p) => p.id === id) || null });
   let el, L, bar, say, acts = {}, detail = null, storageTry = 0;
 
   // ---- what the list says about a person ----
@@ -3802,20 +3916,21 @@ S.every = (ms, fn, wanted) => {
   const nameCell = (p) => [S.avatar(p, 38), h("div.two", h("span.l1", { text: p.name }),
     h("span.l2", p.kind === "main" || p.kind === "admin" ? h("span.tag.acc", { text: S.KIND[p.kind] }) : null,
       p.disabled ? h("span.tag", { text: "Disabled" }) : null,
-      !p.hasPassword ? h("span.tag.warn.nopw", { title: "No password" }, S.icon("nolock", 13), "No password") : null))];
+      !p.hasPassword && p.kind !== "guest" ? h("span.tag.warn.nopw", { title: "No password" }, S.icon("nolock", 13), "No password") : null))];
 
   async function load() {
     const [pp, lv] = await Promise.all([S.pc.api("people"), P.levels ? null : S.pc.api("levels")]);
     if (lv && lv.ok) { P.levels = lv.data; P.levelsWhy = ""; S.emit("levels", P.levels); }
     else if (lv && P.levelsWhy !== lv.why) { P.levelsWhy = lv.why; S.emit("levels", null); }   // (the levels need settings.admin: said, in their place)
     if (!pp.ok) { S.say(say, S.sentence(pp.why), "bad"); return; }
-    took(pp.data.people);
+    took(pp.data.people, pp.data.waiting || []);
     // the sizes come from the files service, which may have been resting: ask once more shortly
     if (P.list.some((p) => p.storage === undefined) && storageTry++ < 3) setTimeout(() => { if (S.app.is("people")) load(); }, 2500);
   }
   P.load = load;
-  function took(people) {
+  function took(people, waiting) {
     P.list = people || [];
+    if (waiting) { P.waiting = waiting; drawWaiting(); S.emit("waiting", waiting.length); }
     // The sizes come from the files service. When it answered, someone it did not list has stored nothing yet (their
     // folder is made at their first save); when it did not answer, nobody has a size and the list shows "…".
     const known = P.list.some((p) => p.storage !== undefined);
@@ -3850,7 +3965,7 @@ S.every = (ms, fn, wanted) => {
     S.say(say, "Working…");
     const r = await S.pc.post("people", Object.assign({ action, ids }, extra || {}));
     if (!r.ok) { S.say(say, S.sentence(r.why), "bad"); return r; }
-    took(r.data.people);
+    took(r.data.people, r.data.waiting);
     const refused = r.data.refused || [];
     if (refused.length) S.say(say, refused.map((x) => `${(P.byId(x.id) || {}).name || "Someone"}: ${S.sentence(x.why)}`).join(" "), "bad");
     else S.say(say, "Done.", "ok");
@@ -3911,6 +4026,96 @@ S.every = (ms, fn, wanted) => {
   }
   P.setOverride = setOverride;
 
+  // ---- who waits for Jon's yes ----
+  let answering = false;
+  function drawWaiting() {
+    const box = el && el.querySelector("#waiting");
+    if (!box || answering) return;
+    box.hidden = !P.waiting.length;
+    const key = JSON.stringify([P.waiting, S.pc.isMain()]);
+    if (box.dataset.key === key) return;
+    box.dataset.key = key;
+    clear(box, h("h3", { text: P.waiting.length === 1 ? "Somebody waits for your yes" : `${P.waiting.length} wait for your yes` }),
+      P.waiting.map((w) => {
+        const wsay = h("p.say");
+        const yes = h("button.primary.yes", { type: "button", text: "Yes" }), no = h("button.no", { type: "button", text: "No" });
+        const answer = async (action) => {
+          answering = true; yes.disabled = no.disabled = true;
+          S.say(wsay, "Working…");
+          const r = await S.pc.post("people", { action, ids: [w.id] });
+          answering = false; yes.disabled = no.disabled = false;
+          const bad = r.ok ? (r.data.refused || [])[0] : r;
+          if (bad) { S.say(wsay, S.sentence(bad.why), "bad"); return; }
+          took(r.data.people, r.data.waiting || []);
+          S.say(say, action === "approve" ? `${w.name} may come in.` : `${w.name}: no.`, "ok");
+        };
+        yes.addEventListener("click", () => answer("approve"));
+        S.twice(no, "Tap again: no", () => answer("refuse"));
+        return h("div.waitrow", { data: { id: w.id } }, h("div.waitwho", h("div.l1", { text: w.name }),
+          h("div.l2", { text: w.what === "device" ? "wants to come in on a new device" : `is new and wants an account${w.hasPassword ? "" : " (without a password)"}` }),
+          h("div.l2.dim", { text: [w.device, w.where, S.when(w.asked)].filter(Boolean).join(" · ") }), wsay),
+          S.pc.isMain() ? h("div.waitbtns", yes, no) : h("div.l2", { text: "Only the main admin answers." }));
+      }));
+  }
+
+  // ---- a person's password: look it up, or give a new one (the main admin) ----
+  // Looking it up asks for the main admin's own password again (not in PC Relay's own window); it shows for 30 seconds.
+  function passwordTools(p, psay, remove) {
+    const box = h("div.pwtools", remove);
+    if (!S.pc.isMain() || p.kind === "main" || p.kind === "guest") return remove ? box : null;
+    const calm = () => { clear(box, p.hasPassword && p.password_shown ? h("button.small#showpw", { type: "button", on: { click: ask } }, S.icon("eye", 18), "Show password") : null,
+      h("button.small#newpw", { type: "button", text: p.hasPassword ? "Give a new password" : "Give a password", on: { click: give } }), remove,
+      p.hasPassword && p.password_shown === false ? h("div.muted.small#notkept", { text: "Set earlier: it cannot be shown. Give a new one." }) : null); };
+    const form = (kids, fn) => h("form.line", { autocomplete: "off", on: { submit: (e) => { e.preventDefault(); fn(); } } }, kids);
+    const cancel = () => h("button.small", { type: "button", text: "Cancel", on: { click: () => { S.say(psay, ""); calm(); } } });
+    async function show(own, go) {
+      if (go) go.disabled = true;
+      const r = await S.pc.post("people", { action: "show-password", ids: [p.id], own });
+      if (go) go.disabled = false;
+      if (!r.ok) {
+        const wait = (r.data && r.data.wait) || 0;
+        S.say(psay, S.sentence(r.kind === "wrong-password" ? "That is not your own password" : r.why) + (wait > 1 ? ` The next try counts in ${wait} seconds.` : ""), "bad");
+        if (r.kind === "not-kept") calm();
+        return;
+      }
+      S.say(psay, "");
+      const until = Date.now() + 30000, left = h("span.muted.small");
+      clear(box, h("div.pwshown#pwshown", { text: r.data.password }), h("div.line", h("button.small#hidepw", { type: "button", text: "Hide", on: { click: calm } }), left));
+      (function tick() {
+        if (!left.isConnected) return;
+        const s = Math.ceil((until - Date.now()) / 1000);
+        if (s <= 0) return calm();
+        left.textContent = `Hides by itself in ${s} s`;
+        setTimeout(tick, 500);
+      })();
+    }
+    function ask() {
+      if (S.pc.door) return show();
+      const own = h("input#ownpw", { type: "password", placeholder: "Your own password", autocomplete: "off", "aria-label": "Your own password" });
+      const go = h("button.small.primary#ownpwgo", { type: "submit", text: "Show" });
+      clear(box, h("div.muted.small", { text: "Type your own password again." }), form([own, go, cancel()], () => { if (own.value) show(own.value, go); }));
+      own.focus();
+    }
+    function give() {
+      const pw = h("input#givepw", { type: "text", placeholder: "5 letters or numbers, or more", maxlength: "200", autocomplete: "off", autocapitalize: "none", spellcheck: "false", "aria-label": "New password" });
+      const go = h("button.small.primary#givepwgo", { type: "submit", text: "Save" });
+      clear(box, form([pw, go, cancel()], async () => {
+        if (pw.value.length < 5) { S.say(psay, "Take 5 letters or numbers, or more.", "bad"); return; }
+        go.disabled = true;
+        const r = await S.pc.post("people", { action: "password", ids: [p.id], password: pw.value });
+        go.disabled = false;
+        const bad = r.ok ? (r.data.refused || [])[0] : r;
+        if (bad) { S.say(psay, S.sentence(bad.why), "bad"); return; }
+        pw.blur();
+        took(r.data.people, r.data.waiting);
+        S.say(el.querySelector("#personsay"), `Saved. ${p.name} signs in with it from now on, on every device.`, "ok");
+      }), h("div.muted.small", { text: `${p.name} is signed out everywhere and needs the new one.` }));
+      pw.focus();
+    }
+    calm();
+    return box;
+  }
+
   // ---- a person's detail ----
   // (a person's page is a step in the browser's history, "#people/<id>": the phone's Back closes it. app.js calls
   // S.people.at() when the address changes.)
@@ -3951,18 +4156,21 @@ S.every = (ms, fn, wanted) => {
   function drawDetail(p) {
     const box = el.querySelector("#person"), isMain = p.kind === "main", psay = h("p.say#personsay");
     // keep what is being typed in a network's name box across a redraw
+    // (a password is being typed or shown: the redraw waits for the next one)
+    if (box.dataset.id === p.id && box.querySelector("#ownpw, #givepw:focus, #pwshown")) return;
+    box.dataset.id = p.id;
     const typing = document.activeElement && document.activeElement.matches && document.activeElement.matches("#person .netname") ? { key: document.activeElement.dataset.key, value: document.activeElement.value } : null;
     const l = p.last || {};
-    const fact = (label, ...v) => h("div.fact", h("div.fl", { text: label }), h("div.fv", ...v));
+    const fact = (label, ...v) => h("div.fact" + (label === "Password" ? ".wide" : ""), h("div.fl", { text: label }), h("div.fv", ...v));
     const one = async (action, extra) => { S.say(psay, "Working…"); const r = await S.pc.post("people", Object.assign({ action, ids: [p.id] }, extra || {})); if (!r.ok) { S.say(psay, S.sentence(r.why), "bad"); return r; }
-      const no = (r.data.refused || [])[0]; took(r.data.people); S.say(el.querySelector("#personsay"), no ? S.sentence(no.why) : "Saved.", no ? "bad" : "ok"); return r; };
+      const no = (r.data.refused || [])[0]; took(r.data.people, r.data.waiting); S.say(el.querySelector("#personsay"), no ? S.sentence(no.why) : "Saved.", no ? "bad" : "ok"); return r; };
     const head = h("div.card#personhead", h("div.pers", S.avatar(p, 72), h("div", h("div.pn#personname", { text: p.name }),
       h("div.pm", h("span", { text: S.KIND[p.kind] || p.kind }), p.disabled ? h("span.tag", { style: "margin-left:8px", text: "Disabled" }) : null))),
       h("div.facts",
         fact("Last here", l.at ? `${S.when(l.since || l.at)}, for ${S.mins(l.minutes)}` : "Never", l.at ? h("div.muted.small", { text: S.ago(l.at) }) : null),
         fact("Stored", p.storage === undefined ? "…" : S.bytes(p.storage)),
-        fact("Password", p.hasPassword ? "Set" : "None",
-          p.hasPassword && !(isMain && !S.pc.door) ? h("div", S.twice(h("button.small#clearpw", { type: "button", text: "Remove password", title: "Then the name alone is enough to sign in" }), "Tap again to remove", () => (isMain ? S.pc.local("password", { password: null }).then((r) => { S.say(psay, r.ok ? "Saved." : S.sentence(r.why), r.ok ? "ok" : "bad"); S.app.tookLocal(r); load(); }) : one("clear-password")))) : null),
+        fact("Password", p.hasPassword ? "Set" : isMain ? "None" : "None: each new device waits for your yes",
+          passwordTools(p, psay, p.hasPassword && !(isMain && !S.pc.door) ? S.twice(h("button.small#clearpw", { type: "button", text: "Remove password", title: isMain ? "Then no page can sign in as the main admin" : "Then each new device of theirs waits for your yes" }), "Tap again to remove", () => (isMain ? S.pc.local("password", { password: null }).then((r) => { S.say(psay, r.ok ? "Saved." : S.sentence(r.why), r.ok ? "ok" : "bad"); S.app.tookLocal(r); load(); }) : one("clear-password"))) : null)),
         fact("Here since", S.day(p.created))), psay);
     // rights by address
     const nets = p.networks || [], all = p.rightsFrom === "all";
@@ -3999,14 +4207,39 @@ S.every = (ms, fn, wanted) => {
       for (const g of lv.program_list) line(g.id, "Use " + g.name, ((lv.programs[g.id] || []).includes(kind)));
       over = h("div.card#personrights", h("h3", { text: "What they may do" }), h("div.rows", rows));
     }
-    const devs = p.devices || [];
+    // (relay 3.6 also knows the devices somebody is signed out on, and signs one of them out: a lost phone)
+    const devs = (p.known_devices || (p.devices || []).map((d) => ({ device: d.device, name: d.name, ip: d.ip, last: d.lastUsed, signedIn: true }))).slice().sort((a, b) => b.last - a.last);
     const nameFor = (ip) => { const n = nets.find((x) => x.ip === ip || x.key === ip); return n ? netName(n) : ip; };
+    const drop = (d) => (p.known_devices && !isMain ? S.twice(h("button.small.devout", { type: "button", text: d.signedIn ? "Sign out" : "Forget" }), d.signedIn ? "Tap again to sign out" : "Tap again to forget", () => one("signout", { device: d.device })) : null);
     const devices = h("div.card#persondevices", h("h3", { text: "Devices" }),
-      devs.length ? devs.slice().sort((a, b) => b.lastUsed - a.lastUsed).map((d) => h("div.devrow", h("span.d1", { text: d.name || "A browser" }), h("span.d2", { text: `${S.when(d.lastUsed)} · ${nameFor(d.ip)}` })))
+      devs.length ? devs.map((d) => h("div.devrow", { data: { device: d.device } }, h("span.d1", { text: d.name || "A browser" }), h("span.d2", { text: `${d.signedIn ? "" : "signed out · "}${S.when(d.last)} · ${nameFor(d.ip)}` }), drop(d)))
         : h("p.muted", { text: "Not signed in anywhere." }));
     clear(box, h("div.backline", h("button.plain#personback", { type: "button", on: { click: () => closeDetail() } }, S.icon("back", 18), "People")), head, where, over, devices);
     if (typing) { const i = box.querySelector(`.netname[data-key="${CSS.escape(typing.key)}"]`); if (i) { i.value = typing.value; i.focus(); } }
   }
+  // ---- who may join, and what guests may do (relay 3.6) ----
+  async function loadRules() {
+    const box = el.querySelector("#newpeople");
+    if (!S.pc.can("settings.admin")) return;
+    const r = await S.pc.api("settings");
+    if (!r.ok || !r.data || !r.data.new_people) return;   // (an older relay: no card)
+    drawRules(box, r.data);
+  }
+  function drawRules(box, d) {
+    const rsay = h("p.say#rulesay"), main = S.pc.isMain();
+    const save = async (body) => { S.say(rsay, "Saving…"); const r = await S.pc.post("settings", body); if (r.ok) { drawRules(box, r.data); S.say(box.querySelector("#rulesay"), "Saved.", "ok"); } else { drawRules(box, d); S.say(box.querySelector("#rulesay"), S.sentence(r.why), "bad"); } };
+    const opt = (v, text) => h("button", { type: "button", "aria-pressed": String(d.new_people === v), data: { v }, disabled: !main, text, on: { click: () => d.new_people !== v && save({ new_people: v }) } });
+    const store = S.toggle("Guests may keep files", !!d.guests_may_store, (on) => save({ guests_may_store: on }));
+    store.id = "guestsstore";
+    const gb = h("input#guestgb", { type: "number", min: "0", max: "100000", step: "1", value: String(d.guest_limit_gb || 0), "aria-label": "GB for each guest" });
+    gb.addEventListener("change", () => save({ guest_limit_gb: Math.max(0, Number(gb.value) || 0) }));
+    box.hidden = false;
+    clear(box, h("h3", { text: "New people and guests" }), h("div.rows",
+      h("div.row#newrule", h("div.rl", h("div.rn", { text: "Who may make an account" }), h("div.rh", { text: d.new_people === "ask" ? "Everybody new waits here until you say yes." : "Anybody with the address, at once." })), h("div.rc", h("div.three", { role: "group" }, opt("ask", "I say yes first"), opt("anyone", "Anybody")))),
+      S.row("Guests may keep files", d.guests_may_store ? "They can save on this PC." : "They look around and download, and save nothing.", store),
+      d.guests_may_store ? S.row("How much each guest may keep", "In GB. 0 = no limit.", gb) : null), rsay);
+  }
+
   async function setOne(p, what, want) {
     const psay = el.querySelector("#personsay");
     S.say(psay, "Working…");
@@ -4044,7 +4277,7 @@ S.every = (ms, fn, wanted) => {
       const more = S.more("Levels · program access · the main admin's password", h("div#levelsbox"));
       more.id = "peoplemore";
       clear(root, h("h2.sh", { text: "People" }),
-        h("div#peoplelist", bar, L.el, say, h("div.card", { style: "margin-top:16px" }, more)),
+        h("div#peoplelist", h("div.card#waiting", { hidden: true }), bar, L.el, say, h("div.card#newpeople", { hidden: true, style: "margin-top:16px" }), h("div.card", { style: "margin-top:16px" }, more)),
         h("div#person", { hidden: true }));
       S.levels.make(more.querySelector("#levelsbox"), more);
       S.on("pictures", () => { L.redraw(); if (detail && P.byId(detail)) drawDetail(P.byId(detail)); });
@@ -4052,6 +4285,7 @@ S.every = (ms, fn, wanted) => {
     },
     show() {
       storageTry = 0;
+      loadRules();
       // (not while a menu, the confirmation or a box being typed in is open: the list must not move under the hand)
       const calm = () => S.app.is("people") && !document.querySelector(".menu, dialog[open]") && !(document.activeElement && /^(INPUT|SELECT)$/.test(document.activeElement.tagName));
       if (!this.stop) this.stop = S.every(20000, load, calm); else load();
@@ -5380,7 +5614,7 @@ S.every = (ms, fn, wanted) => {
   const OLD = { pc: "relay" };
   const named = (id) => { id = String(id || "").split("/")[0]; return OLD[id] || id; };   // ("people/<id>": a person's page)
   const A = (S.app = { section: "", status: null, local: null, allowed: [], state: "starting", made: {} });
-  let stopStatus = null, retry = 0, misses = 0;
+  let stopStatus = null, stopWaiting = null, retry = 0, misses = 0;
 
   const byId = (id) => S.sections.find((s) => s.id === id);
   A.is = (id) => A.section === id && A.state === "ready";
@@ -5401,6 +5635,7 @@ S.every = (ms, fn, wanted) => {
     el.hidden = false;
     if (!st) { clear(el, S.state("ok", "Connected")); return; }
     const v = A.verdict(st), parts = [S.state(v.kind, v.word)];
+    if (A.waiting) parts.push(h("span.sep", { text: "·" }), h("button.plain.stripnote#stripwait", { type: "button", on: { click: () => show("people") } }, S.state("warn", A.waiting === 1 ? "Somebody waits for your yes" : `${A.waiting} wait for your yes`)));
     if (st.game) parts.push(h("span.sep", { text: "·" }), h("span", { text: "Game mode" }));
     // (while it is switched off nobody outside can be here: the PC still lists who was here a minute ago)
     if (v.kind !== "off") parts.push(h("span.sep", { text: "·" }), h("span#striphere", { text: `${S.plural(st.here_count || 0, "person", "people")} here` }));
@@ -5410,6 +5645,16 @@ S.every = (ms, fn, wanted) => {
     clear(el, parts);
   }
   S.on("strip", strip);
+  // how many wait for the main admin's yes (a new person, a new device): a number at People and a word in the strip
+  function waiting(n) {
+    n = Number(n) || 0;
+    A.waiting = n;
+    const b = $('#rail button[data-s="people"]');
+    if (b) { let e = b.querySelector(".count"); if (!n) { if (e) e.remove(); } else { if (!e) b.append(e = h("span.count")); e.textContent = String(n); e.title = n === 1 ? "Somebody waits for your yes" : `${n} wait for your yes`; } }
+    strip();
+  }
+  S.on("waiting", waiting);
+  S.on("me", (m) => { if (m && m.ok && A.state === "ready") waiting(m.waiting); });
   async function loadStatus() {
     if (!S.pc.can("settings.admin")) return;
     const r = await S.pc.api("status", { timeout: 8000 });
@@ -5478,7 +5723,8 @@ S.every = (ms, fn, wanted) => {
     if (!stopStatus) stopStatus = S.every(5000, loadStatus, () => A.state === "ready");
     else loadStatus();
     if (S.pc.door) A.loadLocal();
-    strip();
+    if (!stopWaiting) stopWaiting = S.every(60000, () => S.pc.me(), () => A.state === "ready" && S.pc.isMain());
+    waiting(S.pc.who && S.pc.who.waiting);
   }
 
   // Settings of this program and who is signed in: the shell every program has (app-kit\SHELL.md). In PC Relay's own
@@ -5564,7 +5810,7 @@ S.every = (ms, fn, wanted) => {
 
 </script>
 <script>
-S.VERSION = "2.0.52"; S.BUILT = "2026-12-22 5:01 AM";
+S.VERSION = "2.0.57"; S.BUILT = "2026-12-22 5:30 AM";
 S.app.start();
 </script>
 </body>

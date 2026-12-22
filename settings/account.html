@@ -177,7 +177,7 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
 .whoname { font-size: 1.4em; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
 .whokind { color: var(--muted); font-size: 0.9em; margin-top: -6px; }
 
-/* the accounts used from this network: big buttons */
+/* the accounts used on this device: big buttons */
 .pick { display: flex; flex-direction: column; gap: 8px; max-height: min(46vh, 340px); overflow-y: auto; padding: 2px; margin: -2px; }
 .pick .person { justify-content: flex-start; gap: 12px; min-height: 60px; padding: 6px 12px; width: 100%; font-size: 1.05em; }
 .pick .person .pname { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; }
@@ -195,12 +195,21 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
 .pickbox { display: flex; flex: 1 1 auto; }
 .line.center .pickbox { flex: 0 1 auto; }
 .line.center .pickbox button { width: auto; }
+/* Jon was asked: a calm page that waits */
+.asked { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 18px 0 4px; }
+.asked svg.ico { color: var(--accent); }
+.asked #askedtext { font-size: 1.1em; }
+/* "Please choose a password": a card, not a row */
+.rows .row.asking { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px; border: 2px solid var(--accent); border-radius: 14px; margin: 6px 0; }
+.rows .row.asking form { flex: 0 0 auto; }
+.rows .row.asking .rn { font-size: 1.15em; }
+#devices .row.current .rh { color: var(--accent); font-weight: 600; }
 .offbox { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 28px 0; }
 .bigdot { width: 22px; height: 22px; border-radius: 50%; background: var(--off); }
 @media (max-width: 380px) { main#acct { padding: 12px 12px 24px; } }
 
 </style>
-<script>/* app-kit look.js 1.68 */
+<script>/* app-kit look.js 1.71 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -306,7 +315,7 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
 <header class="bar">
   <apps-button app="settings" stack="560"></apps-button>
   <h1>Account</h1>
-  <div class="verbar" data-v="V2.0.52" data-at="1797944496737" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="V2.0.57" data-at="1797946206144" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -825,7 +834,7 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps.js ----
-/* apps.js 1.68 (built 2026-12-22 5:01 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.71 (built 2026-12-22 5:30 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -954,6 +963,9 @@ if (!window.WindowKit) {
     };
     function layout() {
       const sheet = isSheet();
+      // a page that follows "Size of everything" by zooming its body: the window stays as it is (the page inside follows by itself)
+      const z = document.body.currentCSSZoom || parseFloat(getComputedStyle(document.body).zoom) || 1;
+      el.style.zoom = z === 1 ? "" : String(1 / z);
       el.classList.toggle("wk-sheet", sheet);
       el.classList.toggle("wk-maxed", maxed && !sheet);
       maxBtn.innerHTML = maxed ? ICON.restore : ICON.max;
@@ -1152,7 +1164,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.68, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.71, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1380,16 +1392,16 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:
   const LAYER = `
 :host{position:fixed;inset:0;z-index:2147481600;pointer-events:none}
 .shield{position:fixed;inset:0;pointer-events:auto}
-.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
+.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw / var(--z,1) - 16px));max-height:calc(100vh / var(--z,1) - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
 .mi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border-radius:8px;cursor:pointer;touch-action:manipulation}
 .mi:hover,.mi:focus-visible{background:var(--soft)}.mi[aria-disabled=true]{opacity:.45;cursor:default}.mi .t{flex:1;min-width:0;overflow-wrap:anywhere}.mi .t small{display:block;color:var(--mut);font-size:.85em}.mi .k{color:var(--mut);font-size:.85em;white-space:nowrap}.mi .i{width:20px;color:var(--acc)}
 @media (pointer:coarse){.mi .k{display:none}}
 .sep{height:1px;margin:6px 8px;background:var(--line)}.mh{padding:8px 12px 4px;color:var(--mut);font-size:.82em;font-weight:650}
-.who{width:min(320px,calc(100vw - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who{width:min(320px,calc(100vw / var(--z,1) - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .who .n{font-size:1.15em;font-weight:700;overflow-wrap:anywhere}.who .st{display:flex;align-items:baseline;gap:8px;margin:12px 0 14px;color:var(--mut)}.who .st i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.who .st .ok,.who .st .busy{background:var(--ok)}.who .st .wait{background:var(--wait)}.who .st .bad{background:var(--bad)}.who .btns{display:grid;gap:8px}`;
   const PANEL = `
 :host{position:fixed;inset:0;z-index:2147481500;pointer-events:none}
-.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw - 16px));max-height:calc(100vh - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
+.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw / var(--z,1) - 16px));max-height:calc(100vh / var(--z,1) - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
 .p.sheet{inset:0;width:auto;max-height:none;border:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
 .ph{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 6px 0 18px;border-bottom:1px solid var(--line)}.p.sheet .ph{padding-top:env(safe-area-inset-top)}
 .ph h2{flex:1;margin:0;font-size:1.12em;font-weight:700}.x{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;cursor:pointer}.x:hover{background:var(--soft)}
@@ -1421,8 +1433,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     // (its keys are its own: a page that takes Space or Enter on document must not take them from a control in here)
     host.addEventListener("keydown", (e) => { if (e.key !== "Escape") e.stopPropagation(); });
     (doc.fullscreenElement || doc.body).append(host);
+    b.style.setProperty("--z", String(zoomAt(host)));
     return { host, sr, b };
   }
+  // A page that zooms its body ("Size of everything") zooms these layers too: what is measured on the screen
+  // (getBoundingClientRect, innerWidth, a pointer's place) is divided by it before it becomes a place in here.
+  const zoomAt = (e) => (e && e.currentCSSZoom) || parseFloat(root.getComputedStyle(doc.body).zoom) || 1;
 
   // ---- who is at this browser, and how the PC is ----------------------------------------------------------------------
   const hue = (s) => { let n = 0; for (const c of String(s)) n = (n * 31 + c.codePointAt(0)) % 360; return n; };
@@ -1500,7 +1516,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     shield.addEventListener("contextmenu", (e) => { eat(e); closeMenu(); l.host.remove(); });
     l.b.append(shield, panel);
     const place = () => {
-      const W = root.innerWidth, H = root.innerHeight, r = at ? { left: at.x, right: at.x, top: at.y, bottom: at.y } : anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
+      const z = zoomAt(l.host), W = root.innerWidth / z, H = root.innerHeight / z, m = anchor && anchor.getBoundingClientRect && !at ? anchor.getBoundingClientRect() : null;
+      const r = at ? { left: at.x / z, right: at.x / z, top: at.y / z, bottom: at.y / z } : m ? { left: m.left / z, right: m.right / z, top: m.top / z, bottom: m.bottom / z } : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
       const w = panel.offsetWidth, hh = panel.offsetHeight, right = r.left + r.right > W;
       panel.style.left = Math.max(8, Math.min(right ? r.right - w : r.left, W - w - 8)) + "px";
       panel.style.top = Math.max(8, r.bottom + 6 + hh <= H - 8 ? r.bottom + 6 : r.top - hh - 6 >= 8 ? r.top - hh - 6 : H - hh - 8) + "px";
@@ -1554,13 +1571,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       const sheet = phone();
       p.classList.toggle("sheet", sheet);
       if (sheet) { p.style.cssText = ""; if (!step) try { root.history.pushState(Object.assign({}, root.history.state, { shellSheet: 1 }), ""); step = true; } catch (e) {} return; }
-      const a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom + 8 : 60, root.innerHeight - 260);
-      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? root.innerWidth - a.right - 40 : 8) + "px"; p.style.maxHeight = root.innerHeight - Math.max(8, top) - 8 + "px";
+      const z = zoomAt(l.host), W = root.innerWidth / z, H = root.innerHeight / z, a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom / z + 8 : 60, H - 260);
+      l.b.style.setProperty("--z", String(z));
+      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? W - a.right / z - 40 : 8) + "px"; p.style.maxHeight = H - Math.max(8, top) - 8 + "px";
     };
     const pop = () => { if (step && !(root.history.state && root.history.state.shellSheet)) { step = false; me.close(); } };
     const key = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !open && !(root.WindowKit && root.WindowKit.windows.length)) { e.preventDefault(); me.close(); } };
     const me = win = {
-      el: p, title, close() {
+      el: p, title, place, close() {
         if (win !== me) return;
         win = null;
         root.removeEventListener("resize", place); root.removeEventListener("popstate", pop); root.removeEventListener("keydown", key);
@@ -1758,6 +1776,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 
   function refresh() {
     paint();
+    if (win && !phone()) win.place();
     for (const e of ends) e.draw();
     drawn = drawn.filter((r) => r.e.isConnected || !r.e.parentNode);
     for (const r of drawn) try { r.sync(); } catch (e) { console.error(e); }
@@ -1775,17 +1794,93 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (L()) L().on(() => refresh());
   root.addEventListener("online", refresh); root.addEventListener("offline", refresh);
 
+  // ---- at each visit, on the live site: this device's mark, and "Please choose a password" ----------------------------
+  // Jon's rules of 2026-12-22 (PC Relay 3.6): somebody without a password signs in only on a device the PC knows, by a
+  // mark the browser keeps (localStorage "relay-mark", never deleted). A page with a new relay client fetches it by itself;
+  // for all others this does, once. And who has no password is asked for one, in a friendly way: at most once a day
+  // ("ct-askpw": { id, until }), never while somebody types or a window is open; "Later" is always there.
+  const kept = (k) => { try { return JSON.parse(root.localStorage.getItem(k) || "null") || {}; } catch (e) { return {}; } };
+  const keep = (k, v) => { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const HOUR = 3600000, MIN = 5;
+  let pcAt = "";
+  async function ask(path, json) {   // one request to the PC, as this browser's person: { status, d } or null
+    const pass = kept("relay-pass").pass, app = O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");
+    try {
+      if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
+      if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + "/relay/" + path, { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+        headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
+      let d = {};
+      try { d = await r.json(); } catch (e) {}
+      return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
+    } catch (e) { return null; }
+  }
+  async function visit() {
+    const a = account();
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    if (framed || !a || !kept("relay-pass").pass || !root.location.href.startsWith(SITE) || /\/account\.html/.test(root.location.pathname)) return;
+    if (!kept("relay-mark").mark && !(kept("ct-nomark").until > Date.now())) {
+      const r = await ask("mark", {});
+      if (r && r.ok && r.d.mark) { if (!kept("relay-mark").mark) keep("relay-mark", { mark: r.d.mark, at: Date.now() }); }
+      else if (r) keep("ct-nomark", { until: Date.now() + HOUR });   // (a relay before 3.6 does not know the request)
+    }
+    const last = kept("ct-askpw");
+    if ((a.kind !== "user" && a.kind !== "admin") || (last.id === a.id && last.until > Date.now())) return;
+    const r = await ask("me");
+    if (!r || !r.ok || !r.d.min_password) return;   // the PC is away, or an older relay: the next visit
+    if (!r.d.ask_password) { keep("ct-askpw", { id: a.id, until: Date.now() + 6 * HOUR }); return; }
+    const calm = () => { let e = doc.activeElement; while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement; return !doc.hidden && !win && !open && !(root.WindowKit && root.WindowKit.windows.length) && !(e && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.isContentEditable) && (e.value || e.textContent)) && !doc.querySelector("dialog[open]"); };
+    for (let i = 0; i < 120; i++) { if (calm()) return passwordCard(a); await new Promise((f) => setTimeout(f, 5000)); }
+  }
+  const CARD = `
+:host{position:fixed;inset:0;z-index:2147483000}
+.shade{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:14px;background:rgba(8,12,22,.55);overflow:auto}
+.card{width:min(460px,100%);padding:24px;border-radius:18px;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45);font-size:18px;outline:none}
+.card h2{margin:0 0 10px;font-size:25px;line-height:1.2}.card p{margin:0 0 14px}.card .n{font-size:16px;color:var(--mut)}
+.pw{position:relative;margin:0 0 12px}.pw input{width:100%;height:56px;padding:0 92px 0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px}
+.pw input:focus{border-color:var(--acc);outline:none}.pw button{position:absolute;right:6px;top:8px;height:40px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--acc);font-weight:650;font-size:17px}
+.say{min-height:1.4em;margin:0 0 8px!important;color:var(--bad,#d23b3b);font-weight:600}.say:empty{min-height:0;margin:0!important}
+.two{display:flex;gap:10px}.two .b{flex:1;min-height:54px;font-size:18px}`;
+  function passwordCard(a) {
+    const l = layer(CARD, "ask"), back = doc.activeElement;
+    const later = () => { keep("ct-askpw", { id: a.id, until: Date.now() + 20 * HOUR }); done(); };
+    const done = () => { l.host.remove(); if (back && back.focus && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {} };
+    const inp = h("input", { type: "password", "aria-label": "Your new password", autocomplete: "new-password", autocapitalize: "none", spellcheck: "false", maxlength: "200" });
+    const show = h("button", { type: "button", text: "Show", on: { click: () => { const on = inp.type === "password"; inp.type = on ? "text" : "password"; show.textContent = on ? "Hide" : "Show"; inp.focus(); } } });
+    const say = h("p.say", { role: "status" }), save = h("button.b.main", { type: "submit", text: "Save" });
+    const form = h("form", null, h("div.pw", null, inp, show), h("p.n", { text: "5 letters or numbers, or more. Jon can see this password, so take one you don't use anywhere else." }), say,
+      h("div.two", null, h("button.b", { type: "button", text: "Later", on: { click: later } }), save));
+    const card = h("div.card", { role: "dialog", "aria-modal": "true", "aria-label": "Please choose a password", tabindex: "-1" }, h("h2", { text: "Please choose a password" }),
+      h("p", { text: `Hello ${a.name}! With a password you can sign in on any phone or computer, and nobody else can use your name.` }), form);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (inp.value.length < MIN) { say.textContent = inp.value ? "That is too short: take 5 letters or numbers, or more." : "Type a password first."; inp.focus(); return; }
+      save.disabled = true; say.textContent = "";
+      const r = await ask("me", { password: inp.value });
+      save.disabled = false;
+      if (!r || !r.ok) { say.textContent = (r && r.d.why) || `${pcName()} did not answer. Try again, or press Later.`; return; }
+      keep("ct-askpw", { id: a.id, until: Date.now() + 24 * HOUR });
+      card.replaceChildren(h("h2", { text: "Thank you!" }), h("p", { text: "From now on you sign in with your name and this password." }), h("div.two", null, h("button.b.main", { type: "button", text: "Good", on: { click: done } })));
+      card.querySelector("button").focus();
+    });
+    // (its keys are not the page's: a letter typed here is no command there; Escape = Later)
+    for (const t of ["keydown", "keypress", "keyup"]) card.addEventListener(t, (e) => { e.stopPropagation(); if (t === "keydown" && e.key === "Escape") { e.preventDefault(); if (card.contains(form)) later(); else done(); } });
+    l.b.append(h("div.shade", null, card));
+    (phone() ? card : inp).focus({ preventScroll: true });
+  }
+  if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
+
   const api = {
     VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
     account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
-  root.Shell = stub ? Object.assign(stub, api) : api;
+  root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
   delete root.Shell.q;
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.68: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.71: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1822,7 +1917,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.68";
+  const VERSION = "1.71";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -2207,6 +2302,8 @@ const ICONS = {
   trash: "M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13",
   copy: "M8.5 8.5h11v11h-11zM5 15.5H4.5v-11h11V5",
   close: "M6 6l12 12M18 6 6 18",
+  wait: "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 7.5V12l3 2.2",
+  eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
   ai: "M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM10 10h4v4h-4z",
 };
 S.icon = (name, size) => {
@@ -2633,10 +2730,13 @@ S.every = (ms, fn, wanted) => {
 // ---- account.js ----
 // account.js: the account page (CONTRACT 13): one page that every program shows in the window kit's window, the Apps
 // menu shows in its own frame (?from=apps), and Settings sends people to when they have no admin right (?from=settings).
-//   a visitor: the accounts used from this network to pick from, a box to type a name, and Set up user
+//   a visitor: the accounts used on this device to pick from, a box to type a name, and Set up user
 //   a guest:   "guest 179", and Set up user: a short walk-through (name, then password, then picture: the last two
-//              may be skipped). The account exists from the first step on, so stopping half way loses nothing.
-//   a user:    name, picture, password (set, change, remove), Sign out, Switch user
+//              may be skipped). The PC hears the name and the password together, after the second step.
+//   a user:    name, picture, password (set, change, remove), their devices, Sign out, Switch user
+// Jon's rules since 2026-12-22 (relay 3.6): a new account, and a new device of somebody without a password, wait for
+// Jon's yes ("Jon has been asked"; the page looks by itself whether he has answered). A password has 5 characters or
+// more, and Jon can look it up: every box that takes one says so. After a wrong one the PC waits: the button counts.
 // After every change the page tells the window it is in ({wk: 1, type: "account", account, changed}); other tabs of
 // this browser follow through relay-client's "account" event. A changed picture also sets localStorage
 // "relay-picture" (the time), which pages add to the picture's address so it is fetched again.
@@ -2693,6 +2793,8 @@ S.every = (ms, fn, wanted) => {
   const who = (a, size) => h("div.who", S.avatar(a, size || 88), h("div.whoname", { text: a ? a.name : "" }),
     a && a.kind !== "user" && a.kind !== "guest" ? h("div.whokind", { text: S.KIND[a.kind] || "" }) : null);
   const form = (onSubmit, ...kids) => h("form", { autocomplete: "off", novalidate: true, on: { submit: (e) => { e.preventDefault(); onSubmit(); } } }, ...kids);
+  const MIN = 5, SHORT = "Take 5 letters or numbers, or more";
+  const seen = () => h("p.muted.small#jonsees", { text: "Jon can see this password, so take one you don't use anywhere else." });
   // a password box with Show
   function passwordBox(id, placeholder) {
     const inp = h("input", { type: "password", id, placeholder, autocomplete: "off", autocapitalize: "none", spellcheck: "false", "aria-label": placeholder });
@@ -2712,8 +2814,19 @@ S.every = (ms, fn, wanted) => {
     let r;
     try { r = await busy(fn); } catch (e) { r = { ok: false, why: String((e && e.message) || e) }; }
     btn.disabled = false;
-    if (r && !r.ok) S.say(say, S.sentence(r.why || "That did not work"), "bad");
+    if (r && !r.ok) { S.say(say, S.sentence(r.why || "That did not work"), "bad"); if (r.wait >= 1) hold(btn, say, r); }
     return r;
+  }
+  // the PC takes the next try only after a wait: the button rests and says how long
+  function hold(btn, say, r) {
+    const until = Date.now() + r.wait * 1000, words = btn.textContent, why = r.kind === "wait" ? "One moment before the next try." : S.sentence(r.why);
+    btn.disabled = true;
+    (function tick() {
+      if (!btn.isConnected) return;
+      const left = Math.ceil((until - Date.now()) / 1000);
+      if (left > 0) { btn.textContent = "Try again in " + (left < 100 ? left + " s" : S.mmss(left * 1000)); S.say(say, why, "bad"); setTimeout(tick, 250); return; }
+      btn.textContent = words; btn.disabled = false;
+    })();
   }
 
   // ---- the cloud is off, or cannot be reached ----
@@ -2728,7 +2841,7 @@ S.every = (ms, fn, wanted) => {
   }
 
   // ---- a visitor: sign in ----
-  let here = null;   // the accounts used from this network
+  let here = null;   // the accounts used on this device
   async function viewSignIn(opts = {}) {
     back = opts.back || null;
     const say = h("p.say#say");
@@ -2737,7 +2850,7 @@ S.every = (ms, fn, wanted) => {
     const list = h("div.pick#here", { role: "list" });
     const setup = h("button.big.wide#setup", { type: "button", text: "Set up user", on: { click: () => viewSetupName({ name: name.value.trim(), back: () => viewSignIn(opts) }) } });
     page("signin", opts.title || "Sign in",
-      h("div.block#herebox", { hidden: true }, h("div.label", { text: "On this network" }), list),
+      h("div.block#herebox", { hidden: true }, h("div.label", { text: "Used here before" }), list),
       h("div.block", h("div.label#otherlabel", { text: "Your name" }),
         form(() => run(go, say, () => signIn(name.value.trim(), "", say)), h("div.line", name, go)), say),
       A.account && A.account.kind !== "guest" ? null : h("div.block.newbox", h("div.label", { text: A.account ? "Keep your work under your own name" : "New here?" }), setup));
@@ -2760,6 +2873,7 @@ S.every = (ms, fn, wanted) => {
     if (!name) return { ok: false, why: "Type your name first" };
     const r = await R.signIn(name, password);
     if (r.ok) { await signedIn("signin"); return r; }
+    if (r.kind === "asked") { viewAsked({ name, password, what: /your account/i.test(r.why) ? "account" : "device" }); return { ok: true }; }
     // no password was sent and the PC wants one: ask for it (not a mistake yet; relay 3.1.1 says "password-needed"
     // at once and counts no wrong try, an older relay said "wrong-password" after its wait)
     if ((r.kind === "password-needed" || r.kind === "wrong-password") && !password) { viewPassword({ name, hasPassword: true }, { back: () => viewSignIn({ name }) }); return { ok: true }; }
@@ -2782,56 +2896,90 @@ S.every = (ms, fn, wanted) => {
       if (!pw.inp.value) return { ok: false, why: "Type the password" };
       const r = await R.signIn(a.name, pw.inp.value);
       if (r.ok) await signedIn("signin");
+      else if (r.kind === "asked") { viewAsked({ name: a.name, password: pw.inp.value, what: /your account/i.test(r.why) ? "account" : "device" }); return { ok: true }; }
       else { pw.inp.select(); }
       return r;
     }), pw.el, go), say);
   }
 
+  // ---- Jon was asked: a new account, or a new device of somebody without a password ----
+  // The same sign-in works as soon as he has said yes. So this page tries it again by itself, every 20 seconds while it is
+  // in sight; closing it loses nothing: the person signs in with the name another time.
+  function viewAsked(o) {   // { name, password, what: "account" or "device", back }
+    back = o.back || (() => viewSignIn({ name: o.name }));
+    const say = h("p.say#say");
+    const go = h("button.primary.big.wide#again", { type: "button", text: "Look again", on: { click: () => run(go, say, () => look(true)) } });
+    const box = h("div.asked#askedbox", S.icon("wait", 64), h("h2.title#askedhead", { text: "Jon has been asked." }),
+      h("p#askedtext", { text: o.what === "account" ? `When Jon says yes, your name ${o.name} works here.` : `This device is new for ${o.name}. When Jon says yes, you are in.` }),
+      h("p.muted.small", { text: "This page looks by itself. You can also close it and sign in later." }));
+    page("asked", "", box, go, say);
+    async function look(byHand) {
+      const r = await R.signIn(o.name, o.password || "");
+      if (!box.isConnected) return { ok: true };
+      if (r.ok) { await signedIn("signin"); return r; }
+      if (r.kind === "asked") { if (byHand) S.say(say, "Not yet. Jon has not answered.", ""); return { ok: true }; }
+      return r;
+    }
+    let tries = 0;
+    (function later() {
+      setTimeout(async () => {
+        if (!box.isConnected) return;
+        if (document.visibilityState === "visible" && !A.busy && !go.disabled && tries++ < 90) {
+          const r = await busy(() => look(false));
+          if (box.isConnected && !r.ok && r.kind !== "network" && r.kind !== "timeout") { S.say(say, S.sentence(r.why), "bad"); return; }
+        }
+        later();
+      }, A.askEvery || 20000);
+    })();
+  }
+
   // ---- Set up user: name, then password (may be skipped), then picture (may be skipped) ----
   const steps = (n) => h("div.steps", { role: "img", "aria-label": `Step ${n} of 3` }, [1, 2, 3].map((i) => h("span" + (i === n ? ".on" : i < n ? ".done" : ""))), h("span.stepword", { text: `Step ${n} of 3` }));
-  function viewSetupName(opts = {}) {
+  function viewSetupName(opts = {}) {   // { name, say, taken, back }
     back = opts.back || null;
     const say = h("p.say#say");
     const name = h("input#newname", { type: "text", placeholder: "Your name", maxlength: "32", autocomplete: "off", autocapitalize: "words", spellcheck: "false", "aria-label": "Your name", autofocus: true, value: opts.name || "" });
     const go = h("button.primary.big.wide#next", { type: "submit", text: "Next" });
-    const again = h("div#takenhere");
+    // the name is taken already: "is it you?", and the way to sign in is right there
+    const again = h("div#takenhere", opts.taken ? h("button.wide#itsme", { type: "button", text: `Sign in as ${opts.name}`, on: { click: () => viewSignInAs(opts.name, () => viewSetupName(opts)) } }) : null);
     page("setup-name", "Set up user", steps(1), h("div.label", { text: "Your name" }),
       form(() => run(go, say, async () => {
-        clear(again);
         const n = name.value.trim();
         if (!n) return { ok: false, why: "Type your name first" };
-        const r = await R.setup({ name: n });
-        if (r.ok) { await S.pc.me(); A.account = S.pc.who && S.pc.who.account; here = null; tell("setup"); viewSetupPassword(); return r; }
-        // "That name is already used on this network. Is it you? Sign in.": the way to sign in is right there
-        if (r.kind === "taken-here") again.append(h("button.wide#itsme", { type: "button", text: `Sign in as ${n}`, on: { click: () => viewSignInAs(n, () => viewSetupName({ name: n, back: opts.back })) } }));
-        name.select();
-        return r;
+        viewSetupPassword({ name: n, back: opts.back });
+        return { ok: true };
       }), name, go), say, again,
       A.account && A.account.kind === "guest" ? h("p.muted.small#keeps", { text: `What ${A.account.name} saved stays yours.` }) : null);
+    if (opts.say) S.say(say, S.sentence(opts.say), "bad");
   }
   function viewSignInAs(name, goBack) {
     return busy(async () => {
       const r = await R.signIn(name, "");
       if (r.ok) return signedIn("signin");
+      if (r.kind === "asked") return viewAsked({ name, what: "device", back: goBack });
       if (r.kind === "password-needed" || r.kind === "wrong-password") return viewPassword({ name, hasPassword: true }, { back: goBack });
       viewSignIn({ name, say: S.sentence(r.why), back: goBack });
     });
   }
-  function viewSetupPassword() {
-    back = null;
+  function viewSetupPassword(o) {   // { name, back }: the PC hears of the name now, with the password beside it
+    const toName = (more) => viewSetupName(Object.assign({ name: o.name, back: o.back }, more || {}));
+    back = () => toName();
     const say = h("p.say#say");
-    const pw = passwordBox("newpassword", "Password");
+    const pw = passwordBox("newpassword", "5 letters or numbers, or more");
     pw.inp.setAttribute("autofocus", "");
+    const send = async (password) => {
+      const r = await R.setup({ name: o.name, password });
+      if (r.ok) { await S.pc.me(); A.account = S.pc.who && S.pc.who.account; here = null; tell("setup"); viewSetupPicture(); return r; }
+      if (r.kind === "asked") { viewAsked({ name: o.name, password, what: "account", back: () => toName() }); return { ok: true }; }
+      if (/^(taken|taken-here|bad-name|name)/.test(r.kind)) { toName({ say: r.why, taken: /^taken/.test(r.kind) }); return { ok: true }; }
+      return r;
+    };
     const go = h("button.primary.big#next", { type: "submit", text: "Next" });
-    const skip = h("button.big#skip", { type: "button", text: "Skip", on: { click: () => viewSetupPicture() } });
-    page("setup-password", "Set up user", steps(2), h("div.label", { text: "A password, if you want one" }),
-      form(() => run(go, say, async () => {
-        if (!pw.inp.value) return { ok: false, why: "Type a password, or press Skip" };
-        const r = await R.update({ password: pw.inp.value });
-        if (r.ok) { A.account = r.account || A.account; tell("password"); viewSetupPicture(); }
-        return r;
-      }), pw.el, h("div.line.two", skip, go)), say,
-      h("p.muted.small", { text: "Without one, your name is enough to sign in." }));
+    const skip = h("button.big#skip", { type: "button", text: "Without one", on: { click: () => run(skip, say, () => send("")) } });
+    page("setup-password", "Set up user", steps(2), h("div.label", { text: `A password for ${o.name}` }),
+      form(() => run(go, say, async () => (!pw.inp.value ? { ok: false, why: "Type a password, or press Without one" } : pw.inp.value.length < MIN ? { ok: false, why: SHORT } : send(pw.inp.value))),
+        pw.el, seen(), h("div.line.two", skip, go)), say,
+      h("p.muted.small", { text: "With a password you can sign in on any device. Without one, Jon has to say yes for each new device." }));
   }
   function viewSetupPicture() {
     back = null;
@@ -2914,7 +3062,7 @@ S.every = (ms, fn, wanted) => {
     const say = h("p.say#say");
     const out = h("button#signout", { type: "button", text: "Sign out", on: { click: () => run(out, say, signOut) } });
     page("guest", "", who(A.account),
-      h("p.muted.center#guestline", { text: "Your work is saved under this name." }),
+      h("p.muted.center#guestline", { text: S.pc.who && S.pc.who.guests === "look" ? "A guest can look around and download. To keep files here, set up your own name." : "Your work is saved under this name." }),
       h("button.primary.big.wide#setup", { type: "button", text: "Set up user", on: { click: () => viewSetupName({ back: viewGuest }) } }),
       h("div.line.two", h("button#switch", { type: "button", text: "Switch user", on: { click: () => viewSignIn({ title: "Switch user", back: viewGuest, fresh: true }) } }), out), say);
   }
@@ -2960,9 +3108,9 @@ S.every = (ms, fn, wanted) => {
       inp.focus(); inp.select();
     }
     // the password
-    const pwRow = S.row("Password", a.hasPassword ? "Set" : "None: your name is enough to sign in",
+    const pwRow = S.row("Password", a.hasPassword ? "Set: you can sign in on any device" : "None: Jon has to say yes for each new device",
       h("button#changepassword", { type: "button", text: a.hasPassword ? "Change" : "Set a password", on: { click: () => editPassword() } }),
-      a.hasPassword ? S.twice(h("button#removepassword", { type: "button", text: "Remove", title: "Then your name alone is enough to sign in" }), "Tap again to remove", (e) => run(pwRow.querySelector("#removepassword"), say, () => setPassword(null))) : null);
+      a.hasPassword ? S.twice(h("button#removepassword", { type: "button", text: "Remove", title: "Then Jon has to say yes for each new device" }), "Tap again to remove", (e) => run(pwRow.querySelector("#removepassword"), say, () => setPassword(null))) : null);
     pwRow.id = "pwrow";
     const mainAway = a.kind === "main" && !door;
     if (mainAway) S.pcOnly(pwRow);
@@ -2972,21 +3120,64 @@ S.every = (ms, fn, wanted) => {
       return r;
     }
     function editPassword() {
-      const pw = passwordBox("editpassword", a.hasPassword ? "New password" : "Password");
+      const pw = passwordBox("editpassword", "5 letters or numbers, or more"), own = door && a.kind === "main";   // (the main admin's own, at the computer: as he likes)
       const save = h("button.primary#savepassword", { type: "submit", text: "Save" });
-      const f = form(() => run(save, say, async () => (pw.inp.value ? setPassword(pw.inp.value) : { ok: false, why: "Type a password" })),
-        pw.el, h("div.line.two", h("button#cancelpassword", { type: "button", text: "Cancel", on: { click: viewAccount } }), save));
+      const f = form(() => run(save, say, async () => (!pw.inp.value ? { ok: false, why: "Type a password" } : pw.inp.value.length < MIN && !own ? { ok: false, why: SHORT } : setPassword(pw.inp.value))),
+        pw.el, own ? null : seen(), h("div.line.two", h("button#cancelpassword", { type: "button", text: "Cancel", on: { click: viewAccount } }), save));
       clear(pwRow, h("div.rl", h("div.rn", { text: "Password" })), f);
       f.classList.add("editing");
       pw.inp.focus();
     }
-    rows.append(nameRow, pwRow);
+    // nobody has to, but it is asked in a friendly way: the row is open already, with the reason
+    if (S.pc.who && S.pc.who.askPassword && !door) {
+      const pw = passwordBox("askpassword", "5 letters or numbers, or more"), save = h("button.primary.big#saveask", { type: "submit", text: "Save" });
+      pwRow.id = "askcard";
+      clear(pwRow, h("div.rl", h("div.rn", { text: "Please choose a password" }), h("div.rh", { text: "Then you can sign in on any device, and nobody else can use your name." })),
+        form(() => run(save, say, async () => (pw.inp.value.length < MIN ? { ok: false, why: pw.inp.value ? SHORT : "Type a password" } : setPassword(pw.inp.value))), pw.el, seen(), save));
+      pwRow.classList.add("asking");
+      pwRow.querySelector("form").classList.add("editing");
+    }
+    // their devices (relay 3.6; an older one does not know the request: then there is no row)
+    const devRow = S.row("Your devices", "", h("button#showdevices", { type: "button", text: "Show", on: { click: () => viewDevices() } }));
+    devRow.id = "devrow"; devRow.hidden = true;
+    if (!door) R.api("me/devices").then((r) => {
+      const n = r.ok && r.data && Array.isArray(r.data.devices) ? r.data.devices.length : 0;
+      if (!n || !devRow.isConnected) return;
+      S.setHelp(devRow, n === 1 ? "Only this one" : `${n}: where you are known`);
+      devRow.hidden = false;
+    });
+    rows.append(nameRow, pwRow, devRow);
     const out = h("button#signout", { type: "button", text: "Sign out", on: { click: () => run(out, say, signOut) } });
     const sw = h("button#switch", { type: "button", text: "Switch user", on: { click: () => viewSignIn({ title: "Switch user", back: viewAccount, fresh: true }) } });
     page("account", "", head, h("div.line.center", pic, rm), picSay, rows, say,
       door ? h("p.muted.small.center#atpc", { text: "At the computer you are the main admin." }) : h("div.line.two.outline", sw, out),
       !framed && !door && FROM !== "settings" && S.pc.anyAdmin() ? h("a.button.wide#tosettings", { href: "./" }, "Settings") : null);
     if (a.kind === "main" && !door && !a.hasPassword) S.setHelp(pwRow, "None");
+  }
+
+  // ---- a person's own devices: where they are signed in, and one tap to sign a lost phone out ----
+  async function viewDevices(saidBefore) {
+    back = () => viewAccount();
+    const say = h("p.say#say"), list = h("div.rows#devices", h("p.muted", { text: "Looking…" }));
+    page("devices", "Your devices", list, say, h("p.muted.small", { text: "A device you sign out needs your password again, or Jon's yes when you have none." }));
+    if (saidBefore) S.say(say, saidBefore, "ok");
+    const r = await R.api("me/devices");
+    if (!list.isConnected) return;
+    if (!r.ok) { clear(list); S.say(say, S.sentence(r.why), "bad"); return; }
+    clear(list, r.data.devices.map((d) => {
+      const out = h("button.small.devout", { type: "button", text: d.signedIn ? "Sign out" : "Forget" });
+      const drop = () => run(out, say, async () => {
+        if (d.current) return signOut();
+        const x = await R.api("me/devices", { method: "POST", json: { device: d.device } });
+        if (x.ok) viewDevices(d.signedIn ? "Signed out." : "Forgotten.");
+        return x;
+      });
+      S.twice(out, d.signedIn ? "Tap again to sign out" : "Tap again to forget", drop);
+      const row = S.row(d.name || "A browser", (d.current ? "This device" : (d.signedIn ? "" : "Signed out, known · ") + "last used " + S.when(d.last)), out);
+      row.dataset.device = d.device;
+      if (d.current) row.classList.add("current");
+      return row;
+    }));
   }
 
   // ---- start ----
@@ -3029,7 +3220,7 @@ S.every = (ms, fn, wanted) => {
 
 </script>
 <script>
-S.VERSION = "2.0.52"; S.BUILT = "2026-12-22 5:01 AM";
+S.VERSION = "2.0.57"; S.BUILT = "2026-12-22 5:30 AM";
 S.acct.start();
 </script>
 </body>

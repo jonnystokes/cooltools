@@ -86,6 +86,9 @@
 <!-- Each program's version and the date it was last built, from its version.json ("Version 1.0.29 · updated Nov 7,
      2026, 5:03 PM"; no date: the version alone; no file: nothing): app-kit's versions.js fills the links marked data-ver. -->
 <script src="apps/versions.js"></script>
+<!-- The live file every program has (the shell, app-kit\shell.js): here for the friendly "Please choose a password" and this
+     device's mark (2026-12-22); it shows no button on this page. -->
+<script src="apps/button.js" async></script>
 <!-- Auto refresh (Jon, 2026-12-13): every 10 s each program's version.json is read again; when a version changes, its
      line is updated, the page scrolls to it, it flashes and a small bell rings. The timer and the reading run in a
      worker so a background tab keeps checking every 10 s (browsers slow a hidden page's own timers to once a minute).
