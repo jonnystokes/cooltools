@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1005 and 2026-12-21 3:50 AM appear. -->
+     Book reader V1.0.1024 and 2026-12-22 4:21 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1005</title>
+<title>Book reader V1.0.1024</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1005";
-  window.APP_BUILT = "2026-12-21 3:50 AM";
-  window.APP_NOTE = "With a voice made on the PC (Pocket or the PC tab) the PC makes the Chinese too; one voice system with Home Link and the Text editor";
+  window.APP_VERSION = "Book reader V1.0.1024";
+  window.APP_BUILT = "2026-12-22 4:21 AM";
+  window.APP_NOTE = "Nothing gets lost: a second tab leaves a running import alone; an Update asks before chapters go (Add these / Keep both / Replace) and says where your place is; the place belongs to the tab and device that moved last, whatever its clock says; two books of one name keep a place each; your name for a book stays; 7 Little Robots.txt is cut at its headings";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -263,7 +263,7 @@ button:disabled { opacity: 0.4; cursor: default; }
    the note. The body keeps the play bar's height clear (--play-h), so scrolling to the end shows them whole. */
 .chend {
   container: chend / inline-size;
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75em;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5em 0.75em;     /* (one under the other: closer, so both fit between the bars at big button sizes) */
   margin: 2.5em 0 0.5em;
   font-size: var(--ui); line-height: 1.2; overflow-wrap: normal;
 }
@@ -349,6 +349,10 @@ html .wk-win { background: var(--bg); color: var(--fg); border-color: var(--line
 .libnow { color: var(--accent); font-size: 0.85em; white-space: nowrap; }
 .libsub { color: var(--muted); font-size: 0.9em; margin-top: 0.15em; }
 .libsub.librepl { color: var(--accent); }
+/* The question before an Update takes chapters away (library.js renderAsk): each answer with its meaning under it. */
+.libask .libaskbtns { flex-direction: column; align-items: stretch; gap: 0.3em; margin-top: 0.9em; }
+.libask .libaskbtns .libsub { margin: 0 0.3em 0.7em; }
+.libask .libaskgone { color: var(--fg); }
 .libacts { display: flex; gap: 6px; padding: 6px 8px; border-top: 1px solid var(--line); background: var(--bar); }
 .libact { min-height: var(--tap); padding: 0 0.9em; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
 .libact:hover { border-color: var(--accent); }
@@ -1134,7 +1138,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <!-- The cloud kit's indicator (file-manager\kit\cloud-kit.js): a dot and a few words, the same in every program. On a
        phone only the dot shows (base.css): its words are said once on the message line when they change (cloud.js). -->
   <cloud-status id="cloudstat"></cloud-status>
-  <div class="verbar" data-v="Book reader V1.0.1005" data-at="1797853842391" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1024" data-at="1797942090204" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1629,10 +1633,30 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 
   // Told after a change that was saved: fn(names) (follow.js: a few settings follow the signed-in person); after
   // reset(): fn([], "reset"). A listener that throws changes nothing.
+  // Several tabs (2026-12-22, BR-11): the record is read again before every change, so a tab opened long ago never puts back
+  // what another tab has changed since; and a change made in another tab is taken over at once (tell(names, "tab")).
+  function fresh() {
+    try {
+      const v = JSON.parse(localStorage.getItem(KEY) || "{}");
+      if (v && typeof v === "object" && !Array.isArray(v)) stored = v;
+    } catch (e) {}
+  }
+  if (typeof addEventListener === "function") addEventListener("storage", (e) => {
+    if (e.key !== KEY && e.key !== null) return;
+    const was = {};
+    for (const k of Object.keys(DEFAULTS)) was[k] = get(k);
+    if (e.key === null || e.newValue === null) stored = {}; else fresh();
+    const names = Object.keys(DEFAULTS).filter((k) => !same(was[k], get(k)));
+    if (!names.length) return;
+    if (typeof log === "function") log("settings", `changed in another tab: ${names.map((k) => `${k} ${short(get(k))}`).join(" · ")}`);
+    tell(names, "tab");
+  });
+
   const watchers = [];
   const tell = (names, why) => { for (const fn of watchers) { try { fn(names, why); } catch (e) { if (typeof log === "function") log("error", "a settings listener failed", e); } } };
 
   function set(name, value) {
+    fresh();
     const before = get(name);
     put(name, value);
     write();
@@ -1646,6 +1670,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   // as it was, so nothing says "Saved" for values that would be gone after a reload (D6).
   // opts.quiet: no log line (a live slider while it is dragged; the window logs the drag once at release).
   function update(changes, opts = {}) {
+    fresh();
     const changed = [], lines = [], was = JSON.parse(JSON.stringify(stored));
     try {
       for (const [name, value] of Object.entries(changes || {})) {
@@ -4569,6 +4594,9 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 // the next start shows the kept book again) and its place lives in this tab's sessionStorage (br1-quick-pos: a
 // reload of the tab, as Android does to a tab it discarded, keeps the place; closing the tab forgets it).
 // load({ hold: true }) reads the library without opening the current book (a page opened for one file, #open=<id>).
+// SEVERAL TABS (2026-12-22, system review BR-1, BR-2, BR-11): a running import holds a browser lock, so a tab that starts
+// clears only imports nobody runs any more; every change of a book reads its row in the database first and is told to the
+// other tabs (BroadcastChannel); an Update that would take chapters away, or that brings another book, asks first (importBook's `ask`).
 (function () {
   const g = globalThis;
   const KEY = g.APP_KEY || "br1";
@@ -4591,6 +4619,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   const cache = new Map();    // c -> { g, c, n, title, text }, oldest first
   let persistAsked = false;
   let running = null;         // the import worker running now (Stop ends it)
+  let stopAsked = false;      // Stop pressed before the worker was up: it ends as soon as it is
   const hooks = { silentMs: 0, hangWorker: false, failAt: 0, streamFrom: 0 };   // the tests: a shorter watchdog, a hung worker, a failure after N chapters
   // A quick read (a book shown without being kept): its chapters, c -> record, in memory only; null when none is open.
   let temp = null;
@@ -4642,7 +4671,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       r.onupgradeneeded = (ev) => upgrade(r.result, r.transaction, ev.oldVersion, report || null);
       r.onblocked = () => rej(new Error("the book database is held open by another tab of this reader; close the other tab and try again"));
       r.onerror = () => rej(r.error || new Error("the book database would not open"));
-      r.onsuccess = () => { db = r.result; db.onversionchange = () => { db.close(); db = null; }; res(db); };
+      r.onsuccess = () => { const d = db = r.result, gone = () => { if (db === d) db = null; }; d.onversionchange = () => { d.close(); gone(); }; d.onclose = gone; res(d); };   // onclose: the browser closed it by itself; the next read opens it again
     });
   }
 
@@ -4660,9 +4689,78 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   const genRange = (gen) => IDBKeyRange.bound([gen], [gen, []]);     // every [gen, c]: arrays sort after numbers
   const ls = {
     get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
-    set: (k, v) => { try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    set: (k, v) => { try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },   // false: the browser refused it (its small storage is full)
     keys: () => { const out = []; try { for (let i = 0; i < localStorage.length; i++) out.push(localStorage.key(i)); } catch (e) {} return out; },
   };
+
+  // ---- Several tabs of the reader (2026-12-22) ---------------------------------------------------------------------
+  // The lock a running import holds, named after its generation: the browser lets go of it when the tab closes or
+  // crashes. An `imports` row without `lock` is an older version's (or a browser's with no locks): left alone for an hour.
+  const locks = () => (typeof navigator !== "undefined" && navigator.locks && typeof navigator.locks.request === "function" ? navigator.locks : null);
+  const lockName = (gen) => `${DB_NAME}-import-${gen}`, NO_LOCK_MS = 3600000;
+  function holdLock(gen) {
+    const none = { held: false, free() {} }, L = locks();
+    if (!L) return Promise.resolve(none);
+    return new Promise((res) => { L.request(lockName(gen), () => new Promise((free) => res({ held: true, free }))).catch(() => res(none)); });
+  }
+  async function deadImports(rows) {
+    let held = null;
+    try { if (locks()) held = new Set(((await locks().query()).held || []).map((l) => l.name)); } catch (e) {}
+    return rows.filter((im) => (im.lock && held ? !held.has(lockName(im.g)) : Date.now() - (im.started || 0) > NO_LOCK_MS));
+  }
+  // The other tabs hear of every change of a book (BR-11), and this one of theirs: fn("others", { open }) with what became
+  // of the book open here: "" (nothing), "gone" (deleted), "text" (updated: another generation), "order" (read across time).
+  // fn("full"): the browser's small storage refused a place (it is kept in the book's row instead, storePos).
+  let told = () => {};
+  const channel = typeof BroadcastChannel === "function" ? new BroadcastChannel(DB_NAME) : null;
+  const tellOthers = () => { try { if (channel) channel.postMessage({ books: true }); } catch (e) {} };
+  if (channel) channel.onmessage = () => { refresh().catch((e) => log("error", "looking at what another tab changed", e)); };
+  const gensOf = (row) => String((row && row.gens) || "");
+  async function refresh() {
+    if (!db) return false;                          // (nothing read here yet: load() sees it all)
+    const rows = (await tx(["books"], "readonly", (s) => s.getAll())) || [], was = new Map(books.map((b) => [b.id, b]));
+    if (rows.length === books.length && rows.every((r) => { const o = was.get(r.id); return o && o.updated === r.updated && gensOf(o) === gensOf(r); })) return false;
+    books = rows; sortBooks();
+    let open = "";
+    if (current && !current.temp) {
+      const old = current, r = rows.find((b) => b.id === old.id);
+      if (!r) open = "gone";
+      else { current = r; open = gensOf(r) !== gensOf(old) ? "text" : !!r.across !== !!old.across ? "order" : ""; }
+    }
+    log("book", `another tab of the reader changed the books${open ? `: the open one is ${{ gone: "deleted", text: "updated", order: "in another order" }[open]}` : ""}`);
+    told("others", { open });
+    return true;
+  }
+  // A stored book's row changed as it is in the database NOW (another tab may have changed it): fn(row) changes it.
+  // Gives the new row, or null when the book is gone.
+  async function changeRow(id, fn) {
+    let out = null;
+    await tx(["books"], "readwrite", (s) => { const q = s.get(id); q.onsuccess = () => { if (q.result) { fn(q.result); s.put(q.result); out = q.result; } }; });
+    books = books.filter((b) => b.id !== id).concat(out ? [out] : []);
+    sortBooks();
+    if (out && current && current.id === id) current = out;
+    return out;
+  }
+  const goneError = (title) => new Error(`"${title}" was deleted in another tab`);
+  // Text that no book, no chapter list and no import names (left by two tabs updating one book at the same moment, before
+  // the locks): cleared, a while after the start. Looked at first without holding anything up.
+  async function clearOrphans() {
+    const gens = [];
+    await tx(["text"], "readonly", (t) => { const q = t.openKeyCursor(); q.onsuccess = () => { const c = q.result; if (c) { gens.push(c.key[0]); c.continue([c.key[0], []]); } }; });
+    const known = new Set(books.flatMap((b) => b.gens || []));
+    if (gens.every((x) => known.has(x))) return 0;
+    const gone = [];
+    await tx(["text", "books", "index", "imports"], "readwrite", (t, b, ix, im) => {
+      const rows = b.getAll(), lists = ix.getAll(), runs = im.getAll();
+      runs.onsuccess = () => {                       // (asked last: all three are in)
+        const own = new Set(rows.result.flatMap((x) => x.gens || []).concat(runs.result.map((x) => x.g)));
+        for (const l of lists.result) for (const e of l.list || []) own.add(e.g);
+        for (const x of gens) if (!own.has(x)) { t.delete(genRange(x)); gone.push(x); }
+      };
+    });
+    if (gone.length) log("book", `cleared the text of ${gone.length} import${gone.length === 1 ? "" : "s"} that belongs to no book`);
+    return gone.length;
+  }
 
   // The index in reading order. A grid book (row.grid: { eras: [{ id, label }] }) with "Read across time"
   // on (row.across) goes era by era, each era's chapters in their stored order (topic after topic);
@@ -4696,11 +4794,12 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     if (!row.grid) throw new Error(`"${row.title}" has no eras shared across its sections, so it cannot be read across time`);
     on = !!on;
     if (!!row.across === on) return row;
-    row.across = on; row.updated = Date.now();
-    await tx(["books"], "readwrite", (s) => { s.put(row); });
-    if (current && current.id === id) use(row, natural);
-    log("book", `"${row.title}": read across time ${on ? "on: every topic's first era, then every topic's next, …" : "off: topic by topic"} (${row.grid.eras.length} eras)`);
-    return row;
+    const now = await changeRow(id, (x) => { x.across = on; x.updated = Date.now(); });
+    if (!now) throw goneError(row.title);
+    if (current && current.id === id) use(now, natural);
+    tellOthers();
+    log("book", `"${now.title}": read across time ${on ? "on: every topic's first era, then every topic's next, …" : "off: topic by topic"} (${now.grid.eras.length} eras)`);
+    return now;
   }
   const sortBooks = () => books.sort((a, b) => a.added - b.added);
   // The books stored, marked in localStorage (D18): with none at the start, the browser cleared them.
@@ -4723,8 +4822,8 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       ls.set(CUR_KEY, report.id);
       log("book", `storage updated: 1 book moved ("${report.title}"${report.from && report.from !== report.title ? `, was "${report.from}"` : ""}, ${report.chapters.toLocaleString("en-US")} chapters) in ${migrated.seconds.toFixed(1)} s`);
     }
-    const left = await tx(["imports"], "readonly", (s) => s.getAll());
-    for (const im of left || []) {
+    const left = await deadImports((await tx(["imports"], "readonly", (s) => s.getAll())) || []);   // (never one that another tab is running: BR-1)
+    for (const im of left) {
       const n = await tx(["text"], "readonly", (t) => t.count(genRange(im.g)));
       await tx(["text", "imports"], "readwrite", (t, s) => { t.delete(genRange(im.g)); s.delete(im.g); });
       unfinished += n;
@@ -4741,6 +4840,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     // The player's spot of quick reads in tabs long gone (br1-reading-quick-<tab>): cleared, this tab's own kept.
     for (const k of ls.keys()) if (k.startsWith(readKey(QUICK)) && k !== readKey(QUICK + tab)) ls.set(k, null);
     log("book", books.length ? `${books.length} book${books.length === 1 ? "" : "s"} in storage: ${books.map((b) => `"${b.title}" (${b.chapters.toLocaleString("en-US")})`).join(", ")}${row ? (hold ? `; "${row.title}" is the kept book (not opened: this page came for one file)` : `; open: "${row.title}"`) : "; none open"}` : "no books in storage");
+    setTimeout(() => clearOrphans().catch((e) => log("error", "clearing text that belongs to no book", e)), 4000);
     return !!current;
   }
   // Open a stored book: its index (small) is read; nothing else loads until Play.
@@ -4804,22 +4904,27 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     title = String(title || "").trim().slice(0, TITLE_MAX);
     if (!row || !title || title === row.title) return row;
     const old = row.title;
-    row.title = title; row.updated = Date.now();
-    await tx(["books"], "readwrite", (s) => { s.put(row); });
+    const now = await changeRow(id, (x) => { x.title = title; x.updated = Date.now(); });
     keep();
+    if (!now) { told("others", { open: current && current.id === id ? "gone" : "" }); throw goneError(old); }
+    tellOthers();
     log("book", `renamed "${old}" to "${title}"`);
-    return row;
+    return now;
   }
   // Delete a book: its rows, its chapters, its reading place. The open book → none open.
   async function remove(id) {
     const row = books.find((b) => b.id === id);
     if (!row) return null;
     await tx(["books", "index", "text"], "readwrite", (b, ix, t) => {
-      b.delete(id); ix.delete(id);
-      for (const gen of row.gens || []) t.delete(genRange(gen));
+      const q = b.get(id);                          // (its generations as they are now: another tab may have updated it)
+      q.onsuccess = () => {
+        b.delete(id); ix.delete(id);
+        for (const gen of new Set((row.gens || []).concat((q.result && q.result.gens) || []))) t.delete(genRange(gen));
+      };
     });
     books = books.filter((b) => b.id !== id);
-    const was = ls.get(posKey(id));
+    tellOthers();
+    const was = posOf(id, row);
     if (was) { ls.set(goneKey(row.title), was); if (row.from && row.from !== row.title) ls.set(goneKey(row.from), was); }   // Q7: kept by its name
     ls.set(posKey(id), null); ls.set(readKey(id), null);
     if (current && current.id === id) use(null, []);
@@ -4877,7 +4982,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const streamable = (s) => job.kind === "split" && s.kind !== "zip" && s.kind !== "gz" && s.file && s.file.size > STREAM_FROM;
     async function streamSplit(s, enc) {
       const rd = s.file.stream().getReader();
-      let dec = null, rest = "", prevBlank = true, heads = 0, made = 0, words = 0;
+      let dec = null, rest = "", held = "", prevBlank = true, heads = 0, made = 0, words = 0;
       const memFrom = mem ? mem.length : 0, madeC = [];       // undone when the file turns out not to be UTF-8 and is read again
       let cur = { lines: [], title: job.title, n: null, heading: false, parts: 0 }, batch = [], allWords = 0, bytesIn = 0, lastPost = 0;
       const partWords = () => (heads ? BIG_CHAPTER : CHAPTER.PART_WORDS);
@@ -4951,6 +5056,9 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
           return streamSplit(s, "Windows-1252");
         }
         bytesIn += value.length;
+        t = held + t;
+        held = t.endsWith("\r") ? "\r" : "";       // a Windows line end cut in two by the reading: its other half comes with the next piece
+        if (held) t = t.slice(0, -1);
         t = (rest + t).replace(/\r\n?/g, "\n");
         let i = 0, j;
         while ((j = t.indexOf("\n", i)) >= 0) { await line(t.slice(i, j)); i = j + 1; }
@@ -4958,7 +5066,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
         if (performance.now() - lastPost > 250) { lastPost = performance.now(); post({ done: 0, chapters: made, bytes: bytesIn, total: s.file.size }); }
         await breathe();
       }
-      const tail = (rest + (dec ? dec.decode() : "")).replace(/\r\n?/g, "\n");
+      const tail = (rest + held + (dec ? dec.decode() : "")).replace(/\r\n?/g, "\n");
       for (const l of tail.split("\n")) await line(l);
       await flush();
       if (batch.length) await put(batch);
@@ -5116,6 +5224,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       const watch = () => { clearTimeout(dog); dog = setTimeout(() => { if (over) return; over = true; w.terminate(); running = null; reject(new Error(`the import worker gave no sign of life for ${ms / 1000} s${started ? " after its last progress" : ""}, so it was stopped.`)); }, ms); };
       const end = () => { over = true; clearTimeout(dog); running = null; };
       running = { stop: () => { if (over) return; end(); w.terminate(); reject(new Error("stopped by the Stop button")); } };
+      if (stopAsked) { running.stop(); return; }
       watch();
       w.onmessage = (e) => {
         if (over) return;
@@ -5154,6 +5263,19 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // from the first file: hard-wrapped lines), wrapped, headings, words (a single file) }. Throws with a
   // plain reason when nothing usable was picked.
   const f = (file) => file.name.split(/[\\/]/).pop();
+  // What a Mac puts beside the files in a zip or a folder ("__MACOSX/", "._chapter.txt"): never text to read (BR-23).
+  const macJunk = (name) => /(?:^|[\\/])(?:__MACOSX(?:[\\/]|$)|\._[^\\/]*$)/.test(String(name));
+  // An Update of a numbered book stays a numbered book when a few files with no number came along (a readme.txt: BR-6):
+  // they are left out, and named (spec.leftOut).
+  function likeStored(s, row) {
+    if (!row || row.kind !== "numbered" || s.numbered || s.sections || s.epub) return;
+    const own = s.sources.filter((x) => CHAPTER.number(x.name) !== null), out = s.sources.filter((x) => CHAPTER.number(x.name) === null);
+    if (!out.length || own.length < 5 || out.length > Math.max(3, own.length * 0.05) || !CHAPTER.numbered(own.map((x) => x.name))) return;
+    s.sources = own; s.paths = own.map((x) => x.name); s.files = own.length;
+    s.sources.forEach((src, i) => { src.c = i + 1; });
+    s.numbered = true; s.kind = "numbered"; s.join = s.parts = s.wrapped = false; s.headings = s.words = 0;
+    s.leftOut = out.map((x) => x.name.split("/").pop());
+  }
   async function plan(files, opts) {
     files = Array.from(files || []);
     const o = Object.assign({ separate: false }, opts);
@@ -5165,6 +5287,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const zips = [], ignored = [], items = [], epubs = [];        // items: { name (a relative path), kind, file / zip + entry, size }
     const rel = (x) => x.webkitRelativePath || x.name;
     for (const x of files) {
+      if (macJunk(rel(x))) continue;
       if (CHAPTER.isText(x.name)) items.push({ name: rel(x), kind: "file", file: x });
       else if (/\.gz$/i.test(x.name) && CHAPTER.isText(x.name.replace(/\.gz$/i, ""))) items.push({ name: rel(x).replace(/\.gz$/i, ""), kind: "gz", file: x });
       else if (/\.zip$/i.test(x.name)) zips.push(x);
@@ -5206,8 +5329,8 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       const z = zips[k];
       let list;
       try { list = await ZIP.entries(z); } catch (e) { throw new Error(`"${f(z)}" could not be read as a zip: ${e.message}`); }
-      const found = list.filter((e) => !e.dir && CHAPTER.isText(e.name));
-      for (const e of list) if (!e.dir && !CHAPTER.isText(e.name)) ignored.push(e.name.split("/").pop());
+      const found = list.filter((e) => !e.dir && !macJunk(e.name) && CHAPTER.isText(e.name));
+      for (const e of list) if (!e.dir && !macJunk(e.name) && !CHAPTER.isText(e.name)) ignored.push(e.name.split("/").pop());
       if (!found.length) throw new Error(`"${f(z)}" holds no text files (${list.filter((e) => !e.dir).length} entries). This reader opens plain text: .txt, .text and .md files, loose, in a folder, or in a zip.`);
       grouped(found.map((e) => ({ name: e.name, kind: "zip", zip: k, entry: e, size: e.size })), CHAPTER.stem(f(z)), true);
     }
@@ -5245,19 +5368,32 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     }
     for (const s of specs) {
       s.numbered = !s.sections && !s.epub && CHAPTER.numbered(s.paths);     // a sections book goes by place: numbers would collide across sections
-      s.kind = s.epub ? "epub" : s.numbered ? "numbered" : s.files === 1 ? "split" : "files";
       s.sources.forEach((src, i) => { src.c = i + 1; });
-      const same = (a, b) => a && b && a.trim().toLowerCase() === b.trim().toLowerCase();
-      const hit = books.find((b) => same(b.from, s.from)) || books.find((b) => same(b.title, s.title));
-      s.existing = hit ? hit.id : null;
-      s.existingTitle = hit ? hit.title : "";
-      s.join = false; s.parts = false; s.wrapped = false; s.headings = 0; s.words = 0; s.grid = ""; s.across = false;
       // A small read of one file (raw: the outline needs the marks): at most 25 MB, else "".
       const peek = async (src) => {
         if (src.size === undefined) src.size = src.kind === "gz" ? src.file.size * 3 : src.file.size;
         if ((src.size || 0) > 25e6) return "";
         return ZIP.decode(await (src.kind === "zip" ? ZIP.bytes(zips[src.zip], src.entry) : src.kind === "gz" ? ZIP.gunzipBytes(src.file) : src.file.arrayBuffer())).text;
       };
+      // One file whose name starts with a number is a chapter file only when it holds one chapter: "7 Little Robots.txt"
+      // with its own headings is a whole book (BR-12). Too big to look at here: a whole book.
+      if (s.numbered && s.files === 1) {
+        try {
+          const one = s.sources[0], t = await peek(one);
+          if (!t && one.size > 1e6) s.numbered = false;
+          else if (t && (/\.md$/i.test(one.name) ? CHAPTER.mdSplit(t, { title: s.title }) : CHAPTER.split(t, { title: s.title })).chapters.length > 1) s.numbered = false;
+        } catch (e) { log("book", `could not look at "${s.sources[0].name}" for its headings: ${e.message}`); }
+      }
+      s.kind = s.epub ? "epub" : s.numbered ? "numbered" : s.files === 1 ? "split" : "files";
+      // The stored book it belongs to: one that came from a source of this name (row.from, or a later Update's: row.also),
+      // else one of this title. It keeps the title it has in the Library (BR-22).
+      const same = (a, b) => a && b && a.trim().toLowerCase() === b.trim().toLowerCase();
+      const hit = books.find((b) => same(b.from, s.from) || (b.also || []).some((x) => same(x, s.from))) || books.find((b) => same(b.title, s.title));
+      s.existing = hit ? hit.id : null;
+      s.existingTitle = hit ? hit.title : "";
+      if (hit) s.title = hit.title;
+      s.join = false; s.parts = false; s.wrapped = false; s.headings = 0; s.words = 0; s.grid = ""; s.across = false;
+      if (hit) likeStored(s, hit);
       if (!s.numbered && !s.epub) {
         // One small read decides the defaults: hard-wrapped lines → join on; a single file's heading
         // lines and words → whether parts are offered.
@@ -5307,6 +5443,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   async function readTemp(spec, onStatus, zips, info) {
     const say = onStatus || (() => {});
     const title = String(spec.title || "").trim().slice(0, TITLE_MAX) || "Book";
+    stopAsked = false;
     const t0 = Date.now(), total = spec.sources.length, report = progressOf("Opening", title, spec, total);
     log("book", `opening "${title}" without keeping it: ${total} file${total === 1 ? "" : "s"} (${spec.kind})`);
     let r;
@@ -5341,25 +5478,65 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return t.row;
   }
 
+  // ---- What an Update would change (BR-2, 2026-12-22) ------------------------------------------------------------
+  // Chapters are the same by their number in a numbered book, by their title in any other ("Part 3 of 20" counts as "Part 3").
+  const plainTitle = (t) => String(t || "").replace(/^(Part \d+) of \d+$/, "$1").trim().toLowerCase();
+  // null: nothing would be lost, so nothing is asked (Jon, 2026-11-13, Q1). Else { had, comes, gone (how many stored
+  // chapters are not in the new files), names (the first of them), other (it looks like another book: fewer than half of the
+  // chapters both have carry the same title), canAdd (new numbers beside the stored ones), after (chapters when added) }.
+  function lossOf(row, old, now, numberedNow) {
+    if (!old.length) return null;
+    let gone, other, canAdd = false, after = 0;
+    if (row.kind === "numbered" && numberedNow) {
+      const byN = new Map(now.map((e) => [e.c, e])), shared = old.filter((e) => byN.has(e.c)), had = new Set(old.map((e) => e.c));
+      gone = old.filter((e) => !byN.has(e.c));
+      other = shared.filter((e) => plainTitle(e.title) === plainTitle(byN.get(e.c).title)).length * 2 < shared.length;
+      canAdd = !other;
+      after = old.length + now.filter((e) => !had.has(e.c)).length;
+    } else {
+      const left = new Map();
+      for (const e of now) { const t = plainTitle(e.title); left.set(t, (left.get(t) || 0) + 1); }
+      gone = old.filter((e) => { const t = plainTitle(e.title), n = left.get(t) || 0; if (n) left.set(t, n - 1); return !n; });
+      other = (old.length - gone.length) * 2 < old.length;
+      if (now.length >= old.length && !other) gone = [];       // chapters with a new name, none fewer
+    }
+    return gone.length || other ? { title: row.title, had: old.length, comes: now.length, gone: gone.length, names: gone.slice(0, 3).map((e) => e.title), other, canAdd, after } : null;
+  }
+  // A title no stored book has: "Cats", else "Cats (2)" ...
+  function freeTitle(title) {
+    const has = (t) => books.some((b) => b.title.trim().toLowerCase() === t.toLowerCase());
+    let t = title;
+    for (let n = 2; has(t); n++) t = `${title} (${n})`;
+    return t;
+  }
+  // What tells two books of one name apart on another device (follow.js, BR-16): the titles of the first three chapters.
+  const markOf = (list) => list.slice(0, 3).map((e) => plainTitle(e.title)).join("|").slice(0, 200);
+
   // Import one planned book (a spec from plan(), its title / join / parts as the preview left them).
-  // onStatus(text, fraction) reports progress. Staged under a new generation; one final transaction
-  // makes it visible, replacing the stored book of the same id when there is one (the place stays).
-  // Resolves to a summary; throws with a plain message when nothing could be added.
-  async function importBook(spec, onStatus, zips) {
+  // onStatus(text, fraction) reports progress. Staged under a new generation, with a lock held as long as it runs (BR-1);
+  // one final transaction makes it visible, replacing the stored book of the same id when there is one (the place stays).
+  // ask(loss) (library.js) is called, with everything read and nothing changed yet, when an Update would take chapters away or
+  // brings another book: "add" (the new chapters beside the stored ones), "both" (a book of its own), "replace", or
+  // "cancel" (nothing changes); without ask it replaces.
+  // Resolves to a summary; throws with a plain message when nothing could be added (`cancelled` when the person chose so).
+  async function importBook(spec, onStatus, zips, ask) {
     const say = onStatus || (() => {});
-    const title = String(spec.title || "").trim().slice(0, TITLE_MAX) || "Book";
+    let title = String(spec.title || "").trim().slice(0, TITLE_MAX) || "Book";
     const t0 = Date.now();
+    stopAsked = false;
     await open();
     const gen = "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    const replacing = books.find((b) => b.id === spec.existing) || null;
-    const id = replacing ? replacing.id : "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    let replacing = books.find((b) => b.id === spec.existing) || null;
+    const newId = () => "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    let id = replacing ? replacing.id : newId();
     const oldList = replacing ? (((await tx(["index"], "readonly", (s) => s.get(id))) || {}).list || []) : null;
-    await tx(["imports"], "readwrite", (s) => { s.put({ g: gen, book: id, title, started: Date.now() }); });
+    const lock = await holdLock(gen);
     const total = spec.sources.length;
-    log("book", `adding "${title}": ${total} file${total === 1 ? "" : "s"} (${spec.kind}${spec.join ? ", wrapped lines joined" : ""}${spec.parts ? ", parts by size" : ""})${replacing ? `, replacing "${replacing.title}"` : ""}`);
-    let r, gridTable = null, acrossOn = false;
+    let r, gridTable = null, acrossOn = false, answer = "", place = null, list = null;
     const report = progressOf("Adding", title, spec, total);
     try {
+      await tx(["imports"], "readwrite", (s) => { s.put({ g: gen, book: id, title, started: Date.now(), lock: lock.held }); });
+      log("book", `adding "${title}": ${total} file${total === 1 ? "" : "s"} (${spec.kind}${spec.join ? ", wrapped lines joined" : ""}${spec.parts ? ", parts by size" : ""})${replacing ? `, replacing "${replacing.title}"` : ""}`);
       r = await runJob({ db: DB_NAME, version: DB_VERSION, g: gen, kind: spec.kind, join: !!spec.join, parts: !!spec.parts, sections: spec.sections || 0, grid: spec.grid || "", title, batch: BATCH, sources: spec.sources, zips: zips || spec.zips || [], failAt: hooks.failAt,
         skipFront: spec.skipFront !== false, footnotes: spec.footnotes || "skip", streamFrom: hooks.streamFrom || 0 },
         (m) => say(...report(m)));
@@ -5370,54 +5547,103 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       gridTable = grid; acrossOn = !!(spec.across && grid);
       r.gridNote = spec.grid && !grid ? `"${title}" looked like a grid, but no era is shared by two of its sections: it reads file by file, and Read across time is not offered` : spec.across && grid ? `"${title}" reads across time: every topic's "${grid.eras[0].label}", then every topic's "${grid.eras[1].label}", …` : "";
       if (r.gridNote) log("book", r.gridNote);
-      const now = Date.now();
-      const row = { id, title, from: spec.from || title, kind: r.numbered ? "numbered" : spec.kind === "split" && r.list.length === 1 ? "one" : spec.kind, chapters: r.list.length, first: r.list[0].c, last: r.list[r.list.length - 1].c,
-        bytes: r.bytes, added: replacing ? replacing.added : now, updated: now, gens: [gen], grid, across: !!(spec.across && grid), author: spec.author || "" };
+      const loss = replacing ? lossOf(replacing, oldList, r.list, r.numbered) : null;
+      if (loss) {
+        log("book", `"${replacing.title}" has ${loss.had} chapters; the new files have ${loss.comes}: ${loss.gone} would go${loss.other ? ", and it looks like another book" : ""}`);
+        answer = (ask && (await ask(loss))) || (ask ? "cancel" : "replace");
+        log("book", `the answer: ${answer}`);
+        if (answer === "cancel") throw Object.assign(new Error("left as it was"), { cancelled: true });
+        if (answer === "add" && !loss.canAdd) answer = "both";
+        if (answer === "both") { title = freeTitle(title); id = newId(); replacing = null; }
+      }
+      const add = answer === "add", now = Date.now(), went = [];          // went: stored chapters the added ones take the place of
+      list = r.list;
+      if (add) {
+        const byN = new Map(oldList.map((e) => [e.c, e]));
+        for (const e of r.list) { const o = byN.get(e.c); if (o) went.push([o.g, o.c]); byN.set(e.c, e); }
+        list = Array.from(byN.values()).sort((a, b) => a.c - b.c);
+      }
+      const from = (replacing && replacing.from) || spec.from || title;    // the name it follows the person under stays the first one (BR-16)
+      const row = { id, title, from, kind: r.numbered ? "numbered" : spec.kind === "split" && list.length === 1 ? "one" : spec.kind, chapters: list.length, first: list[0].c, last: list[list.length - 1].c,
+        bytes: r.bytes + (add ? replacing.bytes || 0 : 0), added: replacing ? replacing.added : now, updated: now, gens: Array.from(new Set(list.map((e) => e.g))), grid, across: !!(spec.across && grid), author: spec.author || "",
+        mark: replacing && !(loss && loss.other) ? replacing.mark || markOf(oldList) : markOf(list) };
+      const also = Array.from(new Set(((replacing && replacing.also) || []).concat(spec.from && spec.from !== from ? [spec.from] : [])));
+      if (also.length) row.also = also;
       if (spec.cloud) row.cloud = spec.cloud;             // { id, name, folder }: where it is in the Cloud File Manager (its pictures)
       // (A book added from the site's shelf before 2026-11-12 carries shelf: { id, version }: the online library is gone,
       // and the mark is left on the rows that have it; nothing reads it.)
-      await tx(["books", "index", "imports", "text"], "readwrite", (b, ix, im, t) => {
-        b.put(row); ix.put({ id, list: r.list }); im.delete(gen);
-        for (const og of (replacing && replacing.gens) || []) t.delete(genRange(og));
-      });
+      let lost = 0, clash = false;
+      try {
+        await tx(["books", "index", "imports", "text"], "readwrite", (b, ix, im, t) => {
+          const q = t.count(genRange(gen)), cur = b.get(id);
+          cur.onsuccess = () => {                          // (asked last: both answers are in)
+            const was = cur.result;
+            lost = r.list.length - q.result;               // chapters read here that are not in the store: something cleared them
+            clash = add && (!was || gensOf(was) !== gensOf(replacing));
+            if (lost > 0 || clash) { t.transaction.abort(); return; }
+            if (was) { row.added = was.added; if (was.title !== replacing.title && row.title === replacing.title) row.title = was.title; if (was.pos) row.pos = was.pos; }   // (renamed in another tab meanwhile: its name stays)
+            b.put(row); ix.put({ id, list }); im.delete(gen);
+            if (add) for (const k of went) t.delete(k);
+            else for (const og of new Set(((replacing && replacing.gens) || []).concat((was && was.gens) || []))) t.delete(genRange(og));
+          };
+        });
+      } catch (e) {
+        if (lost > 0) throw new Error(`${lost.toLocaleString("en-US")} of the chapters it had read were cleared by another tab of the reader. Close the other tab and try again.`);
+        if (clash) throw new Error("the book was changed in another tab meanwhile. Try again.");
+        throw e;
+      }
+      title = row.title;
       books = books.filter((b) => b.id !== id).concat([row]);
       sortBooks();
+      tellOthers();
       // The place in it, by the chapter's identity (bug 59): a replaced book keeps its reader on the same chapter even
       // when the new files come in another order; a book of a name deleted before gets that book's place back (Q7).
       const numberedNow = row.kind === "numbered";
-      let pl = ls.get(posKey(id)), from = "";
-      if (!pl && !replacing) { for (const n of [title, row.from]) { const g = n && ls.get(goneKey(n)); if (g) { pl = g; from = n; break; } } }
+      let pl = posOf(id), gone = "";
+      if (!pl && !replacing) { for (const n of [title, row.from]) { const g = n && ls.get(goneKey(n)); if (g) { pl = g; gone = n; break; } } }
       if (pl && typeof pl.c === "number") {
         const t = pl.t || (oldList && (oldList.find((e) => e.c === pl.c) || {}).title) || "";
-        const k = findIn(r.list, pl.c, t, numberedNow);
+        const k = findIn(list, pl.c, t, numberedNow);
         if (k >= 0) {
-          const moved = r.list[k].c !== pl.c;
-          ls.set(posKey(id), Object.assign({}, pl, { c: r.list[k].c, t: r.list[k].title || t }));
-          if (moved) log("book", `"${title}": the place moved with its chapter "${t}" (chapter ${pl.c} is now ${r.list[k].c})`);
-          if (from) log("book", `"${title}": the place kept from when a book of that name was deleted`);
-        } else if (replacing) log("book", `"${title}": the chapter of the place ("${t}") is not in the new files: the place goes to the start`);
-        if (from) { ls.set(goneKey(title), null); if (row.from) ls.set(goneKey(row.from), null); }
+          const moved = list[k].c !== pl.c;
+          storePos(id, Object.assign({}, pl, { c: list[k].c, t: list[k].title || t }));
+          place = { kept: true };
+          if (moved) log("book", `"${title}": the place moved with its chapter "${t}" (chapter ${pl.c} is now ${list[k].c})`);
+          if (gone) log("book", `"${title}": the place kept from when a book of that name was deleted`);
+        } else if (replacing) {
+          // Its chapter is not in the new files: the nearest one before it (BR-6), said, and never sent to the other devices
+          // as a place read here (near: follow.js).
+          let n = 0;
+          if (numberedNow) { for (let i = 0; i < list.length && list[i].c <= pl.c; i++) n = i; }
+          else n = Math.max(0, Math.min(list.length - 1, oldList.findIndex((e) => e.c === pl.c)));
+          storePos(id, { c: list[n].c, p: 0, top: 0, at: Date.now(), pct: Math.round(100 * n / list.length), t: list[n].title || "", near: true });
+          place = { kept: false, was: t || `chapter ${pl.c}`, now: numberedNow ? `Chapter ${list[n].c}` : `"${list[n].title}"` };
+          log("book", `"${title}": the chapter of the place ("${t}", ${pl.c}) is not in the new files: the place goes to the nearest one, ${place.now}`);
+        }
+        if (gone) { ls.set(goneKey(title), null); if (row.from) ls.set(goneKey(row.from), null); }
       }
-      if (current && current.id === id) use(row, r.list);
+      if (current && current.id === id) use(row, list);
       keep();
     } catch (e) {
       const stopped = /stopped by the Stop button/.test(e.message);
-      log(stopped ? "book" : "error", `adding "${title}" ${stopped ? "stopped" : "failed"}`, stopped ? undefined : e);
+      log(stopped || e.cancelled ? "book" : "error", `adding "${title}" ${stopped ? "stopped" : e.cancelled ? "given up: nothing changed" : "failed"}`, stopped || e.cancelled ? undefined : e);
       await tx(["text", "imports"], "readwrite", (t, s) => { t.delete(genRange(gen)); s.delete(gen); }).catch(() => {});
+      if (e.cancelled) throw Object.assign(new Error(`Nothing was changed: "${spec.existingTitle || title}" is as it was.`), { cancelled: true });
       throw new Error(`Adding "${title}" ${stopped ? "was stopped" : "failed: " + e.message} Nothing was added; your ${books.length ? "other " : ""}books are as they were.`);
-    }
+    } finally { lock.free(); }
     for (const x of r.dupNames) log("book", `adding "${title}": ${x}`);
     for (const x of r.recoded) log("book", `adding "${title}": ${x}`);
     const seconds = (Date.now() - t0) / 1000;
-    const summary = { id, title, chapters: r.list.length, first: r.list[0].c, last: r.list[r.list.length - 1].c, numbered: r.numbered, how: r.how, duplicates: r.duplicates, dupNames: r.dupNames, unreadable: r.unreadable, unreadNames: r.bad, recoded: r.recoded, info: r.info || [], seconds, where: r.where, replaced: !!replacing, join: !!spec.join, gridNote: r.gridNote || "" };
-    log("book", `added "${title}": ${summary.chapters.toLocaleString("en-US")} chapters (${summary.first}-${summary.last}), ${gridTable ? `a chapter per era (${gridTable.eras.length} eras${acrossOn ? ", read across time" : ""})` : r.how}${spec.join ? ", wrapped lines joined" : ""}, in ${seconds.toFixed(1)} s ${r.where}${replacing ? " (replaced the stored book; the reading place is kept)" : ""}`, { duplicates: r.duplicates, unreadable: r.unreadable, recoded: r.recoded.length });
+    const summary = { id, title, chapters: list.length, first: list[0].c, last: list[list.length - 1].c, numbered: r.numbered, how: r.how, duplicates: r.duplicates, dupNames: r.dupNames, unreadable: r.unreadable, unreadNames: r.bad, recoded: r.recoded, info: r.info || [], seconds, where: r.where, replaced: !!replacing, join: !!spec.join, gridNote: r.gridNote || "",
+      had: oldList && replacing ? oldList.length : 0, came: r.list.length, answer, place, leftOut: spec.leftOut || [] };
+    log("book", `added "${title}": ${summary.chapters.toLocaleString("en-US")} chapters (${summary.first}-${summary.last}), ${gridTable ? `a chapter per era (${gridTable.eras.length} eras${acrossOn ? ", read across time" : ""})` : r.how}${spec.join ? ", wrapped lines joined" : ""}, in ${seconds.toFixed(1)} s ${r.where}${replacing ? ` (${answer === "add" ? `${r.list.length} chapters added to the stored book` : "replaced the stored book"}${place && place.kept ? "; the reading place is kept" : ""})` : ""}`, { duplicates: r.duplicates, unreadable: r.unreadable, recoded: r.recoded.length });
     if (!persistAsked && navigator.storage && navigator.storage.persist) {
       persistAsked = true;
       navigator.storage.persist().then((ok) => log("storage", `persistent storage ${ok ? "granted" : "not granted"}`), (e) => log("storage", "persist() failed", e));
     }
     return summary;
   }
-  const stopImport = () => { if (running) running.stop(); };
+  const stopImport = () => { stopAsked = true; if (running) running.stop(); };
 
   // ---- Names, after the import: what the files say, else the folder and file names made readable ----
   // Entries of Markdown / sections books carry { file, sec (folder), h1, hb (hb-chapter title), era, heads }.
@@ -5468,10 +5694,25 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // { c, p: paragraph read, top: paragraph at the top of the screen, at: when, pct: progress 0-100 }.
   // A quick read's place is this tab's own (sessionStorage br1-quick-pos { key, c, p, top, at, pct }), and only for
   // the file it was saved for (key): never in localStorage, never mixed with a kept book's.
-  const posOf = (id) => {
+  const posOf = (id, gone) => {
     if (isQuick(id)) { const q = ss.get(QPOS); return q && current && current.temp && q.key === current.key && typeof q.c === "number" ? q : null; }
-    const p = ls.get(posKey(id)); return p && typeof p.c === "number" ? p : null;
+    const p = ls.get(posKey(id)), row = gone || books.find((b) => b.id === id), k = row && row.pos;      // k: kept in the book's row (storePos)
+    const best = p && typeof p.c === "number" ? (k && (k.at || 0) > (p.at || 0) ? k : p) : k;
+    return best && typeof best.c === "number" ? best : null;
   };
+  // A place written down. The browser's small storage is shared by all Cool tools and can be full: then it refuses, and the
+  // place goes into the book's row in the database instead (BR-17; posOf takes the newer of the two), said once.
+  let refused = false;
+  function storePos(id, rec) {
+    if (ls.set(posKey(id), rec)) return;
+    const row = books.find((b) => b.id === id);
+    if (row) row.pos = rec;
+    changeRow(id, (x) => { x.pos = rec; }).catch((e) => log("error", "the place could not be kept", e));
+    if (refused) return;
+    refused = true;
+    log("error", "this browser's small storage (localStorage) is full and refused the reading place: it is kept with the book instead");
+    told("full");
+  }
   const pos = () => (current ? posOf(current.id) : null);
   function setPos(p) {
     if (!current) return;
@@ -5479,7 +5720,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const i = byC.has(p.c) ? byC.get(p.c) : 0, paras = (index[i] && index[i].paras) || 1;
     const pct = index.length ? Math.min(100, Math.round(100 * (i + Math.min(1, (p.p || 0) / paras)) / index.length)) : 0;
     const rec = { c: p.c, p: p.p || 0, top: p.top || 0, at: Date.now(), pct, t: (index[i] && index[i].title) || "" };
-    if (current.temp) ss.set(QPOS, Object.assign({ key: current.key }, rec)); else ls.set(posKey(current.id), rec);
+    if (current.temp) ss.set(QPOS, Object.assign({ key: current.key }, rec)); else storePos(current.id, rec);
   }
   // A chapter by its identity (bugs 59 and 61, 2026-11-14): a numbered book's chapter number is its identity; any other
   // book's `c` is only its place in the import order, which changes when files are added or renamed, so its title is
@@ -5498,7 +5739,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // A place written for a book that may not be the open one (Add to Library: the place reached in the quick read).
   function putPos(id, p) {
     if (!id || !p) return;
-    ls.set(posKey(id), { c: p.c, p: p.p || 0, top: p.top || 0, at: Date.now(), pct: 0, t: p.t || "" });
+    storePos(id, { c: p.c, p: p.p || 0, top: p.top || 0, at: Date.now(), pct: 0, t: p.t || "" });
   }
   // The name a book is known by when it is deleted and added again (Jon, 2026-11-13, Q7: the place is remembered for a
   // book of the same exact name).
@@ -5536,6 +5777,10 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     label, chapter, all, warm, load, findPlace, putPos, open: openBook, rename, remove, setAcross, plan, importBook, stopImport, pos, setPos, posOf, readKey, hooks, kept, startAt, chapterOne: (t) => ONE.test(t),
     // A quick read (opener.js): read without storing, show what was read, and no book in hand with br1-current untouched.
     readTemp, openTemp, rest, isQuick,
+    // Several tabs (2026-12-22): on(fn): fn("others", { open }) and fn("full") (above, "Several tabs of the reader"); refresh()
+    // looks now; likeStored for an Update of a named book (library.js); mark: what tells two books of one name apart (follow.js).
+    on: (fn) => { told = fn; }, refresh, likeStored, clearOrphans, lossOf,
+    markOf: (row) => (row && row.mark) || (row && current && current.id === row.id ? markOf(natural) : ""),
     get quick() { return !!(current && current.temp); },
     // Settings → Storage deletes everything: let go of the database (so it can be deleted), the books
     // and every per-book key, and the mark (deleted on purpose, so the start says nothing about it).
@@ -5680,7 +5925,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   let para = 0;               // the paragraph read (tapped, or moved by the player)
   let showing = 0;            // guards against an older chapter arriving after a newer one
   let switching = false;      // between books: no position is saved for the one going away
-  const listeners = [];       // fn(what, value): "chapter" (index), "para" (index), "book" (another book opened, or the open one replaced), "added" (books added), "order" (read across time switched)
+  const listeners = [];       // fn(what, value): "chapter" (index), "para" (index), "book" (another book opened, or the open one replaced), "added" (books added), "order" (read across time switched), "books" (another tab changed the books)
   const emit = (what, v) => { for (const fn of listeners) { try { fn(what, v); } catch (e) { log("error", `reader listener (${what})`, e); } } };
   const fmt = (n) => n.toLocaleString("en-US");
 
@@ -5796,6 +6041,8 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     let rec = null;
     try { rec = await BOOK.chapter(i); } catch (e) { log("error", `${BOOK.label(i)} would not load`, e); say(`${BOOK.label(i)} could not be read from storage: ${e.message}`); return; }
     if (token !== showing) return;
+    // Its text is gone because another tab has just updated the book: the page is on its way to the new copy (BOOK.on below).
+    if (!rec && !BOOK.quick) { const e = BOOK.info(i); if ((await BOOK.refresh().catch(() => false)) || !BOOK.row || (e && !(BOOK.row.gens || []).includes(e.g))) return; }
     if (!rec) { say(`${BOOK.label(i)} of "${BOOK.title}" is missing from storage. Add the book again (it replaces the stored copy and keeps your place).`, 15000); log("error", `${BOOK.label(i)} of "${BOOK.title}" is missing from storage`); return; }
     cur = i;
     curRec = rec;
@@ -5871,10 +6118,43 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   }
   let saveTimer = 0;
   function savePos() {
-    clearTimeout(saveTimer);
+    clearTimeout(saveTimer); saveTimer = 0;
     if (cur < 0 || switching || !BOOK.info(cur)) return;
     BOOK.setPos({ c: BOOK.info(cur).c, p: Math.max(0, para), top: topPara() });
+    known = BOOK.pos();
   }
+  // Several tabs on one book (2026-12-22, BR-4): the place belongs to the tab that moved last. `known`: the place as this
+  // tab last wrote or read it. A tab that only scrolls, is hidden or is closed never writes over a newer place of another
+  // tab; when it comes back into view it goes to that newer place, and says so (not while it reads aloud).
+  let known = null;
+  const moved = (p) => !!(p && known && (p.at || 0) > (known.at || 0) && (p.c !== known.c || (p.p || 0) !== (known.p || 0)));
+  function saveScroll() { saveTimer = 0; if (!moved(BOOK.pos())) savePos(); }
+  function flush() { if (saveTimer) { clearTimeout(saveTimer); saveScroll(); } }      // only what is still to be written: nothing moved, nothing saved
+  function catchUp() {
+    if (cur < 0 || switching || BOOK.quick || (globalThis.PLAYER && PLAYER.state !== "stopped")) return;
+    const p = BOOK.pos();
+    if (!moved(p)) return;
+    const i = BOOK.findPlace(p.c, p.t);
+    known = p;
+    if (i < 0) return;
+    log("book", `the place moved in another tab: ${BOOK.label(i)} ¶ ${(p.p || 0) + 1}`);
+    if (i === cur) { para = -2; setPara(p.p || 0, true); } else show(i, p);
+    say(`Moved to where you read in another tab: ${BOOK.label(i)} ¶ ${(p.p || 0) + 1}.`, 5000);
+  }
+  // Another tab changed the books (book.js): the open one deleted, updated or in another order is shown as it is now.
+  BOOK.on(async (what, v) => {
+    if (what === "full") { say("This browser's small storage is full (all Cool tools share it). Your place is kept with the book instead; settings may not be saved.", 12000); return; }
+    const open = v && v.open, reading = globalThis.PLAYER && PLAYER.state !== "stopped";
+    try {
+      if (open === "gone") { closeBook(); showEmpty("This book was deleted in another tab."); }
+      else if (open) {
+        const id = BOOK.current;
+        await openBook(id, { quiet: true });
+        say(`"${BOOK.title}" was ${open === "text" ? "updated" : "put in another order"} in another tab.${reading ? " Press Play to go on." : ""}`, 6000);
+      } else if (cur >= 0) refreshTitle();
+    } catch (e) { log("error", "showing what another tab changed", e); }
+    emit("books", null);
+  });
   text.addEventListener("click", (e) => {
     if (globalThis.MDVIEW && MDVIEW.click(e)) return;          // a web link in a Markdown chapter: opened in a new tab
     const p = e.target.closest("p[data-i]");
@@ -5882,10 +6162,14 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   });
   // The chapter title taps like a paragraph: the reading moves to the start of the chapter.
   title.addEventListener("click", () => { if (!getSelection().toString()) setPara(-1); });
-  addEventListener("scroll", () => { clearTimeout(saveTimer); saveTimer = setTimeout(savePos, 250); }, { passive: true });
-  addEventListener("pagehide", savePos);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") savePos(); });
+  addEventListener("scroll", () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveScroll, 250); }, { passive: true });
+  addEventListener("pagehide", flush);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") { flush(); return; }
+    BOOK.refresh().then(() => catchUp(), (e) => log("error", "looking at the books again", e));
+  });
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  SETTINGS.onChange((names, why) => { if (why === "tab") applyLook(); });     // changed in another tab: this one looks the same
 
   // The chapter name in the top bar is shortened when there is no room: a tap shows the whole name
   // (with the book) under the bar, a tap again (or anywhere else) hides it.
@@ -6539,9 +6823,11 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 // notes (duplicates, files not UTF-8, unreadable files, how a file was split). The book just added opens
 // (the first when several), stopping a reading in progress; the others are marked "new". Test pages (BR1_TEST.askName === false) skip the preview and add
 // at once with the planned titles. The import lives only here; reader.js shows the open book.
+// An Update that would take chapters away, or that brings another book (book.js lossOf), asks first (2026-12-22, BR-2): Add
+// these chapters · Add as a book of its own · Replace, with what loses nothing first; the window closed: nothing changes.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const st = { win: null, mode: "list", plan: null, prog: null, busy: false, armed: "", armedAt: 0, status: "", renaming: "", options: "", news: new Set(), need: 0, free: null };
+  const st = { win: null, mode: "list", plan: null, prog: null, busy: false, armed: "", armedAt: 0, status: "", renaming: "", options: "", news: new Set(), need: 0, free: null, loss: null };
   const fmt = (n) => Number(n || 0).toLocaleString("en-US");
   const MB = (n) => (n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` : MODELS.MB(n));
   const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -6647,7 +6933,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     r.appendChild(open);
     const acts = h("div", "libacts");
     const armed = st.armed === b.id && Date.now() - st.armedAt < 8000;
-    const upd = btn("libact", "Update", () => OPENER.open(upd, { replace: b.id }), `Replace "${b.title}" with new files (your place in it is kept)`);
+    const upd = btn("libact", "Update", () => OPENER.open(upd, { replace: b.id }), `Bring new files for "${b.title}": new chapters, or a newer copy (asked first when chapters would go)`);
     acts.append(btn("libact", "Rename", () => { st.renaming = b.id; st.armed = ""; render(); }), upd,
       btn("libact libdel" + (armed ? " armed" : ""), armed ? "Delete now?" : "Delete", () => del(b)));
     // Per-book options, changeable any time (Jon: never locked): a grid book's Read across time. Join /
@@ -6710,15 +6996,11 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const need = books.reduce((n, s) => n + s.bytes, 0) * 2;        // as the preview's own line reckons it
     try { const e = await navigator.storage.estimate(); return need <= (e.quota || 0) - (e.usage || 0); } catch (e) { return true; }
   }
-  async function pick(files, opts) {
-    files = Array.from(files || []);
-    if (!files.length || st.busy) return null;
-    open();
-    say("Looking at the files…");
-    let plan;
-    try { plan = await BOOK.plan(files, opts); }
-    catch (e) { say(e.message, true); log("book", `nothing to add: ${e.message}`); st.mode = "list"; render(); return null; }
-    plan.files = files;
+  // The plan of a choice, with what was asked of it kept (opts: note, place, replace, cloud), so another way of reading the
+  // same choice (the preview's switches, replan) is still the same Update (BR-22).
+  async function planOf(files, opts) {
+    const plan = await BOOK.plan(files, opts);
+    plan.files = files; plan.opts = opts || {};
     plan.note = (opts && opts.note) || "";
     plan.place = (opts && opts.place) || null;
     // Update (the Library's button): the first book of the choice replaces that book, under its own title.
@@ -6726,14 +7008,25 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       const old = BOOK.books.find((b) => b.id === opts.replace);
       if (old && plan.books.length) {
         if (plan.books.length > 1) plan.note = [plan.note, `the choice holds ${plan.books.length} books: the first one updates "${old.title}"`].filter(Boolean).join("; ");
-        plan.books = [Object.assign(plan.books[0], { existing: old.id, existingTitle: old.title, title: old.title })];
+        plan.books = [Object.assign(plan.books[0], { existing: old.id, existingTitle: old.title, title: old.title, update: true })];
+        BOOK.likeStored(plan.books[0], old);
         plan.loose = false;
       }
     }
+    return plan;
+  }
+  async function pick(files, opts) {
+    files = Array.from(files || []);
+    if (!files.length || st.busy) return null;
+    open();
+    say("Looking at the files…");
+    let plan;
+    try { plan = await planOf(files, opts); }
+    catch (e) { say(e.message, true); log("book", `nothing to add: ${e.message}`); st.mode = "list"; render(); return null; }
     // A book whose name is already in the Library updates it, said and done at once when the person said "keep" already
     // (Jon, 2026-11-13, Q1: the message says it updates the book; no preview to answer).
     const direct = !!(opts && opts.direct) && plan.books.length === 1 && !plan.loose && (await room(plan.books));
-    if (direct && plan.books[0].existing) say(`Updating "${plan.books[0].existingTitle}" in your Library (your place in it is kept)…`);
+    if (direct && plan.books[0].existing) say(`Updating "${plan.books[0].existingTitle}" in your Library…`);
     if (st.busy) return null;                  // (another import began while the room was asked for)
     st.plan = plan;
     st.mode = "preview";
@@ -6743,7 +7036,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return null;
   }
   async function replan(opts) {
-    try { const p = await BOOK.plan(st.plan.files, opts); p.files = st.plan.files; p.note = st.plan.note; p.separate = !!opts.separate; st.plan = p; }
+    try { const p = await planOf(st.plan.files, Object.assign({}, st.plan.opts, opts)); p.separate = !!opts.separate; st.plan = p; }
     catch (e) { say(e.message, true); }
     render();
   }
@@ -6776,7 +7069,15 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       const tick = h("input"); tick.type = "checkbox"; tick.checked = s.skip !== true; tick.setAttribute("aria-label", "Add this book");
       tick.addEventListener("change", () => { s.skip = !tick.checked; fit(); });
       const name = h("input", "libname"); name.type = "text"; name.value = s.title; name.maxLength = 120; name.setAttribute("aria-label", "Book title");
-      name.addEventListener("input", () => { s.title = name.value; });
+      // Another name typed for a book that would update a stored one makes it a book of its own (not in an Update of a named
+      // book, where it is a new name); the stored one's name typed again, the update again (BR-2).
+      name.addEventListener("input", () => {
+        s.title = name.value;
+        if (s.update || !s.existingTitle) return;
+        if (!s.stored) s.stored = s.existing;
+        s.existing = name.value.trim().toLowerCase() === s.existingTitle.trim().toLowerCase() ? s.stored : null;
+        repl.hidden = !s.existing;
+      });
       top.append(tick, name);
       r.appendChild(top);
       const what = s.numbered ? `${fmt(s.files)} chapter files numbered ${CHAPTER.number(s.paths[0])}-${CHAPTER.number(s.paths[s.paths.length - 1])}`
@@ -6785,7 +7086,10 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
         : s.grid ? `${fmt(s.files)} files in ${fmt(s.sections)} sections (topics × eras: a chapter per era), in folder order`
         : s.sections ? `${fmt(s.files)} files in ${fmt(s.sections)} sections, a chapter each, in folder order` : `${fmt(s.files)} files, a chapter each, in name order`;
       r.appendChild(h("div", "libsub", what));
-      if (s.existing) r.appendChild(h("div", "libsub librepl", `This updates "${s.existingTitle}" in your Library (your place in it is kept).`));
+      const repl = h("div", "libsub librepl", `This updates "${s.existingTitle}" in your Library.${s.update ? "" : " For a book of its own, give it another name."}`);
+      repl.hidden = !s.existing;
+      if (s.existingTitle) r.appendChild(repl);
+      if (s.leftOut && s.leftOut.length) r.appendChild(h("div", "libsub libleft", leftText(s.leftOut)));
       // Advanced (Jon, 2026-10-21): the extra switches for this book behind one button, the preview
       // itself staying plain. Join wrapped lines (plain documents), Split into parts (a long single file
       // with no headings), Read across time (a grid book). A numbered book has none, so no button.
@@ -6845,6 +7149,36 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     fit();
   }
 
+  const leftText = (names) => `Left out, with no chapter number: ${names.join(", ")}.`;
+
+  // ---- The question before chapters go (BR-2) --------------------------------------------------------
+  // Everything is read, nothing is changed yet; the answer goes back to book.js: "add", "both", "replace" or "cancel".
+  function ask(loss) {
+    if (test()) return Promise.resolve("replace");      // (the test pages that ask no names: as before)
+    open();
+    return new Promise((res) => {
+      st.loss = Object.assign({ done: (a) => { st.loss = null; st.mode = "progress"; render(); res(a); } }, loss);
+      st.mode = "ask";
+      render();
+    });
+  }
+  function renderAsk(body) {
+    const L = st.loss, box = h("div", "lib libask");
+    const n = (k) => `${fmt(k)} chapter${k === 1 ? "" : "s"}`;
+    box.appendChild(h("div", "libh", L.other ? `Is this really "${L.title}"?` : `Keep all chapters of "${L.title}"?`));
+    box.appendChild(h("div", "libsub libaskhave", `In your Library: ${n(L.had)}. In the new files: ${n(L.comes)}.`));
+    if (L.other) box.appendChild(h("div", "libsub", "Most chapter titles are different: it looks like another book."));
+    if (L.gone) box.appendChild(h("div", "libsub libaskgone", `${n(L.gone)} of yours ${L.gone === 1 ? "is" : "are"} not in the new files: ${L.names.map((t) => `"${t}"`).join(", ")}${L.gone > L.names.length ? ", …" : ""}`));
+    const btns = h("div", "libbtns libaskbtns");
+    const way = (key, text, sub) => { const b = btn("libbtn", text, () => L.done(key)); b.dataset.way = key; btns.append(b, h("div", "libsub", sub)); };
+    if (L.canAdd) way("add", "Add these chapters", `Keeps yours and adds the new ones: ${n(L.after)} then. A chapter that is in both is taken from the new files.`);
+    way("both", "Add as a book of its own", "Both books stay in your Library.");
+    way("replace", "Replace", `Only the new ${n(L.comes)} stay${L.comes === 1 ? "s" : ""}${L.gone ? `; ${n(L.gone)} go${L.gone === 1 ? "es" : ""}` : ""}.`);
+    way("cancel", "Cancel", "Nothing changes.");
+    box.appendChild(btns);
+    body.replaceChildren(box);
+  }
+
   // ---- Adding --------------------------------------------------------------------------------------
   // Resolves to { added: [summaries], failed: [messages] }.
   async function add() {
@@ -6857,6 +7191,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     st.prog = { book: 0, of: chosen.length, text: "Starting…", frac: 0 };
     render();
     const added = [], failed = [], notes = [];
+    let calm = false;                             // the person chose to change nothing: said, not in red
     const t0 = Date.now();
     for (let k = 0; k < chosen.length; k++) {
       const s = chosen[k];
@@ -6864,7 +7199,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       // Replacing the OPEN book: the reading stops first (D9), as its chapters are about to change.
       if (s.existing && s.existing === BOOK.current && globalThis.PLAYER && PLAYER.state !== "stopped") { PLAYER.stop(); log("page", "the reading was stopped: the open book is being replaced"); }
       try {
-        const r = await BOOK.importBook(s, (text, frac) => { st.prog.text = text; st.prog.frac = frac; progress(); }, p.zips);
+        const r = await BOOK.importBook(s, (text, frac) => { st.prog.text = text; st.prog.frac = frac; progress(); }, p.zips, ask);
         added.push(r);
         const more = (list, n) => list.slice(0, n).join("; ") + (list.length > n ? `; ${list.length - n} more in the log` : "");
         if (r.duplicates) notes.push(`${r.duplicates} chapter number${r.duplicates > 1 ? "s" : ""} appeared twice: ${more(r.dupNames || [], 2)}`);
@@ -6873,12 +7208,15 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
         if (s.kind === "split" || s.kind === "epub") notes.push(`"${r.title}": ${r.how}`);
         if (s.kind === "epub" && r.info && r.info.length) notes.push(more(r.info, 3));
         if (r.join) notes.push(`"${r.title}": wrapped lines joined`);
-        if (r.replaced) notes.push(`"${r.title}" was updated in your Library; your place in it is kept`);
+        if (r.replaced) notes.push(`"${r.title}" was updated in your Library: ${r.had === r.chapters ? `${fmt(r.chapters)} chapters, as before` : `it had ${fmt(r.had)} chapters, now ${fmt(r.chapters)}`}${r.place ? (r.place.kept ? "; your place in it is kept" : `; the chapter you were in (${r.place.was}) is not in it, so you are at the nearest one: ${r.place.now}`) : ""}`);
+        else if (r.answer === "both") notes.push(`"${r.title}" is a book of its own beside "${s.existingTitle}"`);
+        if (r.leftOut && r.leftOut.length) notes.push(leftText(r.leftOut).slice(0, -1));
         if (p.place && !r.replaced) BOOK.putPos(r.id, p.place);    // Add to Library: the place reached in the quick read
         if (r.gridNote) notes.push(r.gridNote);
         if (BOOK.current && BOOK.current === r.id) await READER.openBook(r.id, { quiet: true });   // the open book's chapters changed: show them again
       } catch (e) {
         failed.push(e.message);
+        if (e.cancelled) calm = true;
         if (/was stopped/.test(e.message)) { for (const rest of chosen.slice(k + 1)) failed.push(`"${rest.title}" was not added (stopped).`); break; }
       }
     }
@@ -6890,7 +7228,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     if (added.length) line.push(`Added ${added.map((r) => `${r.title}: ${fmt(r.chapters)} chapter${r.chapters === 1 ? "" : "s"}`).join("; ")} in ${Number(secs) < 0.1 ? "under a second" : secs + " s"}.`);
     if (failed.length) line.push(failed.join(" "));
     if (notes.length) line.push(notes.join("; ") + ".");
-    say(line.join(" "), !!failed.length && !added.length);
+    say(line.join(" "), !!failed.length && !added.length && !calm);
     st.news = new Set(added.map((r) => r.id));
     if (added.length) READER.noteAdded(added);
     // Jon, 2026-10-20: the book just added opens (the first, when several came in), even over an open
@@ -6937,19 +7275,20 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     if (!st.win) return;
     const body = st.win.body;
     if (st.mode === "preview" && st.plan) renderPreview(body);
+    else if (st.mode === "ask" && st.loss) renderAsk(body);
     else if (st.mode === "progress") renderProgress(body);
     else renderList(body);
   }
   function open() {
     if (st.win) { FLOAT.open("library"); return st.win; }
-    st.win = FLOAT.open("library", { title: "Open", width: 440, height: 560, onClose: () => { st.win = null; st.renaming = ""; st.armed = ""; if (st.mode === "preview") { st.plan = null; st.mode = "list"; } } });
+    st.win = FLOAT.open("library", { title: "Open", width: 440, height: 560, onClose: () => { st.win = null; st.renaming = ""; st.armed = ""; if (st.mode === "preview") { st.plan = null; st.mode = "list"; } else if (st.mode === "ask" && st.loss) st.loss.done("cancel"); } });
     render();
     log("page", `the Open window (${BOOK.books.length} book${BOOK.books.length === 1 ? "" : "s"})`);
     return st.win;
   }
 
   $("open").addEventListener("click", () => { if (st.win && st.mode === "list") st.win.close(); else open(); });
-  READER.onChange((what) => { if ((what === "book" || what === "chapter" || what === "order") && st.win && st.mode === "list") render(); });
+  READER.onChange((what) => { if ((what === "book" || what === "chapter" || what === "order" || what === "books") && st.win && st.mode === "list") render(); });
 
   globalThis.LIBRARY = {
     open, pick, add, render, working,
@@ -6958,6 +7297,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     get mode() { return st.mode; },
     get status() { return st.status; },
     get plan() { return st.plan; },
+    get loss() { return st.loss; },          // the question being asked (BR-2), or null: { had, comes, gone, other, canAdd, after, done(answer) }
     say,
   };
 })();
@@ -7180,7 +7520,8 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     wsProtocols() { const p = this._pass(); return p ? ["relay", "pass." + p] : ["relay"]; }
     ws(service, path) { return new WebSocket(this.wsUrl(service, path), this.wsProtocols()); }
     _off() { return { ok: false, status: 0, data: null, why: this.where.why || "the cloud is off", kind: "off" }; }
-    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known)
+    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known).
+    // timeout: until the answer begins; reading its body is the page's own (call() below counts to the end).
     async fetch(service, path, opts) {
       opts = Object.assign({}, opts || {});
       const timeout = opts.timeout || 0; delete opts.timeout;
@@ -7228,14 +7569,28 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       }
       return opts;
     }
-    // call: a program's request with a JSON answer: { ok, status, data, why, kind }
+    // call: a program's request with a JSON answer: { ok, status, data, why, kind }. timeout counts until the whole
+    // answer is here: one that stalls after its first bytes (a phone changing networks) ends too (2026-12-22, PR-12).
     async call(service, path, opts) {
       opts = this._body(opts);
-      const ms = opts.timeout || 0;
-      let r;
-      try { r = await this.fetch(service, path, opts); }
-      catch (err) { return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off(); }
-      return this._result(r);
+      const ms = opts.timeout || 0, given = opts.signal; delete opts.timeout;
+      let ac = null, timer = 0, late = false;
+      const off = () => ac.abort();
+      if (ms) {
+        ac = new AbortController();
+        timer = setTimeout(() => { late = true; ac.abort(); }, ms);
+        if (given) { if (given.aborted) ac.abort(); else given.addEventListener("abort", off, { once: true }); }
+        opts.signal = ac.signal;
+      }
+      try {
+        let r;
+        try { r = await this.fetch(service, path, opts); }
+        catch (err) {
+          if (late) this._recheck().catch(() => {});
+          return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off();
+        }
+        return await this._result(r);
+      } finally { clearTimeout(timer); if (given && ac) given.removeEventListener("abort", off); }
     }
     // api: the relay's own request /relay/<path>: { ok, status, data, why, kind, current }. current: this browser
     // still holds the pass the request carried (false: its sign-in changed meanwhile, the answer is about the old one).
@@ -7406,10 +7761,11 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     // ---- keep checking (only while the page wants it) ----
     watch(everyMs) {
       everyMs = everyMs || 15000;
-      let stopped = false, timer = 0, fails = 0;
+      let stopped = false, timer = 0, fails = 0, busy = false;
       const tick = async () => {
-        if (stopped) return;
-        const r = await this.ping();
+        if (stopped || busy) return; // (an "online" event during a check must not start a second round of checks)
+        busy = true;
+        const r = await this.ping().finally(() => { busy = false; });
         fails = r.ok ? 0 : fails + 1;
         const wait = r.ok ? everyMs : Math.min(30000, 1000 * 2 ** Math.min(fails - 1, 5));
         if (!stopped) timer = setTimeout(tick, wait * (0.9 + Math.random() * 0.2));
@@ -7447,7 +7803,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
    origin, local file pages), and refuses to run inside any other site (location.ancestorOrigins). */
 (function (root) {
   "use strict";
-  const VERSION = 4;
+  const VERSION = 5;
   const MIN_W = 320, MIN_H = 220, MARGIN = 8, HEAD = 40;
   const SHEET = "(max-width: 640px), (max-height: 480px) and (pointer: coarse)";
   const KEY = "wk-win:";
@@ -7673,7 +8029,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
           else if (d.type === "error") end(reject, new Error(d.why || "The file manager could not give the files."));
         };
         const req = { wk: 1, type: "pick", version: VERSION, accept: accepts(o.accept), multiple: !!o.multiple, files: o.files !== false, folder: o.folder || false,
-          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60),
+          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60), refs: !!o.refs,
           keep: o.keep && o.keep.label ? { label: String(o.keep.label).slice(0, 80) } : null, start: String(o.start || "").slice(0, 400) };
         if (save) Object.assign(req, { accept: [], multiple: false, files: false, folder: false, keep: null, save });
         win.post(req, [ch.port2]);
@@ -7695,6 +8051,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     return { kind: "save", folderId: s(d.folderId), folder: s(d.folder), path: s(d.path), name: s(d.name), replace: !!d.replace };
   }
   function result(d) {
+    if (d.kind === "refs") return { kind: "refs", items: Array.isArray(d.items) ? d.items : [], keep: !!d.keep }; // refs: what was chosen, not its content
     const files = Array.isArray(d.files) ? d.files : [];
     const paths = Array.isArray(d.paths) ? d.paths : files.map((f) => f.name);
     const ids = files.map((f, i) => (Array.isArray(d.ids) && typeof d.ids[i] === "string" ? d.ids[i] : ""));
@@ -7735,11 +8092,15 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // Escape the page inside did not use: the window closes (the page's own listeners run first, on document).
   root.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.defaultPrevented && autoEscape && inWindow) child.escape(); });
 
+  // A phone's sheet is a step of its own in the history (Back closes it). When someone leaves through the sheet to another
+  // program that step stays behind, and coming back here Back did nothing at first: the page goes over it (kit 5, FM-34).
+  try { if (history.state && history.state.wkSheet) history.back(); } catch (e) {}
+
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* apps-button.js 1.54, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.62, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -7762,7 +8123,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   function builtIn() {
     if (ran || root.AppsKit) return;
     ran = true;
-/* apps-button.js 1.54: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.62: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -7773,8 +8134,13 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
    made to clash with any page, because it is the way out of this program into another. Then a plain divider (Jon,
    2026-11-07: only the button stands out): 1 px in the bar's own text colour, faint, so it blends with each app's bar.
    A click opens the Apps menu (the launcher, cool-tools/apps/) in a floating window (the window kit; a full-screen
-   sheet on a phone); a second click closes it. The menu marks the program named by app="...". When the menu cannot
-   load (this device offline, the site down), the window says so in plain words, with Try again.
+   sheet on a phone); a second click closes it, and so does a press beside it, which presses nothing under it (Jon's
+   rule for menus, 2026-11-12). The menu marks the program named by app="...". When the menu cannot load (this device
+   offline, the site down), the window says so in plain words, with Try again.
+
+   The version (2026-12-22, on the live site only): a page that shows no version line of its own gets one in its bar
+   from this button ("V1.0.29 · updated Dec 11, 2026, 2:05 PM · 12 minutes ago"), and every page is told when a newer
+   version was published while it stood open: the line becomes "New version ...: tap to reload" (never by itself).
 
    Attributes:
      app="<id>"         this program's id in app-kit\programs.json: the menu marks it "You are here"
@@ -7790,11 +8156,11 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
    Focus: when the menu closes, the focus goes back to the page, not to the button, so the page's own keys work at
    once (Space would press the button again); the button stays in the Tab order.
    Script: AppsKit.open({ app }), AppsKit.close(), AppsKit.window (the open menu's window, or null),
-   AppsKit.launcher (the menu's address), AppsKit.VERSION. */
+   AppsKit.launcher (the menu's address), AppsKit.VERSION, AppsKit.version (on the live site: .own, .look() asks now). */
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.54";
+  const VERSION = "1.62";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -7805,6 +8171,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const site = SITES.find((s) => href.startsWith(s)) || SITES[0];
     return site + "apps/";
   })();
+  const LIVE = (() => { try { return SITES.some((s) => root.location.href.startsWith(s)); } catch (e) { return false; } })();
   const W = 460, H = 780;        // the menu window's first size (less on a short screen); the window kit remembers
                                  // what the person makes it
   const NAME = "apps";           // its key in the window kit (localStorage wk-win:apps); the same in every program
@@ -7880,7 +8247,28 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     if (btn) btn.setAttribute("aria-expanded", "true");
     current = watch(win, href);
     current.arm();
+    shield(win);
     return win;
+  }
+  // A press beside the menu only closes it: a see-through layer lies over the page, just under the window (the window
+  // kit's windows start at 2147482001). It stays until that press's click has come and been stopped, because a tap's
+  // click goes to whatever is under the finger when it lifts. While the account page is in the window (a name or a
+  // password may be half typed) the layer is away.
+  function shield(win) {
+    const el = document.createElement("div");
+    el.className = "apps-shield";
+    el.style.cssText = "position:fixed;inset:0;z-index:2147482000;background:transparent;margin:0;padding:0;border:0";
+    let pressed = false, t = 0;
+    const gone = () => { clearTimeout(t); el.remove(); };
+    const eat = (e) => { e.preventDefault(); e.stopPropagation(); };
+    el.addEventListener("pointerdown", (e) => { eat(e); if (pressed) return; pressed = true; win.close(); t = setTimeout(gone, 1500); });
+    el.addEventListener("pointerup", eat);
+    el.addEventListener("pointercancel", gone);
+    el.addEventListener("click", (e) => { eat(e); gone(); });
+    el.addEventListener("contextmenu", (e) => { eat(e); gone(); });
+    if (win.on) win.on("title", (m) => { el.style.display = m && m.text && m.text !== "Apps" ? "none" : ""; });
+    win.closed.then(() => { if (!pressed) gone(); });
+    document.body.appendChild(el);
   }
   function close() { if (current) current.win.close(); }
   // The window kit gives the focus back to what had it when the menu opened, which is this button (the click put it
@@ -7951,6 +8339,116 @@ p{margin:0;max-width:30em;color:#b8c4dc}p:empty{display:none}.f{font-size:13.5px
 button{all:unset;box-sizing:border-box;margin-top:8px;padding:10px 20px;border-radius:10px;background:#ffd23d;color:#05060c;font-weight:700;cursor:pointer}
 button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff;outline-offset:2px}`;
 
+  // ---- the version: the line for a page that has none, and "New version" for every page --------------------------------
+  // The page's own version is read from what its build wrote into it; the published one from version.json beside it.
+  const NUM = /(\d+)\.(\d+)(?:\.(\d+))?/;
+  const numbers = (s) => { const m = NUM.exec(String(s || "")); return m ? [+m[1], +m[2], +(m[3] || 0)] : null; };
+  const newer = (a, b) => { for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
+  function ownVersion() {
+    const attr = (sel, name) => { const e = document.querySelector(sel); return e ? e.getAttribute(name) : ""; };
+    const words = (sel) => { const e = document.querySelector(sel); return e && e.textContent.length < 120 ? e.textContent : ""; };
+    const from = [attr('meta[name="app-version"]', "content"), attr(".verbar[data-v]", "data-v"), attr("html[data-version]", "data-version"),
+      attr("body[data-version]", "data-version"), attr("[data-build]", "data-build"), words(".verbar .ver"), words("header .ver"), words("p.ver")];
+    for (const s of from) if (numbers(s)) return s;
+    // no mark of its own: the comment at the top of the page (Feel-o-Meter V1.0.5 (built ...) or its script
+    // (VERSION = "1.0.5": three numbers, so never a kit's own)
+    for (const n of [...document.childNodes, ...document.head.childNodes]) if (n.nodeType === 8) { const m = /\bV\d+\.\d+\.\d+/.exec(n.data.slice(0, 300)); if (m) return m[0]; }
+    for (const s of document.scripts) if (!s.src) { const m = /\bVERSION\s*=\s*"(V?\d+\.\d+\.\d+)"/.exec(s.textContent); if (m) return m[1]; }
+    return "";
+  }
+  // "2026-12-05 12:37 PM", the PC's clock, read as this device's (as versions.js does)
+  function builtAt(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2}) ([AP])M$/.exec(String(s || "").trim());
+    return m ? new Date(+m[1], +m[2] - 1, +m[3], (+m[4] % 12) + (m[6] === "P" ? 12 : 0), +m[5]).getTime() : 0;
+  }
+  function lineText(v, at, short) {
+    if (!at) return v;
+    const d = new Date(at), s = Math.max(0, Math.round((Date.now() - at) / 1000));
+    const [n, word, abbr] = s < 60 ? [s, "second", "s"] : s < 3600 ? [Math.floor(s / 60), "minute", "min"] : s < 86400 ? [Math.floor(s / 3600), "hour", "h"] : [Math.floor(s / 86400), "day", "d"];
+    const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), day = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    return short ? `${v} \u00b7 ${s < 86400 ? time : day} \u00b7 ${n} ${abbr} ago` : `${v} \u00b7 updated ${day}, ${time} \u00b7 ${n} ${word}${n === 1 ? "" : "s"} ago`;
+  }
+  const LINE_CSS = "flex:0 0 100%;order:99;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:0;border:0;font-size:11.5px;line-height:1.25;font-weight:400;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.72;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none";
+  const EVERY = 5 * 60000, SOON = 45000;
+  let verStarted = false;
+  function version(btn) {
+    if (verStarted || !LIVE || inFrame()) return;
+    verStarted = true;
+    const go = () => { try { versionStart(btn); } catch (e) { console.warn("apps-button: the version line: " + e); } };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  }
+  function versionStart(btn) {
+    let own = ownVersion(), line = document.querySelector(".verbar"), mine = null, small = null, at = 0, last = 0, note = null;
+    const shown = () => (/^\d/.test(own) ? "V" + own : (/V?\d+\.\d+(\.\d+)?/.exec(own) || [own])[0]);
+    const bar = btn.parentElement;
+    const wrap = () => { if (getComputedStyle(bar).display.includes("flex")) { bar.style.flexWrap = "wrap"; bar.style.height = "auto"; } };
+    function row() {   // a row of its own, the last thing in the bar
+      mine = document.createElement("div");
+      mine.className = "verbar apps-verbar";
+      mine.title = "This page's version, when it was made and how long ago";
+      mine.style.cssText = LINE_CSS;
+      mine.textContent = own ? shown() : "\u00a0";
+      wrap();
+      bar.append(mine);
+      line = mine;
+      root.dispatchEvent(new Event("resize"));   // a page that measured its bar measures it again
+    }
+    if (!line) {
+      // a bar that has its version as a word under the name (Thaw, Mayhem): that word grows into the line, when it fits
+      small = bar.querySelector(".ver");
+      if (small) line = small; else row();
+    }
+    const draw = () => {
+      if (!mine && !small) return;
+      const t = lineText(shown(), at, !!small || root.innerWidth <= 720 || bar.clientWidth < 480);
+      if (own && line.textContent !== t) line.textContent = t;
+      if (small && (document.documentElement.scrollWidth > root.innerWidth || bar.scrollWidth > bar.clientWidth + 1 || small.scrollWidth > small.clientWidth + 1)) {
+        small.style.setProperty("display", "none", "important");
+        small = null;
+        row();
+        draw();
+      }
+    };
+    const key = "apps-reloaded:" + location.pathname;
+    function tell(v) {
+      if (note) { note.dataset.v = v; return; }
+      note = document.createElement("div");
+      note.className = "apps-newver";
+      note.style.cssText = LINE_CSS + ";opacity:1;overflow:visible;padding:2px 0 3px";
+      note.innerHTML = `<button type="button" style="all:unset;box-sizing:border-box;position:relative;display:inline-block;max-width:100%;padding:3px 14px;border-radius:99px;background:#ffd23d;color:#05060c;font:700 13px/1.35 'Segoe UI',system-ui,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation"></button>`;
+      note.dataset.v = v;
+      const b = note.firstChild;
+      // (the reload just now brought the old page once more: the new one is still on its way through GitHub)
+      let was = "";
+      try { was = sessionStorage.getItem(key) || ""; } catch (e) {}
+      b.textContent = was === v ? "New version is on its way: tap to try again" : "New version: tap to reload";
+      b.title = `Version ${v} is out; this page is ${shown()}`;
+      b.addEventListener("click", () => { try { sessionStorage.setItem(key, note.dataset.v); } catch (e) {} b.textContent = "Loading the new version\u2026"; location.reload(); });
+      if (small) { wrap(); bar.append(note); } else line.after(note);   // (a word under the name has no room for it: a row of its own)
+      line.style.setProperty("display", "none", "important");
+    }
+    async function look() {
+      last = Date.now();
+      let j = null;
+      try { const r = await fetch(new URL("version.json", location.href.split("#")[0].split("?")[0]).href + "?t=" + last, { cache: "no-store" }); if (r.ok) j = await r.json(); } catch (e) {}
+      if (!j || !numbers(j.version)) return;
+      if (!numbers(own)) own = String(j.version);   // a page that does not know its version: what is published now
+      const a = numbers(own), b = numbers(j.version);
+      if (newer(b, a)) tell(String(j.version));
+      else if (!newer(a, b)) { at = builtAt(j.built); draw(); try { sessionStorage.removeItem(key); } catch (e) {} }
+    }
+    draw();
+    look();
+    let tick = 0;
+    const beat = () => { clearTimeout(tick); if (!document.hidden) draw(); tick = setTimeout(beat, at && Date.now() - at < 60000 ? 1000 : 15000); };
+    setTimeout(beat, 1500);
+    setInterval(() => { if (!document.hidden && Date.now() - last >= EVERY - 1000) look(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { draw(); if (Date.now() - last > SOON) look(); } });
+    root.addEventListener("pageshow", (e) => { if (e.persisted) look(); });
+    root.addEventListener("resize", draw);
+    api.version = { get own() { return shown(); }, look, get note() { return note; } };
+  }
+
   // ---- the element ------------------------------------------------------------------------------------------------
   class AppsButton extends HTMLElement {
     static get observedAttributes() { return ["stack"]; }
@@ -7969,7 +8467,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       for (const t of ["keydown", "keypress", "keyup"]) this._btn.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
       this._paint();
     }
-    connectedCallback() { if (inFrame() && !this.hasAttribute("in-frame")) this.style.display = "none"; }
+    connectedCallback() { if (inFrame() && !this.hasAttribute("in-frame")) this.style.display = "none"; version(this); }
     attributeChangedCallback() { this._paint(); }
     _paint() { this._style.textContent = CSS + stackCss(this.getAttribute("stack")); }
     focus(o) { this._btn.focus(o); }
@@ -8002,7 +8500,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* cloud-kit.js 1: every program opens and saves through the Cloud File Manager with this one script.
+/* cloud-kit.js 2: every program opens and saves through the Cloud File Manager with this one script.
    ONE source: Projects\file-manager\kit\cloud-kit.js. A program's build copies it in after relay-client.js (3) and
    window-kit.js; never edit a copy. How to use it, with an example to copy: kit\CLOUD-KIT.md.
 
@@ -8017,6 +8515,11 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
      await cloud.rename(doc, "Garage");   await cloud.list();
      await cloud.data.get("settings");    await cloud.data.set("settings", value);    // small things that follow the person
      <cloud-status></cloud-status>                 // the dot and the few words, in the program's bar
+     // a program that works on people's own files (the Text editor, the Table reader):
+     const [f] = (await cloud.files.open({ anchor: button, accept: [".txt"] })) || [];   // { ref } or { file }
+     const got = await cloud.files.load(f.ref);    // { ok, ref, size, stream(), bytes() }
+     const r = await cloud.files.save(got.ref, text);   // asks when it was changed elsewhere; r.ref is the new version
+     await cloud.files.saveAs(text, { name: "New file.txt" });
 
    What it holds to (each has a test in test\cloud-kit.test.mjs):
    - A save goes into this browser first (IndexedDB "cloud-kit"), then to the cloud as that day's file. The cloud off,
@@ -8030,7 +8533,8 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
    Nothing here throws for a failure it expects: results carry ok and why, and cloud.state says where things stand. */
 (function (root) {
   "use strict";
-  const VERSION = 1;
+  const VERSION = 2;
+  const F_SINGLE = 16 * 1048576, F_PIECE = 8 * 1048576; // a file goes up in one request, or in pieces
   const DB = "cloud-kit", SEP = "\n", HIGH = String.fromCharCode(0xffff);
   const SAVE_AFTER = 1500, SAVE_MAX = 8000, SEEN_EVERY = 60000, RETRY = [5000, 10000, 20000, 30000], NOTE_MS = 15000, KEEP_DOCS = 12;
   const KEY = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}$/;
@@ -8050,6 +8554,17 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     clashTab: (n) => `“${n}” was changed in another tab too. Both versions are kept.`,
     taken: (n) => `There is already a document named “${n}”.`,
     savedAs: (was, now) => `Saved as “${now}”: there is already a document named “${was}”.`,
+    fileGone: "That file is not in the Cloud File Manager any more.", fileChanged: "The file was changed meanwhile.", noRight: "You may not change this file.",
+    lost: "The PC lost part of the file on the way. Save again.", nameTaken: (n) => `There is already a file named “${n}”.`,
+    // the question every program asks when a file is not what it was (files.save, files.saveAs): the answer that loses nothing first
+    ask: {
+      changed: { title: (n) => `“${n}” was changed`, text: (when) => `It was changed ${when || "meanwhile"}, on another device or by another program, after you opened it here.`,
+        rows: () => [["keep", "Keep both", "Yours is saved beside it, with a number in its name"], ["replace", "Replace it", "Yours takes its place; the other one goes into the trash"], ["theirs", "Open that one", "Yours is not saved"], ["", "Cancel", ""]] },
+      gone: { title: (n) => `“${n}” is not there any more`, text: () => "It was deleted after you opened it here.",
+        rows: () => [["replace", "Save it there again", ""], ["", "Cancel", "Then you can choose Save as"]] },
+      exists: { title: (n) => `“${n}” is there already`, text: () => "It appeared in that folder just now.",
+        rows: () => [["keep", "Keep both", "Yours gets a number in its name"], ["replace", "Replace it", "The one there goes into the trash"], ["", "Cancel", ""]] },
+    },
     cantOpen: (n, why) => `${n ? `“${n}”` : "That file"} could not be opened${why ? ": " + why : "."}`,
   };
 
@@ -8096,6 +8611,42 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     if (/^(\.|~\$)/.test(n) || /\.(tmp|part|partial|crdownload)$/i.test(n) || /^(desktop\.ini|thumbs\.db)$/i.test(n)) return "That name cannot be used. Choose another.";
     if (/^(con|prn|aux|nul|conin\$|conout\$|com\d|lpt\d)$/i.test(n.split(".")[0].trim())) return "Windows keeps that name for itself. Choose another.";
     return "";
+  }
+  // a file's name: as badName, but longer ones are fine
+  const badFile = (n) => (n.length > 80 && n.length <= 255 ? badName(n.slice(-80)) : badName(n));
+  // ---- files (kit 2): small pieces ----
+  const versionOf = (etag) => { const x = String(etag || "").replace(/^W\//, "").replace(/"/g, ""), m = /^(.+-.+)-[0-9a-f]{8}$/.exec(x); return m ? m[1] : x; };
+  const uid24 = () => Array.from(root.crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const whenText = (ms) => {
+    const d = new Date(ms), time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    return d.toDateString() === new Date().toDateString() ? `at ${time}` : `on ${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} at ${time}`;
+  };
+  // the PC's answer about a file (item/<id>, an upload, a list) as the ref a program keeps
+  function refOf(d, signed) {
+    const it = d.item || {}, f = d.folder || null, path = String(it.path || it.name || ""), up = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
+    const where = (signed ? up || "Your files" : "Shared Folder" + (up ? "/" + up : "")).split("/").join(" › "); // a visitor's paths begin inside the Shared Folder
+    return { id: it.id || "", name: it.name || "", path, parent: it.parent || (f && f.id) || "", folder: f, where, size: it.size || 0, mtime: it.mtime || 0, version: it.version || "", writable: d.writable === undefined ? null : !!d.writable };
+  }
+  // what is saved, a piece at a time: take(n) gives the next n bytes (fewer at the end). text, bytes, a Blob, or { size, pieces }
+  async function sourceOf(what) {
+    if (what && !isBlob(what) && typeof what === "object" && what.pieces) {
+      const p = typeof what.pieces === "function" ? what.pieces() : what.pieces, it = (p[Symbol.asyncIterator] || p[Symbol.iterator]).call(p);
+      let left = null, at = 0;
+      return { size: what.size, async take(n) {
+        const out = new Uint8Array(n);
+        let fill = 0;
+        while (fill < n) {
+          if (!left || at >= left.length) { const s = await it.next(); if (s.done) break; left = s.value; at = 0; continue; }
+          const k = Math.min(n - fill, left.length - at);
+          out.set(left.subarray(at, at + k), fill);
+          fill += k; at += k;
+        }
+        return fill === n ? out : out.subarray(0, fill);
+      } };
+    }
+    const b = isBlob(what) ? what : new Blob([what]);
+    let at = 0;
+    return { size: b.size, async take(n) { const p = b.slice(at, at + n); at += p.size; return p; } };
   }
   function unique(name, taken) { // taken: lower-case names
     if (!taken.has(lower(name))) return name;
@@ -8274,6 +8825,8 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       this._tries = 0;
       this.state = { cloud: "checking", why: "", account: this.R.account(), saving: false, kept: 0, savedAt: 0, device: true, problem: "", signIn: false, unsaved: false, notice: "" };
       Object.assign(this.state, wordsFor(this.state));
+      this.files = { open: (o) => this._fileOpen(o), load: (id, o) => this._fileLoad(id, o), info: (id) => this.start().then(() => this._fileInfo(id)), save: (ref, what, o) => this._fileSave(ref, what, o),
+        saveAs: (what, o) => this._fileSaveAs(what, o), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder) };
       this.data = { get: (k) => this._dataGet(k), set: (k, v) => this._dataSet(k, v), update: (k, fn) => this._dataUpdate(k, fn) };
     }
 
@@ -8305,6 +8858,14 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       if (this._told.has(text) || !this._started) return;
       this._told.add(text);
       this._notice(text);
+    }
+    // Work that is on this device only: the browser is asked to keep it (without that it may clear it when the disk is
+    // full, and an iPhone after about a week without a visit). Asked once, and only when there is such work.
+    _persist() {
+      const s = root.navigator && root.navigator.storage;
+      if (this._persisted || !s || !s.persist) return;
+      this._persisted = true;
+      s.persisted().then((p) => p || s.persist()).catch(() => {});
     }
     _away() { return !!this._leaving || hidden(); }
     _owner() { const a = this.R.account(); return (a && a.id) || ""; }
@@ -8746,6 +9307,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       await this.start();
       const r = this._reach ? await this._push(doc) : { kind: "later" };
       const up = r.kind === "saved" || r.kind === "same";
+      if (!up && w.ok) this._persist();
       if (!up && !w.ok) { this._set({ unsaved: true }); this._refused(); } // neither the cloud nor this browser has it
       await this._count();
       if (!up) this._later();
@@ -9067,6 +9629,223 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       return root.WindowKit.open(this.accountPage, { title: W.account, name: "account", width: 440, height: 660 });
     }
 
+    // ---- files: any file of the Cloud File Manager, opened and saved in its place (kit 2, 2026-12-22) ----
+    // For a program that works on people's own files (the Text editor, the Table reader), not on documents of its own.
+    // A file is known by its ref: { id, name, path, parent, folder, where, size, mtime, version, writable }. version is the
+    // one that was opened: a save replaces the file only while it is still that one, else the person is asked.
+    // Nothing here throws: { ok: false, kind, why } says what went wrong. kind: "off" (the PC does not answer), "gone",
+    // "no-right", "cancelled" (the person closed the question or the chooser), "stopped" (o.signal), "theirs" (the person
+    // wants the other version: ref is it), or the PC's own word.
+
+    // info: a file by its id, as it is at this moment (an id from before a rename or a move gives the file with its new one).
+    async _fileInfo(id) {
+      const r = await this.R.call("files", "item/" + q(id), { timeout: 15000, cache: "no-store" });
+      if (!r.ok) return this._fileFail(r);
+      return { ok: true, ref: refOf(r.data, !!this._owner()), moved: !!r.data.moved };
+    }
+    _fileFail(r) {
+      if (r.status === 404) return { ok: false, kind: "gone", status: 404, why: sentence(r.why) || W.fileGone };
+      if (r.status === 401 || r.status === 403) return { ok: false, kind: r.kind === "private" ? "private" : "no-right", status: r.status, why: sentence(r.why) };
+      if (isLater(r)) { this._down(r.why); return { ok: false, kind: "off", status: r.status || 0, why: sentence(r.why) || W.off }; }
+      return { ok: false, kind: r.kind || "refused", status: r.status, why: sentence(r.why) || W.notInCloud, data: r.data };
+    }
+    // load: a file's content. { ok, ref, size, type, stream(), bytes({ onProgress }) }: stream() as often as wanted (each one
+    // reads it again), bytes() the whole of it. o.signal stops it.
+    async _fileLoad(id, o) {
+      o = o || {};
+      id = typeof id === "object" && id ? id.id : String(id || "").replace(/^#?open=/, "").split("/")[0];
+      if (!/^[0-9a-f]{20}$/.test(id)) return { ok: false, kind: "gone", why: W.fileGone };
+      await this.start();
+      const get = () => this.R.fetch("files", "file/" + id, { cache: "no-store", signal: o.signal });
+      let res, info;
+      try { [res, info] = await Promise.all([get(), this._fileInfo(id)]); }
+      catch (e) {
+        if (o.signal && o.signal.aborted) return { ok: false, kind: "stopped", why: "" };
+        this._down("");
+        return { ok: false, kind: "off", why: W.off };
+      }
+      if (!res.ok) { const j = await res.json().catch(() => null); return this._fileFail({ status: res.status, kind: (j && (j.kind || j.code)) || "", why: (j && j.why) || `the PC answered ${res.status}` }); }
+      const name = nameIn(res.headers.get("Content-Disposition")) || W.untitled, size = Number(res.headers.get("Content-Length")) || 0;
+      const ref = Object.assign({ id, name, path: name, parent: "", folder: null, where: "", mtime: 0, writable: null }, info.ok ? info.ref : {}, { size, version: versionOf(res.headers.get("ETag")) });
+      this._recent(ref.id, ref.name);
+      let first = res;
+      const stream = async () => {
+        const r = first || (await get());
+        first = null;
+        if (!r.ok) throw new Error(W.fileGone);
+        if (versionOf(r.headers.get("ETag")) !== ref.version) throw Object.assign(new Error(W.fileChanged), { kind: "changed" });
+        return r.body;
+      };
+      const bytes = async (b) => {
+        b = b || {};
+        const rd = (await stream()).getReader(), parts = [];
+        let got = 0, timer = 0, silent = false;
+        const arm = () => { clearTimeout(timer); timer = setTimeout(() => { silent = true; rd.cancel().catch(() => {}); }, 60000); }; // a minute without a byte: the connection is dead
+        try {
+          for (;;) {
+            arm();
+            const s = await rd.read();
+            if (silent) throw new Error("The PC stopped sending.");
+            if (s.done) break;
+            parts.push(s.value); got += s.value.length;
+            if (b.onProgress) b.onProgress(size ? got / size : 0, got, size);
+          }
+        } finally { clearTimeout(timer); }
+        if (size && got < size) throw new Error("The connection broke before the whole file was here."); // never a part of a file taken for all of it
+        const out = new Uint8Array(got);
+        let at = 0;
+        for (const p of parts) { out.set(p, at); at += p.length; }
+        return out;
+      };
+      return { ok: true, ref, size, type: res.headers.get("Content-Type") || "", stream, bytes };
+    }
+    // open: the same small chooser as cloud.open (Cloud File Manager, This device), for files as they are. A list, one entry
+    // for each: { ref } (load it with cloud.files.load) or { file } (from this device). null: closed.
+    async _fileOpen(o) {
+      o = o || {};
+      await this.start();
+      const accept = accepts(o.accept || []);
+      const rows = [{ id: "cloud", label: W.cloud, sub: this._reach ? "" : W.isOff, off: !this._reach, run: () => this._filePick(o, accept) },
+        { id: "file", label: W.device, run: () => pickFiles(false, accept, !!o.multiple).then((fs) => (fs && fs.length ? fs.map((file) => ({ file })) : null)) }];
+      return (await menu(o.anchor, rows)) || null;
+    }
+    async _filePick(o, accept) {
+      let got;
+      try {
+        got = await root.WindowKit.pick(this.fileManager, { app: this.app, host: this.name || document.title, accept, multiple: !!o.multiple, refs: true, start: typeof o.start === "string" ? o.start : "" });
+      } catch (e) { this._notice(W.cantOpen("", String((e && e.message) || e))); return null; }
+      if (!got) return null;
+      if (got.kind === "refs") return got.items.map((it) => ({ ref: Object.assign(refOf({ item: it }, !!this._owner()), { writable: null }) }));
+      return (got.files || []).map((file, i) => ({ file, ref: got.ids && got.ids[i] ? { id: got.ids[i], name: file.name, size: file.size } : undefined })); // a File Manager from before kit 2
+    }
+    // save: into the file it came from. what: text, bytes, a Blob, or { size, pieces } for something made piece by piece:
+    // pieces gives an iterable of Uint8Arrays (a function, so that it can be asked again), size is their exact sum.
+    // o: { onProgress(fraction), signal, empty: true (it is meant to be empty), ask }. { ok, ref (its new version), kept }.
+    // Changed elsewhere meanwhile: the person is asked, Keep both first (kept: true, and ref is the new file beside it).
+    async _fileSave(ref, what, o) {
+      o = o || {};
+      if (!ref || !ref.id) return { ok: false, kind: "gone", why: W.fileGone };
+      await this.start();
+      this._work(1);
+      try {
+        const now = await this._fileInfo(ref.id), base = ref.version || "";
+        if (!now.ok && now.kind !== "gone") return now;
+        let at = now.ok ? now.ref : ref, conflict = "replace", over = base || at.version, r = null;
+        if (now.ok && at.writable === false) return { ok: false, kind: "no-right", why: W.noRight };
+        if (!now.ok || (base && at.version !== base)) r = { kind: "changed", data: now.ok ? { version: at.version, modified: at.mtime, size: at.size } : { gone: true } };
+        for (let round = 0; round < 12; round++) {
+          if (r && r.kind === "changed") {
+            const gone = !!r.data.gone, say = await this._ask(o, gone ? "gone" : "changed", at.name, r.data);
+            if (say !== "keep" && say !== "replace") {
+              if (r.uid) this.R.call("files", "upload?uid=" + r.uid, { method: "DELETE", timeout: 10000 });
+              if (say === "theirs") { const t = await this._fileInfo(at.id); return t.ok ? { ok: false, kind: "theirs", ref: t.ref, why: "" } : t; }
+              return { ok: false, kind: "cancelled", why: "" };
+            }
+            conflict = say; over = say === "replace" && !gone ? r.data.version : "";
+            if (r.final) r = await this._fileFinish(r.uid, conflict, over);
+            else r = await this._upload(at.parent, at.name, what, Object.assign({}, o, { conflict, base: over }));
+          } else r = await this._upload(at.parent, at.name, what, Object.assign({}, o, { conflict, base: over }));
+          if (r.ok) return this._fileSaved(r.item, conflict === "keep");
+          if (r.kind !== "changed") return r;
+        }
+        return { ok: false, kind: "refused", why: W.fileChanged };
+      } finally { this._work(-1); }
+    }
+    _fileSaved(item, kept) {
+      this._set({ savedAt: Date.now(), problem: "" });
+      this._recent(item.id, item.name);
+      return { ok: true, ref: refOf({ item, writable: true }, !!this._owner()), kept: !!kept, why: "" };
+    }
+    // saveAs: the person chooses a folder and a name (the File Manager's Save as), then it is saved there. o.name: the name
+    // offered; o.fixed: the person typed it already. Nobody signed in: a guest is made first, so there is a place to save.
+    async _fileSaveAs(what, o) {
+      o = o || {};
+      await this.start();
+      if (!this._reach) await this._check();
+      if (!this._reach) return { ok: false, kind: "off", why: sentence(this.state.why) || W.off };
+      if (!this._owner() && !(await this._guest()).ok) return { ok: false, kind: "no-right", why: W.signIn };
+      let at;
+      try { at = await root.WindowKit.pick(this.fileManager, { app: this.app, host: this.name || document.title, save: { name: o.name || W.untitled, fixed: !!o.fixed } }); }
+      catch (e) { return { ok: false, kind: "refused", why: sentence((e && e.message) || e) }; }
+      if (!at) return { ok: false, kind: "cancelled", why: "" };
+      this._work(1);
+      try {
+        let conflict = at.replace ? "replace" : "ask", r = await this._upload(at.folderId, at.name, what, Object.assign({}, o, { conflict }));
+        if (r.kind === "exists") { // it appeared there while the person was choosing
+          conflict = await this._ask(o, "exists", at.name, {});
+          if (conflict !== "keep" && conflict !== "replace") { if (r.uid) this.R.call("files", "upload?uid=" + r.uid, { method: "DELETE", timeout: 10000 }); return { ok: false, kind: "cancelled", why: "" }; }
+          r = r.final ? await this._fileFinish(r.uid, conflict, "") : await this._upload(at.folderId, at.name, what, Object.assign({}, o, { conflict }));
+        }
+        return r.ok ? this._fileSaved(r.item, conflict === "keep") : r;
+      } finally { this._work(-1); }
+    }
+    async _fileRename(ref, name) {
+      await this.start();
+      const why = badFile(String(name || "").trim());
+      if (why) return { ok: false, kind: "bad-name", why };
+      const r = await this.R.call("files", "rename", { method: "POST", json: { id: ref.id, name: String(name).trim() }, timeout: 30000 });
+      if (!r.ok) return r.kind === "exists" ? { ok: false, kind: "exists", why: W.nameTaken(String(name).trim()) } : this._fileFail(r);
+      return { ok: true, ref: refOf({ item: r.data.item, writable: true }, !!this._owner()), why: "" };
+    }
+    async _fileList(folder) {
+      await this.start();
+      const r = await this.R.call("files", "list?folder=" + q(folder || "root"), { timeout: 30000 });
+      if (!r.ok) return this._fileFail(r);
+      return { ok: true, folder: r.data.folder, items: r.data.items || [], writable: r.data.writable !== false };
+    }
+    async _fileFinish(uid, conflict, base) {
+      const r = await this.R.call("files", "upload/finish?" + new URLSearchParams(Object.assign({ uid, conflict }, base ? { base } : {})), { method: "POST", json: {}, timeout: 60000 });
+      if (r.ok && r.data && r.data.item) return { ok: true, item: r.data.item };
+      if (r.status === 409 && (r.kind === "changed" || r.kind === "exists")) return { ok: false, kind: r.kind, data: r.data || {}, uid, final: true };
+      return this._fileFail(r);
+    }
+    // _upload: the bytes into the folder `to` as `name`: in one request up to 16 MB, else 8 MB at a time. A connection that
+    // breaks is asked about and goes on from the byte the PC has. With the PC away a small save says so after some seconds;
+    // one that is under way keeps trying for two minutes.
+    async _upload(to, name, what, o) {
+      const src = await sourceOf(what), total = src.size, one = total <= F_SINGLE ? total : F_PIECE, uid = uid24();
+      const len = (p) => (isBlob(p) ? p.size : p.byteLength), stop = () => !!(o.signal && o.signal.aborted);
+      let offset = 0, piece = await src.take(one), have = 0, since = 0, wait = 500; // have: how much of this piece the PC has
+      const halt = () => { this.R.call("files", "upload?uid=" + uid, { method: "DELETE", timeout: 10000 }); return { ok: false, kind: "stopped", why: "" }; };
+      const next = async () => { offset += len(piece); have = 0; if (o.onProgress) o.onProgress(total ? offset / total : 1); piece = await src.take(Math.min(one, total - offset)); };
+      const got = async (n) => { // the PC has n bytes: what is still to send
+        if (n < offset || n > offset + len(piece)) return false;
+        have = n - offset;
+        if (have === len(piece) && offset + have < total) await next();
+        return true;
+      };
+      for (;;) {
+        if (stop()) return halt();
+        const p = { uid, to, path: name, offset: offset + have, total, mtime: o.mtime || Date.now() };
+        if (o.conflict) p.conflict = o.conflict;
+        if (o.base) p.base = o.base;
+        if (o.empty) p.empty = 1;
+        const body = have ? (isBlob(piece) ? piece.slice(have) : piece.subarray(have)) : piece;
+        const r = await this.R.call("files", "upload?" + new URLSearchParams(p), { method: "PUT", body: new Blob([body]), timeout: 300000, signal: o.signal });
+        const d = r.data || {};
+        if (r.ok && d.done) return d.item ? { ok: true, item: d.item } : { ok: false, kind: "refused", why: W.notInCloud };
+        if (r.ok && d.received != null) { since = 0; wait = 500; if (await got(d.received)) continue; return { ok: false, kind: "refused", why: W.lost }; }
+        if (stop()) return halt();
+        if (r.status === 409 && (r.kind === "changed" || r.kind === "exists")) return { ok: false, kind: r.kind, data: d, uid, final: !!d.final };
+        if (r.status === 409 && d.received != null) { if (await got(d.received)) continue; return { ok: false, kind: "refused", why: W.lost }; }
+        if (!isLater(r)) return this._fileFail(r);
+        const t = Date.now();
+        since = since || t;
+        if (t - since > (offset + have ? 120000 : 5000)) return this._fileFail(Object.assign({}, r, { status: 0 }));
+        await new Promise((res) => setTimeout(res, wait));
+        wait = Math.min(8000, wait * 2);
+        const s = await this.R.call("files", "upload?uid=" + uid, { timeout: 5000, cache: "no-store" });
+        if (s.ok && s.data) { if (s.data.done) return { ok: true, item: s.data.item }; if (!(await got(s.data.received || 0))) return { ok: false, kind: "refused", why: W.lost }; }
+        else if (s.status === 404) { if (offset) return { ok: false, kind: "refused", why: W.lost }; have = 0; }
+      }
+    }
+    // _ask: the one question every program asks: what: "changed", "gone" or "exists". "keep", "replace", "theirs" or null.
+    _ask(o, what, name, d) {
+      if (o.ask) return Promise.resolve(o.ask(what, { name, modified: d.modified || 0, size: d.size || 0, version: d.version || "" }));
+      const A = W.ask[what], when = d.modified ? whenText(d.modified) : "";
+      return askBox(A.title(name), A.text(when), A.rows(name));
+    }
+
     // ---- data: small values that follow the person (settings, places) ----
     _vkey(owner, key) { return this.app + SEP + owner + SEP + key; }
     _vjob(key, fn) { // one at a time per key, in the order asked
@@ -9276,14 +10055,67 @@ button:disabled{cursor:default;opacity:.55;background:none}
       if (first) first.focus({ preventScroll: true });
     });
   }
+  // askBox: one question in the middle of the page (at the bottom of a phone), a big button for each answer, the first one
+  // the safe one and ready for Enter. Escape, or a tap beside it: null, and nothing happens. The same in every program.
+  function askBox(title, text, rows) {
+    return new Promise((resolve) => {
+      const host = document.createElement("div"), back = document.activeElement;
+      host.className = "cloud-kit-ask";
+      const sh = host.attachShadow({ mode: "open" });
+      sh.innerHTML = `<style>
+.v{position:fixed;inset:0;z-index:2147481600;display:grid;place-items:center;padding:12px;background:rgba(8,12,22,.5);touch-action:none}
+.b{box-sizing:border-box;width:min(440px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border-radius:16px;background:var(--cloud-bg,#fff);color:var(--cloud-fg,#171c28);border:1px solid var(--cloud-line,rgba(15,23,42,.16));box-shadow:0 20px 60px rgba(0,0,0,.35);font:15px/1.4 "Segoe UI",system-ui,-apple-system,sans-serif}
+.v.dark .b{background:var(--cloud-bg,#1b2130);color:var(--cloud-fg,#e8ecf6);border-color:var(--cloud-line,rgba(255,255,255,.18))}
+h2{margin:0 0 8px;font-size:18px;line-height:1.25;overflow-wrap:anywhere}p{margin:0 0 14px;opacity:.85}
+button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;width:100%;min-height:48px;margin-top:8px;padding:8px 14px;border-radius:10px;border:1px solid rgba(127,127,127,.35);cursor:pointer;font-weight:600}
+button:hover{background:rgba(127,127,127,.16)}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{background:#1d4fd0}
+.s{font-weight:400;font-size:13px;opacity:.85}.s:empty{display:none}
+@media (max-width:560px){.v{place-items:end center;padding:0}.b{width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+</style><div class="v${isDark() ? " dark" : ""}"><div class="b" role="alertdialog" aria-modal="true" aria-labelledby="t" aria-describedby="x"><h2 id="t"></h2><p id="x"></p></div></div>`;
+      const box = sh.querySelector(".b"), veil = sh.querySelector(".v"), opened = Date.now();
+      sh.querySelector("h2").textContent = title;
+      sh.querySelector("p").textContent = text;
+      const end = (v) => {
+        document.removeEventListener("keydown", keys, true);
+        host.remove();
+        if (back && back.focus && document.contains(back)) try { back.focus({ preventScroll: true }); } catch (e) {}
+        resolve(v || null);
+      };
+      rows.forEach((r, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.id = r[0];
+        if (!i) b.className = "m";
+        b.innerHTML = '<span class="l"></span><span class="s"></span>';
+        b.querySelector(".l").textContent = r[1];
+        b.querySelector(".s").textContent = r[2] || "";
+        b.addEventListener("click", () => end(r[0]));
+        box.appendChild(b);
+      });
+      veil.addEventListener("click", (e) => { if (e.target === veil && Date.now() - opened > 400) end(null); });
+      const keys = (e) => { // the page underneath hears no key while the question stands
+        const list = Array.from(box.querySelectorAll("button")), i = list.indexOf(sh.activeElement);
+        e.stopPropagation();
+        if (e.key === "Escape") { e.preventDefault(); return end(null); }
+        if (e.key === "Tab" || e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const back = e.key === "ArrowUp" || e.shiftKey; list[(i + (back ? list.length - 1 : 1)) % list.length].focus(); }
+        else if ((e.key === "Enter" || e.key === " ") && i >= 0) { e.preventDefault(); if (!e.repeat) list[i].click(); }
+        else if (!e.ctrlKey && !e.metaKey) e.preventDefault();
+      };
+      document.addEventListener("keydown", keys, true);
+      document.body.appendChild(host);
+      box.querySelector("button").focus({ preventScroll: true });
+    });
+  }
   // the browser's own picker for this device: a file, or a folder (the browser has two pickers)
-  function pickFiles(folder, accept) {
+  function pickFiles(folder, accept, multiple) {
     return new Promise((resolve) => {
       for (const old of document.querySelectorAll("input.cloud-kit-file")) old.remove();
       const inp = document.createElement("input");
       inp.type = "file";
       inp.className = "cloud-kit-file";
       inp.style.display = "none";
+      if (multiple) inp.multiple = true;
       if (folder) inp.webkitdirectory = true;
       else if (accept.length && !accept.includes("*")) inp.accept = accept.join(",");
       inp.addEventListener("change", () => { const files = Array.from(inp.files || []); inp.remove(); resolve(files); });
@@ -9870,6 +10702,12 @@ button:disabled{cursor:default;opacity:.55;background:none}
 // answer. A place this device never moved (no time: a book just added, or opened here for the first time) gives way to
 // the account's, so a book opened on a new device goes where it is open on another; with none anywhere it starts at the
 // beginning. A place carries its chapter's title (t), and a book of files finds the chapter by it (bugs 59 and 61).
+// CHANGED 2026-12-22 (system review BR-5, BR-6, BR-16). A clock that is wrong no longer decides: a change made here is
+// stamped at least one step after the last known one, and when the account's place is still the one this device last saw, a
+// change made here since is newer whatever the clocks say. A place an Update had to choose (near: its chapter is not in the
+// new files) is not a place read here: it has no time and is not sent up over the account's. A place also carries what tells
+// two books of one name apart (m: a hash of the first chapters' titles); a book whose name is already used by another book
+// keeps its place under a key of its own (keyFor).
 (function () {
   const g = globalThis, KEY = (g.APP_KEY || "br1") + "-follow";
   const FOLLOWED = [];
@@ -9903,7 +10741,20 @@ button:disabled{cursor:default;opacity:.55;background:none}
   }
   const nameOf = (row) => String(row.from || row.title || "").trim().toLowerCase().replace(/\s+/g, " ");
   const keyOf = (row) => "place." + hash(nameOf(row));
-  const rowOf = (key) => BOOK.books.find((b) => keyOf(b) === key) || null;
+  // Two books of one name (BR-16): what tells them apart is a hash of their first chapters' titles ("" when not known, a
+  // book added before this version and not open: then the name alone counts, as before). The first one to use the name keeps
+  // its key; another book keeps its place under the name and its own mark.
+  const markHash = (row) => { const m = BOOK.markOf(row); return m ? hash(m) : ""; };
+  const otherBook = (row, v) => { const m = markHash(row); return !!(m && v && v.m && v.m !== m); };
+  const ownKey = (row) => keyOf(row) + "." + markHash(row);
+  const rowOf = (key) => BOOK.books.find((b) => keyOf(b) === key || ownKey(b) === key) || null;
+  // The key and the account's place for a book: { key, theirs }.
+  async function lookUp(row) {
+    let key = keyOf(row), theirs = clean(await kit().data.get(key));
+    if (otherBook(row, theirs)) { key = ownKey(row); theirs = clean(await kit().data.get(key)); }
+    return { key, theirs };
+  }
+  const keys = new Map();              // book id -> the key its place was last found under (for a page that is closing: no time to look)
 
   // ---- Places --------------------------------------------------------------------------------------------------
   const sig = (k) => `${k.c}:${k.p}:${k.at}`;
@@ -9912,6 +10763,10 @@ button:disabled{cursor:default;opacity:.55;background:none}
   // heading: the page is on its way to a place (take): until it has got there the stored place is still the
   // old one, and nothing is read off it (else the old place would count as a change made here, with a time).
   let heading = null;
+  // The account's place as this device saw it last (seen), and where this device was then (base): a place that differs from
+  // base was reached after that look, so it is newer than what was seen (BR-5).
+  const spotOf = (k) => `${k.c}:${k.p}`;
+  const saw = (k, v) => { if (k.seen !== sig(v) || k.base === undefined) { k.seen = sig(v); k.base = spotOf(k); dirty = true; } };
   const head = (row, v) => { heading = { id: row.id, c: v.c, until: Date.now() + 5000 }; };
   function note(row, when) {
     const p = BOOK.posOf(row.id);
@@ -9919,13 +10774,13 @@ button:disabled{cursor:default;opacity:.55;background:none}
     let k = st.books[row.id];
     const pp = p.p || 0;
     if (heading && heading.id === row.id) { if (p.c === heading.c || Date.now() > heading.until) heading = null; else return k || null; }
-    if (!k || !num(k.c)) { k = st.books[row.id] = { c: p.c, p: pp, at: 0, who: "" }; dirty = true; }
-    else if (k.c !== p.c || k.p !== pp) { k = st.books[row.id] = { c: p.c, p: pp, at: when || p.at || Date.now(), who: me() }; dirty = true; }
+    if (!k || !num(k.c) || (p.near && (k.c !== p.c || k.p !== pp))) { k = st.books[row.id] = { c: p.c, p: pp, at: 0, who: "", seen: k ? k.seen : undefined, base: k ? k.base : undefined }; dirty = true; }
+    else if (k.c !== p.c || k.p !== pp) { k = st.books[row.id] = { c: p.c, p: pp, at: Math.max(when || p.at || Date.now(), (k.at || 0) + 1), who: me(), seen: k.seen, base: k.base }; dirty = true; }
     return k;
   }
   const chapterTitle = (row, c) => { const p = BOOK.posOf(row.id); if (p && p.c === c && p.t) return p.t; const i = BOOK.current === row.id ? BOOK.indexOf(c) : -1; return i >= 0 ? (BOOK.info(i) || {}).title || "" : ""; };
-  const value = (row, k) => { const p = BOOK.posOf(row.id) || {}; return { c: k.c, p: k.p, top: p.c === k.c ? p.top || 0 : 0, pct: p.c === k.c ? p.pct || 0 : 0, at: k.at, title: row.title, t: chapterTitle(row, k.c) }; };
-  const clean = (v) => (v && typeof v === "object" && num(v.c) && num(v.p) && num(v.at) ? { c: v.c, p: Math.max(0, Math.floor(v.p)), top: num(v.top) ? Math.max(0, Math.floor(v.top)) : 0, pct: num(v.pct) ? v.pct : 0, at: Math.max(0, v.at), title: String(v.title || ""), t: String(v.t || "") } : null);
+  const value = (row, k) => { const p = BOOK.posOf(row.id) || {}; return { c: k.c, p: k.p, top: p.c === k.c ? p.top || 0 : 0, pct: p.c === k.c ? p.pct || 0 : 0, at: k.at, title: row.title, t: chapterTitle(row, k.c), m: markHash(row) }; };
+  const clean = (v) => (v && typeof v === "object" && num(v.c) && num(v.p) && num(v.at) ? { c: v.c, p: Math.max(0, Math.floor(v.p)), top: num(v.top) ? Math.max(0, Math.floor(v.top)) : 0, pct: num(v.pct) ? v.pct : 0, at: Math.max(0, v.at), title: String(v.title || ""), t: String(v.t || ""), m: String(v.m || "") } : null);
   const where = (v) => BOOK.findPlace(v.c, v.t);           // the chapter on this copy: by its title in a book of files
   // Whose place stands: "mine", "theirs" or "same" (the header's rule). theirs: the account's; mine: this device's,
   // when it is this person's. (Until 2026-11-14 a fourth answer, "ask", offered the other place with Go there; Q4.)
@@ -9952,7 +10807,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
   function already(row, v) {
     const p = BOOK.posOf(row.id);
     if (!p || p.c !== v.c || (p.p || 0) !== v.p) return false;
-    st.books[row.id] = { c: v.c, p: v.p, at: v.at, who: me(), up: sig(v) };
+    st.books[row.id] = { c: v.c, p: v.p, at: v.at, who: me(), up: sig(v), seen: sig(v), base: spotOf(v) };
     save();
     return true;
   }
@@ -9966,7 +10821,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
     if (i < 0) { lacking(row, v); return false; }
     const c = BOOK.info(i).c;                               // this copy's number for that chapter
     const wasAt = placeNow();
-    st.books[row.id] = { c, p: v.p, at: v.at, who: me(), up: sig(v) };
+    st.books[row.id] = { c, p: v.p, at: v.at, who: me(), up: sig({ c, p: v.p, at: v.at }), seen: sig(v), base: `${c}:${v.p}` };
     save();
     head(row, { c });
     READER.go(i, { p: v.p, top: v.top });
@@ -9982,37 +10837,39 @@ button:disabled{cursor:default;opacity:.55;background:none}
     if (!k) return;
     const v = value(row, k);
     const stands = (o) => { const w = winner(o, v); return w === "mine" || (w === "same" && !!v.at && !o.at); };
-    const r = await kit().data.update(key, (old) => { const o = clean(old); return !o || stands(o) ? v : old; });
+    const r = await kit().data.update(key, (old) => { const o = clean(old); return !o || (!otherBook(row, o) && stands(o)) ? v : old; });
     if (!r || !r.ok) { log("book", `follow: the place of "${row.title}" was not saved for the account: ${(r && r.why) || "no reason given"}`); return; }
     const got = clean(r.value);
     k = st.books[row.id];
-    if (got && got.c === v.c && got.p === v.p && got.at === v.at) { if (k && sig(k) === sig(v)) { k.up = sig(v); save(); } log("book", `follow: the place of "${row.title}" (chapter ${v.c} ¶ ${v.p + 1}) is ${r.where === "cloud" ? "with the account" : "kept on this device for the account (Cloud File Manager is off)"}`); }
+    if (got && got.c === v.c && got.p === v.p && got.at === v.at) { if (k && sig(k) === sig(v)) { k.up = sig(v); saw(k, v); save(); } log("book", `follow: the place of "${row.title}" (chapter ${v.c} ¶ ${v.p + 1}) is ${r.where === "cloud" ? "with the account" : "kept on this device for the account (Cloud File Manager is off)"}`); }
     else if (got && !second) await settle(row, key, got, true);
   }
   // What the comparison of the account's place (theirs) with this device's asks for, done.
   async function settle(row, key, theirs, second) {
     const who = me(), k = note(row, 0);
+    // The account's place is the one this device saw last, and the place here changed since: newer, whatever the clocks say.
+    if (theirs && k && k.at && (!k.who || k.who === who) && k.seen === sig(theirs) && k.base !== undefined && k.base !== spotOf(k) && k.at <= theirs.at) { k.at = theirs.at + 1; dirty = true; }
     const mine = k && (!k.who || k.who === who) ? value(row, k) : null;   // a place changed under another account is not this person's
     const w = winner(theirs, mine);
     if (w === "mine" || (w === "same" && mine && theirs && mine.at && !theirs.at)) return give(row, key, second);   // (the same place, and only this one has a time: the account's gets it)
-    if (w === "theirs") { take(row, theirs); return; }
-    if (theirs && mine && k.up !== sig(theirs)) { if (theirs.at) { k.at = theirs.at; k.who = who; } k.up = sig(theirs); dirty = true; }   // the same place: the account's time is this one's
+    if (w === "theirs") { if (!take(row, theirs) && k && BOOK.current === row.id) saw(k, theirs); return; }
+    if (theirs && mine && k.up !== sig(theirs)) { if (theirs.at) { k.at = theirs.at; k.who = who; } k.up = sig(k); dirty = true; }
+    if (theirs && k) saw(k, theirs);   // the same place: the account's time is this one's
   }
   const busy = new Set(), again = new Set();
   async function syncBook(row, why) {
     const who = me();
     if (!who || !row || row.temp) return;
-    const key = keyOf(row);
-    if (busy.has(key)) { again.add(key); return; }
-    busy.add(key);
+    if (busy.has(row.id)) { again.add(row.id); return; }
+    busy.add(row.id);
     try {
-      let theirs = null;
-      try { theirs = clean(await kit().data.get(key)); } catch (e) { log("book", `follow: the place of "${row.title}" could not be asked for: ${e.message}`); return; }
+      let key = "", theirs = null;
+      try { ({ key, theirs } = await lookUp(row)); keys.set(row.id, key); } catch (e) { log("book", `follow: the place of "${row.title}" could not be asked for: ${e.message}`); return; }
       if (me() !== who) return;                                       // another person signed in meanwhile: their own pass looks
       await settle(row, key, theirs, false);
       if (dirty) { dirty = false; save(); }
     } catch (e) { log("error", `follow: the place of "${row.title}" (${why})`, e); }
-    finally { busy.delete(key); if (again.delete(key)) syncBook(rowOf(key), "again"); }
+    finally { busy.delete(row.id); if (again.delete(row.id)) syncBook(BOOK.books.find((b) => b.id === row.id) || null, "again"); }
   }
   // The open book's place changed here: stamped now, and sent up soon (at most every hooks.gap).
   let timer = 0, lastPush = 0;
@@ -10036,7 +10893,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
     lastPush = Date.now();
     if (now === true && k.at && (!k.who || k.who === who)) {
       const v = value(row, k);
-      kit().data.set(keyOf(row), v).then((r) => { const k2 = st.books[row.id]; if (r && r.ok && k2 && sig(k2) === sig(v)) { k2.up = sig(v); save(); } }, () => {});
+      kit().data.set(keys.get(row.id) || keyOf(row), v).then((r) => { const k2 = st.books[row.id]; if (r && r.ok && k2 && sig(k2) === sig(v)) { k2.up = sig(v); saw(k2, v); save(); } }, () => {});
       return;
     }
     syncBook(row, "changed here");
@@ -10152,7 +11009,7 @@ button:disabled{cursor:default;opacity:.55;background:none}
     pass("start");
   }
 
-  g.FOLLOW = { start, pass, FOLLOWED, keyOf, nameOf, winner, hash, get state() { return JSON.parse(JSON.stringify(st)); }, hooks };
+  g.FOLLOW = { start, pass, FOLLOWED, keyOf, ownKey, nameOf, winner, hash, get state() { return JSON.parse(JSON.stringify(st)); }, hooks };
 })();
 </script>
 <script>
@@ -20629,7 +21486,7 @@ function zhG2PLib() {
     if (d.steps) box.appendChild(select("steps", "Steps", "More steps: better sound, slower.",
       [{ id: "", label: `Automatic (${runOn === "cpu" ? 30 : 50} here)` }].concat([10, 15, 20, 25, 30, 40, 50, 60, 70, 85, 100, 120, 150, 200].map((n) => ({ id: String(n), label: String(n) }))),
       { toValue: (v) => (v === "" ? null : Number(v)), fromValue: (v) => (v == null ? "" : String(v)) }));
-    box.appendChild(toggle("holdOnScroll", "Pause making sound while I scroll", "Keeps scrolling smooth on a busy phone.", value("useMyPC") ? `not used while ${pcName()} makes the voice` : ""));
+    box.appendChild(toggle("holdOnScroll", "Pause making sound while I scroll", "Keeps scrolling smooth on a busy phone."));
     // The Mistake check (the listener): an Experimental voice only (Jon's plan 16).
     if (E.kind === "experimental") listenerBlock(box);
     box.appendChild(h("div", "sfamily", "Natural voices are Kokoro, Light voices Piper, Experimental voices Supertonic."));
@@ -22128,7 +22985,7 @@ function zhG2PLib() {
     { id: "other", title: "Other", help: "Data from an earlier build or a test.", what: "Delete removes it." },
   ];
   function groupOf(kind, name) {
-    if (name === P + "book" || name === P + "pos" || name === P + "book-kept" || name === P + "current" || name === P + "library-kept" || name.startsWith(P + "pos-") || name.startsWith(P + "reading-")) return "book";
+    if (name === P + "book" || name === P + "pos" || name === P + "book-kept" || name === P + "current" || name === P + "library-kept" || name === P + "follow" || name.startsWith(P + "pos-") || name.startsWith(P + "reading-") || name.startsWith(P + "gone-")) return "book";   // (gone-: the places of deleted books; follow: what the other devices know of the places)
     if (name === P + "models") return "voice";
     if (name === P + "logs") return "logs";
     if (DEVICE.includes(name)) return "device";
