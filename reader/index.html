@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1112 and 2026-12-22 9:15 AM appear. -->
+     Book reader V1.0.1124 and 2026-12-22 10:47 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1112</title>
+<title>Book reader V1.0.1124</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1112";
-  window.APP_BUILT = "2026-12-22 9:15 AM";
-  window.APP_NOTE = "Voice Kit 2.4.0: director and voice change over on the graphics card (the voice leaves it for the director and comes back by itself, no new sound is asked for meanwhile)";
+  window.APP_VERSION = "Book reader V1.0.1124";
+  window.APP_BUILT = "2026-12-22 10:47 AM";
+  window.APP_NOTE = "The AI reads ahead beside the voice: on the graphics card before the start, on the processor while a voice speaks. Showtime begins sooner, and has a Not now button";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1205,6 +1205,9 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 .stone.new { animation: stenter 0.5s ease-out; }
 @keyframes stenter { from { transform: translateX(-1.2em); opacity: 0.2; } }
 .stgo { align-self: center; min-height: var(--tap); padding: 0 1.4em; margin-top: 0.3em; border: 1px solid #e0b354; border-radius: 1.4em; background: transparent; color: #ffd479; font: inherit; font-weight: 650; cursor: pointer; }
+.stbtns { display: flex; justify-content: center; align-items: center; gap: 0.8em; flex-wrap: wrap; }
+.stnot { min-height: var(--tap); padding: 0 1em; border: 0; background: transparent; color: #d9b9a0; font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; margin-top: 0.3em; }
+.stnot:hover { color: #ffd479; }
 .stgo:hover { background: rgba(224, 179, 84, 0.18); }
 @media (prefers-reduced-motion: reduce) { .sthalf, .stcard { transition: none; } .stwho.making > i, .stone.making > i, .stone.new { animation: none; } }
 /* The AI's bar: a thin one beside the bar for the sound. Pale: read; full: understood and marked; beating: where it is now. */
@@ -1335,7 +1338,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <button class="icon find" id="find" type="button" title="Search the book (Ctrl+F)" aria-label="Search the book"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
-  <div class="verbar" data-v="Book reader V1.0.1112" data-at="1797959736984" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1124" data-at="1797965271338" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1687,9 +1690,8 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
     // "engine:voice". acting: how much of the moods, whispers and shouts in the text is played, 0 to 1. castThoughts:
     // thoughts ('like this') in the person's own voice, softly. castMarks: "Show what happens"
     // (stage.js). castAI: the AI on the PC reads ahead (castai.js),
-    // castTogether: the AI and the PC's voice use the graphics card at the same time (else they take turns: a small card),
     // castModel: which one ("" = the best one tried). castStart: "jump" (it starts at once) or "show" (Showtime: when everybody is ready).
-    castMode: "off", castStart: "jump", castMan: "auto", castWoman: "auto", acting: 0.7, castThoughts: true, castMarks: true, castAI: true, castModel: "", castTogether: false,
+    castMode: "off", castStart: "jump", castMan: "auto", castWoman: "auto", acting: 0.7, castThoughts: true, castMarks: true, castAI: true, castModel: "",
     // Read ahead (Jon, 2026-11-08: "don't limit me ... Default: 300 seconds. Have a number field and a unit field"): how much
     // sound is made ahead of the reading, on this device and with the PC alike, in seconds; no upper limit. The unit is only
     // how the number is shown (300 s, 5000 min). When the device has no room for more sound, the player holds there and
@@ -4394,7 +4396,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   const HAN = /\p{sc=Han}/u, WORDCH = /[\p{L}\p{N}]/u;
   // Words of saying, and what each says about how it is said (VOICE: loud, mood, pace, sound; {} = said plainly).
   const V = (loud, mood, sound, pace) => { const o = {}; if (loud) o.loud = loud; if (mood) o.mood = mood; if (sound) o.sound = sound; if (pace) o.pace = pace; return o; };
-  const plain = "said says say asked asks replied replies answered answers added adds continued continues explained explains spoke speaks told tells responded responds remarked remarks inquired questioned declared announced stated states agreed agrees ordered interrupted suggested urged repeated admitted insisted began offered noted observed concluded corrected confirmed protested retorted countered reminded reassured informed instructed commented clarified revealed reported recalled greeted warned wondered thought mused pondered guessed prompted pressed quipped uttered greeted finished";
+  const plain = "said says say asked asks replied replies answered answers added adds continued continues explained explains spoke speaks told tells responded responds remarked remarks inquired questioned declared announced stated states agreed agrees ordered interrupted suggested urged repeated admitted insisted began offered noted observed concluded corrected confirmed protested retorted countered reminded reassured informed instructed commented clarified revealed reported recalled greeted warned wondered thought mused pondered guessed prompted pressed quipped uttered greeted finished accused argued vowed swore boasted lied joked pointed gulped stuttered chimed interjected complained praised";
   const VOICE = Object.fromEntries(plain.split(" ").map((w) => [w, {}]));
   for (const [how, words] of [
     [V("whisper"), "whispered whispers breathed"],
@@ -4720,6 +4722,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
           if (!x && !after && !ns.length && p === lastP + 1 && talk.length === 1 && talk[0]) take(recent.find((y) => y !== talk[0]) || null, "turns", 0.4);
           if (!x && p > 0) { const was = byP.get(p - 1); if (was && !was.some((s) => s.kind) && /[:：,，]\s*$/.test(paras[p - 1])) { const y = personIn(String(paras[p - 1]).split(/[.!?。！？]\s*/).pop() || "", L); if (y) take(y.x, "beat", 0.7); } }
         }
+        if (nobody) how = "nobody";                     // ("said the guard": surely somebody without a name here)
         // Two people in one paragraph: each speech with a name of its own right behind it is that person's.
         const own = new Map();
         if (!zh && qs.length > 1) {
@@ -5346,7 +5349,7 @@ Answer:
 
 TWO MORE QUESTIONS YOU MAY GET
 DESCRIBE Bolt means: two or three sentences about how this voice sounds, for somebody who has to make it: man or woman, age, high or deep, the sound, the way of speaking, the temper. Only what the story shows so far. Nothing about what happens in the story.
-SO FAR means: at most ten short sentences for yourself, to read before the next chapter: who is where, who is with or against whom, who feels what, what is about to happen.
+SO FAR means: at most five short sentences for yourself, to read before the next chapter: who is where, who is with or against whom, who feels what, what is about to happen.
 
 Now the real work begins. Remember: only rows, only names of the cast, every number once, and calm when it is calm.`;
   const rules = (which) => (which === "short" ? SHORT : LONG);
@@ -5429,7 +5432,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
   }
   const plainText = (max) => ({ grammar: `root ::= [^\\n<>{}]{20,${max}} "\\n"`, read: (a) => clean(a).join(" ").slice(0, max) });
   const describe = (name) => Object.assign({ say: `DESCRIBE ${name}` }, plainText(420));
-  const sofar = () => Object.assign({ say: "SO FAR" }, plainText(1400));
+  const sofar = () => Object.assign({ say: "SO FAR" }, plainText(700));
   // The answer's lines, without what a thinking model says to itself and without fences.
   const clean = (a) => String(a || "").replace(/<think>[\s\S]*?(?:<\/think>|$)/g, "").replace(/```\w*/g, "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
 
@@ -5485,7 +5488,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     const whole = paras.join("\n");
     for (const x of job.people) if (!here.has(x.id) && [x.name, ...(x.also || [])].some((n) => n.length > 2 && whole.includes(n.replace(/^The /, "")))) here.add(x.id);
     const num = DIRECT.number(paras, segs, { hints: o.hints, names });
-    job.lines = num.lines.map((x) => ({ n: x.n, p: x.p, k: x.k, text: x.text, who: x.seg.sure >= 0.5 ? x.seg.who : "", mood: x.seg.mood || "", loud: x.seg.loud || "", pace: x.seg.pace || "", sound: x.seg.sound || "", by: "rules", sure: x.seg.how === "tag" ? x.seg.sure : 0 }));
+    job.lines = num.lines.map((x) => ({ n: x.n, p: x.p, k: x.k, text: x.text, who: x.seg.sure >= 0.5 ? x.seg.who : "", mood: x.seg.mood || "", loud: x.seg.loud || "", pace: x.seg.pace || "", sound: x.seg.sound || "", by: "rules", sure: x.seg.how === "tag" ? x.seg.sure : 0, nobody: x.seg.how === "nobody" }));
     emit("rules");
 
     // 2. The AI: the cast, then the lines in portions, in one conversation.
@@ -5519,7 +5522,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
         }
         emit("cast");
       }
-      const cast = job.people.filter((x) => here.has(x.id)), word = new Map(cast.map((x) => [x.ai || x.name, x.id])), last = job.lines.length, step = o.portion || 20;
+      const named = new Set(people.filter((x) => !/^The \p{Ll}/u.test(x.name)).map((x) => x.id)), cast = job.people.filter((x) => here.has(x.id)), word = new Map(cast.map((x) => [x.ai || x.name, x.id])), last = job.lines.length, step = o.portion || 20;
       for (let from = 1; from <= last; from += step) {
         const to = Math.min(last, from + step - 1), q = DIRECT.lines(from, to, Array.from(word.keys()), { only: o.only });
         let got = await ask(`lines ${from}-${to}`, q, (to - from + 1) * 24 + 40);
@@ -5527,23 +5530,37 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
           const a = got.missing[0], b = got.missing[got.missing.length - 1], more = await ask(`lines ${a}-${b} again`, DIRECT.lines(a, b, Array.from(word.keys()), {}), (b - a + 1) * 24 + 40), have = new Set(got.rows.map((r) => r.n));
           got = { rows: got.rows.concat(more.rows.filter((r) => !have.has(r.n))), missing: [] };
         }
+        if (o.trust !== false) habit(got.rows);
         // What stands in the text itself is not given away: "said Bolt" beside the speech, and "she whispered" (trust).
         for (const r of got.rows) {
           const l = job.lines[r.n - 1], sure = o.trust !== false, told = l.told || (l.told = { mood: l.mood, loud: l.loud, pace: l.pace, sound: l.sound });
           Object.assign(l, { who: sure && l.sure >= 0.9 ? l.who : r.who ? word.get(r.who) || "" : "", by: "AI" });
+          if (sure && l.nobody && l.who && named.has(l.who)) l.who = "";        // ("said the guard": not one of the people the text calls by name; somebody new, "The guard", may be)
           for (const k of ["mood", "loud", "pace", "sound"]) l[k] = (sure && told[k]) || r[k];
         }
         if (!job.stats.first_line_s) job.stats.first_line_s = secs(t0);
         emit("lines");
       }
       for (const x of job.people) x.said = Math.max(x.said || 0, job.lines.filter((l) => l.who === x.id).length);
-      if (o.story) { job.sofar = await ask("so far", DIRECT.sofar(), 400); emit("story"); }
+      if (o.story) { job.sofar = await ask("so far", DIRECT.sofar(), 220); emit("story"); }
       job.talk = talk;                                                      // (for DESCRIBE, or to go on)
     }
     job.done = Promise.resolve().then(work).then(() => { job.stats.s = secs(t0); emit("done"); return job; }, (e) => {
       job.stats.s = secs(t0); job.error = e && e.stopped ? "stopped" : String((e && e.message) || e); emit("error"); return job;
     });
     return job;
+  }
+
+  // A model sometimes falls into a rut and gives one person the same manner line after line ("tense slow" fifteen times). That is
+  // no mood but a habit: from five lines on, when it is most of what the person says in one answer, it goes. (Shouts and whispers stay.)
+  function habit(rows) {
+    const by = new Map(), how = (r) => [r.mood, r.loud, r.pace].filter(Boolean).join(" ");
+    for (const r of rows) if (r.who && r.who !== "Narrator") by.set(r.who, [...(by.get(r.who) || []), r]);
+    for (const l of by.values()) {
+      const n = new Map(); for (const r of l) if (how(r) && !/shout|whisper/.test(r.loud || "")) n.set(how(r), (n.get(how(r)) || 0) + 1);
+      for (const [h, k] of n) if (k >= 5 && k >= 0.7 * l.length) for (const r of l) if (how(r) === h) Object.assign(r, { mood: "", loud: "", pace: "" });
+    }
+    return rows;
   }
 
   // Asks a model through Home Link's router (OpenAI's form, streamed, so the first word's time is known). extra: added to the
@@ -5584,7 +5601,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     return ask;
   }
 
-  G.DIRECTOR = { run, router, match };
+  G.DIRECTOR = { run, router, match, habit };
 })();
 </script>
 <script>
@@ -21595,23 +21612,23 @@ function zhG2PLib() {
 <script>
 // outlook.js: when may it start, and will it ever run dry? "Throwing a rock at a moving object" (Jon, 2026-12-22; system-review\VOICE-EXPERIMENTS.md).
 // For each line two times are known or guessed: when it will be HEARD (the length of all sound before it) and when it will be DONE (everything still to do before it). The wait is
-// the largest DONE minus HEARD of all lines, and a margin for wrong guesses. That one line decides: it is the one everything waits for.
-//   OUTLOOK.sum(lines, { rate, margin, played, wake }) -> { wait_s, because, margin_s, lines: [{ id, state, heard_in, done_in }] }      (pure: made-up numbers in, numbers out)
+// the largest DONE minus HEARD of all lines, and a margin for wrong guesses: every DONE is taken as later by the slack (a share of the work up to that line, not of the whole book). That one line decides: it is the one everything waits for.
+//   OUTLOOK.sum(lines, { rate, slack, margin (seconds, instead of slack), played, wake }) -> { wait_s, because, margin_s, lines: [{ id, state, heard_in, done_in }] }      (pure: made-up numbers in, numbers out)
 //     lines, in reading order: { id, sec (its sound), state: "ready" | "making" | "planned", work (seconds of work still to do), lane (who makes it: lanes work side by side, each one line
 //     after another), later (seconds until it may begin: the director has not marked it yet), wake (seconds its voice needs to load, once for each lane), load (the voice's own loading, once each voice), voice }
-//   OUTLOOK.guess(lane, sec) -> seconds of work · OUTLOOK.learn(lane, sec, work): a line was made · OUTLOOK.woke(lane, s): a voice was loaded · OUTLOOK.judge(guessed, real): how wrong a guess was
-//   OUTLOOK.margin(work) -> seconds: what the guesses were too short by in nine of ten of the last runs
+//   OUTLOOK.guess(lane, sec) -> seconds of work · OUTLOOK.learn(lane, sec, work): a line was made · OUTLOOK.woke(lane, s): a voice was loaded · OUTLOOK.judge(guessed, real): the wait that was guessed and the real one, kept to look at (learned.waits)
+//   OUTLOOK.slack() -> 0.15: the share by which the work took longer than guessed, in nine of ten of the last stretches of 20 s of work · OUTLOOK.margin(work) -> the same in seconds for this much work
 // What was learned stays on this device (localStorage "vk-outlook"), so the second story is guessed better than the first.
 (function () {
-  const START = { "pc kokoro": 0.2, "pc piper": 0.07, "pc supertonic": 0.35, "pc kokorozh": 0.45, "pc pocket": 0.55, "pc nano": 1.2, "device kokoro": 0.9, "device piper": 0.35, "device supertonic": 0.8 };      // seconds of work for a second of sound, before anything was measured
-  const WAKE = { "pc kokoro": 4, "pc piper": 2, "pc pocket": 8, "pc kokorozh": 4, "pc nano": 12, "device kokoro": 12, "device piper": 4 };
+  const START = { "pc kokoro": 0.2, "pc piper": 0.07, "pc supertonic": 0.35, "pc kokorozh": 0.45, "pc pocket": 0.55, "pc nano": 0.4, "device kokoro": 0.9, "device piper": 0.35, "device supertonic": 0.8 };      // seconds of work for a second of sound, before anything was measured
+  const WAKE = { "pc kokoro": 4, "pc piper": 2, "pc pocket": 8, "pc kokorozh": 4, "pc nano": 18, "device kokoro": 12, "device piper": 4 };
   let L = null;
   const load = () => { if (!L) { try { L = JSON.parse(localStorage.getItem("vk-outlook") || "null"); } catch (e) {} if (!L || !L.per) L = { per: {}, wake: {}, wrong: [] }; } return L; };
   let saveT = 0; const save = () => { if (saveT) return; saveT = setTimeout(() => { saveT = 0; try { localStorage.setItem("vk-outlook", JSON.stringify(L)); } catch (e) {} }, 2000); };
   const r1 = (x) => Math.round(x * 10) / 10;
 
   function sum(lines, o = {}) {
-    const rate = o.rate > 0 ? o.rate : 1, lane = new Map(), voices = new Set(), out = []; let heard = -(o.played || 0), gap = -Infinity, because = "", work = 0;
+    const rate = o.rate > 0 ? o.rate : 1, lane = new Map(), voices = new Set(), out = []; const slack = o.margin == null && o.slack > 0 ? o.slack : 0; let heard = -(o.played || 0), gap = -Infinity, sure = -Infinity, because = "", work = 0;
     for (const l of lines) {
       let done = 0;
       if (l.state !== "ready") {
@@ -21619,22 +21636,26 @@ function zhG2PLib() {
         let t = lane.has(k) ? lane.get(k) : l.wake || 0;
         if (l.load && l.voice && !voices.has(l.voice)) { voices.add(l.voice); t += l.load; }
         t = Math.max(t, l.later || 0) + (l.work || 0); lane.set(k, t); done = t; work += l.work || 0;
-        if (done - heard > gap) { gap = done - heard; because = l.id; }
+        if (done * (1 + slack) - heard > sure) { sure = done * (1 + slack) - heard; because = l.id; }
+        gap = Math.max(gap, done - heard);
       }
       out.push({ id: l.id, state: heard + l.sec / rate <= 0 ? "heard" : l.state, heard_in: r1(Math.max(0, heard)), done_in: r1(done) });
       heard += l.sec / rate;
     }
-    const margin = because ? (o.margin != null ? o.margin : 0) : 0;
+    const margin = because ? (o.margin != null ? o.margin : slack ? Math.max(0.5, sure - gap) : 0) : 0;
     return { wait_s: because ? Math.max(0, r1(gap + margin)) : 0, because: because && gap + margin > 0 ? because : "", margin_s: r1(margin), work_s: r1(work), sound_s: r1(heard + (o.played || 0)), lines: out };
   }
   function guess(lane, sec) { const p = load().per[lane]; return sec * (p ? p.v : START[lane] != null ? START[lane] : 0.5); }
-  function learn(lane, sec, work) { if (!(sec > 0.3) || !(work > 0)) return; const P = load().per, x = work / sec, p = P[lane] || (P[lane] = { v: x, n: 0 }); p.n++; p.v += (x - p.v) * Math.max(0.12, 1 / p.n); p.v = Math.round(p.v * 1000) / 1000; save(); }
+  let block = { g: 0, r: 0 };
+  function learn(lane, sec, work) { if (!(sec > 0.3) || !(work > 0)) return; const P = load().per, x = work / sec; if (P[lane]) { block.g += guess(lane, sec); block.r += work; if (block.g > 20) { const w = L.wrong; w.push(Math.round(block.r / block.g * 100) / 100); if (w.length > 20) w.shift(); block = { g: 0, r: 0 }; } }
+    const p = P[lane] || (P[lane] = { v: x, n: 0 }); p.n++; p.v += (x - p.v) * Math.max(0.12, 1 / p.n); p.v = Math.round(p.v * 1000) / 1000; save(); }
   const wake = (lane) => { const w = load().wake[lane]; return w != null ? w : WAKE[lane] != null ? WAKE[lane] : 5; };
   function woke(lane, s) { if (!(s >= 0)) return; const W = load().wake; W[lane] = Math.round((W[lane] == null ? s : W[lane] * 0.6 + s * 0.4) * 10) / 10; save(); }
-  // guessed and real seconds of a run's work: kept as real / guessed.
-  function judge(guessed, real) { if (!(guessed > 3) || !(real > 0)) return; const w = load().wrong; w.push(Math.round(real / guessed * 100) / 100); if (w.length > 20) w.shift(); save(); }
-  function margin(work) { const w = load().wrong.slice().sort((a, b) => a - b), x = w.length >= 3 ? w[Math.min(w.length - 1, Math.floor(w.length * 0.9))] : 1.15; return Math.max(0.5, Math.min(60, work * Math.max(0.03, x - 1))); }
-  globalThis.OUTLOOK = { sum, guess, learn, wake, woke, judge, margin, get learned() { return load(); }, forget() { L = null; try { localStorage.removeItem("vk-outlook"); } catch (e) {} } };
+  // The wait that was guessed and the real one, in seconds: only to look at.
+  function judge(guessed, real) { if (!(guessed > 3) || !(real > 0)) return; const l = load(), w = l.waits || (l.waits = []); w.push([Math.round(guessed), Math.round(real)]); if (w.length > 20) w.shift(); save(); }
+  function slack() { const w = load().wrong.slice().sort((a, b) => a - b), x = w.length >= 3 ? w[Math.min(w.length - 1, Math.floor(w.length * 0.9))] : 1.15; return Math.min(1, Math.max(0.05, x - 1)); }
+  const margin = (work) => Math.max(0.5, Math.min(60, work * slack()));
+  globalThis.OUTLOOK = { sum, guess, learn, wake, woke, judge, slack, margin, get learned() { return load(); }, forget() { L = null; try { localStorage.removeItem("vk-outlook"); } catch (e) {} } };
 })();
 </script>
 <script>
@@ -22829,7 +22850,7 @@ function zhG2PLib() {
       lines.push({ id: p.id, sec: len, state: ready ? "ready" : rec ? "making" : "planned", work: w, lane, wake: ready || r.baked || up ? 0 : OUTLOOK.wake(lane), later: later && !ready ? Number(later(p)) || 0 : 0, voice: r.cast || "" });
       sec += len;
     }
-    return Object.assign(OUTLOOK.sum(lines, { rate, played, margin: OUTLOOK.margin(work) }), { curtain: !!curtain, playing: state === "playing" && !curtain });
+    return Object.assign(OUTLOOK.sum(lines, { rate, played, slack: OUTLOOK.slack() }), { curtain: !!curtain, playing: state === "playing" && !curtain });
   }
   // The host hears of every change, at most four times a second; a closed curtain opens by itself when nothing can run dry any more.
   let outT = 0, curtain = null;
@@ -24363,7 +24384,6 @@ function zhG2PLib() {
     nameOf: (who) => (CAST.person(who) || {}).name || "",
     // What is planned, being made, ready, and when it can start (stage.js); chapters baked on the PC (bakeview.js).
     outlook: (x) => STAGE.take(x),
-    later: () => CASTAI.later(),
     bakedOf: (ch) => BAKEVIEW.of(ch),
     // A few seconds back after a break: after ten minutes of pause it goes on one piece earlier (how many pieces to go back).
     back: (paused) => (paused >= 600 ? 1 : 0),
@@ -24399,7 +24419,7 @@ function zhG2PLib() {
     edge: (d) => READER.say(d < 0 ? "This is the start of the book." : "This is the end of the book."),
     say: (text) => READER.say(text),
     marks: HIGHLIGHT,
-    update: (s) => { PLAYBAR.update(s); if (s === "stopped" && globalThis.STAGE) { STAGE.stopped(); CAST.settle(); } },
+    update: (s) => { PLAYBAR.update(s); if (s === "playing" && globalThis.CASTAI) CASTAI.playing(); if (s === "stopped" && globalThis.STAGE) { STAGE.stopped(); CAST.settle(); } },
     refresh: () => PLAYBAR.refresh(),
     tick: () => { if (globalThis.SLEEP) SLEEP.tick(); if (document.visibilityState !== "hidden") PLAYBAR.refresh(); },   // job 3, C3: nothing drawn while hidden (playbar.js draws on the way back)
     rebuild(textToo) { if (textToo) READER.rebuildPieces(); HIGHLIGHT.refresh(READER.pieces, () => null); },
@@ -24426,7 +24446,8 @@ function zhG2PLib() {
   const W = ENGINE.get("webspeech"), ss = globalThis.speechSynthesis;
   if (W && ss) { W.refresh(); try { ss.addEventListener("voiceschanged", () => W.refresh()); } catch (e) {} }
   const P = globalThis.PLAYER = VKPLAY.use(host);
-  PLAYBAR.provide({ status: P.status, detail: P.detail });
+  // (While the director reads behind the curtain the player itself has not begun: the line says what is going on.)
+  PLAYBAR.provide({ status: () => { const s = P.status(); return globalThis.STAGE && STAGE.directing ? Object.assign({}, s, { bar: { text: "The director is reading", suffix: "", kind: "" } }) : s; }, detail: P.detail });
 
   // ---- Events from the reader -------------------------------------------------------------------------------------------
   READER.onChange((what, v) => {
@@ -24495,7 +24516,7 @@ function zhG2PLib() {
   const LISTEN_KEYS = ["listenerOn", "listener", "listenMode", "reroll"];
   const OWNS = {
     Reading: ["volume", "textSize", "uiSize", "theme", "readTitle", "continueChapters", "wordHighlight", "screenAwake", "backgroundPlay", "keepAlive", "keepAliveIdle"],
-    Voice: ["useMyPC", "pcVoice", "pcChip", "pcSteps", "pcPickedAt", "voice", "pace", "speed", "langVoice", "castMode", "castStart", "castMan", "castWoman", "acting", "castThoughts", "castMarks", "castAI", "castModel", "castTogether", "runOn", "precision", "steps", "readAhead", "readAheadUnit", "holdOnScroll"].concat(LISTEN_KEYS),
+    Voice: ["useMyPC", "pcVoice", "pcChip", "pcSteps", "pcPickedAt", "voice", "pace", "speed", "langVoice", "castMode", "castStart", "castMan", "castWoman", "acting", "castThoughts", "castMarks", "castAI", "castModel", "runOn", "precision", "steps", "readAhead", "readAheadUnit", "holdOnScroll"].concat(LISTEN_KEYS),
     Text: ["skipWatermarks", "watermarkRules", "spelling", "capsAsWords", "numbersToWords", "joinShort"],
     Storage: ["offline"],
     Debug: ["detailedMarks", "logTypesOff"].concat(LISTEN_KEYS),
@@ -24508,7 +24529,7 @@ function zhG2PLib() {
     backgroundPlay: "Keep reading with the screen off", keepAlive: "Quiet tone that keeps the sound open", keepAliveIdle: "Quiet tone while stopped or paused", screenAwake: "Keep the screen on while reading",
     offline: "Never download", holdOnScroll: "Pause making sound while I scroll",
     listenerOn: "Mistake check", listener: "Listener model", listenMode: "When to check", reroll: "Re-roll faulty chunks",
-    castMode: "Narrator Experimental", castStart: "How it starts", castMan: "The men's voice", castWoman: "The women's voice", acting: "How much acting", castThoughts: "Thoughts in the person's own voice", castMarks: "Show what happens", castAI: "An AI reads ahead", castModel: "Which AI reads ahead", castTogether: "AI and voice at the same time",
+    castMode: "Narrator Experimental", castStart: "How it starts", castMan: "The men's voice", castWoman: "The women's voice", acting: "How much acting", castThoughts: "Thoughts in the person's own voice", castMarks: "Show what happens", castAI: "An AI reads ahead", castModel: "Which AI reads ahead",
     detailedMarks: "Detailed marks", logTypesOff: "Log types", langVoice: "Other languages",
     get useMyPC() { return `Make the voice on ${pcName()}`; }, get pcVoice() { return `Voice on ${pcName()}`; }, pcChip: "Speed check pick", pcSteps: "Steps on the PC", pcPickedAt: "Speed check pick",
   };
@@ -24516,7 +24537,7 @@ function zhG2PLib() {
   // own voice (pcVoice, pcChip, pcSteps) too: nothing is checked or downloaded on this device for it, and a row of the
   // speed check is used the moment it is tapped (plan 5: "Tap a row to use it").
   const LIVE = ["theme", "textSize", "uiSize", "speed", "pace", "volume", "readTitle", "continueChapters", "wordHighlight", "holdOnScroll", "keepAlive", "keepAliveIdle", "screenAwake", "detailedMarks", "logTypesOff", "readAhead", "readAheadUnit", "pcVoice", "pcChip", "pcSteps", "pcPickedAt",
-    "castMode", "castStart", "castMan", "castWoman", "acting", "castThoughts", "castMarks", "castAI", "castModel", "castTogether",   // Narrator Experimental (cast.js): nothing to download on its own
+    "castMode", "castStart", "castMan", "castWoman", "acting", "castThoughts", "castMarks", "castAI", "castModel",   // Narrator Experimental (cast.js): nothing to download on its own
     "langVoice"];   // Other languages (2026-12-20): saved at once like the kit's; the voice downloads at its first piece, its size said on the row
   const HEAVY = new Set(Object.values(OWNS).flat().filter((n) => !LIVE.includes(n)));
   const APPLY_NOTE = "The marked changes apply when you press Apply.";
@@ -24872,7 +24893,6 @@ function zhG2PLib() {
     body.appendChild(row("The people of this book", CAST.summary(), button("sbtn scastbtn", "The cast", () => CASTWIN.open()), { name: "cast" }));
     const box = more(body, "cast", "More about the voices", "Thoughts, what is shown in the text");
     box.appendChild(toggle("castMarks", "Show what happens", "A line in the person's colour under what they say: dotted = planned, dashes = being made, solid = ready, pale = read. Signs for whispers and moods, and the people above the play bar. A long press on a line: somebody else says this."));
-    if (CASTAI.offered() && value("castAI")) box.appendChild(toggle("castTogether", "AI and voice at the same time", "Off: they take turns on the graphics card (4 GB hold only one of them well). On: for a larger card."));
     box.appendChild(toggle("castThoughts", "Thoughts in the person's own voice", "Softly, where the book has them between single marks."));
   }
   // The two speeds side by side under the voice list (Jon, 2026-11-15: "split into pace and post speed adjust").
@@ -26117,51 +26137,48 @@ function zhG2PLib() {
 //   What it finds goes into the cast (CAST.learn) and the notes (CAST.note, by "AI"); the person's own word is never written over.
 //   The chapter being read aloud keeps its voices to the end: what comes in late counts from the next time it is opened
 //   (nobody changes his voice in the middle of a scene). With Showtime the chapter is read by the AI first, behind the curtain.
-// One graphics card for two (4 GB on Jon's PC): the director wants 3 GB of it and the voice about 2. `together` (setting
-// castTogether) = both at once, the director takes what is free. Else they take turns: the director works before the start, while
-// the reading is stopped or paused, and while it plays only when so much sound is ready that the change-over never runs it dry:
-// ready >= loading the AI + reading the chapter + loading the voice again + a margin. Meanwhile the player asks for no new sound
-// (VKPLAY.hold), and afterwards the director leaves the card. st.wait says in words what it waits for.
+// One graphics card for two (4 GB on Jon's PC; measured on 2026-12-22, VOICE-EXPERIMENTS.md): the acting voice needs 3 GB of it while
+// it speaks. So before the start (Showtime, stopped, paused) the director works ON the card, twice as fast, and leaves it before the
+// first line; while the PC speaks it works on the PROCESSOR beside the voice (api/ask card: false): it is hardly slower for it, and
+// the voice stays faster than listening. Play pressed while it is on the card: it stops and goes on beside the voice.
 //   Asked through Home Link (service home-link, api/ask), where the work can be seen and stopped.
-//   CASTAI.want(), ready(ch) -> Promise (Showtime), stop(), later(piece), words() -> { main, sub }
+//   CASTAI.want(), ready(ch) -> Promise (Showtime), stop(), words() -> { main, sub }
 (function () {
   const g = globalThis, AHEAD = 3, listeners = [];
   const BEST = ["qwen3.6-35b-a3b-ud-q4_k_m", "minicpm-v-4.7-35b-a3b-q4_k_m"];       // tried on the demo story (VOICE-EXPERIMENTS.md): #71 all names and moods right, #68 a little quicker
   const NAMES = { [BEST[0]]: "Qwen 3.6", [BEST[1]]: "MiniCPM" };
-  const st = { ch: -1, doing: "", done: 0, of: 0, left_s: 0, why: "", wait: "", model: "", ctl: null, busy: false, held: false, waits: [], lines: null, want: "", t0: 0 };
+  const st = { ch: -1, doing: "", done: 0, of: 0, left_s: 0, why: "", wait: "", model: "", ctl: null, busy: false, card: false, there: false, waits: [], lines: null, want: "", t0: 0 };
   const hooks = { send: null, pool: null, card: undefined };               // the tests: a made-up AI, a made-up card
   // What was learned about the times on this PC (seconds): loading the model, one spoken line, the voice coming back.
-  const KEY = (g.APP_KEY || "br1") + "-director", T = Object.assign({ load: 31, start: 25, line: 0.65, voice: 15 }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } })());
+  const KEY = (g.APP_KEY || "br1") + "-director2", T = Object.assign({ load: 20, start: 25, line: 0.65, voice: 4 }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } })());
   const learn = (k, v) => { if (!(v > 0)) return; T[k] = Math.round((T[k] * 0.5 + v * 0.5) * 100) / 100; try { localStorage.setItem(KEY, JSON.stringify(T)); } catch (e) {} };
   const tell = () => { for (const f of listeners) { try { f(st); } catch (e) { log("error", "the reading AI's listener", e); } } };
   const R = () => (g.CLOUD && CLOUD.relay) || null;
   const offered = () => !!hooks.send || !!(g.CLOUD && CLOUD.on && CLOUD.canUse("home-link"));
   const may = () => CAST.active && SETTINGS.get("castAI") && !BOOK.quick && !!BOOK.row && offered();
   const models = () => { const m = SETTINGS.get("castModel"); return m ? [m, ...BEST.filter((x) => x !== m)] : BEST; };
-  const onCard = () => hooks.card !== undefined ? hooks.card : !!SETTINGS.get("useMyPC") && !SETTINGS.get("castTogether");       // the PC makes the voice too, and they take turns
+  const shared = () => hooks.card !== undefined ? hooks.card : !!SETTINGS.get("useMyPC");       // the PC makes the voice too: its card is wanted by both
+  const speaking = () => !!g.PLAYER && PLAYER.state === "playing";
   // Has the AI read this chapter, as it is now, with the present rule book?
   const fresh = (rec) => { const n = CAST.notesOf(rec); return !!(n && n.read === DIRECT.VERSION && n.hash === CAST.textHash(rec)); };
   const send = async (body, signal) => { if (hooks.send) return hooks.send(body, signal); return R().fetch("home-link", "api/ask", { method: "POST", signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ busy: "now" }, body)) }); };
+  const START = 30;                        // seconds of sound that should be ready before the AI is loaded beside a voice at work
   // Home Link's list of running AIs: what it does, in plain words (never waited for).
   function work(o) { const r = R(); if (!r || hooks.send) return; r.call("home-link", "api/work", { method: "POST", timeout: 5000, json: Object.assign({ id: "director" }, o) }).catch(() => {}); }
   // The director leaves the card: its model is unloaded by Home Link (it stays in the PC's memory of files, so it is back quicker).
   async function leave() {
     if (hooks.pool) return hooks.pool();
     const r = await R().call("home-link", "api/pool", { timeout: 8000 }).catch(() => null), list = (r && r.ok && r.data && (r.data.workers || r.data.pool || [])) || [];
-    for (const w of Array.isArray(list) ? list : []) if (st.model && (w.id === st.model || w.model === st.model) && w.port) await R().call("home-link", "api/pool/stop", { method: "POST", timeout: 15000, json: { port: w.port } }).catch(() => {});
+    for (const w of Array.isArray(list) ? list : []) if (st.model && (w.id === st.model || w.model === st.model) && w.port) await R().call("home-link", "api/pool/stop", { method: "POST", timeout: 15000, json: { port: w.port } }).then(() => new Promise((r) => setTimeout(r, 1200))).catch(() => {});      // (the card is free a moment after the answer)
   }
-  // The voice leaves the card before the director comes (it loads again by itself at the next line).
-  async function clear() { if (hooks.send) { if (hooks.rest) await hooks.rest(); return; } const r = await R().call("voice", "rest", { method: "POST", timeout: 20000, json: { for: "director" } }).catch(() => null); if (r && r.ok && r.data && r.data.freed_mb) log("voice", `the voice left the graphics card for the director (${r.data.freed_mb} MB)`); }
+  // The voice leaves the card before the director comes: it waits in the PC's memory and is back in about a second; one that did not run
+  // yet starts meanwhile and waits there too. So this is asked first of all, and nobody waits long for the answer.
+  const clear = () => Promise.race([rest(), new Promise((r) => setTimeout(r, 1500))]);
+  async function rest() { if (hooks.send) { if (hooks.rest) await hooks.rest(); return; } const r = await R().call("voice", "rest", { method: "POST", timeout: 20000, json: { for: "director" } }).catch(() => null); if (r && r.ok && r.data && r.data.freed_mb) log("voice", `the voice left the graphics card for the director (${r.data.freed_mb} MB)`); }
   const ready = () => { try { const b = PLAYER.detail().buffer; return (b && b.ready) || 0; } catch (e) { return 0; } };
-  const cost = (lines) => T.load + T.start + lines * T.line + T.voice;      // the whole change-over, with this many spoken lines
   const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
-  // May it work now? "" or what it waits for, in words.
-  function waitsFor(lines) {
-    if (!onCard() || !g.PLAYER || PLAYER.state !== "playing") return "";
-    const need = cost(lines) * 1.15, have = ready() / Math.max(0.5, Number(SETTINGS.get("speed")) || 1);
-    return have >= need ? "" : `The voice needs the graphics card now. The director reads on when ${mmss(need)} of sound is ready (${mmss(have)} now).`;
-  }
-  const hold = (on) => { if (st.held === on) return; st.held = on; if (g.VKPLAY && VKPLAY.hold) VKPLAY.hold(on); };
+  // May it begin now? "" or what it waits for, in words. (Its loading keeps the disk busy: the voice first gets a little ahead.)
+  const waitsFor = () => (shared() && speaking() && ready() < START && !st.waits.length ? "The voice gets a little ahead first." : "");
 
   async function chapter(i, model) {
     const rec = await BOOK.chapter(i);
@@ -26170,8 +26187,8 @@ function zhG2PLib() {
     let loaded = 0, first = 0, lines0 = 0;
     Object.assign(st, { ch: i, doing: "waking", done: 0, of: 0, why: "", wait: "", model, lines: null }); tell();
     const mine = () => BOOK.current === id && !ctl.signal.aborted, secs = () => (performance.now() - t0) / 1000;
-    const ask = DIRECTOR.router({ model, title: `Voice director: ${BOOK.title}`, extra: { chat_template_kwargs: { enable_thinking: false } }, signal: ctl.signal, send: (b) => send(b, ctl.signal), on: (what) => { if (what === "reading" && !loaded) { loaded = secs(); if (loaded > 4) learn("load", loaded); st.doing = "reading"; tell(); } } });
-    const job = DIRECTOR.run({ paras: rec.text.map(String), title: `${BOOK.title}, ${BOOK.label(i)}: ${rec.title}`, chapter: rec.c, people: CAST.people.filter((x) => !x.not), sofar, style: CAST.record && CAST.record.style, ask, signal: ctl.signal, story: true,
+    const ask = DIRECTOR.router({ model, title: `Voice director: ${BOOK.title}`, extra: { chat_template_kwargs: { enable_thinking: false } }, signal: ctl.signal, send: (b) => send(shared() ? Object.assign(b, { card: st.card }) : b, ctl.signal), on: (what) => { if (what === "reading" && !loaded) { loaded = secs(); if (loaded > 4) learn("load", loaded); st.doing = "reading"; tell(); } } });
+    const job = DIRECTOR.run({ paras: rec.text.map(String), title: `${BOOK.title}, ${BOOK.label(i)}: ${rec.title}`, chapter: rec.c, people: CAST.people.filter((x) => !x.not), sofar, style: CAST.record && CAST.record.style, ask, signal: ctl.signal, story: !st.showtime,       // (behind the curtain everybody waits: no notes for the next chapter then)
       on(what, j) {
         if (!mine()) { ctl.abort(); return; }
         st.of = j.lines.length; st.lines = j.lines;
@@ -26185,7 +26202,7 @@ function zhG2PLib() {
     if (!mine()) return false;
     if (job.error) { st.why = job.error; log("voice", `the reading AI stopped at ${BOOK.label(i)}: ${job.error}`); tell(); return false; }
     CAST.note(rec, job.lines.filter((l) => l.by === "AI").map((l) => ({ p: l.p, k: l.k, who: l.who, mood: l.mood, loud: l.loud, pace: l.pace, sound: l.sound })), "AI", { read: DIRECT.VERSION });
-    if (CAST.record) { CAST.record.sofar = { i, c: rec.c, text: job.sofar }; CAST.keep(); }
+    if (CAST.record && job.sofar && job.sofar !== sofar) { CAST.record.sofar = { i, c: rec.c, text: job.sofar }; CAST.keep(); }
     const s = job.stats;
     log("voice", `the reading AI (${NAMES[model] || model}) read ${BOOK.label(i)} in ${Math.round(s.s)} s: ${job.lines.length} spoken lines, ${job.people.filter((x) => x.by === "AI").length} new people; ${s.read} tokens read, ${s.kept} from memory, ${s.wrote} written`);
     return true;
@@ -26198,30 +26215,32 @@ function zhG2PLib() {
     clearTimeout(again); again = 0;
     if (st.busy || !may() || !CAST.ready || (st.want !== BOOK.current && !st.waits.length)) return;
     st.busy = true;
-    let worked = false;
+    let worked = false, carded = false, moved = false;
     try {
       for (let guard = 0; guard < 200 && may(); guard++) {
         const n = await next();
         if (!n) break;
-        const lines = WHO.segments(n.rec.text.map(String)).filter((s) => s.kind).length, w = st.waits.length ? "" : waitsFor(lines);
-        if (w) { st.wait = w; tell(); again = setTimeout(run, 5000); break; }
-        if (onCard()) { if (PLAYER.state === "playing") hold(true); if (!worked) await clear(); }
-        worked = true;
+        const w = waitsFor();
+        if (w) { st.wait = w; tell(); again = setTimeout(run, 3000); break; }
+        st.card = shared() && !speaking();                            // on the card before the start, on the processor beside the voice
+        if (st.card && !worked) await clear();
+        worked = true; carded = carded || st.card;
         let ok = false;
         for (const m of models()) { ok = await chapter(n.i, m); if (ok || !st.why || /stopped|aborted/i.test(st.why)) break; }      // (the second one when the first cannot be loaded)
+        if (st.move) { st.move = false; moved = true; break; }            // Play was pressed: once more, beside the voice
+        if (st.showtime && carded) { await leave().catch(() => {}); carded = false; }      // first off the card, then the voices are told
         for (const x of st.waits.splice(0)) { if (x.ch === n.i || !ok) x.done(ok); else st.waits.push(x); }
         if (!ok) break;
-        if (onCard() && PLAYER.state === "playing") break;           // the voice first: whether there is time for one more is counted anew
+        if (st.showtime) break;                                       // the voices are waited for: the next chapter beside them
       }
     } catch (e) { st.why = String(e.message || e); log("error", "the reading AI", e); }
     finally {
-      if (worked && onCard() && (st.held || PLAYER.state === "playing" || st.showtime)) await leave().catch(() => {});
-      hold(false);
-      const more = worked && !st.why && !again && may() && PLAYER.state === "playing";
+      if (carded && (moved || speaking())) await leave().catch(() => {}); else if (carded) st.there = true;      // (it may stay there while nobody speaks)
+      const more = moved || (worked && !st.why && !again && may() && (speaking() || st.showtime));
       Object.assign(st, { busy: false, ctl: null, ch: -1, doing: "", left_s: 0, showtime: false });
-      for (const x of st.waits.splice(0)) x.done(false);
+      if (!moved) for (const x of st.waits.splice(0)) x.done(false);
       if (worked) work({ over: true });
-      if (more) again = setTimeout(run, 3000);
+      if (more) again = setTimeout(run, moved ? 300 : 3000);
       tell();
     }
   }
@@ -26235,13 +26254,11 @@ function zhG2PLib() {
     return new Promise((done) => { st.showtime = true; st.waits.push({ ch, done }); run(); });
   }
   function stop() { st.want = ""; clearTimeout(again); again = 0; if (st.ctl) st.ctl.abort(); st.wait = ""; tell(); }
-  // While the voice waits for the director: in how many seconds new sound can be made again (the player's sum counts it).
-  const later = () => (st.held ? Math.max(1, st.left_s) + T.voice : 0);
   // The sheet's two lines.
   function words() {
     const name = NAMES[st.model] || st.model || "The AI", ch = st.ch >= 0 ? BOOK.label(st.ch).toLowerCase() : "";
     if (!offered()) return { main: "Your PC's AI is not here", sub: "The rules find who speaks." };
-    if (st.busy && st.doing) return { main: st.doing === "waking" ? "Waking up the director…" : `Reading ${ch}: ${st.done} of ${st.of} lines${st.left_s ? `, ${st.left_s >= 60 ? mmss(st.left_s) : st.left_s + " s"} left` : ""}`, sub: st.held ? `${name}. The voices wait meanwhile: ${mmss(ready())} of sound is ready.` : name };
+    if (st.busy && st.doing) return { main: st.doing === "waking" ? "Waking up the director…" : `Reading ${ch}: ${st.done} of ${st.of} lines${st.left_s ? `, ${st.left_s >= 60 ? mmss(st.left_s) : st.left_s + " s"} left` : ""}`, sub: `${name}, ${!shared() ? "on your PC" : st.card ? "on the graphics card, while no voice needs it" : "on the processor, beside the voice"}` };
     if (st.wait) return { main: "Waits for its turn", sub: st.wait };
     if (st.why) return { main: "It stopped", sub: st.why };
     let last = -1; for (let i = here(); i < Math.min(BOOK.count, here() + AHEAD + 1); i++) { const e = BOOK.info(i), n = e && CAST.notesOf(e); if (n && n.read) last = i; else break; }
@@ -26250,9 +26267,11 @@ function zhG2PLib() {
   function start() {
     READER.onChange((what) => { if (what === "book") stop(); else if (what === "chapter") run(); });
     CAST.on((what) => { if (what === "people" && !st.busy) run(); });
-    SETTINGS.onChange((names) => { if (["castMode", "castAI", "castModel", "useMyPC", "castTogether"].some((n) => names.includes(n))) { if (!may()) stop(); else run(); } });
+    SETTINGS.onChange((names) => { if (["castMode", "castAI", "castModel", "useMyPC"].some((n) => names.includes(n))) { if (!may()) stop(); else run(); } });
   }
-  g.CASTAI = { start, run, want, stop, ready: chapterReady, later, words, may, offered, fresh, hooks, cost, times: T, waitsFor, onChange: (f) => { listeners.push(f); }, get state() { return st; } };
+  // Play while it works on the card: the voice needs the card now.
+  function playing() { if (!shared()) return; if (st.there) { st.there = false; leave().catch(() => {}); } if (st.busy && st.card && shared() && !st.showtime && st.ctl) { st.move = true; st.ctl.abort(); } }
+  g.CASTAI = { playing, start, run, want, stop, ready: chapterReady, words, may, offered, fresh, hooks, times: T, onChange: (f) => { listeners.push(f); }, get state() { return st; } };
 })();
 </script>
 <script>
@@ -26363,10 +26382,12 @@ function zhG2PLib() {
   const due = (s) => (s > 90 ? `about ${Math.round(s / 60)} minutes` : s > 20 ? `about ${Math.ceil(s / 5) * 5} seconds` : s > 1 ? `${Math.ceil(s)} seconds` : "any moment now");
   function closeCurtain() {
     if (cur) return;
-    const el = h("div", "stcurtain"), card = h("div", "stcard"), title = h("div", "sttitle", "Showtime"), what = h("div", "stwhat", `${BOOK.title} · ${BOOK.label(READER.chapter)}`), time = h("div", "sttime", "…"), why = h("div", "stwhy"), list = h("div", "stcast"), go = h("button", "stgo", "Start now");
+    const el = h("div", "stcurtain"), card = h("div", "stcard"), title = h("div", "sttitle", "Showtime"), what = h("div", "stwhat", `${BOOK.title} · ${BOOK.label(READER.chapter)}`), time = h("div", "sttime", "…"), why = h("div", "stwhy"), list = h("div", "stcast"), go = h("button", "stgo", "Start now"), not = h("button", "stnot", "Not now"), both = h("div", "stbtns");
+    // Not now: nothing is read; what the director has understood stays, and the next Play goes on from there.
+    not.type = "button"; not.addEventListener("click", () => { if (cur && cur.directing) { cur.directing = false; openCurtain(); CASTAI.stop(); PLAYBAR.refresh(); } else PLAYER.stop(); });
     go.type = "button"; go.addEventListener("click", () => { PLAYER.curtain(false); });
     el.setAttribute("role", "status");
-    card.append(title, what, list, time, why, go);
+    both.append(go, not); card.append(title, what, list, time, why, both);
     el.append(h("div", "sthalf stleft"), h("div", "sthalf stright"), card);
     document.body.appendChild(el);
     cur = { el, list, time, why, end: 0, seen: new Set(), tick: setInterval(clock, 1000) };
@@ -26406,7 +26427,7 @@ function zhG2PLib() {
     // It begins when the director is done AND the voices are back: both are counted, so that nothing is promised too early.
     const draw = () => { if (cur !== c || !c.directing) return; const s = CASTAI.state, end = s.left_s ? performance.now() + (s.left_s + CASTAI.times.voice) * 1000 : 0; if (end) c.end = !c.end ? end : c.end + (end - c.end) * (end > c.end ? 0.6 : 0.3); if (c.end) clock(); else c.time.textContent = "Waking up the director…";
       c.why.textContent = !s.of || s.doing === "waking" ? "First the director reads the chapter, then the voices get ready" : `The director has understood ${s.done} of ${s.of} lines; then the voices get ready`; arrive(); };
-    draw(); CASTAI.onChange(draw);
+    draw(); CASTAI.onChange(draw); PLAYBAR.refresh();
     c.el.querySelector(".stgo").onclick = () => { if (cur === c && c.directing) { c.directing = false; skip = ch; openCurtain(); PLAYER.play(); } };
     await CASTAI.ready(ch);
     if (cur !== c || !c.directing) return;
@@ -26450,7 +26471,7 @@ function zhG2PLib() {
   CAST.on((what) => { if (what === "people" || what === "lines") build(); });
   READER.onChange((what) => { if (what === "chapter" || what === "book") { if (what === "book") states = new Map(); build(); } });
   SETTINGS.onChange((names) => { if (names.some((n) => ["castMarks", "castMode", "acting"].includes(n))) setTimeout(build, 0); });
-  g.STAGE = { take, build, stopped, directed, skipped, ranDry, get dry() { return dry.slice(); }, manner, signOf, stateOf: (p) => stateOf(p), wantsCurtain, get outlook() { return x; }, get curtainUp() { return !cur; } };
+  g.STAGE = { take, build, stopped, directed, skipped, ranDry, get dry() { return dry.slice(); }, manner, signOf, stateOf: (p) => stateOf(p), wantsCurtain, get outlook() { return x; }, get curtainUp() { return !cur; }, get directing() { return !!(cur && cur.directing); } };
 })();
 </script>
 <script>
