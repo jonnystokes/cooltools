@@ -127,7 +127,11 @@ details.more[open] > summary::before { transform: rotate(90deg); }
 .avatar.has img { opacity: 1; }
 .avatar svg.ico { width: 56%; height: 56%; }
 
-/* a small menu under a button */
+/* the second tap asked for (S.twice): amber, it needs a look */
+button.armed, button.armed:hover:not(:disabled) { background: var(--warn-soft); color: var(--warn-ink); border-color: var(--warn); }
+
+/* a small menu under a button, and the see-through layer under it */
+.menushield { position: fixed; inset: 0; z-index: 49; }
 .menu { position: absolute; z-index: 50; min-width: 180px; max-width: min(340px, calc(100vw - 16px)); padding: 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 10px 30px rgb(0 0 0 / 0.22); display: flex; flex-direction: column; gap: 2px; }
 .menu > button { justify-content: flex-start; border-color: transparent; width: 100%; font-weight: 500; }
 .menu > button:hover:not(:disabled) { background: var(--accent-soft); border-color: transparent; }
@@ -144,7 +148,8 @@ dialog.confirm .btns { display: flex; justify-content: flex-end; gap: 10px; marg
 /* settings.css: the six sections (Settings in a browser, and PC Relay's own window). The sections sit down the left
    side, always in the same order; a thin strip at the bottom says how things are. Each section opens on one main thing;
    the rest is under More. */
-header.bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; background: var(--bar); border-bottom: 1px solid var(--line); }
+/* (the version line is the bar's second row, app-kit\version-line.html: 14 px of the bar's height are its) */
+header.bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0 12px; height: 70px; padding: 0 16px; background: var(--bar); border-bottom: 1px solid var(--line); }
 header.bar apps-button { --apps-h: 36px; --apps-sep: var(--line); flex: none; }
 .door header.bar apps-button { display: none; }
 header.bar h1 { font-size: 1.15em; font-weight: 700; white-space: nowrap; }
@@ -152,7 +157,7 @@ header.bar h1 { font-size: 1.15em; font-weight: 700; white-space: nowrap; }
 .mechip .mename { overflow: hidden; text-overflow: ellipsis; }
 body.settings { padding-bottom: 36px; }
 .shell { display: grid; grid-template-columns: 196px minmax(0, 1fr); align-items: start; }
-.rail { position: sticky; top: 56px; height: calc(100vh - 56px - 36px); overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 12px 10px; border-right: 1px solid var(--line); background: var(--bar); }
+.rail { position: sticky; top: 70px; height: calc(100vh - 70px - 36px); overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 12px 10px; border-right: 1px solid var(--line); background: var(--bar); }
 .rail[hidden] + main { grid-column: 1 / -1; }
 .rail button { justify-content: flex-start; gap: 12px; min-height: 52px; padding: 0 14px; border-color: transparent; background: transparent; font-size: 1.04em; color: var(--muted); }
 .rail button:hover:not(:disabled) { border-color: transparent; background: var(--soft); color: var(--ink); }
@@ -332,7 +337,7 @@ button.lcol:focus-visible { outline: 2px solid var(--accent); outline-offset: -2
 .menu .pline > span { font-weight: 600; }
 
 /* Programs */
-.progs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.progs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; margin-bottom: 16px; }
 .prog { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .prog .ph { display: flex; align-items: center; gap: 12px; }
 .prog .ph h3 { flex: 1; min-width: 0; font-size: 1.12em; overflow-wrap: anywhere; }
@@ -428,10 +433,10 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
 
 /* a phone: the sections stay down the left side, as small pictures with their word */
 @media (max-width: 760px) {
-  header.bar { height: 52px; gap: 8px; padding: 0 8px; }
+  header.bar { height: 66px; gap: 0 8px; padding: 0 8px; }
   header.bar apps-button { --apps-h: 40px; }
   .shell { grid-template-columns: 62px minmax(0, 1fr); }
-  .rail { top: 52px; height: calc(100vh - 52px - 36px); padding: 8px 4px; gap: 2px; }
+  .rail { top: 66px; height: calc(100vh - 66px - 36px); padding: 8px 4px; gap: 2px; }
   .rail button { flex-direction: column; justify-content: center; gap: 3px; min-height: 58px; padding: 4px 0; font-size: 0.66em; font-weight: 650; }
   main { padding: 14px 10px 32px; }
   section > h2.sh { font-size: 1.3em; margin-bottom: 10px; }
@@ -451,6 +456,13 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
   .grid2 { grid-template-columns: minmax(0, 1fr); }
   .kv { grid-template-columns: minmax(0, 1fr); gap: 0; } .kv dd { margin-bottom: 6px; }
 }
+/* a phone on its side: every section in sight */
+@media (max-height: 480px) {
+  .rail { padding-top: 4px; gap: 0; }
+  .rail button { min-height: 40px; font-size: 0.95em; }
+  .rail button svg.ico { width: 19px !important; height: 19px !important; }
+}
+@media (max-height: 480px) and (max-width: 760px) { .rail button { font-size: 0.62em; min-height: 42px; gap: 1px; } }
 
 </style>
 </head>
@@ -459,6 +471,24 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
   <apps-button app="settings" stack="560"></apps-button>
   <h1 id="title">Settings</h1>
   <button type="button" id="me" class="mechip" hidden></button>
+  <div class="verbar" data-v="V2.0.48" data-at="1797941421807" title="This page's version, when it was made and how long ago"></div>
+<style>
+  .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  @media print { .verbar { display: none; } }
+</style>
+<script>
+(function () {
+  const el = document.querySelector(".verbar"), at = +el.dataset.at, v = (el.dataset.v.match(/V\d[\d.]*/) || [el.dataset.v])[0];
+  function draw() {
+    const d = new Date(at), s = Math.max(0, Math.round((Date.now() - at) / 1000));
+    const [n, word, short] = s < 60 ? [s, "second", "s"] : s < 3600 ? [Math.floor(s / 60), "minute", "min"] : s < 86400 ? [Math.floor(s / 3600), "hour", "h"] : [Math.floor(s / 86400), "day", "d"];
+    const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), day = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const t = innerWidth <= 720 ? `${v} · ${s < 86400 ? time : day} · ${n} ${short} ago` : `${v} · updated ${day}, ${time} · ${n} ${word}${n === 1 ? "" : "s"} ago`;
+    if (el.textContent !== t) el.textContent = t;
+  }
+  draw(); setInterval(draw, 1000); addEventListener("resize", draw);
+})();
+</script>
 </header>
 <div class="shell">
   <nav class="rail" id="rail" aria-label="Sections" hidden></nav>
@@ -684,7 +714,8 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
     wsProtocols() { const p = this._pass(); return p ? ["relay", "pass." + p] : ["relay"]; }
     ws(service, path) { return new WebSocket(this.wsUrl(service, path), this.wsProtocols()); }
     _off() { return { ok: false, status: 0, data: null, why: this.where.why || "the cloud is off", kind: "off" }; }
-    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known)
+    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known).
+    // timeout: until the answer begins; reading its body is the page's own (call() below counts to the end).
     async fetch(service, path, opts) {
       opts = Object.assign({}, opts || {});
       const timeout = opts.timeout || 0; delete opts.timeout;
@@ -732,14 +763,28 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
       }
       return opts;
     }
-    // call: a program's request with a JSON answer: { ok, status, data, why, kind }
+    // call: a program's request with a JSON answer: { ok, status, data, why, kind }. timeout counts until the whole
+    // answer is here: one that stalls after its first bytes (a phone changing networks) ends too (2026-12-22, PR-12).
     async call(service, path, opts) {
       opts = this._body(opts);
-      const ms = opts.timeout || 0;
-      let r;
-      try { r = await this.fetch(service, path, opts); }
-      catch (err) { return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off(); }
-      return this._result(r);
+      const ms = opts.timeout || 0, given = opts.signal; delete opts.timeout;
+      let ac = null, timer = 0, late = false;
+      const off = () => ac.abort();
+      if (ms) {
+        ac = new AbortController();
+        timer = setTimeout(() => { late = true; ac.abort(); }, ms);
+        if (given) { if (given.aborted) ac.abort(); else given.addEventListener("abort", off, { once: true }); }
+        opts.signal = ac.signal;
+      }
+      try {
+        let r;
+        try { r = await this.fetch(service, path, opts); }
+        catch (err) {
+          if (late) this._recheck().catch(() => {});
+          return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off();
+        }
+        return await this._result(r);
+      } finally { clearTimeout(timer); if (given && ac) given.removeEventListener("abort", off); }
     }
     // api: the relay's own request /relay/<path>: { ok, status, data, why, kind, current }. current: this browser
     // still holds the pass the request carried (false: its sign-in changed meanwhile, the answer is about the old one).
@@ -910,10 +955,11 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
     // ---- keep checking (only while the page wants it) ----
     watch(everyMs) {
       everyMs = everyMs || 15000;
-      let stopped = false, timer = 0, fails = 0;
+      let stopped = false, timer = 0, fails = 0, busy = false;
       const tick = async () => {
-        if (stopped) return;
-        const r = await this.ping();
+        if (stopped || busy) return; // (an "online" event during a check must not start a second round of checks)
+        busy = true;
+        const r = await this.ping().finally(() => { busy = false; });
         fails = r.ok ? 0 : fails + 1;
         const wait = r.ok ? everyMs : Math.min(30000, 1000 * 2 ** Math.min(fails - 1, 5));
         if (!stopped) timer = setTimeout(tick, wait * (0.9 + Math.random() * 0.2));
@@ -929,7 +975,7 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps.js ----
-/* apps.js 1.44 (built 2026-12-03 9:32 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.61 (built 2026-12-22 4:10 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -1246,7 +1292,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.44, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.61, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1269,7 +1315,7 @@ if (!window.WindowKit) {
   function builtIn() {
     if (ran || root.AppsKit) return;
     ran = true;
-/* apps-button.js 1.44: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.61: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1280,8 +1326,13 @@ if (!window.WindowKit) {
    made to clash with any page, because it is the way out of this program into another. Then a plain divider (Jon,
    2026-11-07: only the button stands out): 1 px in the bar's own text colour, faint, so it blends with each app's bar.
    A click opens the Apps menu (the launcher, cool-tools/apps/) in a floating window (the window kit; a full-screen
-   sheet on a phone); a second click closes it. The menu marks the program named by app="...". When the menu cannot
-   load (this device offline, the site down), the window says so in plain words, with Try again.
+   sheet on a phone); a second click closes it, and so does a press beside it, which presses nothing under it (Jon's
+   rule for menus, 2026-11-12). The menu marks the program named by app="...". When the menu cannot load (this device
+   offline, the site down), the window says so in plain words, with Try again.
+
+   The version (2026-12-22, on the live site only): a page that shows no version line of its own gets one in its bar
+   from this button ("V1.0.29 · updated Dec 11, 2026, 2:05 PM · 12 minutes ago"), and every page is told when a newer
+   version was published while it stood open: the line becomes "New version ...: tap to reload" (never by itself).
 
    Attributes:
      app="<id>"         this program's id in app-kit\programs.json: the menu marks it "You are here"
@@ -1297,11 +1348,11 @@ if (!window.WindowKit) {
    Focus: when the menu closes, the focus goes back to the page, not to the button, so the page's own keys work at
    once (Space would press the button again); the button stays in the Tab order.
    Script: AppsKit.open({ app }), AppsKit.close(), AppsKit.window (the open menu's window, or null),
-   AppsKit.launcher (the menu's address), AppsKit.VERSION. */
+   AppsKit.launcher (the menu's address), AppsKit.VERSION, AppsKit.version (on the live site: .own, .look() asks now). */
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.44";
+  const VERSION = "1.61";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -1312,6 +1363,7 @@ if (!window.WindowKit) {
     const site = SITES.find((s) => href.startsWith(s)) || SITES[0];
     return site + "apps/";
   })();
+  const LIVE = (() => { try { return SITES.some((s) => root.location.href.startsWith(s)); } catch (e) { return false; } })();
   const W = 460, H = 780;        // the menu window's first size (less on a short screen); the window kit remembers
                                  // what the person makes it
   const NAME = "apps";           // its key in the window kit (localStorage wk-win:apps); the same in every program
@@ -1387,7 +1439,28 @@ if (!window.WindowKit) {
     if (btn) btn.setAttribute("aria-expanded", "true");
     current = watch(win, href);
     current.arm();
+    shield(win);
     return win;
+  }
+  // A press beside the menu only closes it: a see-through layer lies over the page, just under the window (the window
+  // kit's windows start at 2147482001). It stays until that press's click has come and been stopped, because a tap's
+  // click goes to whatever is under the finger when it lifts. While the account page is in the window (a name or a
+  // password may be half typed) the layer is away.
+  function shield(win) {
+    const el = document.createElement("div");
+    el.className = "apps-shield";
+    el.style.cssText = "position:fixed;inset:0;z-index:2147482000;background:transparent;margin:0;padding:0;border:0";
+    let pressed = false, t = 0;
+    const gone = () => { clearTimeout(t); el.remove(); };
+    const eat = (e) => { e.preventDefault(); e.stopPropagation(); };
+    el.addEventListener("pointerdown", (e) => { eat(e); if (pressed) return; pressed = true; win.close(); t = setTimeout(gone, 1500); });
+    el.addEventListener("pointerup", eat);
+    el.addEventListener("pointercancel", gone);
+    el.addEventListener("click", (e) => { eat(e); gone(); });
+    el.addEventListener("contextmenu", (e) => { eat(e); gone(); });
+    if (win.on) win.on("title", (m) => { el.style.display = m && m.text && m.text !== "Apps" ? "none" : ""; });
+    win.closed.then(() => { if (!pressed) gone(); });
+    document.body.appendChild(el);
   }
   function close() { if (current) current.win.close(); }
   // The window kit gives the focus back to what had it when the menu opened, which is this button (the click put it
@@ -1458,6 +1531,116 @@ p{margin:0;max-width:30em;color:#b8c4dc}p:empty{display:none}.f{font-size:13.5px
 button{all:unset;box-sizing:border-box;margin-top:8px;padding:10px 20px;border-radius:10px;background:#ffd23d;color:#05060c;font-weight:700;cursor:pointer}
 button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff;outline-offset:2px}`;
 
+  // ---- the version: the line for a page that has none, and "New version" for every page --------------------------------
+  // The page's own version is read from what its build wrote into it; the published one from version.json beside it.
+  const NUM = /(\d+)\.(\d+)(?:\.(\d+))?/;
+  const numbers = (s) => { const m = NUM.exec(String(s || "")); return m ? [+m[1], +m[2], +(m[3] || 0)] : null; };
+  const newer = (a, b) => { for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
+  function ownVersion() {
+    const attr = (sel, name) => { const e = document.querySelector(sel); return e ? e.getAttribute(name) : ""; };
+    const words = (sel) => { const e = document.querySelector(sel); return e && e.textContent.length < 120 ? e.textContent : ""; };
+    const from = [attr('meta[name="app-version"]', "content"), attr(".verbar[data-v]", "data-v"), attr("html[data-version]", "data-version"),
+      attr("body[data-version]", "data-version"), attr("[data-build]", "data-build"), words(".verbar .ver"), words("header .ver"), words("p.ver")];
+    for (const s of from) if (numbers(s)) return s;
+    // no mark of its own: the comment at the top of the page (Feel-o-Meter V1.0.5 (built ...) or its script
+    // (VERSION = "1.0.5": three numbers, so never a kit's own)
+    for (const n of [...document.childNodes, ...document.head.childNodes]) if (n.nodeType === 8) { const m = /\bV\d+\.\d+\.\d+/.exec(n.data.slice(0, 300)); if (m) return m[0]; }
+    for (const s of document.scripts) if (!s.src) { const m = /\bVERSION\s*=\s*"(V?\d+\.\d+\.\d+)"/.exec(s.textContent); if (m) return m[1]; }
+    return "";
+  }
+  // "2026-12-05 12:37 PM", the PC's clock, read as this device's (as versions.js does)
+  function builtAt(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2}) ([AP])M$/.exec(String(s || "").trim());
+    return m ? new Date(+m[1], +m[2] - 1, +m[3], (+m[4] % 12) + (m[6] === "P" ? 12 : 0), +m[5]).getTime() : 0;
+  }
+  function lineText(v, at, short) {
+    if (!at) return v;
+    const d = new Date(at), s = Math.max(0, Math.round((Date.now() - at) / 1000));
+    const [n, word, abbr] = s < 60 ? [s, "second", "s"] : s < 3600 ? [Math.floor(s / 60), "minute", "min"] : s < 86400 ? [Math.floor(s / 3600), "hour", "h"] : [Math.floor(s / 86400), "day", "d"];
+    const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), day = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    return short ? `${v} \u00b7 ${s < 86400 ? time : day} \u00b7 ${n} ${abbr} ago` : `${v} \u00b7 updated ${day}, ${time} \u00b7 ${n} ${word}${n === 1 ? "" : "s"} ago`;
+  }
+  const LINE_CSS = "flex:0 0 100%;order:99;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:0;border:0;font-size:11.5px;line-height:1.25;font-weight:400;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.72;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none";
+  const EVERY = 5 * 60000, SOON = 45000;
+  let verStarted = false;
+  function version(btn) {
+    if (verStarted || !LIVE || inFrame()) return;
+    verStarted = true;
+    const go = () => { try { versionStart(btn); } catch (e) { console.warn("apps-button: the version line: " + e); } };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  }
+  function versionStart(btn) {
+    let own = ownVersion(), line = document.querySelector(".verbar"), mine = null, small = null, at = 0, last = 0, note = null;
+    const shown = () => (/^\d/.test(own) ? "V" + own : (/V?\d+\.\d+(\.\d+)?/.exec(own) || [own])[0]);
+    const bar = btn.parentElement;
+    const wrap = () => { if (getComputedStyle(bar).display.includes("flex")) { bar.style.flexWrap = "wrap"; bar.style.height = "auto"; } };
+    function row() {   // a row of its own, the last thing in the bar
+      mine = document.createElement("div");
+      mine.className = "verbar apps-verbar";
+      mine.title = "This page's version, when it was made and how long ago";
+      mine.style.cssText = LINE_CSS;
+      mine.textContent = own ? shown() : "\u00a0";
+      wrap();
+      bar.append(mine);
+      line = mine;
+      root.dispatchEvent(new Event("resize"));   // a page that measured its bar measures it again
+    }
+    if (!line) {
+      // a bar that has its version as a word under the name (Thaw, Mayhem): that word grows into the line, when it fits
+      small = bar.querySelector(".ver");
+      if (small) line = small; else row();
+    }
+    const draw = () => {
+      if (!mine && !small) return;
+      const t = lineText(shown(), at, !!small || root.innerWidth <= 720 || bar.clientWidth < 480);
+      if (own && line.textContent !== t) line.textContent = t;
+      if (small && (document.documentElement.scrollWidth > root.innerWidth || bar.scrollWidth > bar.clientWidth + 1 || small.scrollWidth > small.clientWidth + 1)) {
+        small.style.setProperty("display", "none", "important");
+        small = null;
+        row();
+        draw();
+      }
+    };
+    const key = "apps-reloaded:" + location.pathname;
+    function tell(v) {
+      if (note) { note.dataset.v = v; return; }
+      note = document.createElement("div");
+      note.className = "apps-newver";
+      note.style.cssText = LINE_CSS + ";opacity:1;overflow:visible;padding:2px 0 3px";
+      note.innerHTML = `<button type="button" style="all:unset;box-sizing:border-box;position:relative;display:inline-block;max-width:100%;padding:3px 14px;border-radius:99px;background:#ffd23d;color:#05060c;font:700 13px/1.35 'Segoe UI',system-ui,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation"></button>`;
+      note.dataset.v = v;
+      const b = note.firstChild;
+      // (the reload just now brought the old page once more: the new one is still on its way through GitHub)
+      let was = "";
+      try { was = sessionStorage.getItem(key) || ""; } catch (e) {}
+      b.textContent = was === v ? "New version is on its way: tap to try again" : "New version: tap to reload";
+      b.title = `Version ${v} is out; this page is ${shown()}`;
+      b.addEventListener("click", () => { try { sessionStorage.setItem(key, note.dataset.v); } catch (e) {} b.textContent = "Loading the new version\u2026"; location.reload(); });
+      if (small) { wrap(); bar.append(note); } else line.after(note);   // (a word under the name has no room for it: a row of its own)
+      line.style.setProperty("display", "none", "important");
+    }
+    async function look() {
+      last = Date.now();
+      let j = null;
+      try { const r = await fetch(new URL("version.json", location.href.split("#")[0].split("?")[0]).href + "?t=" + last, { cache: "no-store" }); if (r.ok) j = await r.json(); } catch (e) {}
+      if (!j || !numbers(j.version)) return;
+      if (!numbers(own)) own = String(j.version);   // a page that does not know its version: what is published now
+      const a = numbers(own), b = numbers(j.version);
+      if (newer(b, a)) tell(String(j.version));
+      else if (!newer(a, b)) { at = builtAt(j.built); draw(); try { sessionStorage.removeItem(key); } catch (e) {} }
+    }
+    draw();
+    look();
+    let tick = 0;
+    const beat = () => { clearTimeout(tick); if (!document.hidden) draw(); tick = setTimeout(beat, at && Date.now() - at < 60000 ? 1000 : 15000); };
+    setTimeout(beat, 1500);
+    setInterval(() => { if (!document.hidden && Date.now() - last >= EVERY - 1000) look(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { draw(); if (Date.now() - last > SOON) look(); } });
+    root.addEventListener("pageshow", (e) => { if (e.persisted) look(); });
+    root.addEventListener("resize", draw);
+    api.version = { get own() { return shown(); }, look, get note() { return note; } };
+  }
+
   // ---- the element ------------------------------------------------------------------------------------------------
   class AppsButton extends HTMLElement {
     static get observedAttributes() { return ["stack"]; }
@@ -1476,7 +1659,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       for (const t of ["keydown", "keypress", "keyup"]) this._btn.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
       this._paint();
     }
-    connectedCallback() { if (inFrame() && !this.hasAttribute("in-frame")) this.style.display = "none"; }
+    connectedCallback() { if (inFrame() && !this.hasAttribute("in-frame")) this.style.display = "none"; version(this); }
     attributeChangedCallback() { this._paint(); }
     _paint() { this._style.textContent = CSS + stackCss(this.getAttribute("stack")); }
     focus(o) { this._btn.focus(o); }
@@ -1893,8 +2076,26 @@ S.every = (ms, fn, wanted) => {
   };
 
   // ---- a small menu under a button: S.menu(button, [{ text, pick }]) ----
+  // While it is open, a see-through layer lies over the page just under it: a press beside the menu only closes it, and
+  // presses nothing (Jon's rule for every menu, 2026-11-12). The layer stays until that press's click has come and been
+  // stopped, because a click goes to whatever is under the finger when it lifts.
   let openMenu = null;
-  const closeMenu = () => { if (openMenu) { openMenu.el.remove(); openMenu.btn.setAttribute("aria-expanded", "false"); openMenu = null; } };
+  const closeMenu = (pressed) => {
+    if (!openMenu) return;
+    const m = openMenu;
+    openMenu = null;
+    m.el.remove(); m.btn.setAttribute("aria-expanded", "false");
+    if (pressed === true) setTimeout(() => m.shield.remove(), 1500); else m.shield.remove();
+  };
+  function menuShield() {
+    const s = h("div.menushield"), eat = (e) => { e.preventDefault(); e.stopPropagation(); };
+    s.addEventListener("pointerdown", (e) => { eat(e); closeMenu(true); });
+    s.addEventListener("pointerup", eat);
+    s.addEventListener("pointercancel", () => s.remove());
+    s.addEventListener("click", (e) => { eat(e); closeMenu(); s.remove(); });
+    s.addEventListener("contextmenu", (e) => { eat(e); closeMenu(); s.remove(); });
+    return s;
+  }
   S.closeMenu = closeMenu;
   S.menu = (btn, build) => {
     btn.setAttribute("aria-haspopup", "true");
@@ -1909,19 +2110,36 @@ S.every = (ms, fn, wanted) => {
         if (it instanceof Node) el.append(it);
         else el.append(h("button", { type: "button", role: "menuitem", text: it.text, disabled: !!it.disabled, on: { click: () => { closeMenu(); it.pick(); } } }));
       }
-      document.body.append(el);
+      const shield = menuShield();
+      document.body.append(shield, el);
       const r = btn.getBoundingClientRect(), w = el.offsetWidth, hh = el.offsetHeight;
       el.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - w - 8)) + "px";
       el.style.top = (r.bottom + hh + 8 > innerHeight && r.top - hh - 6 > 0 ? r.top + scrollY - hh - 6 : r.bottom + scrollY + 6) + "px";
       btn.setAttribute("aria-expanded", "true");
-      openMenu = { el, btn };
+      openMenu = { el, btn, shield };
       const first = el.querySelector("button:not(:disabled), input, select");
       if (first) first.focus({ preventScroll: true });
     });
   };
-  document.addEventListener("click", (e) => { if (openMenu && !openMenu.el.contains(e.target)) closeMenu(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openMenu) { const b = openMenu.btn; closeMenu(); e.preventDefault(); b.focus(); } });
-  addEventListener("resize", closeMenu);
+  addEventListener("resize", () => closeMenu());
+
+  // ---- a press that cannot be taken back asks for a second one, without a pop-up: the first turns the button into
+  // "Tap again to remove" for three seconds (as Restart does; a second tap within half a second is the same slip) ----
+  S.twice = (btn, again, fn) => {
+    const word = btn.textContent;
+    let until = 0, t = 0;
+    const calm = () => { until = 0; clearTimeout(t); btn.textContent = word; btn.classList.remove("armed"); };
+    btn.addEventListener("click", (e) => {
+      const now = Date.now();
+      if (now < until - 2500) return;
+      if (now < until) { calm(); fn(e); return; }
+      until = now + 3000;
+      btn.textContent = again; btn.classList.add("armed");
+      clearTimeout(t); t = setTimeout(calm, 3000);
+    });
+    return btn;
+  };
 
   // ---- the one confirmation: before deleting. Resolves true only on the Delete button. ----
   S.confirmDelete = (title, line, word) => new Promise((resolve) => {
@@ -2106,9 +2324,10 @@ S.every = (ms, fn, wanted) => {
 // program keeps in the Activity graph. Read once; read again when it could not be read.
 "use strict";
 (function () {
-  // The graph's colours: eight, in a fixed order. A program keeps its colour whatever else is shown: the colour follows
-  // the program's place in the one list, never its rank on the screen. A ninth program, and anything not in the list,
-  // is "Other" (grey).
+  // The graph's colours: eight, in a fixed order. They go to the eight programs used most (S.apps.rank, asked once when
+  // Activity is opened; since 2026-12-22: the list had grown to 21 programs and Home Link was grey). A program that has a
+  // colour keeps it, from one visit to the next too, as long as it is among those eight; it never changes while the page
+  // is open. Every other program is "Other" (grey). Until the numbers are read: the first eight of the one list.
   // Colour means one thing on these screens (green fine, amber needs a look, red broken, grey off), so no program is
   // green, amber, yellow, orange or red: the eight are blues, violets and pinks, told apart by how light they are as
   // much as by hue. Every one is at least 15 (OKLab distance x 100) from the green, the amber and the red of its mode,
@@ -2136,6 +2355,17 @@ S.every = (ms, fn, wanted) => {
         S.emit("apps", A.list);
       } else A.why = r.why || "";
       return A.list;
+    },
+    // rank(ids): the programs by use, the most used first
+    rank(ids) {
+      const top = ids.filter((id) => A.get(id)).slice(0, 8);
+      for (const p of A.list) if (p.listed && top.length < 8 && !top.includes(p.id)) top.push(p.id);   // (few were used: the list's first ones too)
+      const kept = S.store.get("colours", {}) || {}, slots = {}, taken = new Set();
+      for (const id of top) { const s = kept[id]; if (Number.isInteger(s) && s >= 0 && s < 8 && !taken.has(s)) { slots[id] = s; taken.add(s); } }
+      for (const id of top) if (slots[id] === undefined) { let s = 0; while (taken.has(s)) s++; slots[id] = s; taken.add(s); }
+      for (const p of A.list) p.slot = slots[p.id] === undefined ? -1 : slots[p.id];
+      S.store.set("colours", slots);
+      return slots;
     },
     get: (id) => A.list.find((p) => p.id === id) || null,
     // "Plan Cutter" for "plan-cutter"; an id nobody listed stays as it is ("-" is a request from no program). The Apps
@@ -2741,8 +2971,8 @@ S.every = (ms, fn, wanted) => {
       const id = x.account ? x.account.id || x.account.name : "";
       let one = list.find((r) => r.id === id);
       if (!one) list.push((one = { id, account: x.account, apps: [] }));
-      const name = S.apps.name(x.app);
-      if (!one.apps.includes(name)) one.apps.push(name);
+      const name = x.app === "apps" ? "" : S.apps.name(x.app);   // (the Apps menu is on the way to a program, not one)
+      if (name && !one.apps.includes(name)) one.apps.push(name);
     }
     clear(here, list.length ? list.map((r) => h("div.here", S.avatar(r.account, 32), h("span.hn", { text: hereName(r) }),
       h("span.ha", { text: r.apps.join(", ") })))
@@ -2775,7 +3005,7 @@ S.every = (ms, fn, wanted) => {
       S.pcOnly(onRow);
       gameSw = S.toggle("Game mode", false, async (want) => { const r = await S.pc.post("programs", { action: "game", on: want }); S.say(el.querySelector("#gamesay"), r.ok ? "" : S.sentence(r.why), "bad"); drawn = ""; await S.app.loadStatus(); });
       gameSw.id = "gameswitch";
-      const gameRow = S.row("Game mode", "Stops the heavy programs while you play.", gameSw);
+      const gameRow = S.row("Game mode", "Stops the PC voice while you play. The AI models of Home Link go on.", gameSw);
       gameRow.id = "gamerow";
       gameRow.querySelector(".rl").append(h("p.say#gamesay"));
       if (!main) S.notYours(gameRow, "Only the main admin");
@@ -2851,6 +3081,7 @@ S.every = (ms, fn, wanted) => {
     for (const p of P.list) { p.group = p.kind === "guest" ? "guests" : "users"; if (known && p.storage === undefined) p.storage = 0; }
     if (L) L.set(P.list.map((p) => Object.assign(p, { dim: !!p.disabled })));
     update();
+    if (wanted) P.at(wanted);
     if (detail) { const p = P.byId(detail); if (p) drawDetail(p); else closeDetail(); }
     S.emit("people", P.list);
   }
@@ -2893,6 +3124,14 @@ S.every = (ms, fn, wanted) => {
       (sel.length === 1 ? "Their files go to the trash." : `${names(sel)}. Their files go to the trash.`), "Delete");
     if (ok) await act("delete", null, sel.map((p) => p.id));
   }
+  // Sign out: never the person at this browser by the way (Select All, then Sign out, signed Jon himself out). In PC
+  // Relay's own window nobody is signed in, so there everybody picked is meant.
+  async function doSignOut() {
+    const sel = picked(), me = S.pc.door ? null : S.pc.account(), others = sel.filter((p) => !me || p.id !== me.id);
+    if (!others.length) { S.say(say, "That is you: sign out on your own account page (your name, top right).", ""); return; }
+    const r = await act("signout", null, others.map((p) => p.id));
+    if (r && r.ok && others.length < sel.length && !(r.data.refused || []).length) S.say(say, `Done. ${me.name} stays signed in: that is you.`, "ok");
+  }
   // Change program access: for each PC program, as their level says, or always, or never
   function accessMenu(close) {
     const sel = picked().filter((p) => p.kind !== "main"), progs = (P.levels && P.levels.program_list) || [];
@@ -2932,21 +3171,37 @@ S.every = (ms, fn, wanted) => {
   P.setOverride = setOverride;
 
   // ---- a person's detail ----
-  function openDetail(p) {
+  // (a person's page is a step in the browser's history, "#people/<id>": the phone's Back closes it. app.js calls
+  // S.people.at() when the address changes.)
+  function openDetail(p, quiet) {
     if (!p) return;
     detail = p.id;
+    if (quiet !== true && location.hash !== "#people/" + p.id) { history.pushState({ person: true }, "", "#people/" + p.id); }
     el.querySelector("#peoplelist").hidden = true;
     el.querySelector("#person").hidden = false;
     drawDetail(p);
     scrollTo(0, 0);
   }
-  function closeDetail() {
+  function closeDetail(quiet) {
+    if (quiet !== true && /^#people\//.test(location.hash)) {
+      if (history.state && history.state.person) { history.back(); return; }   // (its step goes; at() closes the page)
+      history.replaceState(null, "", "#people");
+    }
     detail = null;
     el.querySelector("#person").hidden = true;
     el.querySelector("#peoplelist").hidden = false;
     L.el.focus({ preventScroll: true });
   }
   P.open = (id) => openDetail(P.byId(id));
+  // the address says "people" or "people/<id>": show that (asked for before the list is read: once it is)
+  let wanted = "";
+  P.at = (id) => {
+    wanted = "";
+    if (!id) { if (detail) closeDetail(true); return; }
+    if (detail === id) return;
+    const p = P.byId(id);
+    if (p) openDetail(p, true); else wanted = id;
+  };
   function tick(on, label, change, disabled) {
     const b = h("button.tickbox", { type: "button", role: "checkbox", "aria-checked": String(!!on), "aria-label": label, disabled: !!disabled }, S.icon("check"));
     b.addEventListener("click", () => change(b.getAttribute("aria-checked") !== "true"));
@@ -2966,7 +3221,7 @@ S.every = (ms, fn, wanted) => {
         fact("Last here", l.at ? `${S.when(l.since || l.at)}, for ${S.mins(l.minutes)}` : "Never", l.at ? h("div.muted.small", { text: S.ago(l.at) }) : null),
         fact("Stored", p.storage === undefined ? "…" : S.bytes(p.storage)),
         fact("Password", p.hasPassword ? "Set" : "None",
-          p.hasPassword && !(isMain && !S.pc.door) ? h("div", h("button.small#clearpw", { type: "button", text: "Remove password", on: { click: () => (isMain ? S.pc.local("password", { password: null }).then((r) => { S.say(psay, r.ok ? "Saved." : S.sentence(r.why), r.ok ? "ok" : "bad"); S.app.tookLocal(r); load(); }) : one("clear-password")) } })) : null),
+          p.hasPassword && !(isMain && !S.pc.door) ? h("div", S.twice(h("button.small#clearpw", { type: "button", text: "Remove password", title: "Then the name alone is enough to sign in" }), "Tap again to remove", () => (isMain ? S.pc.local("password", { password: null }).then((r) => { S.say(psay, r.ok ? "Saved." : S.sentence(r.why), r.ok ? "ok" : "bad"); S.app.tookLocal(r); load(); }) : one("clear-password")))) : null),
         fact("Here since", S.day(p.created))), psay);
     // rights by address
     const nets = p.networks || [], all = p.rightsFrom === "all";
@@ -3008,7 +3263,7 @@ S.every = (ms, fn, wanted) => {
     const devices = h("div.card#persondevices", h("h3", { text: "Devices" }),
       devs.length ? devs.slice().sort((a, b) => b.lastUsed - a.lastUsed).map((d) => h("div.devrow", h("span.d1", { text: d.name || "A browser" }), h("span.d2", { text: `${S.when(d.lastUsed)} · ${nameFor(d.ip)}` })))
         : h("p.muted", { text: "Not signed in anywhere." }));
-    clear(box, h("div.backline", h("button.plain#personback", { type: "button", on: { click: closeDetail } }, S.icon("back", 18), "People")), head, where, over, devices);
+    clear(box, h("div.backline", h("button.plain#personback", { type: "button", on: { click: () => closeDetail() } }, S.icon("back", 18), "People")), head, where, over, devices);
     if (typing) { const i = box.querySelector(`.netname[data-key="${CSS.escape(typing.key)}"]`); if (i) { i.value = typing.value; i.focus(); } }
   }
   async function setOne(p, what, want) {
@@ -3036,12 +3291,12 @@ S.every = (ms, fn, wanted) => {
           { key: "open", label: "", width: "40px", open: true, cell: (p) => h("button.openrow", { type: "button", "aria-label": "Open " + p.name, title: "Open", on: { click: (e) => { e.stopPropagation(); openDetail(p); } } }, S.icon("next", 20)) },
         ],
         narrow: (p) => [p.last && p.last.at ? S.ago(p.last.at) : "Never", p.storage === undefined ? "" : S.bytes(p.storage), fromText(p)].filter(Boolean).join(" · "),
-        onChange: update, onOpen: openDetail,
+        onChange: update, onOpen: (p) => openDetail(p),
       });
       L.el.id = "people";
       const btn = (id, text, fn, cls) => (acts[id] = h("button.small" + (cls || "") + "#act-" + id, { type: "button", text, disabled: true, on: fn ? { click: fn } : {} }));
       const actRow = h("div.acts", btn("delete", "Delete", doDelete), btn("disable", "Disable", () => act("disable")), btn("enable", "Enable", () => act("enable")),
-        btn("signout", "Sign out", () => act("signout")), btn("level", "Change level"), btn("access", "Change program access"));
+        btn("signout", "Sign out", doSignOut), btn("level", "Change level"), btn("access", "Change program access"));
       S.menu(acts.level, () => [{ text: "User", pick: () => act("kind", { kind: "user" }) }, { text: "Admin", pick: () => act("kind", { kind: "admin" }) }]);
       S.menu(acts.access, accessMenu);
       bar = S.listBar(L, ["person", "people"], actRow);
@@ -3101,12 +3356,14 @@ S.every = (ms, fn, wanted) => {
   function passwordRow() {
     const has = (drawnHas = hasPw());
     const pwsay = h("p.say#mainpwsay");
-    const row = S.row("Main admin password", has ? "Set" : "None: anyone who types the name is the main admin",
+    // (someone who may manage people but not the settings is not told the PC's status: then this page does not know)
+    const known = S.pc.door || !!S.app.status;
+    const row = S.row("Main admin password", !known ? "" : has ? "Set" : "None: anyone who types the name is the main admin",
       h("button#mainpw", { type: "button", text: has ? "Change" : "Set a password", on: { click: () => edit() } }),
-      has ? h("button#mainpwremove", { type: "button", text: "Remove", on: { click: async () => { const r = await S.pc.local("password", { password: null }); S.say(pwsay, r.ok ? "Removed." : S.sentence(r.why), r.ok ? "ok" : "bad"); took(r); } } }) : null);
+      has ? S.twice(h("button#mainpwremove", { type: "button", text: "Remove", title: "Then no page can sign in as the main admin" }), "Tap again to remove", async () => { const r = await S.pc.local("password", { password: null }); S.say(pwsay, r.ok ? "Removed." : S.sentence(r.why), r.ok ? "ok" : "bad"); took(r); }) : null);
     row.id = "mainpwrow";
     row.querySelector(".rl").append(pwsay);
-    if (!has && !S.pc.door) row.querySelector(".rh").classList.add("warnline");
+    if (known && !has && !S.pc.door) row.querySelector(".rh").classList.add("warnline");
     S.pcOnly(row);
     function took(r) { if (r.ok) { S.app.tookLocal(r); S.people.load(); } }
     function edit() {
@@ -3130,7 +3387,7 @@ S.every = (ms, fn, wanted) => {
   function draw() {
     if (!box) return;
     const lv = S.people.levels, main = S.pc.isMain();
-    if (!lv) { clear(box, S.people.levelsWhy ? h("p.muted#levelswhy", { text: S.sentence(S.people.levelsWhy) }) : h("p.muted", { text: "Asking the PC…" }), h("div.rows", { style: "margin-top:14px" }, passwordRow())); return; }
+    if (!lv) { clear(box, S.people.levelsWhy ? h("p.muted#levelswhy", { text: S.pc.can("settings.admin") ? S.sentence(S.people.levelsWhy) : "Only people with the right \"Admin settings\" see the levels." }) : h("p.muted", { text: "Asking the PC…" }), h("div.rows", { style: "margin-top:14px" }, passwordRow())); return; }
     const typing = box.querySelector("#mainpwbox");
     if (typing && document.activeElement === typing) return;   // (the password is being typed: leave the screen alone)
     const kinds = [{ id: "guest", label: "Guests" }, { id: "user", label: "Users" }, { id: "admin", label: "Admins" }];
@@ -3461,7 +3718,7 @@ S.every = (ms, fn, wanted) => {
   const { h, clear } = S;
   const A = (S.activity = {});
   let el, PL, AL, pbar, abar, G, usage = null, fetched = null, loading = 0, first = 0, lastRows = [], feedTimer = null, problemsOnly = false, viewTimer = 0;
-  let people = [], totals = { people: new Map(), progs: new Map() }, seenApps = new Set(), started = false;
+  let people = [], totals = { people: new Map(), progs: new Map() }, seenApps = new Set(), started = false, ranked = false;
   const VIS = { id: "visitors", name: "Visitors", kind: "visitor", group: "none" };
 
   // ---- the two lists ----
@@ -3530,6 +3787,12 @@ S.every = (ms, fn, wanted) => {
     if (r.data.first && r.data.first !== first) { first = r.data.first; G.setEnds(Date.now(), first); }
     let grew = false;
     for (const s of usage.series) if (!seenApps.has(s.app)) { seenApps.add(s.app); grew = true; }
+    if (!ranked && usage.series.length) {   // (once: a colour never changes while the page is open)
+      ranked = grew = true;
+      const by = new Map(), sum = (a) => a.reduce((x, y) => x + (y || 0), 0);
+      for (const s of usage.series) by.set(s.app, (by.get(s.app) || 0) + sum(s.minutes) * 1000 + sum(s.actions));
+      S.apps.rank([...by.keys()].sort((a, b) => by.get(b) - by.get(a)));
+    }
     if (grew) setApps();
     G.setData(usage);
     retotal();
@@ -4243,8 +4506,17 @@ S.every = (ms, fn, wanted) => {
   }
 
   // the AI Selector: one switch per session (the same list as Home Link's AI Selector tab)
+  // (drawn again only when something in it changed, and never while a finger or the mouse is down on it: it used to be
+  // made anew every 2 seconds and swallowed the press that was under way, 2026-12-22)
+  let selKey = "", down = false;
+  addEventListener("pointerdown", () => { down = true; }, true);
+  const lifted = () => { setTimeout(() => { down = false; }, 60); };   // (after its click)
+  for (const ev of ["pointerup", "pointercancel"]) addEventListener(ev, lifted, true);
+  addEventListener("blur", lifted);
   function drawSel(d) {
-    const busy = d.busy;
+    const busy = d.busy, key = JSON.stringify([busy, d.sessions.slice(0, 20)]);
+    if (down || (key === selKey && $("#hlsel", el).firstChild)) return;
+    selKey = key;
     clear($("#hlsel", el), ...d.sessions.slice(0, 20).map((s) => {
       const t = S.toggle(s.title, s.on, async (on) => { const r = await post("api/selector", { session: s.id, on }); S.say($("#hlsay", el), r.ok ? (on ? "Turning on…" : "Turning off…") : S.sentence(r.why), r.ok ? "ok" : "bad"); setTimeout(refresh, 600); });
       t.disabled = busy;
@@ -4339,7 +4611,7 @@ S.every = (ms, fn, wanted) => {
         h("div.card",
           S.row("Live update (one tick for everything)", "Also the pace of the monitoring record.", sel("hltick", [[0.25, "4 a second"], [0.5, "2 a second"], [1, "every second"], [2, "every 2 seconds"], [5, "every 5 seconds"]], 1, (v) => setting("tick", +v))),
           S.row("Save the memory every", "Also while it works; and always when idle and when the AI is turned off.", sel("hlauto", [[0, "only when idle"], [5, "5 minutes"], [10, "10 minutes"], [20, "20 minutes"], [30, "30 minutes"], [60, "1 hour"]], 10, (v) => setting("autosave_minutes", +v))),
-          S.row("Memory saves kept per session", "", sel("hlkeep", [[1, "1"], [2, "2"], [3, "3"], [5, "5"], [10, "10"]], 3, (v) => setting("saves_keep", +v))),
+          S.row("Memory saves kept per session", "", sel("hlkeep", [[1, "1"], [2, "2"], [3, "3"], [5, "5"], [10, "10"], [20, "20"]], 5, (v) => setting("saves_keep", +v))),
           S.row("Keep this much disk free", "When the drive gets fuller, the oldest memory saves are deleted first.", sel("hlfree", [[10, "10 GB"], [20, "20 GB"], [40, "40 GB"], [80, "80 GB"], [150, "150 GB"]], 40, (v) => setting("keep_free_gb", +v))),
           S.row("Windows notifications on this PC", "Home Link shows each alert you chose in Tell me when as a Windows notification, with its sound, even with no page open.", sel("hldesk", [["1", "on"], ["0", "off"]], "1", (v) => setting("desktop_notify", v === "1"))),
           S.row("Keep notifications for", "The oldest go first.", sel("hlakeep", [[7, "7 days"], [30, "30 days"], [90, "90 days"], [365, "1 year"]], 30, (v) => setting("alerts_keep_days", +v))),
@@ -4365,7 +4637,7 @@ S.every = (ms, fn, wanted) => {
   const ORDER = ["home", "people", "programs", "files", "activity", "relay", "homelink"];
   // (the section Relay was "This PC", #pc, until 2026-11-12: an old link or a remembered place still opens it)
   const OLD = { pc: "relay" };
-  const named = (id) => OLD[id] || id;
+  const named = (id) => { id = String(id || "").split("/")[0]; return OLD[id] || id; };   // ("people/<id>": a person's page)
   const A = (S.app = { section: "", status: null, local: null, allowed: [], state: "starting", made: {} });
   let stopStatus = null, retry = 0, misses = 0;
 
@@ -4421,7 +4693,7 @@ S.every = (ms, fn, wanted) => {
     id = named(id);
     if (!A.allowed.includes(id)) id = A.allowed[0];
     const was = A.section;
-    if (was === id && A.made[id]) return;
+    if (was === id && A.made[id]) { if (id === "people" && !quiet) S.people.at(""), location.hash !== "#people" && history.replaceState(null, "", "#people"); return; }
     if (was && byId(was) && byId(was).hide) { try { byId(was).hide(); } catch (e) { console.error(e); } }
     A.section = id;
     for (const b of S.$$("#rail button")) { const on = b.dataset.s === id; if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }
@@ -4431,7 +4703,10 @@ S.every = (ms, fn, wanted) => {
     if (!el) { el = h("section#s-" + id, { "aria-label": sec.name }); $("#main").append(el); }
     if (!A.made[id]) { A.made[id] = true; sec.make(el); }
     S.store.set("section", id);
-    if ((!quiet || OLD[location.hash.slice(1)]) && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+    // a section that was chosen is a step in the browser's history, so the phone's Back goes to the one before it (it
+    // left Settings, 2026-12-22); the first one, and an old name, only take the address's place
+    if (!quiet && was && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+    else if ((!quiet || OLD[location.hash.slice(1)]) && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
     document.title = (S.pc.door ? "PC Relay" : "Settings") + " · " + sec.name;
     S.closeMenu();
     if (sec.show) { try { sec.show(); } catch (e) { console.error(e); } }
@@ -4458,6 +4733,7 @@ S.every = (ms, fn, wanted) => {
     const id = allowed.includes(want) ? want : allowed.includes(A.section) ? A.section : allowed.includes(kept) ? kept : allowed[0];
     A.section = A.section === id && A.made[id] ? id : "";
     show(id, true);
+    if (id === "people" && location.hash.includes("/")) S.people.at(location.hash.split("/")[1]);
     if (!stopStatus) stopStatus = S.every(5000, loadStatus, () => A.state === "ready");
     else loadStatus();
     if (S.pc.door) A.loadLocal();
@@ -4532,7 +4808,14 @@ S.every = (ms, fn, wanted) => {
     document.documentElement.classList.toggle("door", S.pc.door);
     $("#title").textContent = S.pc.door ? "PC Relay" : "Settings";
     document.title = S.pc.door ? "PC Relay" : "Settings";
-    addEventListener("hashchange", () => { if (A.state === "ready") show(location.hash.slice(1), true); });
+    const at = () => {   // Back, Forward, or an address typed: the section, and the person's page in People
+      if (A.state !== "ready") return;
+      const [id, who] = location.hash.slice(1).split("/");
+      show(id || A.allowed[0], true);
+      if (A.section === "people") S.people.at(who || "");
+    };
+    addEventListener("hashchange", at);
+    addEventListener("popstate", at);
     // signed in, out or changed (here, in the account window, or in another tab): the rights may not be the same
     S.on("account", () => { if (A.state !== "leaving") connect(true); });
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && A.state === "ready") loadStatus(); });
@@ -4544,7 +4827,7 @@ S.every = (ms, fn, wanted) => {
 
 </script>
 <script>
-S.VERSION = "2.0.44"; S.BUILT = "2026-12-05 12:37 PM";
+S.VERSION = "2.0.48"; S.BUILT = "2026-12-22 4:10 AM";
 S.app.start();
 </script>
 </body>

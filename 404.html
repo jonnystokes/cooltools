@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Not here · Cool tools</title>
+<!-- The page for an address that does not exist (GitHub Pages serves it for every such address under /cooltools/). Source:
+     Projects\app-kit\404.html, put on the site by the Apps kit's build. An address with capital letters ("/Reader/")
+     goes on to the same address in small letters when that one exists. -->
+<style>
+  html { touch-action: manipulation; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #05060c; color: #eaf1ff; font: 17px/1.45 "Segoe UI", system-ui, sans-serif; }
+  main { width: min(26rem, calc(100vw - 2rem)); text-align: center; }
+  h1 { font-size: 1.7rem; margin: 0 0 .5rem; }
+  p { margin: 0 0 1.4rem; color: #9aa8c4; overflow-wrap: anywhere; }
+  a { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.6rem; border-radius: .8rem; background: #ffd23d; color: #05060c; font-weight: 700; text-decoration: none; }
+  a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>There is no page here</h1>
+  <p id="where"></p>
+  <a id="home" href="/cooltools/">All Cool tools</a>
+</main>
+<script>
+(function () {
+  "use strict";
+  document.getElementById("where").textContent = location.pathname;
+  var low = location.pathname.toLowerCase();
+  if (low === location.pathname) return;
+  fetch(low, { method: "HEAD", cache: "no-store" }).then(function (r) { if (r.ok) location.replace(low + location.search + location.hash); }).catch(function () {});
+})();
+</script>
+</body>
+</html>

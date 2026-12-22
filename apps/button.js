@@ -1,4 +1,4 @@
-/* apps-button.js 1.54: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.61: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -9,8 +9,13 @@
    made to clash with any page, because it is the way out of this program into another. Then a plain divider (Jon,
    2026-11-07: only the button stands out): 1 px in the bar's own text colour, faint, so it blends with each app's bar.
    A click opens the Apps menu (the launcher, cool-tools/apps/) in a floating window (the window kit; a full-screen
-   sheet on a phone); a second click closes it. The menu marks the program named by app="...". When the menu cannot
-   load (this device offline, the site down), the window says so in plain words, with Try again.
+   sheet on a phone); a second click closes it, and so does a press beside it, which presses nothing under it (Jon's
+   rule for menus, 2026-11-12). The menu marks the program named by app="...". When the menu cannot load (this device
+   offline, the site down), the window says so in plain words, with Try again.
+
+   The version (2026-12-22, on the live site only): a page that shows no version line of its own gets one in its bar
+   from this button ("V1.0.29 · updated Dec 11, 2026, 2:05 PM · 12 minutes ago"), and every page is told when a newer
+   version was published while it stood open: the line becomes "New version ...: tap to reload" (never by itself).
 
    Attributes:
      app="<id>"         this program's id in app-kit\programs.json: the menu marks it "You are here"
@@ -26,11 +31,11 @@
    Focus: when the menu closes, the focus goes back to the page, not to the button, so the page's own keys work at
    once (Space would press the button again); the button stays in the Tab order.
    Script: AppsKit.open({ app }), AppsKit.close(), AppsKit.window (the open menu's window, or null),
-   AppsKit.launcher (the menu's address), AppsKit.VERSION. */
+   AppsKit.launcher (the menu's address), AppsKit.VERSION, AppsKit.version (on the live site: .own, .look() asks now). */
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.54";
+  const VERSION = "1.61";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -41,6 +46,7 @@
     const site = SITES.find((s) => href.startsWith(s)) || SITES[0];
     return site + "apps/";
   })();
+  const LIVE = (() => { try { return SITES.some((s) => root.location.href.startsWith(s)); } catch (e) { return false; } })();
   const W = 460, H = 780;        // the menu window's first size (less on a short screen); the window kit remembers
                                  // what the person makes it
   const NAME = "apps";           // its key in the window kit (localStorage wk-win:apps); the same in every program
@@ -116,7 +122,28 @@
     if (btn) btn.setAttribute("aria-expanded", "true");
     current = watch(win, href);
     current.arm();
+    shield(win);
     return win;
+  }
+  // A press beside the menu only closes it: a see-through layer lies over the page, just under the window (the window
+  // kit's windows start at 2147482001). It stays until that press's click has come and been stopped, because a tap's
+  // click goes to whatever is under the finger when it lifts. While the account page is in the window (a name or a
+  // password may be half typed) the layer is away.
+  function shield(win) {
+    const el = document.createElement("div");
+    el.className = "apps-shield";
+    el.style.cssText = "position:fixed;inset:0;z-index:2147482000;background:transparent;margin:0;padding:0;border:0";
+    let pressed = false, t = 0;
+    const gone = () => { clearTimeout(t); el.remove(); };
+    const eat = (e) => { e.preventDefault(); e.stopPropagation(); };
+    el.addEventListener("pointerdown", (e) => { eat(e); if (pressed) return; pressed = true; win.close(); t = setTimeout(gone, 1500); });
+    el.addEventListener("pointerup", eat);
+    el.addEventListener("pointercancel", gone);
+    el.addEventListener("click", (e) => { eat(e); gone(); });
+    el.addEventListener("contextmenu", (e) => { eat(e); gone(); });
+    if (win.on) win.on("title", (m) => { el.style.display = m && m.text && m.text !== "Apps" ? "none" : ""; });
+    win.closed.then(() => { if (!pressed) gone(); });
+    document.body.appendChild(el);
   }
   function close() { if (current) current.win.close(); }
   // The window kit gives the focus back to what had it when the menu opened, which is this button (the click put it
@@ -187,6 +214,116 @@ p{margin:0;max-width:30em;color:#b8c4dc}p:empty{display:none}.f{font-size:13.5px
 button{all:unset;box-sizing:border-box;margin-top:8px;padding:10px 20px;border-radius:10px;background:#ffd23d;color:#05060c;font-weight:700;cursor:pointer}
 button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff;outline-offset:2px}`;
 
+  // ---- the version: the line for a page that has none, and "New version" for every page --------------------------------
+  // The page's own version is read from what its build wrote into it; the published one from version.json beside it.
+  const NUM = /(\d+)\.(\d+)(?:\.(\d+))?/;
+  const numbers = (s) => { const m = NUM.exec(String(s || "")); return m ? [+m[1], +m[2], +(m[3] || 0)] : null; };
+  const newer = (a, b) => { for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
+  function ownVersion() {
+    const attr = (sel, name) => { const e = document.querySelector(sel); return e ? e.getAttribute(name) : ""; };
+    const words = (sel) => { const e = document.querySelector(sel); return e && e.textContent.length < 120 ? e.textContent : ""; };
+    const from = [attr('meta[name="app-version"]', "content"), attr(".verbar[data-v]", "data-v"), attr("html[data-version]", "data-version"),
+      attr("body[data-version]", "data-version"), attr("[data-build]", "data-build"), words(".verbar .ver"), words("header .ver"), words("p.ver")];
+    for (const s of from) if (numbers(s)) return s;
+    // no mark of its own: the comment at the top of the page (Feel-o-Meter V1.0.5 (built ...) or its script
+    // (VERSION = "1.0.5": three numbers, so never a kit's own)
+    for (const n of [...document.childNodes, ...document.head.childNodes]) if (n.nodeType === 8) { const m = /\bV\d+\.\d+\.\d+/.exec(n.data.slice(0, 300)); if (m) return m[0]; }
+    for (const s of document.scripts) if (!s.src) { const m = /\bVERSION\s*=\s*"(V?\d+\.\d+\.\d+)"/.exec(s.textContent); if (m) return m[1]; }
+    return "";
+  }
+  // "2026-12-05 12:37 PM", the PC's clock, read as this device's (as versions.js does)
+  function builtAt(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2}) ([AP])M$/.exec(String(s || "").trim());
+    return m ? new Date(+m[1], +m[2] - 1, +m[3], (+m[4] % 12) + (m[6] === "P" ? 12 : 0), +m[5]).getTime() : 0;
+  }
+  function lineText(v, at, short) {
+    if (!at) return v;
+    const d = new Date(at), s = Math.max(0, Math.round((Date.now() - at) / 1000));
+    const [n, word, abbr] = s < 60 ? [s, "second", "s"] : s < 3600 ? [Math.floor(s / 60), "minute", "min"] : s < 86400 ? [Math.floor(s / 3600), "hour", "h"] : [Math.floor(s / 86400), "day", "d"];
+    const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), day = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    return short ? `${v} \u00b7 ${s < 86400 ? time : day} \u00b7 ${n} ${abbr} ago` : `${v} \u00b7 updated ${day}, ${time} \u00b7 ${n} ${word}${n === 1 ? "" : "s"} ago`;
+  }
+  const LINE_CSS = "flex:0 0 100%;order:99;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:0;border:0;font-size:11.5px;line-height:1.25;font-weight:400;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.72;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none";
+  const EVERY = 5 * 60000, SOON = 45000;
+  let verStarted = false;
+  function version(btn) {
+    if (verStarted || !LIVE || inFrame()) return;
+    verStarted = true;
+    const go = () => { try { versionStart(btn); } catch (e) { console.warn("apps-button: the version line: " + e); } };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  }
+  function versionStart(btn) {
+    let own = ownVersion(), line = document.querySelector(".verbar"), mine = null, small = null, at = 0, last = 0, note = null;
+    const shown = () => (/^\d/.test(own) ? "V" + own : (/V?\d+\.\d+(\.\d+)?/.exec(own) || [own])[0]);
+    const bar = btn.parentElement;
+    const wrap = () => { if (getComputedStyle(bar).display.includes("flex")) { bar.style.flexWrap = "wrap"; bar.style.height = "auto"; } };
+    function row() {   // a row of its own, the last thing in the bar
+      mine = document.createElement("div");
+      mine.className = "verbar apps-verbar";
+      mine.title = "This page's version, when it was made and how long ago";
+      mine.style.cssText = LINE_CSS;
+      mine.textContent = own ? shown() : "\u00a0";
+      wrap();
+      bar.append(mine);
+      line = mine;
+      root.dispatchEvent(new Event("resize"));   // a page that measured its bar measures it again
+    }
+    if (!line) {
+      // a bar that has its version as a word under the name (Thaw, Mayhem): that word grows into the line, when it fits
+      small = bar.querySelector(".ver");
+      if (small) line = small; else row();
+    }
+    const draw = () => {
+      if (!mine && !small) return;
+      const t = lineText(shown(), at, !!small || root.innerWidth <= 720 || bar.clientWidth < 480);
+      if (own && line.textContent !== t) line.textContent = t;
+      if (small && (document.documentElement.scrollWidth > root.innerWidth || bar.scrollWidth > bar.clientWidth + 1 || small.scrollWidth > small.clientWidth + 1)) {
+        small.style.setProperty("display", "none", "important");
+        small = null;
+        row();
+        draw();
+      }
+    };
+    const key = "apps-reloaded:" + location.pathname;
+    function tell(v) {
+      if (note) { note.dataset.v = v; return; }
+      note = document.createElement("div");
+      note.className = "apps-newver";
+      note.style.cssText = LINE_CSS + ";opacity:1;overflow:visible;padding:2px 0 3px";
+      note.innerHTML = `<button type="button" style="all:unset;box-sizing:border-box;position:relative;display:inline-block;max-width:100%;padding:3px 14px;border-radius:99px;background:#ffd23d;color:#05060c;font:700 13px/1.35 'Segoe UI',system-ui,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation"></button>`;
+      note.dataset.v = v;
+      const b = note.firstChild;
+      // (the reload just now brought the old page once more: the new one is still on its way through GitHub)
+      let was = "";
+      try { was = sessionStorage.getItem(key) || ""; } catch (e) {}
+      b.textContent = was === v ? "New version is on its way: tap to try again" : "New version: tap to reload";
+      b.title = `Version ${v} is out; this page is ${shown()}`;
+      b.addEventListener("click", () => { try { sessionStorage.setItem(key, note.dataset.v); } catch (e) {} b.textContent = "Loading the new version\u2026"; location.reload(); });
+      if (small) { wrap(); bar.append(note); } else line.after(note);   // (a word under the name has no room for it: a row of its own)
+      line.style.setProperty("display", "none", "important");
+    }
+    async function look() {
+      last = Date.now();
+      let j = null;
+      try { const r = await fetch(new URL("version.json", location.href.split("#")[0].split("?")[0]).href + "?t=" + last, { cache: "no-store" }); if (r.ok) j = await r.json(); } catch (e) {}
+      if (!j || !numbers(j.version)) return;
+      if (!numbers(own)) own = String(j.version);   // a page that does not know its version: what is published now
+      const a = numbers(own), b = numbers(j.version);
+      if (newer(b, a)) tell(String(j.version));
+      else if (!newer(a, b)) { at = builtAt(j.built); draw(); try { sessionStorage.removeItem(key); } catch (e) {} }
+    }
+    draw();
+    look();
+    let tick = 0;
+    const beat = () => { clearTimeout(tick); if (!document.hidden) draw(); tick = setTimeout(beat, at && Date.now() - at < 60000 ? 1000 : 15000); };
+    setTimeout(beat, 1500);
+    setInterval(() => { if (!document.hidden && Date.now() - last >= EVERY - 1000) look(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { draw(); if (Date.now() - last > SOON) look(); } });
+    root.addEventListener("pageshow", (e) => { if (e.persisted) look(); });
+    root.addEventListener("resize", draw);
+    api.version = { get own() { return shown(); }, look, get note() { return note; } };
+  }
+
   // ---- the element ------------------------------------------------------------------------------------------------
   class AppsButton extends HTMLElement {
     static get observedAttributes() { return ["stack"]; }
@@ -205,7 +342,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       for (const t of ["keydown", "keypress", "keyup"]) this._btn.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
       this._paint();
     }
-    connectedCallback() { if (inFrame() && !this.hasAttribute("in-frame")) this.style.display = "none"; }
+    connectedCallback() { if (inFrame() && !this.hasAttribute("in-frame")) this.style.display = "none"; version(this); }
     attributeChangedCallback() { this._paint(); }
     _paint() { this._style.textContent = CSS + stackCss(this.getAttribute("stack")); }
     focus(o) { this._btn.focus(o); }

@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="icons/apps-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/apps-32.png">
 <link rel="apple-touch-icon" href="icons/apps-180.png">
-<!-- The Apps menu (1.54, built 2026-12-20 1:43 AM). Written by Projects\app-kit\build.py from launcher.html and
+<!-- The Apps menu (1.61, built 2026-12-22 4:10 AM). Written by Projects\app-kit\build.py from launcher.html and
      programs.json: edit those, never this file. Each program's Apps button opens this page in a floating window
      (?app=<id> marks the program it came from). A tap goes to a program in the same tab (the whole tab, not this
      window); Ctrl+click, a middle click or a long press open it in a new tab, as links do. -->
@@ -95,7 +95,7 @@
     <h2 id="g-archived">Archived</h2>
     <a class="app" data-id="hyperwave" data-ver=".t" href="../hyperwave/" target="_top"><img src="icons/hyperwave-48.png" srcset="icons/hyperwave-96.png 2x, icons/hyperwave-144.png 3x" width="48" height="48" alt=""><span class="t"><b>HYPERWAVE Studio</b><span class="d">Experimental, no longer worked on</span><span class="ver"></span></span></a>
   </section>
-  <p class="foot"><a href="../" target="_top">The Cool tools front page</a><span>Apps 1.54</span></p>
+  <p class="foot"><a href="../" target="_top">The Cool tools front page</a><span>Apps 1.61</span></p>
 </main>
 <script>
 (function () {
@@ -126,6 +126,18 @@
     e.preventDefault();
     post({ type: "close" });
   });
+  // On a phone this menu is a sheet, and the sheet has put a step into the browser's history (so that Back closes it).
+  // A program opened from here takes that step's place instead of coming after it: otherwise the first Back from the
+  // new program lands on the old page with no sheet, and nothing seems to happen (2026-12-22).
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a.app, .foot a");
+    if (!a || !framed || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    let step = false;
+    try { step = !!(window.top.history.state && window.top.history.state.wkSheet); } catch (x) {}   // (a host on another site: a plain link)
+    if (!step) return;
+    e.preventDefault();
+    window.top.location.replace(a.href);
+  });
   // Keys: up and down (Home, End) move between the programs, Enter goes, Escape closes the window.
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { if (!e.defaultPrevented) post({ type: "escape" }); return; }
@@ -148,7 +160,7 @@
     start();
     window.addEventListener("focus", () => setTimeout(start, 0), { once: true });
   }
-  window.APPS_MENU = { version: "1.54", here, framed };
+  window.APPS_MENU = { version: "1.61", here, framed };
   // Back from the account page (it goes back in this frame's history): the window's title is the menu's again.
   if (framed) post({ type: "title", text: "Apps" });
 })();
@@ -371,7 +383,8 @@
     wsProtocols() { const p = this._pass(); return p ? ["relay", "pass." + p] : ["relay"]; }
     ws(service, path) { return new WebSocket(this.wsUrl(service, path), this.wsProtocols()); }
     _off() { return { ok: false, status: 0, data: null, why: this.where.why || "the cloud is off", kind: "off" }; }
-    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known)
+    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known).
+    // timeout: until the answer begins; reading its body is the page's own (call() below counts to the end).
     async fetch(service, path, opts) {
       opts = Object.assign({}, opts || {});
       const timeout = opts.timeout || 0; delete opts.timeout;
@@ -419,14 +432,28 @@
       }
       return opts;
     }
-    // call: a program's request with a JSON answer: { ok, status, data, why, kind }
+    // call: a program's request with a JSON answer: { ok, status, data, why, kind }. timeout counts until the whole
+    // answer is here: one that stalls after its first bytes (a phone changing networks) ends too (2026-12-22, PR-12).
     async call(service, path, opts) {
       opts = this._body(opts);
-      const ms = opts.timeout || 0;
-      let r;
-      try { r = await this.fetch(service, path, opts); }
-      catch (err) { return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off(); }
-      return this._result(r);
+      const ms = opts.timeout || 0, given = opts.signal; delete opts.timeout;
+      let ac = null, timer = 0, late = false;
+      const off = () => ac.abort();
+      if (ms) {
+        ac = new AbortController();
+        timer = setTimeout(() => { late = true; ac.abort(); }, ms);
+        if (given) { if (given.aborted) ac.abort(); else given.addEventListener("abort", off, { once: true }); }
+        opts.signal = ac.signal;
+      }
+      try {
+        let r;
+        try { r = await this.fetch(service, path, opts); }
+        catch (err) {
+          if (late) this._recheck().catch(() => {});
+          return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off();
+        }
+        return await this._result(r);
+      } finally { clearTimeout(timer); if (given && ac) given.removeEventListener("abort", off); }
     }
     // api: the relay's own request /relay/<path>: { ok, status, data, why, kind, current }. current: this browser
     // still holds the pass the request carried (false: its sign-in changed meanwhile, the answer is about the old one).
@@ -597,10 +624,11 @@
     // ---- keep checking (only while the page wants it) ----
     watch(everyMs) {
       everyMs = everyMs || 15000;
-      let stopped = false, timer = 0, fails = 0;
+      let stopped = false, timer = 0, fails = 0, busy = false;
       const tick = async () => {
-        if (stopped) return;
-        const r = await this.ping();
+        if (stopped || busy) return; // (an "online" event during a check must not start a second round of checks)
+        busy = true;
+        const r = await this.ping().finally(() => { busy = false; });
         fails = r.ok ? 0 : fails + 1;
         const wait = r.ok ? everyMs : Math.min(30000, 1000 * 2 ** Math.min(fails - 1, 5));
         if (!stopped) timer = setTimeout(tick, wait * (0.9 + Math.random() * 0.2));
@@ -618,7 +646,9 @@
 <script>
 // The account strip (CONTRACT 13): the picture or initial, the name ("guest 179"), and one button: Sign in (nobody),
 // Set up user (a guest) or Account (a user). The button takes this frame to the one account page
-// (../settings/account.html?from=apps), whose Back returns here. The name shows at once from this browser's memory
+// (../settings/account.html?from=apps), whose Back returns here. The account page takes this page's place in the
+// frame (no step in the history: closing the window from there left one behind). "r=2" asks for the account page of
+// Settings 2.0.45 or later, which goes back the same way. The name shows at once from this browser's memory
 // (relay-client), then the PC is asked once; with the cloud off the remembered name stays.
 (function () {
   "use strict";
@@ -669,7 +699,9 @@
     draw(r.ok ? r.account : R.account());
   }
   btn.addEventListener("click", () => {
-    location.href = new URL("../settings/account.html?from=apps", location.href).href;
+    const u = new URL("../settings/account.html?from=apps&r=2", location.href), app = new URLSearchParams(location.search).get("app");
+    if (app) u.searchParams.set("app", app);
+    location.replace(u.href);
   });
   draw(R.account());
   R.on("account", (a) => { draw(a); refresh(); });
@@ -680,7 +712,7 @@
 })();
 </script>
 <script>
-/* versions.js 1.54: each program's version, the date it was last built and how long ago that was, under its line
+/* versions.js 1.61: each program's version, the date it was last built and how long ago that was, under its line
    on the Cool tools front page and in the Apps menu. ONE source: Projects\app-kit\versions.js (built into the menu;
    published as https://jonnystokes.github.io/cooltools/apps/versions.js, which the front page loads).
 

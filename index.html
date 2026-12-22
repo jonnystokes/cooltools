@@ -13,7 +13,7 @@
   html { touch-action: manipulation; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #05060c; color: #eaf1ff; font-family: "Segoe UI", system-ui, sans-serif; }
   main { width: min(40rem, calc(100vw - 2rem)); padding: 1.6rem 0 2rem; }
-  h1 { font-size: 2.4rem; margin: 0 0 1.2rem; background: linear-gradient(90deg, #ff3df2, #ffd23d, #3dfcff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { width: fit-content; font-size: 2.4rem; margin: 0 0 1.2rem; background: linear-gradient(90deg, #ff3df2, #ffd23d, #3dfcff); -webkit-background-clip: text; background-clip: text; color: transparent; }
   /* A box per group, edged in one of the title's three colours (--accent is r, g, b). */
   .group { --accent: 61, 252, 255; margin: 0 0 1.3rem; padding: 1rem; border: 1px solid rgba(var(--accent), .42); border-radius: 1.1rem; background: rgba(var(--accent), .035); box-shadow: 0 0 2rem -1.2rem rgba(var(--accent), .7); }
   .group.now { --accent: 255, 210, 61; }
@@ -118,15 +118,19 @@
     }
   }
   function bell() { if (!bellOn || !ctx || ctx.state !== "running") return; const t = ctx.currentTime + .02; ding(t, 1318.5, .18); ding(t + .16, 1760, .15); }
+  // The page never moves under a hand: after a touch, a key or a turn of the wheel it only flashes and rings, and
+  // scrolls by itself again when nobody has done anything for 8 seconds (2026-12-22).
+  let hand = 0;
+  for (const ev of ["pointerdown", "pointermove", "touchmove", "wheel", "keydown"]) addEventListener(ev, () => { hand = Date.now(); }, { passive: true });
   function changed(i) {
     const a = links[i];
     if (window.AppsVersions) AppsVersions.fill(a, a.getAttribute("data-ver"));
-    a.scrollIntoView({ behavior: document.hidden ? "auto" : "smooth", block: "center" });
+    if (Date.now() - hand > 8000) a.scrollIntoView({ behavior: document.hidden ? "auto" : "smooth", block: "center" });
     a.classList.remove("newver"); void a.offsetWidth; a.classList.add("newver");
     bell();
   }
   // ?t= on every read: GitHub's servers and the browser may otherwise hand back a copy up to 10 minutes old
-  const src = "let u=" + JSON.stringify(urls) + ";async function run(){const t=Date.now();const r=await Promise.all(u.map(x=>fetch(x+'?t='+t,{cache:'no-store'}).then(y=>y.ok?y.json():null).catch(()=>null)));postMessage(r.map(j=>j&&j.version?String(j.version)+'|'+(j.built||''):null));}run();setInterval(run,10000);";
+  const src = "let u=" + JSON.stringify(urls) + ";async function run(){const t=Date.now();const r=await Promise.all(u.map(x=>fetch(x+'?t='+t,{cache:'no-store'}).then(y=>y.ok?y.json():null).catch(()=>null)));postMessage(r.map(j=>j&&j.version?String(j.version)+'|'+(j.built||''):null));}run();let t=setInterval(run,10000);onmessage=e=>{clearInterval(t);t=0;if(e.data){run();t=setInterval(run,10000);}};";
   const w = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
   let last = 0;
   function onData(list) {
@@ -138,6 +142,9 @@
     });
   }
   w.onmessage = (e) => onData(e.data);
+  // On a phone or tablet the reading rests while the page is not in sight (22 files every 10 s cost battery and mobile
+  // data), and starts at once when it is looked at again. On a computer a tab in the background goes on (Jon's wish).
+  if (matchMedia("(pointer: coarse)").matches) document.addEventListener("visibilitychange", () => w.postMessage(!document.hidden));
   // shows that the checking is alive: "checked 4 s ago" on the bell button's tooltip and a dot on the button
   setInterval(() => { btn.dataset.checked = last ? Math.round((Date.now() - last) / 1000) + " s ago" : "not yet"; btn.title = "Checks every program's version every 10 s (last check " + btn.dataset.checked + "). Click to turn the bell for new versions on or off."; }, 1000);
   // for testing: CTRefresh.simulate(0) pretends the first program got a new version
