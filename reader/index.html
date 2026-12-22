@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1105 and 2026-12-22 9:08 AM appear. -->
+     Book reader V1.0.1109 and 2026-12-22 9:10 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1105</title>
+<title>Book reader V1.0.1109</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1105";
-  window.APP_BUILT = "2026-12-22 9:08 AM";
-  window.APP_NOTE = "An AI on the PC reads ahead (Narrator Experimental): who speaks, moods, the people's ages and voices; Showtime waits for it behind the curtain with an honest countdown; it takes turns with the voice on the graphics card and says who waits; its own bar beside the text; Director in Now reading";
+  window.APP_VERSION = "Book reader V1.0.1109";
+  window.APP_BUILT = "2026-12-22 9:10 AM";
+  window.APP_NOTE = "A language for each book in Latin letters (found by itself, changeable in the Library under Options): a Spanish book is read by a Spanish voice of the device";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1335,7 +1335,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <button class="icon find" id="find" type="button" title="Search the book (Ctrl+F)" aria-label="Search the book"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
-  <div class="verbar" data-v="Book reader V1.0.1105" data-at="1797959324690" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1109" data-at="1797959424532" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -4910,7 +4910,8 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   const SCRIPT_RE = new RegExp(SCRIPTS.map((s) => `([${classOf(s)}]+)`).join("|"), "gu");
   const SCRIPT_OF = SCRIPTS.map((s) => new RegExp(`[${classOf(s)}]`, "u"));     // a letter of script k
   const LANG_NAME = { zh: "Chinese", ja: "Japanese", ko: "Korean", ru: "Russian", el: "Greek", ar: "Arabic", he: "Hebrew", th: "Thai", hi: "Hindi", bn: "Bengali", ta: "Tamil", te: "Telugu",
-    kn: "Kannada", ml: "Malayalam", gu: "Gujarati", pa: "Punjabi", si: "Sinhala", ka: "Georgian", hy: "Armenian", km: "Khmer", lo: "Lao", my: "Burmese", am: "Amharic" };
+    kn: "Kannada", ml: "Malayalam", gu: "Gujarati", pa: "Punjabi", si: "Sinhala", ka: "Georgian", hy: "Armenian", km: "Khmer", lo: "Lao", my: "Burmese", am: "Amharic",
+    es: "Spanish", fr: "French", de: "German", it: "Italian", pt: "Portuguese", nl: "Dutch", sv: "Swedish", pl: "Polish", tr: "Turkish" };      // (in Latin letters: the language of the whole book, opts.bookLang; lang.js finds it)
   const KANA = /[\p{sc=Hiragana}\p{sc=Katakana}]/u, LETTER = /\p{L}/u;
   const langName = (l) => LANG_NAME[l] || String(l || "");
   // t -> [{ from, to, lang }] covering all of t, in order. junk: the watermark rules' Characters (TEXT.compile(rules).chars),
@@ -4994,6 +4995,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const nth = new Map();                         // line -> which spoken line of its paragraph (1, 2 ...), kept on its pieces as `said`
     for (const [i, ls] of byPara) { if (!ls.some((l) => l.kind)) byPara.delete(i); else ls.filter((l) => l.kind).forEach((l, k) => nth.set(l, k + 1)); }
     const make = (para, from, to, shown, title, lang, line) => {
+      lang = lang || o.bookLang || null;                   // a Spanish book: what is not in another script is Spanish
       const c = TEXT.clean(line && line.kind ? unquote(shown) : shown, lang ? Object.assign({}, o.text, { lang }) : o.text);
       for (const w of c.skipped) if (!seen.has(w)) { seen.add(w); skipped.push(w); }
       if (!c.text && c.skipped.length && TEXT.speakable(shown)) return null;      // only a watermark: nothing to read
@@ -5009,13 +5011,13 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       const plain = /^chapter\s+\d+\b/i.test(title) || ch.n == null || asian(title);   // "Chapter N." only when the chapter has a number
       const runs = o.langs ? byScript(title, { from: 0, to: title.length }, junk) : [{ from: 0, to: title.length, lang: null }];
       if (runs.length === 1) {
-        const p = make(-1, 0, title.length, plain ? title : `Chapter ${ch.n}. ${title}`, true, runs[0].lang);
+        const p = make(-1, 0, title.length, plain ? title : `${o.bookLang ? "" : "Chapter "}${ch.n}. ${title}`, true, runs[0].lang);
         if (p) items.push(p);
       } else {                                                  // a title in two scripts: a title piece for each
-        if (!plain && runs[0].lang !== null) { const p = make(-1, 0, 0, `Chapter ${ch.n}.`, true, null); if (p) items.push(p); }
+        if (!plain && runs[0].lang !== null) { const p = make(-1, 0, 0, `${o.bookLang ? "" : "Chapter "}${ch.n}.`, true, null); if (p) items.push(p); }
         runs.forEach((r, j) => {
           const shown = title.slice(r.from, r.to);
-          const p = make(-1, r.from, r.to, !plain && j === 0 && r.lang === null ? `Chapter ${ch.n}. ${shown}` : shown, true, r.lang);
+          const p = make(-1, r.from, r.to, !plain && j === 0 && r.lang === null ? `${o.bookLang ? "" : "Chapter "}${ch.n}. ${shown}` : shown, true, r.lang);
           if (p) items.push(p);
         });
       }
@@ -5116,10 +5118,42 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 
   function options(settings) {
     const s = settings || globalThis.SETTINGS;
-    return { readTitle: s.get("readTitle"), joinShort: s.get("joinShort"), maxChars: 600, text: globalThis.TEXT.options(s) };
+    return { readTitle: s.get("readTitle"), joinShort: s.get("joinShort"), maxChars: 600, text: globalThis.TEXT.options(s), bookLang: (globalThis.BOOK && BOOK.lang) || "" };
   }
 
   globalThis.PIECES = { build, split, cut, chunks, sentences, words, asian, limit, options, scriptRuns, byScript, langName, LANG_NAME, SHORT, TAIL, CHUNK, CHUNK_MIN };
+})();
+</script>
+<script>
+// lang.js: which language a text in Latin letters is written in, by its most common little words (pure, no lists of words beyond these;
+// 2026-12-22, book-reader.md part 3 F: "a book gets a language, then Spanish is not read by an English voice").
+//   LANG.of(texts) -> { lang: "es", sure: 0-1, counts }      texts: a string or paragraphs; about 300 words are enough
+//   LANG.NAME[lang] the language in English · LANG.LIST the languages known
+// Other scripts (Chinese, Russian, Arabic ...) are not its business: pieces.js finds them by their letters.
+(function () {
+  const W = {
+    en: "the and of to in that is was he for it with as his on be at by had not are but from or have an they which one you were her she would there their what",
+    es: "el la los las de que y en un una por con no se su para es al lo como más pero sus le ya o este sí porque esta entre cuando muy sin sobre también me hasta hay donde quien desde",
+    fr: "le la les de des et à un une en que qui dans pour pas sur se ce il elle au du ne plus par avec est son sa ses mais nous vous ils était cette comme tout leur même",
+    de: "der die das und in den von zu mit sich des auf für ist im dem nicht ein eine als auch es an er hat aus bei sie war wird noch wie einem über einen so zum aber nur ich",
+    it: "il lo la i gli le di che e un una in per con non si sono da del della dei al alla più come anche ma nel era ha suo sua mi questo quando ci cosa essere",
+    pt: "o a os as de que e do da em um uma para com não se na no por mais dos como mas ao ele das à seu sua ou quando muito nos já também só pelo pela até isso ela",
+    nl: "de het een en van in is dat op te zijn met voor niet aan er om ook als dan maar bij nog uit door over ze hij naar heb haar wat werd deze zo hem",
+    sv: "och att det i en jag hon som han på den med var sig för så till är men ett om hade de av icke mig du henne då sin nu har inte hans",
+    pl: "i w nie na się z do to że a o jak ale po co jest tak za od go już jego jej czy przez tylko być dla ich był była może",
+    tr: "bir ve bu da de için ile çok ne o gibi daha ama var kadar sonra ben mi her değil olarak en ki diye olan şey onun",
+  };
+  const NAME = { en: "English", es: "Spanish", fr: "French", de: "German", it: "Italian", pt: "Portuguese", nl: "Dutch", sv: "Swedish", pl: "Polish", tr: "Turkish" };
+  const SETS = Object.fromEntries(Object.entries(W).map(([l, w]) => [l, new Set(w.split(" "))]));
+  function of(texts) {
+    const words = (Array.isArray(texts) ? texts.join("\n") : String(texts || "")).slice(0, 60000).toLowerCase().match(/[\p{sc=Latin}'’]+/gu) || [], n = words.length, counts = {};
+    if (n < 20) return { lang: "", sure: 0, counts };
+    for (const l of Object.keys(SETS)) { let k = 0; for (const w of words) if (SETS[l].has(w)) k++; counts[l] = k / n; }
+    const [a, b] = Object.entries(counts).sort((x, y) => y[1] - x[1]);
+    const sure = a[1] < 0.12 ? 0 : Math.min(1, (a[1] - b[1]) / a[1] * 2);       // (a third of a text is little words; two languages of one family share some)
+    return { lang: sure >= 0.25 ? a[0] : "", sure: Math.round(sure * 100) / 100, counts };
+  }
+  globalThis.LANG = { of, NAME, LIST: Object.keys(NAME) };
 })();
 </script>
 <script>
@@ -6237,6 +6271,23 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
   // "Chapter 3103" in a numbered book, "Chapter 3" (its place) in an EPUB, else "Part 3" (its place); short: "Ch 3103" / "Part 3".
   const label = (i, short) => { const e = index[i]; if (!e) return "?"; return numbered() ? `${short ? "Ch" : "Chapter"} ${e.c}` : current && current.kind === "epub" ? `${short ? "Ch" : "Chapter"} ${i + 1}` : `Part ${i + 1}`; };
 
+  // ---- The language of a book in Latin letters (2026-12-22; lang.js) --------------------------------------------------
+  // row.found: what its little words say (looked at once, in the middle of the book); row.lang: what the person chose in the
+  // Library ("" = automatic). lang: the one the pieces get, "" for English and for a language this device has no voice for
+  // (then the reading voice reads it, better than silence).
+  const langChosen = (b) => (b && (b.lang || b.found)) || "";
+  const speaks = (l) => { try { const W = globalThis.ENGINE && ENGINE.get("webspeech"); return !!(W && W.voiceFor && W.voiceFor(l)); } catch (e) { return false; } };
+  const langNow = () => { const l = langChosen(current); return l && l !== "en" && speaks(l) ? l : ""; };
+  async function findLang() {
+    if (!current || current.found || !index.length || !globalThis.LANG) return langChosen(current);
+    const id = current.id, some = await BOOK.some(Math.floor(index.length / 2), 2), r = LANG.of(some.flatMap((x) => x.text || []).slice(0, 80)), found = r.lang || "en";
+    if (!current || current.id !== id) return "";
+    if (current.temp) current.found = found; else await changeRow(id, (x) => { x.found = found; });
+    if (found !== "en") log("book", `"${current.title}" is written in ${LANG.NAME[found]} (its little words, ${Math.round(r.sure * 100)} % sure)`);
+    return langChosen(current);
+  }
+  async function setLang(id, l) { const now = await changeRow(id, (x) => { if (l) x.lang = l; else delete x.lang; }); if (now) log("book", `"${now.title}": the language is ${l ? LANG.NAME[l] : `automatic (${LANG.NAME[now.found || "en"]})`}`); return now; }
+
   // ---- Rename, delete ------------------------------------------------------------------------------
   async function rename(id, title) {
     const row = books.find((b) => b.id === id);
@@ -7136,6 +7187,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     get quick() { return !!(current && current.temp); },
     // Settings → Storage deletes everything: let go of the database (so it can be deleted), the books
     // and every per-book key, and the mark (deleted on purpose, so the start says nothing about it).
+    get lang() { return langNow(); }, findLang, setLang, speaks,
     forget: () => {
       clearTimeout(orphanT);
       if (db) { try { db.close(); } catch (e) {} db = null; }
@@ -7683,7 +7735,18 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     const saved = BOOK.pos();
     const i = saved ? BOOK.findPlace(saved.c, saved.t) : -1;      // by the chapter's identity (bugs 59, 61)
     await show(i >= 0 ? i : firstChapter(saved), i >= 0 ? saved : null);
+    setTimeout(lookLanguage, 600);
     if (!o.quiet) log("book", `opened "${row.title}" (${fmt(row.chapters)} chapters)${row.temp ? ", not kept in the books" : ""}${from && from.id !== id ? ` from "${from.title}"` : ""}${saved && i >= 0 ? ` at ${BOOK.label(i)} ¶ ${(saved.p || 0) + 1}` : ""}`);
+  }
+  // Another language for the open book (found, or chosen in the Library): its pieces are cut and said anew.
+  function languageChanged() { if (curRec) buildPieces(curRec); if (globalThis.PLAYER) PLAYER.settingsChanged(["joinShort"]); }
+  function lookLanguage() {
+    const row = BOOK.row, was = BOOK.lang; if (!row || row.found) return;
+    BOOK.findLang().then((l) => {
+      if (!BOOK.row || BOOK.row.id !== row.id || !l || l === "en") return;
+      if (BOOK.lang !== was) languageChanged();
+      say(BOOK.lang ? `This book is in ${LANG.NAME[l]}: a ${LANG.NAME[l]} voice of this device reads it. (Open → Options changes it.)` : `This book is in ${LANG.NAME[l]}. This device has no voice for it, so the reading voice reads it.`, 9000);
+    }).catch((e) => log("error", "the language of the book", e));
   }
   // The open book is being deleted: the reading stops, the page shows its empty state.
   function closeBook() {
@@ -7730,7 +7793,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
   }
 
   globalThis.READER = {
-    start, applyLook, say, go, pick, scrollToPara, openBook, closeBook, refreshTitle, setAcross,
+    start, applyLook, languageChanged, say, go, pick, scrollToPara, openBook, closeBook, refreshTitle, setAcross,
     topPara, showEmpty,
     showImport: () => LIBRARY.open(),                              // the old name (Settings → Book, Storage)
     noteAdded: (list) => emit("added", list),
@@ -8335,14 +8398,26 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       btn("libact libdel" + (armed ? " armed" : ""), armed ? "Delete now?" : "Delete", () => del(b)));
     // Per-book options, changeable any time (Jon: never locked): a grid book's Read across time. Join /
     // Split are import-time transforms; they have no row here (add the book again to change them).
-    if (b.grid) {
+    {
       const o = btn("libact", "Options", () => { st.options = st.options === b.id ? "" : b.id; render(); }, "This book's options");
       o.setAttribute("aria-expanded", String(st.options === b.id));
       acts.appendChild(o);
     }
     r.appendChild(acts);
-    if (b.grid && st.options === b.id) {
+    if (st.options === b.id) {
       const opts = h("div", "libopts");
+      // The language of the book: found by itself, or chosen (Spanish is then read by a Spanish voice).
+      const lg = h("label", "libopt liblang"), s = h("select"), add = (v, t) => { const x = h("option", null, t); x.value = v; s.append(x); };
+      add("", `Automatic${b.found ? ` (${LANG.NAME[b.found]})` : ""}`); for (const l of LANG.LIST) add(l, LANG.NAME[l]);
+      s.value = b.lang || "";
+      s.addEventListener("change", async () => {
+        s.disabled = true;
+        try { const now = await BOOK.setLang(b.id, s.value), l = now && (now.lang || now.found || "en"); if (BOOK.current === b.id) READER.languageChanged(); say(l !== "en" && !BOOK.speaks(l) ? `This device has no ${LANG.NAME[l]} voice, so the reading voice reads it. ${SETTINGSWIN.LANG_HOW}` : `"${b.title}" is read in ${LANG.NAME[l]}.`); }
+        catch (e) { say(`Could not change the language: ${e.message}`, true); log("error", "the language of a book", e); }
+        render();
+      });
+      lg.append(h("span", null, "Language"), s); opts.append(lg);
+      if (!b.grid) { r.appendChild(opts); return r; }
       const l = h("label", "libopt");
       const c = h("input"); c.type = "checkbox"; c.checked = !!b.across;
       c.addEventListener("change", async () => {
@@ -25686,7 +25761,7 @@ function zhG2PLib() {
   }
 
   globalThis.SETTINGSWIN = {
-    open, show, save: saveClick, clearData, choose, propose, LIVE, TAB_ORDER, LABELS, hear,
+    LANG_HOW, open, show, save: saveClick, clearData, choose, propose, LIVE, TAB_ORDER, LABELS, hear,
     // cloudtab.js (the PC's tab): register a tab; opts.label(): its name on its button (the PC's name); opts.hidden():
     // true while it is not shown (a device not signed in); ui.tabsChanged() draws the strip again after either changed.
     addTab: (name, fn, opts = {}) => { TABS[name] = fn; if (opts.label) TAB_LABELS[name] = opts.label; if (opts.hidden) TAB_HIDDEN[name] = opts.hidden; },
