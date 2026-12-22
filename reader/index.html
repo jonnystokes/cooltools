@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1089 and 2026-12-22 8:49 AM appear. -->
+     Book reader V1.0.1093 and 2026-12-22 8:51 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1089</title>
+<title>Book reader V1.0.1093</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1089";
-  window.APP_BUILT = "2026-12-22 8:49 AM";
-  window.APP_NOTE = "The menus all programs share (More, the gear, the circle), light or dark and the size of everything for all programs, one row on a phone (BR-20); the voices that act, a few seconds back after a break, finished sound counted while stopped (BR-24)";
+  window.APP_VERSION = "Book reader V1.0.1093";
+  window.APP_BUILT = "2026-12-22 8:51 AM";
+  window.APP_NOTE = "The voices of the Voice Manager that act: chosen on the PC for each person by the words of the cast, kept once they were heard; after ten minutes of pause it goes on one piece earlier; each stop is written down with its reason";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1328,7 +1328,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <button class="icon find" id="find" type="button" title="Search the book (Ctrl+F)" aria-label="Search the book"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
-  <div class="verbar" data-v="Book reader V1.0.1089" data-at="1797958158279" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1093" data-at="1797958296089" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -8503,7 +8503,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   // A voice for a person of the main cast: chosen by the person at the page, else given once and kept (by engine: the PC's
   // voices are others than a phone's): the least used one of the right sex, in the order above.
   function own(x, R) {
-    const had = (x.voices || {})[R.id];
+    const vs = x.voices || {}, had = R.pc && !(x.by || {}).voice && vs.pc && g.VOICES.resolve(vs.pc) ? vs.pc : vs[R.id] || (R.pc ? vs.pc : "");
     if (had) return had;
     const rank = people.indexOf(x), all = pool(x.sex, R);
     if (!all.length) return "";
@@ -8519,9 +8519,9 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   function voiceOf(who, lang) {
     if (!who || lang || !on() || mode() === "solo") return null;
     const x = byId.get(who), R = x && reading();
-    if (!x || x.not || !(x.sex || ((x.voices || {})[R.id]))) return null;                     // man or woman not known: the narrator
+    if (!x || x.not || !(x.sex || ((x.voices || {})[R.id]) || (R.pc && (x.voices || {}).pc))) return null;                     // man or woman not known: the narrator
     const v = mode() === "pair" ? shared(x.sex, R) : own(x, R);
-    return v ? { voice: v, pace: x.pace || 1, gain: x.gain || 1 } : null;
+    return v ? Object.assign({ voice: v, pace: x.pace || 1, gain: x.gain || 1 }, x.shape && v === (x.voices || {}).pc ? { shape: x.shape } : {}) : null;
   }
 
   // Until which chapter the person has read (its number): nobody who comes later is shown anywhere (no spoilers).
@@ -8541,7 +8541,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const R = reading(), at = Date.now();
     x.by = Object.assign({}, x.by); x.t = Object.assign({}, x.t);       // t: when each was set (which device's word is newer)
     for (const [k, v] of Object.entries(what)) {
-      if (k === "voice") { x.voices = Object.assign({}, x.voices); if (v) x.voices[R.id] = v; else delete x.voices[R.id]; if (v) x.by.voice = "me"; else delete x.by.voice; x.t.voice = x.t.voices = at; if (v) x.by.voices = "me"; else delete x.by.voices; }
+      if (k === "voice") { x.voices = Object.assign({}, x.voices); delete x.shape; if (R.pc) delete x.voices.pc; if (v) x.voices[R.id] = v; else delete x.voices[R.id]; if (v) x.by.voice = "me"; else delete x.by.voice; x.t.voice = x.t.voices = at; if (v) x.by.voices = "me"; else delete x.by.voices; }
       else { x[k] = v; x.by[k] = "me"; x.t[k] = at; }
     }
     if ("sex" in what && !("voice" in what) && !x.by.voice) delete x.voices[R.id];      // another sex: another voice, unless one was chosen
@@ -23815,6 +23815,10 @@ function zhG2PLib() {
     outlook: (x) => STAGE.take(x),
     later: () => 0,
     bakedOf: (ch) => BAKEVIEW.of(ch),
+    // A few seconds back after a break: after ten minutes of pause it goes on one piece earlier (how many pieces to go back).
+    back: (paused) => (paused >= 600 ? 1 : 0),
+    // The lead was used up: who everybody waits for, and why (the player says it on the status line in plain words).
+    paused: (x) => { if (globalThis.STAGE) STAGE.ranDry(x); },
     shown: () => READER.chapter,
     para: () => READER.para,
     setPara: (p, byHand) => READER.setPara(p, byHand),
@@ -25228,6 +25232,7 @@ function zhG2PLib() {
 // no spoilers), most lines first: a coloured dot, the name, man or woman, the voice, ▶ to hear it. A tap opens a person: the
 // name, man / woman, the voice, talking speed, "Same person as ...", "Not a person". Opened from Settings → Voice.
 (function () {
+  const g = globalThis;
   const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const btn = (cls, text, fn, title) => { const b = h("button", cls, text); b.type = "button"; if (title) b.title = title; b.addEventListener("click", fn); return b; };
   const fmt = (n) => Number(n || 0).toLocaleString("en-US");
@@ -25287,6 +25292,7 @@ function zhG2PLib() {
     if (mode === "all" && x.sex && !x.not) {
       const s = h("select"), R = CAST.reading(), mine = (x.by || {}).voice === "me", add = (p, id, t) => { const o = h("option", null, t); o.value = id; p.append(o); };
       add(s, "", mine ? "Automatic" : `Automatic: ${v ? CAST.nameOf(v.voice) : "the narrator"}`);
+      if (R.pc) { const own = g.VOICES.now.filter((q) => q.mine && /^mine:/.test(q.id)); if (own.length) { const gr = h("optgroup"); gr.label = "Voices that act"; for (const q of own) add(gr, q.id, q.name); s.append(gr); } }      // (from the Voice Manager)
       for (const [label, k] of [["Men", "man"], ["Women", "woman"]]) { const list = CAST.pool(k, R); if (!list.length) continue; const gr = h("optgroup"); gr.label = label; for (const id of list) add(gr, id, CAST.nameOf(id)); s.append(gr); }
       s.value = mine && v ? v.voice : "";
       s.addEventListener("change", () => { CAST.change(x.id, { voice: s.value }); stop(); render(); });
@@ -25419,6 +25425,7 @@ function zhG2PLib() {
       }
       const v = t.voice && newer("voice") ? p.voice : "", all = Object.assign({}, t.voices && newer("voices") ? p.voices : {}, v ? { [engineOf(v)]: v } : {});
       for (const [e, id] of Object.entries(all)) if (id && (x.voices || {})[e] !== id) { x.voices = Object.assign({}, x.voices, { [e]: id }); n++; }
+      if (v && x.voices.pc !== v) { x.voices = Object.assign({}, x.voices, { pc: v }); if (p.shape) x.shape = p.shape; else delete x.shape; n++; }
       if (t.voice && newer("voice")) { x.t.voice = t.voice; if (w.voice) x.by.voice = "me"; }
       if (t.voices && newer("voices")) x.t.voices = t.voices;
       if (p.into && CAST.person(p.into) && t.into > (x.t.into || 0)) { CAST.merge(who, p.into, true); n++; }
@@ -25432,7 +25439,7 @@ function zhG2PLib() {
       const u = up[x.id] || (up[x.id] = {}), a = new Map(), b = new Map();
       const put = (f, v) => { if (v === undefined) return; const own = !!(x.by || {})[f], at = (x.t || {})[f] || base; if (u[f] && u[f][0] === at && u[f][1] === JSON.stringify(v).length) return; const m = own ? a : b; if (!m.has(at)) m.set(at, {}); m.get(at)[f] = v; u[f] = [at, JSON.stringify(v).length]; };
       for (const f of FIELDS) put(f, x[f]);
-      const vs = x.voices || {}, best = vs.pocket || vs.kokoro || "";
+      const vs = x.voices || {}, best = vs.pc || vs.pocket || vs.kokoro || "";
       if (best) { put("voice", best); put("voices", { pocket: vs.pocket || "", kokoro: vs.kokoro || "" }); }
       for (const [at, set] of a) mine.push({ who: x.id, set, at });
       for (const [at, set] of b) found.push({ who: x.id, set, at });
@@ -25466,9 +25473,27 @@ function zhG2PLib() {
       if (got) CAST.changed();
       st.ok = Date.now();
       await place(true);
+      await casting();
       if (!st.keys) { const n = await call(`casts/${enc(id)}/notes`); if (n.ok && here()) { st.keys = new Set(n.data.notes || []); chapter(READER.chapter); } }
     } catch (e) { log("error", "the cast on the PC", e); }
     finally { st.busy = false; if (st.again) { st.again = false; soon(); } }
+  }
+  // A voice for everybody, chosen on the PC from the voices there are, by the words of the cast (man, old, rough, gruff ...), in a few
+  // milliseconds; the voices that act come first. Asked for those who have none yet, and again for people the AI has just
+  // described, as long as nobody has heard them. What a person chose stays.
+  async function casting(again) {
+    if (!may() || !st.id || CAST.mode !== "all" || !CAST.reading().pc) return 0;
+    if (!g.VOICES.now.some((v) => /^mine:/.test(v.id))) await g.VOICES.list().catch(() => {});
+    const anew = new Set(again || []), free = (x) => !x.not && !(x.by || {}).voice && (x.sex || x.age || x.kind), list = CAST.people.filter((x) => free(x) && (!(x.voices || {}).pc || (anew.has(x.id) && !x.heard))).slice(0, 60);
+    if (!list.length) return 0;
+    const id = st.id, old = list.filter((x) => (x.voices || {}).pc);
+    if (old.length) await call(`casts/${enc(id)}`, { method: "POST", json: { by: "AI", changes: old.map((x) => ({ who: x.id, set: { voice: null, voices: null, shape: null }, at: Date.now() })) } });
+    const r = await call("casting", { method: "POST", json: { cast: id, lang: "en", title: BOOK.title, narrator: narrator(), keep: true, by: "AI", people: list.map((x) => ({ id: x.id, name: x.name, sex: x.sex, age: x.age || "", kind: x.kind || "", sound: x.sound || [], temper: x.temper || [], said: x.said || 0 })) } });
+    if (!r.ok || st.id !== id) return 0;
+    let n = 0;
+    for (const [who, v] of Object.entries((r.data && r.data.voices) || {})) { const x = CAST.person(who); if (!x || !v.voice || (x.by || {}).voice) continue; x.voices = Object.assign({}, x.voices, { pc: v.voice }); if (v.shape) x.shape = v.shape; else delete x.shape; x.why = v.why || ""; n++; }
+    if (n) { CAST.keep(); log("voice", `voices for ${n} people chosen on your PC: ${list.slice(0, 6).map((x) => `${x.name} → ${CAST.nameOf((x.voices || {}).pc)}`).join(", ")}`); CAST.changed(); if (g.PLAYER) PLAYER.settingsChanged(["cast"]); }
+    return n;
   }
   const soon = () => { if (!st.timer && may()) st.timer = setTimeout(() => { st.timer = 0; sync("changed here"); }, hooks.soon); };
   const narrator = () => { const r = CAST.reading(); return String(r.voice).includes(":") ? r.voice : `${r.id}:${r.voice}`; };
@@ -25509,6 +25534,7 @@ function zhG2PLib() {
   }
 
   function start() {
+    g.VOICES.setRelay(R());
     CAST.on((what, x) => { if (what === "people") soon(); else if (what === "notes") send(x); });
     READER.onChange((what, v) => {
       if (what === "book") { if (st.id) close(); if (v) soon(); }
@@ -25519,7 +25545,7 @@ function zhG2PLib() {
     addEventListener("pagehide", close);
     soon();
   }
-  g.CASTSYNC = { start, sync, idOf, narrator, hooks, write, read, get state() { return Object.assign({}, st, { keys: st.keys ? Array.from(st.keys) : null, asked: Array.from(st.asked) }); } };
+  g.CASTSYNC = { start, sync, casting, idOf, narrator, hooks, write, read, get state() { return Object.assign({}, st, { keys: st.keys ? Array.from(st.keys) : null, asked: Array.from(st.asked) }); } };
 })();
 </script>
 <script>
@@ -25666,19 +25692,21 @@ function zhG2PLib() {
     if (x && x.lines && x.lines.length) {
       for (const l of x.lines) states.set(l.id, l.state);
       const k = READER.pieces.findIndex((p) => p.id === x.lines[0].id);      // (the list begins with the line being read: what stands before it was read)
-      for (let i = 0; i < k; i++) states.set(READER.pieces[i].id, "heard");
+      for (let i = 0; i < k; i++) { const p = READER.pieces[i], w = p.who && CAST.person(p.who); states.set(p.id, "heard"); if (w && !w.heard) { w.heard = true; CAST.keep(); } }
     }
     if (on()) restyle();
     row(); curtain();
   }
   // Stopped: what is made stays "ready"; nothing is being made.
   function stopped() { x = null; for (const [k, s] of states) if (s === "making") states.delete(k); restyle(); row(); if (cur) openCurtain(); }
+  const dry = [];                          // each stop of this visit: { who, needs_s, work_per_s, limit, text }
+  function ranDry(p) { dry.push(Object.assign({ at: Date.now(), book: BOOK.title, chapter: BOOK.label(READER.chapter) }, p)); if (dry.length > 100) dry.shift(); log("playback", `the reading ran dry (${dry.length} this visit): ${p.text}`); }
   const wantsCurtain = () => CAST.active && SETTINGS.get("castStart") === "show";
 
   CAST.on((what) => { if (what === "people") build(); });
   READER.onChange((what) => { if (what === "chapter" || what === "book") { if (what === "book") states = new Map(); build(); } });
   SETTINGS.onChange((names) => { if (names.some((n) => ["castMarks", "castMode", "acting"].includes(n))) setTimeout(build, 0); });
-  g.STAGE = { take, build, stopped, manner, signOf, stateOf: (p) => stateOf(p), wantsCurtain, get outlook() { return x; }, get curtainUp() { return !cur; } };
+  g.STAGE = { take, build, stopped, ranDry, get dry() { return dry.slice(); }, manner, signOf, stateOf: (p) => stateOf(p), wantsCurtain, get outlook() { return x; }, get curtainUp() { return !cur; } };
 })();
 </script>
 <script>
