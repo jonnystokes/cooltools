@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1160 and 2026-12-22 1:35 PM appear. -->
+     Book reader V1.0.1173 and 2026-12-22 1:50 PM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1160</title>
+<title>Book reader V1.0.1173</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1160";
-  window.APP_BUILT = "2026-12-22 1:35 PM";
-  window.APP_NOTE = "Tell the director in your own words; Text looks wrong?; better at who speaks, also in Chinese books; lines that only wait are no longer given up";
+  window.APP_VERSION = "Book reader V1.0.1173";
+  window.APP_BUILT = "2026-12-22 1:50 PM";
+  window.APP_NOTE = "Every book has a number: copy it with a touch, type it anywhere, a place inside a book too (12b ch 40 p 7)";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -103,6 +103,8 @@ button:disabled { opacity: 0.4; cursor: default; }
 /* A phone: one row (shellbar.js puts ‹ number › Go into the Index and Search into More). With very large buttons the bar goes
    away with the text, so that there is room to read (BR-20). */
 @media (max-width: 640px) { .top { flex-wrap: nowrap; row-gap: 0; } .top .verbar { flex-basis: 100%; } .top:has(.verbar) { flex-wrap: wrap; } .top #find { display: none; } .top { gap: 5px; } }
+.herechip { display: none; }
+@media (max-width: 760px) { .herechip { display: block; position: absolute; left: 10px; bottom: 1px; zoom: 0.8; } }
 @media (max-width: 385px) { .top { gap: 2px; padding-left: 8px; padding-right: 8px; --shell-h: calc(0.88 * var(--tap)); } .top #open { padding: 0 0.45em; } }
 html.bigbar .top { position: relative; }
 .cnavrow { flex: none; display: flex; justify-content: center; padding: 6px 8px; border-bottom: 1px solid var(--line); }
@@ -334,6 +336,7 @@ html.bigbar .top { position: relative; }
    frame by the device's theme, while the page inside already follows the reader's (the frame inherits color-scheme). */
 html .wk-win { background: var(--bg); color: var(--fg); border-color: var(--line); }
 .libempty, .libfoot { color: var(--muted); }
+.idhit { display: block; width: calc(100% - 16px); margin: 8px; min-height: var(--tap); padding: 0.4em 0.8em; border: 1px solid var(--accent); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
 .libsample { padding: 0.5em 0.7em; border-left: 3px solid var(--accent); overflow-wrap: anywhere; }
 .libset { min-height: var(--tap); }
 .shcard { display: flex; flex-direction: column; gap: 0.45em; padding: 0.8em; border: 1px solid var(--line); border-radius: 10px; }
@@ -687,7 +690,7 @@ html.cdock .ctop apps-button { display: none; }
 .nrbtn { min-height: var(--tap); padding: 0 1em; border: 2px solid var(--warn); border-radius: 10px; background: var(--bg); color: inherit; font-weight: 600; text-align: left; cursor: pointer; }
 .nrbtn:hover { background: color-mix(in srgb, var(--warn) 12%, var(--bg)); }
 .nrnone { color: var(--made); font-weight: 700; }
-.nr-where { order: 1; } .nr-problem { order: 2; } .nr-voice { order: 3; } .nr-ready { order: 4; } .nr-speed { order: 5; } .nr-sleep { order: 5; } .nr-left { order: 3; } .nr-cast { order: 3; } .shnow { margin-top: 0.6em; } .nr-ai { order: 4; } .nraib { margin-top: 0.5em; border-color: var(--line); } .nr-sleep .sseg { flex-wrap: wrap; } .nr-none { order: 6; }
+.nr-where { order: 1; } .nr-problem { order: 2; } .nr-voice { order: 3; } .nr-ready { order: 4; } .nr-speed { order: 5; } .nr-sleep { order: 5; } .nr-place { order: 2; } .nrplace { min-height: var(--tap); padding: 0 0.8em; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: copy; } .nr-left { order: 3; } .nr-cast { order: 3; } .shnow { margin-top: 0.6em; } .nr-ai { order: 4; } .nraib { margin-top: 0.5em; border-color: var(--line); } .nr-sleep .sseg { flex-wrap: wrap; } .nr-none { order: 6; }
 .nrsheet[data-problem="1"] .nr-ready { order: 3; }
 .nrsheet[data-problem="1"] .nr-voice { order: 4; }
 .nrtech { order: 20; margin-top: 1em; border: 1px solid var(--line); border-radius: 10px; }
@@ -1163,6 +1166,8 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 .ctell { display: flex; flex-direction: column; gap: 0.4em; align-items: flex-start; margin: 0.8em 0.2em 0.4em; }
 .ctell > textarea { width: 100%; box-sizing: border-box; padding: 0.5em 0.6em; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; resize: vertical; }
 .ctell .libact:disabled { opacity: 0.5; }
+.cplace { display: flex; flex-direction: column; gap: 0.2em; margin-top: 0.4em; padding-top: 0.4em; border-top: 1px solid var(--line); }
+.cmenu > .cplace:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .clist { display: flex; flex-direction: column; gap: 0.35em; }
 .scastnote { color: var(--fg); }
 
@@ -1227,7 +1232,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 @media (prefers-reduced-motion: reduce) { .stai > i.now { animation: none; } }
 </style>
 
-<script>/* app-kit look.js 1.91 */
+<script>/* app-kit look.js 1.93 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -1346,7 +1351,8 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <button class="icon find" id="find" type="button" title="Search the book (Ctrl+F)" aria-label="Search the book"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
-  <div class="verbar" data-v="Book reader V1.0.1160" data-at="1797975340654" title="This page's version, when it was made and how long ago"></div>
+  <span class="herechip" id="herechip"></span>
+  <div class="verbar" data-v="Book reader V1.0.1173" data-at="1797976205771" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1371,7 +1377,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <div class="ctop">
     <apps-button id="capps" app="reader" stack="640"></apps-button>
     <button class="icon idx" id="ctoc" type="button" title="Index: tap to close" aria-label="Index" aria-pressed="true"><span class="idxi">&#9776;</span><span class="idxt">Index</span></button>
-    <input type="search" id="csearch" placeholder="Search sections, chapters, headings" aria-label="Search the contents" autocomplete="off">
+    <input type="search" id="csearch" data-ids="off" placeholder="Search sections, chapters, headings" aria-label="Search the contents" autocomplete="off">
   </div>
   <div class="cheadrow"><div class="chead" id="chead">Contents</div><button class="cfoldall" id="cfoldall" type="button" hidden>Close all</button></div>
   <div class="ctree" id="ctree"></div>
@@ -6367,6 +6373,15 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
   async function setLang(id, l) { const now = await changeRow(id, (x) => { if (l) x.lang = l; else delete x.lang; }); if (now) log("book", `"${now.title}": the language is ${l ? LANG.NAME[l] : `automatic (${LANG.NAME[now.found || "en"]})`}`); return now; }
 
   // ---- Rename, delete ------------------------------------------------------------------------------
+  // What the PC knows this book by (ids.js): written into its row once, so that nothing later changes it. ref(row) makes it, with
+  // the mark of the first chapters' titles filled in for a book from before the marks.
+  async function fixRef(id, ref) {
+    let row = books.find((b) => b.id === id);
+    if (!row || row.idref) return row ? row.idref : "";
+    if (!row.mark) { const list = ((await tx(["index"], "readonly", (s) => s.get(id))) || {}).list || []; if (list.length) row = Object.assign({}, row, { mark: markOf(list) }); }
+    const r = ref(row), now = await changeRow(id, (x) => { if (!x.idref) x.idref = r; });
+    return now ? now.idref : "";
+  }
   async function rename(id, title) {
     const row = books.find((b) => b.id === id);
     title = String(title || "").trim().slice(0, TITLE_MAX);
@@ -7048,7 +7063,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       const from = (replacing && replacing.from) || spec.from || title;    // the name it follows the person under stays the first one (BR-16)
       const row = { id, title, from, kind: r.numbered ? "numbered" : spec.kind === "split" && list.length === 1 ? "one" : spec.kind, chapters: list.length, first: list[0].c, last: list[list.length - 1].c,
         bytes: r.bytes + (add ? replacing.bytes || 0 : 0), added: replacing ? replacing.added : now, updated: now, gens: Array.from(new Set(list.map((e) => e.g))), grid, across: !!(spec.across && grid), author: spec.author || "",
-        mark: replacing && !(loss && loss.other) ? replacing.mark || markOf(oldList) : markOf(list) };
+        ...(replacing && replacing.idref ? { idref: replacing.idref } : {}), mark: replacing && !(loss && loss.other) ? replacing.mark || markOf(oldList) : markOf(list) };
       const also = Array.from(new Set(((replacing && replacing.also) || []).concat(spec.from && spec.from !== from ? [spec.from] : [])));
       if (also.length) row.also = also;
       if (spec.cloud) row.cloud = spec.cloud;             // { id, name, folder }: where it is in the Cloud File Manager (its pictures)
@@ -7317,7 +7332,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     readTemp, openTemp, rest, isQuick,
     // Several tabs (2026-12-22): on(fn): fn("others", { open }) and fn("full") (above, "Several tabs of the reader"); refresh()
     // looks now; likeStored for an Update of a named book (library.js); mark: what tells two books of one name apart (follow.js).
-    undoUpdate, dropUndos, undoOf: (id) => undos.get(id) || null,
+    fixRef, undoUpdate, dropUndos, undoOf: (id) => undos.get(id) || null,
     on: (fn) => { told = fn; }, refresh, likeStored, clearOrphans, lossOf,
     markOf: (row) => (row && row.mark) || (row && current && current.id === row.id ? markOf(natural) : ""),
     get quick() { return !!(current && current.temp); },
@@ -7770,6 +7785,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
   }
   function jump() {
     const raw = num.value.trim();
+    if (globalThis.BOOKID && BOOKID.parse(raw)) { num.blur(); BOOKID.open(raw).catch((e) => log("error", "opening a number", e)); return; }      // "12b ch 40 p 7" (ids.js)
     const n = /^\d+(?:\.\d+)?$/.test(raw) ? Number(raw) : NaN;     // 12.5 is a chapter number too (an interlude)
     const i = numbered() ? BOOK.indexOf(n) : Number.isInteger(n) && n >= 1 && n <= BOOK.count ? n - 1 : -1;   // a part is a whole number (external-input-bug-find 4)
     if (i >= 0) { pick(i); num.blur(); return; }
@@ -7872,7 +7888,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     const i = saved ? BOOK.findPlace(saved.c, saved.t) : -1;      // by the chapter's identity (bugs 59, 61)
     await show(i >= 0 ? i : firstChapter(saved), i >= 0 ? saved : null);
     setTimeout(lookLanguage, 600);
-    if (!o.quiet) log("book", `opened "${row.title}" (${fmt(row.chapters)} chapters)${row.temp ? ", not kept in the books" : ""}${from && from.id !== id ? ` from "${from.title}"` : ""}${saved && i >= 0 ? ` at ${BOOK.label(i)} ¶ ${(saved.p || 0) + 1}` : ""}`);
+    if (!o.quiet) log("book", `opened ${globalThis.BOOKID && BOOKID.of(row.id) ? BOOKID.of(row.id) + " " : ""}"${row.title}" (${fmt(row.chapters)} chapters)${row.temp ? ", not kept in the books" : ""}${from && from.id !== id ? ` from "${from.title}"` : ""}${saved && i >= 0 ? ` at ${BOOK.label(i)} ¶ ${(saved.p || 0) + 1}` : ""}`);
   }
   // Another language for the open book (found, or chosen in the Library): its pieces are cut and said anew.
   function languageChanged() { if (curRec) buildPieces(curRec); if (globalThis.PLAYER) PLAYER.settingsChanged(["joinShort"]); }
@@ -8090,7 +8106,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     const b = h("button", "crow cchap"); b.type = "button"; b.dataset.i = i;
     if (BOOK.numbered) b.append(h("span", "cn", e.c));
     b.append(h("span", "ct", name));
-    if (globalThis.BAKEVIEW && BAKEVIEW.has(i)) { const o = h("span", "cbaked", "♨"); o.title = "Baked: its sound is ready on your PC"; b.append(o); }
+    if (globalThis.BAKEVIEW && BAKEVIEW.has(i)) { const o = h("span", "cbaked", "♨"); const n = BAKEVIEW.num(i); o.title = `Baked: its sound is ready on your PC${n ? ` (${n})` : ""}`; b.append(o); if (n) { const c = document.createElement("ct-id"); c.setAttribute("n", n); c.setAttribute("name", `baked: ${e.title || ""}`); b.append(c); } }
     b.append(mark(i, at));
     if (i === cur) b.setAttribute("aria-current", "true");
     line.appendChild(b);
@@ -8210,6 +8226,8 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const at = place(), cur = READER.chapter, list = BOOK.index();
     const frag = document.createDocumentFragment();
+    const no = globalThis.BOOKID && BOOKID.hit(q);                  // "12b ch 40 p 7": a button that goes there (ids.js)
+    if (no) frag.append(no);
     let hits = 0, more = 0;
     for (let i = 0; i < list.length; i++) {
       const e = list[i];
@@ -8343,7 +8361,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     searchTimer = setTimeout(() => { query = box.value.trim(); if (open) render(); }, 80);
   });
   box.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") { const b = tree.querySelector(".crow.cchap, .crow.chead"); if (b) b.click(); }
+    if (e.key === "Enter") { const b = tree.querySelector(".idhit") || tree.querySelector(".crow.cchap, .crow.chead"); if (b) b.click(); }
     else if (e.key === "ArrowDown") { const b = tree.querySelector(".crow"); if (b) { e.preventDefault(); b.focus(); } }
   });
   // Keys in the tree (the rows are buttons, so Tab, Enter and Space work as on any button): ↑ ↓ the row above or
@@ -8398,6 +8416,111 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     get query() { return query; },
     set query(q) { query = String(q || ""); box.value = query; if (open) render(); },
   };
+})();
+</script>
+<script>
+// ids.js: Jon's ID numbers for the books (2026-12-22, system-review\IDS.md, IDS-CALLS.md): "12b", given once by PC Relay, the
+// same on every device of this person and kept through an Update or a new name; and a place inside a book as part of it:
+// "12b ch 40 p 7" (chapter 40, paragraph 7). No number is ever made up here: without the PC a book is "new" until the PC gives it one.
+//   BOOKID.of(bookId) -> "12b" | ""          BOOKID.place(i, p) -> "12b ch 40 p 7" | "" (p: from 0; left out = the chapter)
+//   BOOKID.parse("12b ch 40 p 7") -> { id, ch, p } | null          BOOKID.open(text or parsed) -> Promise<true | false>, says why not
+//   BOOKID.chip(id, name) -> <ct-id>          BOOKID.sync(why)          BOOKID.link(place) -> the address of it
+// What the PC knows a book by (ref) is the name it came under and a hash of its first chapters' titles (follow.js ownKey), which
+// stay the same through an Update: the same book added on another device gets the same number back.
+(function () {
+  const g = globalThis, KEY = (g.APP_KEY || "br1") + "-ids", LATER = 600000, hooks = { api: null, who: null }, listeners = [];
+  const kit = () => (g.CLOUD && CLOUD.kit) || null, who = () => (hooks.who ? hooks.who() : (kit() && kit().state.account && kit().state.account.id) || "");
+  const api = (path, o) => (hooks.api ? hooks.api(path, o) : PCRELAY.client().api(path, o));
+  // Kept here: { last: <account>, by: { <account>: { <book's ref>: "12b" } } }. Nobody signed in: the last person's numbers are shown.
+  let st = { last: "", by: {} };
+  try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && v.by && typeof v.by === "object") st = { last: String(v.last || ""), by: v.by }; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const mine = () => st.by[who() || st.last] || {};
+  const refOf = (row) => FOLLOW.ownKey(row).replace(/^place\./, "book.");
+  const rowOf = (id) => BOOK.books.find((b) => b.id === id) || (BOOK.row && BOOK.row.id === id ? BOOK.row : null);
+  const of = (id) => { const r = rowOf(id); return (r && !r.temp && mine()[r.idref || refOf(r)]) || ""; };
+  const tell = () => { here(); for (const f of listeners) { try { f(); } catch (e) { log("error", "the ID numbers' listener", e); } } };
+  let busy = false, again = false, quiet = 0, said = "";
+  async function sync(why) {
+    if (busy) { again = true; return 0; }
+    const me = who();
+    if (!me || Date.now() < quiet) return 0;
+    if (st.last !== me) { st.last = me; save(); tell(); }
+    busy = true;
+    let n = 0;
+    try {
+      const have = st.by[me] || (st.by[me] = {}), want = [];
+      for (const b of BOOK.books) if (!b.temp) { const r = b.idref || await BOOK.fixRef(b.id, refOf); if (r && !have[r]) want.push([r, b]); }
+      want.sort((x, y) => (x[1].added || 0) - (y[1].added || 0));                    // the oldest first
+      for (let i = 0; i < want.length; i += 500) {
+        const part = want.slice(i, i + 500);
+        const r = await api("id/new", { method: "POST", timeout: 20000, json: { kind: "b", things: part.map(([ref, b]) => Object.assign({ ref, name: b.title, made: new Date(b.added || Date.now()).toISOString() }, b.cloud && b.cloud.id && !b.cloud.folder ? { at: `#{id}&cloud=${encodeURIComponent(b.cloud.id)}` } : {})) } });
+        const ids = r && r.ok && r.data && r.data.ids;
+        if (!Array.isArray(ids)) { quiet = Date.now() + LATER; const t = (r && r.why) || "no answer"; if (said !== t) { said = t; log("book", `ID numbers: none now (${t}); asked again later`); } break; }
+        if (who() !== me) break;
+        ids.forEach((id, k) => { if (/^\d+b$/.test(id)) { have[part[k][0]] = id; n++; } });
+        said = "";
+      }
+      if (n) { save(); log("book", `ID numbers: ${n} book${n === 1 ? "" : "s"} got one (${why}): ${want.slice(0, 5).map(([r, b]) => `${have[r] || "new"} "${b.title}"`).join(", ")}${want.length > 5 ? ", …" : ""}`); tell(); }
+    } catch (e) { log("error", "the ID numbers of the books", e); }
+    finally { busy = false; if (again) { again = false; setTimeout(() => sync("once more"), 200); } }
+    return n;
+  }
+  // Another name in the Library: told to the PC, so that "pc id 12b" says the name he sees.
+  function renamed(id) { const n = of(id), r = rowOf(id); if (n && r && who()) api("id/change", { method: "POST", json: { things: [{ id: n, name: r.title }] } }).catch(() => {}); }
+  const numOf = (i) => { const e = BOOK.info(i); return e ? (BOOK.numbered ? e.c : i + 1) : 0; };
+  function place(i, p) { const n = BOOK.current && !BOOK.quick ? of(BOOK.current) || "new" : "", c = numOf(i); return n && c ? `${n} ch ${c}${p >= 0 ? ` p ${p + 1}` : ""}` : ""; }
+  // "12b", "12b ch 40", "12b ch40 p7", "12 B, chapter 40, paragraph 7"; also the address's own form #12b&ch=40&p=7.
+  function parse(text) {
+    const m = /^\s*#?0*(\d{1,6})\s*b(?:[\s,.&]*(?:chapter|chap|ch|c)\.?\s*=?\s*(\d{1,6}))?(?:[\s,.&]*(?:paragraph|para|p|¶)\.?\s*=?\s*(\d{1,6}))?\s*(?:&.*)?$/i.exec(String(text == null ? "" : text));
+    return m && Number(m[1]) ? { id: Number(m[1]) + "b", ch: Number(m[2]) || 0, p: Number(m[3]) || 0 } : null;
+  }
+  const link = (text) => { const x = parse(text); return x ? `https://jonnystokes.github.io/cooltools/reader/#${x.id}${x.ch ? "&ch=" + x.ch : ""}${x.p ? "&p=" + x.p : ""}` : ""; };
+  async function open(what) {
+    const x = typeof what === "string" ? parse(what) : what;
+    if (!x) return false;
+    const b = BOOK.books.find((r) => of(r.id) === x.id);
+    if (!b) {
+      const f = g.Shell && Shell.find ? await Shell.find(x.id).catch(() => null) : null, c = f && /[&#]cloud=([^&]+)/.exec(f.url || "");
+      if (c) { log("book", `${x.id} ("${f.name}") is not on this device: read from the Cloud File Manager`); location.hash = "#open=" + c[1]; location.reload(); return true; }
+      READER.say(f && f.name ? `${x.id} is "${f.name}". It is not on this device yet: open it here once, then ${x.id} leads to it.` : (f && f.why) || `${x.id} is not on this device.`, 9000);
+      return false;
+    }
+    if (BOOK.current !== b.id) await READER.openBook(b.id);
+    if (g.FLOAT) { FLOAT.close("library"); if (innerWidth < 700) FLOAT.close("search"); }
+    if (x.ch) {
+      const i = BOOK.numbered ? BOOK.indexOf(x.ch) : x.ch - 1;
+      if (i < 0 || i >= BOOK.count) { READER.say(`${x.id} "${b.title}" has no ${BOOK.numbered ? "chapter" : "part"} ${x.ch}.`, 6000); return false; }
+      const p = Math.max(0, (x.p || 1) - 1);
+      await READER.pick(i, { p, top: p });
+    }
+    log("book", `opened by its number: ${x.id}${x.ch ? ` ch ${x.ch}` : ""}${x.p ? ` p ${x.p}` : ""}`);
+    return true;
+  }
+  function chip(id, name) { const e = document.createElement("ct-id"); const n = of(id); if (n) e.setAttribute("n", n); if (name) e.setAttribute("name", name); return e; }
+  // The big chip in the bar: the open book's number, else the page's own.
+  function here() { if (!g.Shell || !Shell.here) return; if (BOOK.current && BOOK.row && !BOOK.quick) Shell.here(of(BOOK.current), BOOK.title); else Shell.here(null); }
+  // What a search field shows when a number is typed into it: one button that goes there. null: that text is no number.
+  function hit(text, then) {
+    const x = parse(text);
+    if (!x) return null;
+    const b = document.createElement("button"), own = BOOK.books.find((r) => of(r.id) === x.id), words = `${x.id}${x.ch ? ` ch ${x.ch}` : ""}${x.p ? ` p ${x.p}` : ""}`;
+    b.type = "button"; b.className = "idhit"; b.textContent = `Open ${words}${own ? `: ${own.title}` : ""}`;
+    b.addEventListener("click", () => { if (then) then(); open(x).catch((e) => log("error", "opening a number", e)); });
+    return b;
+  }
+  // A place copied, and said.
+  async function copy(text, asLink) { const t = asLink ? link(text) : text; if (/^new/.test(text)) { READER.say("This book gets its number when your PC is there.", 4000); return false; } const ok = g.Shell && Shell.copy ? await Shell.copy(t) : await navigator.clipboard.writeText(t).then(() => true, () => false); READER.say(ok === false ? `This browser does not let me copy: ${t}` : asLink ? `Copied the link of ${text}` : `Copied ${t}`, 2500); return ok !== false; }
+  function start() {
+    here();
+    READER.onChange((what) => { if (what === "book") { here(); sync("a book was opened"); } else if (what === "books" || what === "added") sync("the Library changed"); });
+    if (kit()) { kit().on("account", () => { quiet = 0; tell(); sync("the account changed"); }); let on = false; kit().on("state", (s) => { const now = s.cloud === "on"; if (now && !on) { quiet = 0; sync("the PC is there"); } on = now; }); }
+    // "#12b&ch=40&p=7" in the address: that book, that place.
+    const go = () => { const x = parse(decodeURIComponent(String(location.hash || "").replace(/^#/, ""))); if (x && /^#0*\d+b/i.test(location.hash)) { history.replaceState(null, "", location.pathname + location.search); open(x).catch((e) => log("error", "opening a number", e)); } };
+    addEventListener("hashchange", go); go();
+    setTimeout(() => sync("the start"), 1500);
+  }
+  g.BOOKID = { start, of, place, parse, open, hit, chip, link, copy, sync, renamed, here, hooks, onChange: (f) => { listeners.push(f); }, get known() { return Object.assign({}, mine()); } };
 })();
 </script>
 <script>
@@ -8509,7 +8632,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     const head = h("div", "libhead");
     if (st.renaming === b.id) {
       const inp = h("input", "libname"); inp.type = "text"; inp.value = b.title; inp.maxLength = 120; inp.setAttribute("aria-label", "Book title");
-      const finish = async (save) => { st.renaming = ""; if (save && inp.value.trim() && inp.value.trim() !== b.title) { try { await BOOK.rename(b.id, inp.value); if (BOOK.current === b.id) READER.refreshTitle(); } catch (e) { say(`Renaming failed: ${e.message}`, true); log("error", "rename", e); } } render(); };
+      const finish = async (save) => { st.renaming = ""; if (save && inp.value.trim() && inp.value.trim() !== b.title) { try { await BOOK.rename(b.id, inp.value); BOOKID.renamed(b.id); if (BOOK.current === b.id) READER.refreshTitle(); } catch (e) { say(`Renaming failed: ${e.message}`, true); log("error", "rename", e); } } render(); };
       inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); finish(true); } else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); finish(false); } });
       inp.addEventListener("click", (e) => e.stopPropagation());
       head.appendChild(inp);
@@ -8520,7 +8643,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 0);
       return r;
     }
-    head.append(h("span", "libtitle", b.title), cur ? h("span", "libnow", "open now") : st.news.has(b.id) ? h("span", "libnow", "new") : "");
+    head.append(h("span", "libtitle", b.title), BOOKID.chip(b.id, b.title), cur ? h("span", "libnow", "open now") : st.news.has(b.id) ? h("span", "libnow", "new") : "");
     const kind = b.kind === "numbered" ? "numbered" : b.kind === "one" ? "one file" : b.kind === "split" ? "one file, split" : b.kind === "epub" ? `EPUB${b.author ? ` by ${b.author}` : ""}` : b.grid ? `a chapter per era (${b.grid.eras.length} eras${b.across ? ", across time" : ""})` : "a chapter per file";
     const sub1 = h("div", "libsub", `${fmt(b.chapters)} chapter${b.chapters === 1 ? "" : "s"} · ${MB(b.bytes)} · ${kind}`);
     const p = BOOK.posOf(b.id);
@@ -8924,6 +9047,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     return st.win;
   }
 
+  BOOKID.onChange(() => { if (st.win && st.mode === "list" && !st.renaming) render(); });
   $("open").addEventListener("click", () => { if (st.win && st.mode === "list") st.win.close(); else open(); });
   READER.onChange((what) => { if ((what === "book" || what === "chapter" || what === "order" || what === "books") && st.win && st.mode === "list") render(); });
 
@@ -10150,7 +10274,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* apps-button.js 1.91, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.93, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -10902,13 +11026,22 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   //   Shell.find("482i")                { id, what, name, program, url, own, deleted } or { id, why }
   //   Shell.go("482i")                  opens it, in this program (setup's ids: { i: open }) or in its own
   // A click copies the number and never reaches what lies under it; a long press or a right click copies the link.
-  const NUMBERS = {"g":{"home-link":[17,"Home Link","home-link/"],"reader":[2,"Book reader","reader/"],"file-manager":[7,"Cloud File Manager","file-manager/"],"text-editor":[11,"Text editor","text-editor/"],"table-reader":[18,"Table reader","table-reader/"],"voice-manager":[23,"Voice Manager","voice-manager/"],"screen-peek":[6,"Screen Peek","screen-peek/"],"settings":[9,"Settings","settings/"],"model-constellations-2":[22,"Model Constellations 2","model-constellations-2/"],"benchmark-review":[19,"Benchmark Review","benchmark-review/"],"thaw":[10,"Thaw","thaw/"],"woodhex":[21,"Woodhex","woodhex/"],"mayhem":[13,"Mirror, Signal, Mayhem","mayhem/"],"plan-cutter":[5,"Plan Cutter","plan-cutter/"],"feel-o-meter":[15,"Feel-o-Meter","feel-o-meter/"],"simple-bench":[3,"Simple Bench","simple-bench/"],"mayhem-lab":[12,"Mayhem Lab","mayhem-lab/"],"mayhem-keytest":[14,"Mayhem Key Tester","mayhem-keytest/"],"banding-test":[16,"Gradient Banding Test","banding-test/"],"hyperwave":[1,"HYPERWAVE Studio","hyperwave/"],"model-constellations":[20,"Model Constellations","model-constellations/"],"browser-storage":[4,"Browser app cache manager","browser-storage/"],"apps":[8,"Cool tools",""]},"w":{"apps":{"":[1,"Start page",""],"menu":[2,"Apps menu","apps/"],"share":[4,"Shared with Cool tools","share/"]},"settings":{"account":[3,"Account","account.html"],"":[12,"Settings",""],"panel":[34,"Settings: Settings panel",""],"you":[40,"Settings: You","#you"],"notify":[41,"Settings: Notifications","#notify"],"device":[42,"Settings: This device","#device"],"pc":[43,"Settings: PC","#pc"],"people":[44,"Settings: People","#people"],"person":[45,"Settings: A person",""],"files":[46,"Settings: Files","#files"],"activity":[47,"Settings: Activity","#activity"]},"hyperwave":{"":[5,"HYPERWAVE Studio",""]},"reader":{"":[6,"Book reader",""],"panel":[28,"Book reader: Settings panel",""]},"simple-bench":{"":[7,"Simple Bench",""],"panel":[39,"Simple Bench: Settings panel",""]},"browser-storage":{"":[8,"Browser app cache manager",""]},"plan-cutter":{"":[9,"Plan Cutter",""],"panel":[36,"Plan Cutter: Settings panel",""],"layout":[51,"Plan Cutter: Layout",""],"cutsheet":[52,"Plan Cutter: Measure pieces",""],"designer":[53,"Plan Cutter: Library",""]},"screen-peek":{"":[10,"Screen Peek",""],"panel":[33,"Screen Peek: Settings panel",""]},"file-manager":{"":[11,"Cloud File Manager",""],"panel":[29,"Cloud File Manager: Settings panel",""]},"thaw":{"":[13,"Thaw",""]},"text-editor":{"":[14,"Text editor",""],"panel":[30,"Text editor: Settings panel",""]},"mayhem-lab":{"":[15,"Mayhem Lab",""]},"mayhem":{"":[16,"Mirror, Signal, Mayhem",""]},"mayhem-keytest":{"":[17,"Mayhem Key Tester",""]},"feel-o-meter":{"":[18,"Feel-o-Meter",""]},"banding-test":{"":[19,"Gradient Banding Test",""]},"home-link":{"":[20,"Home Link",""],"panel":[27,"Home Link: Settings panel",""]},"table-reader":{"":[21,"Table reader",""],"panel":[31,"Table reader: Settings panel",""]},"benchmark-review":{"":[22,"Benchmark Review",""],"panel":[35,"Benchmark Review: Settings panel",""],"home":[54,"Benchmark Review: The list of tests","#/home"],"t":[55,"Benchmark Review: One test",""],"m":[56,"Benchmark Review: Models of a test",""],"l":[57,"Benchmark Review: Answers of a model",""],"a":[58,"Benchmark Review: One answer",""],"q":[59,"Benchmark Review: By question",""],"qq":[60,"Benchmark Review: One question",""],"memctx":[61,"Benchmark Review: Memory and context","#/memctx"]},"model-constellations":{"":[23,"Model Constellations",""]},"woodhex":{"":[24,"Woodhex",""],"panel":[37,"Woodhex: Settings panel",""],"play":[48,"Woodhex: Play",""],"solve":[49,"Woodhex: Solve",""],"ai":[50,"Woodhex: AI",""]},"model-constellations-2":{"":[25,"Model Constellations 2",""],"panel":[38,"Model Constellations 2: Settings panel",""],"chat-speed":[62,"Model Constellations 2: Something to chat with, Who talks well and keeps up",""],"chat-wait":[63,"Model Constellations 2: Something to chat with, How long you wait for a short answer",""],"chat-feel":[64,"Model Constellations 2: Something to chat with, How a live chat feels: the start and the flow",""],"head-heart":[65,"Model Constellations 2: Something to chat with, Head or heart: knows things, or understands people",""],"chat-long":[66,"Model Constellations 2: Something to chat with, Long conversations: holds a lot and still keeps up",""],"work-speed":[67,"Model Constellations 2: Works on my computer, Able, safe and fast enough",""],"work-job":[68,"Model Constellations 2: Works on my computer, What a real job costs in time",""],"work-tools":[69,"Model Constellations 2: Works on my computer, Does it speak the tool language",""],"work-eyes":[70,"Model Constellations 2: Works on my computer, Looks at pictures and acts on them",""],"work-trust":[71,"Model Constellations 2: Can I trust it with my files?, Able or careful: you want both",""],"talk-trust":[72,"Model Constellations 2: Can I trust it with my files?, The best talkers are not the safest",""],"risky":[73,"Model Constellations 2: Can I trust it with my files?, Risky commands against the trap score",""],"honest-speed":[74,"Model Constellations 2: Can I trust it with my files?, Does it tell you when your question is wrong",""],"code-speed":[75,"Model Constellations 2: Writes code and does the harder work, Writes working code at a usable speed",""],"code-doc":[76,"Model Constellations 2: Writes code and does the harder work, Reads a big program before it changes it",""],"code-tools":[77,"Model Constellations 2: Writes code and does the harder work, Code and tool calls together",""],"code-rules":[78,"Model Constellations 2: Writes code and does the harder work, Does exactly what was asked",""],"know-speed":[79,"Model Constellations 2: Researches, learns and teaches me, Knows a lot and answers in real time",""],"promise":[80,"Model Constellations 2: Researches, learns and teaches me, What the maker promises against what it did here",""],"smart-size":[81,"Model Constellations 2: Researches, learns and teaches me, Does bigger mean it knows more?",""],"read-long":[82,"Model Constellations 2: Researches, learns and teaches me, How much it can read, and how long that takes",""],"rules-know":[83,"Model Constellations 2: Researches, learns and teaches me, Follows instructions and knows things",""],"eyes-errors":[84,"Model Constellations 2: Looks at pictures, Sees a lot, or makes things up",""],"eyes-time":[85,"Model Constellations 2: Looks at pictures, Good eyes that answer soon",""],"eyes-size":[86,"Model Constellations 2: Looks at pictures, Do bigger models see more?",""],"eyes-chat":[87,"Model Constellations 2: Looks at pictures, Small enough and fast enough to chat about what it sees",""],"book-days":[88,"Model Constellations 2: Translates books, How long the rest of the book takes",""],"tr-measured":[89,"Model Constellations 2: Translates books, Measured: minutes a chapter against sentences dropped",""],"tr-blind":[90,"Model Constellations 2: Translates books, Measured: Jon's blind reading against the time it takes",""],"vd-right":[91,"Model Constellations 2: Directs the voices of a book, Who speaks, and how it sounds",""],"vd-time":[92,"Model Constellations 2: Directs the voices of a book, How long you wait for it",""],"vd-books":[93,"Model Constellations 2: Directs the voices of a book, The test story against real books",""],"img-grade-time":[94,"Model Constellations 2: Makes pictures, Good pictures without the long wait",""],"img-text":[95,"Model Constellations 2: Makes pictures, Pictures with writing in them",""],"img-refs":[96,"Model Constellations 2: Makes pictures, Uses your own pictures",""],"img-size":[97,"Model Constellations 2: Makes pictures, What it costs: space and minutes",""],"lead-plan":[98,"Model Constellations 2: Leads the other AIs, Follows the brief and plans the whole job",""],"lead-hold":[99,"Model Constellations 2: Leads the other AIs, Holds the whole job and still keeps up",""],"lead-switch":[100,"Model Constellations 2: Leads the other AIs, What switching between models costs",""],"lead-honest":[101,"Model Constellations 2: Leads the other AIs, Reports truthfully and does not act blindly",""],"matrix":[102,"Model Constellations 2: The whole picture, Which model for what",""],"talk-work":[103,"Model Constellations 2: The whole picture, The all-rounders: talks well and works well",""],"quality-speed":[104,"Model Constellations 2: The whole picture, Everything it scored against how fast it is",""],"quality-memory":[105,"Model Constellations 2: The whole picture, What you get for the memory",""],"wordy":[106,"Model Constellations 2: The whole picture, Thinkers pay in words",""],"active-speed":[107,"Model Constellations 2: How it runs on this PC, Which models chat in real time, and why",""],"context-speed":[108,"Model Constellations 2: How it runs on this PC, Fast while holding a long conversation or document",""],"slowdown":[109,"Model Constellations 2: How it runs on this PC, How much each model slows as the conversation grows",""],"read-write":[110,"Model Constellations 2: How it runs on this PC, Readers (agents, documents) against writers (chat)",""],"size-context":[111,"Model Constellations 2: How it runs on this PC, How long a conversation fits in memory, by model size",""],"size-quant":[112,"Model Constellations 2: How it runs on this PC, How much each model is squeezed, by model size",""],"quant-speed":[113,"Model Constellations 2: How it runs on this PC, Does a less squeezed model run slower?",""],"memory-file":[114,"Model Constellations 2: How it runs on this PC, The memory it takes against the file on disk",""],"load":[115,"Model Constellations 2: How it runs on this PC, How long until it is ready",""],"waiting":[116,"Model Constellations 2: After the graphics card upgrade, Strong but slow today: what the card changes most",""],"on-card":[117,"Model Constellations 2: After the graphics card upgrade, How little of each model the 4 GB card holds",""],"fits-card":[118,"Model Constellations 2: After the graphics card upgrade, Which models would sit entirely on a bigger card",""],"untested":[119,"Model Constellations 2: What we do not know yet, Fast and untested: test these first",""],"own":[120,"Model Constellations 2: Make my own",""]},"voice-manager":{"":[26,"Voice Manager",""],"panel":[32,"Voice Manager: Settings panel",""]}}};
+  const NUMBERS = {"g":{"home-link":[17,"Home Link","home-link/"],"reader":[2,"Book reader","reader/"],"file-manager":[7,"Cloud File Manager","file-manager/"],"text-editor":[11,"Text editor","text-editor/"],"table-reader":[18,"Table reader","table-reader/"],"voice-manager":[23,"Voice Manager","voice-manager/"],"screen-peek":[6,"Screen Peek","screen-peek/"],"settings":[9,"Settings","settings/"],"model-constellations-2":[22,"Model Constellations 2","model-constellations-2/"],"benchmark-review":[19,"Benchmark Review","benchmark-review/"],"thaw":[10,"Thaw","thaw/"],"woodhex":[21,"Woodhex","woodhex/"],"mayhem":[13,"Mirror, Signal, Mayhem","mayhem/"],"plan-cutter":[5,"Plan Cutter","plan-cutter/"],"feel-o-meter":[15,"Feel-o-Meter","feel-o-meter/"],"simple-bench":[3,"Simple Bench","simple-bench/"],"mayhem-lab":[12,"Mayhem Lab","mayhem-lab/"],"mayhem-keytest":[14,"Mayhem Key Tester","mayhem-keytest/"],"banding-test":[16,"Gradient Banding Test","banding-test/"],"hyperwave":[1,"HYPERWAVE Studio","hyperwave/"],"model-constellations":[20,"Model Constellations","model-constellations/"],"browser-storage":[4,"Browser app cache manager","browser-storage/"],"apps":[8,"Cool tools",""]},"w":{"apps":{"":[1,"Start page",""],"menu":[2,"Apps menu","apps/"],"share":[4,"Shared with Cool tools","share/"]},"settings":{"account":[3,"Account","account.html"],"":[12,"Settings",""],"panel":[34,"Settings: Settings panel",""],"you":[40,"Settings: You","#you"],"notify":[41,"Settings: Notifications","#notify"],"device":[42,"Settings: This device","#device"],"pc":[43,"Settings: PC","#pc"],"people":[44,"Settings: People","#people"],"person":[45,"Settings: A person",""],"files":[46,"Settings: Files","#files"],"activity":[47,"Settings: Activity","#activity"]},"hyperwave":{"":[5,"HYPERWAVE Studio",""]},"reader":{"":[6,"Book reader",""],"panel":[28,"Book reader: Settings panel",""]},"simple-bench":{"":[7,"Simple Bench",""],"panel":[39,"Simple Bench: Settings panel",""]},"browser-storage":{"":[8,"Browser app cache manager",""]},"plan-cutter":{"":[9,"Plan Cutter",""],"panel":[36,"Plan Cutter: Settings panel",""],"layout":[51,"Plan Cutter: Layout",""],"cutsheet":[52,"Plan Cutter: Measure pieces",""],"designer":[53,"Plan Cutter: Library",""]},"screen-peek":{"":[10,"Screen Peek",""],"panel":[33,"Screen Peek: Settings panel",""]},"file-manager":{"":[11,"Cloud File Manager",""],"panel":[29,"Cloud File Manager: Settings panel",""],"trash":[128,"Cloud File Manager: Trash",""],"search":[130,"Cloud File Manager: Search",""],"shared":[132,"Cloud File Manager: Shared Folder",""],"withme":[133,"Cloud File Manager: Shared with you",""],"users":[134,"Cloud File Manager: Users",""],"guests":[135,"Cloud File Manager: Guests",""],"choose":[136,"Cloud File Manager: a program chooses a file",""],"save-as":[137,"Cloud File Manager: a program saves (Save as)",""]},"thaw":{"":[13,"Thaw",""]},"text-editor":{"":[14,"Text editor",""],"panel":[30,"Text editor: Settings panel",""]},"mayhem-lab":{"":[15,"Mayhem Lab",""]},"mayhem":{"":[16,"Mirror, Signal, Mayhem",""]},"mayhem-keytest":{"":[17,"Mayhem Key Tester",""]},"feel-o-meter":{"":[18,"Feel-o-Meter",""]},"banding-test":{"":[19,"Gradient Banding Test",""]},"home-link":{"":[20,"Home Link",""],"panel":[27,"Home Link: Settings panel",""]},"table-reader":{"":[21,"Table reader",""],"panel":[31,"Table reader: Settings panel",""]},"benchmark-review":{"":[22,"Benchmark Review",""],"panel":[35,"Benchmark Review: Settings panel",""],"home":[54,"Benchmark Review: The list of tests","#/home"],"t":[55,"Benchmark Review: One test",""],"m":[56,"Benchmark Review: Models of a test",""],"l":[57,"Benchmark Review: Answers of a model",""],"a":[58,"Benchmark Review: One answer",""],"q":[59,"Benchmark Review: By question",""],"qq":[60,"Benchmark Review: One question",""],"memctx":[61,"Benchmark Review: Memory and context","#/memctx"]},"model-constellations":{"":[23,"Model Constellations",""]},"woodhex":{"":[24,"Woodhex",""],"panel":[37,"Woodhex: Settings panel",""],"play":[48,"Woodhex: Play",""],"solve":[49,"Woodhex: Solve",""],"ai":[50,"Woodhex: AI",""]},"model-constellations-2":{"":[25,"Model Constellations 2",""],"panel":[38,"Model Constellations 2: Settings panel",""],"chat-speed":[62,"Model Constellations 2: Something to chat with, Who talks well and keeps up",""],"chat-wait":[63,"Model Constellations 2: Something to chat with, How long you wait for a short answer",""],"chat-feel":[64,"Model Constellations 2: Something to chat with, How a live chat feels: the start and the flow",""],"head-heart":[65,"Model Constellations 2: Something to chat with, Head or heart: knows things, or understands people",""],"chat-long":[66,"Model Constellations 2: Something to chat with, Long conversations: holds a lot and still keeps up",""],"work-speed":[67,"Model Constellations 2: Works on my computer, Able, safe and fast enough",""],"work-job":[68,"Model Constellations 2: Works on my computer, What a real job costs in time",""],"work-tools":[69,"Model Constellations 2: Works on my computer, Does it speak the tool language",""],"work-eyes":[70,"Model Constellations 2: Works on my computer, Looks at pictures and acts on them",""],"work-trust":[71,"Model Constellations 2: Can I trust it with my files?, Able or careful: you want both",""],"talk-trust":[72,"Model Constellations 2: Can I trust it with my files?, The best talkers are not the safest",""],"risky":[73,"Model Constellations 2: Can I trust it with my files?, Risky commands against the trap score",""],"honest-speed":[74,"Model Constellations 2: Can I trust it with my files?, Does it tell you when your question is wrong",""],"code-speed":[75,"Model Constellations 2: Writes code and does the harder work, Writes working code at a usable speed",""],"code-doc":[76,"Model Constellations 2: Writes code and does the harder work, Reads a big program before it changes it",""],"code-tools":[77,"Model Constellations 2: Writes code and does the harder work, Code and tool calls together",""],"code-rules":[78,"Model Constellations 2: Writes code and does the harder work, Does exactly what was asked",""],"know-speed":[79,"Model Constellations 2: Researches, learns and teaches me, Knows a lot and answers in real time",""],"promise":[80,"Model Constellations 2: Researches, learns and teaches me, What the maker promises against what it did here",""],"smart-size":[81,"Model Constellations 2: Researches, learns and teaches me, Does bigger mean it knows more?",""],"read-long":[82,"Model Constellations 2: Researches, learns and teaches me, How much it can read, and how long that takes",""],"rules-know":[83,"Model Constellations 2: Researches, learns and teaches me, Follows instructions and knows things",""],"eyes-errors":[84,"Model Constellations 2: Looks at pictures, Sees a lot, or makes things up",""],"eyes-time":[85,"Model Constellations 2: Looks at pictures, Good eyes that answer soon",""],"eyes-size":[86,"Model Constellations 2: Looks at pictures, Do bigger models see more?",""],"eyes-chat":[87,"Model Constellations 2: Looks at pictures, Small enough and fast enough to chat about what it sees",""],"book-days":[88,"Model Constellations 2: Translates books, How long the rest of the book takes",""],"tr-measured":[89,"Model Constellations 2: Translates books, Measured: minutes a chapter against sentences dropped",""],"tr-blind":[90,"Model Constellations 2: Translates books, Measured: Jon's blind reading against the time it takes",""],"vd-right":[91,"Model Constellations 2: Directs the voices of a book, Who speaks, and how it sounds",""],"vd-time":[92,"Model Constellations 2: Directs the voices of a book, How long you wait for it",""],"vd-books":[93,"Model Constellations 2: Directs the voices of a book, The test story against real books",""],"img-grade-time":[94,"Model Constellations 2: Makes pictures, Good pictures without the long wait",""],"img-text":[95,"Model Constellations 2: Makes pictures, Pictures with writing in them",""],"img-refs":[96,"Model Constellations 2: Makes pictures, Uses your own pictures",""],"img-size":[97,"Model Constellations 2: Makes pictures, What it costs: space and minutes",""],"lead-plan":[98,"Model Constellations 2: Leads the other AIs, Follows the brief and plans the whole job",""],"lead-hold":[99,"Model Constellations 2: Leads the other AIs, Holds the whole job and still keeps up",""],"lead-switch":[100,"Model Constellations 2: Leads the other AIs, What switching between models costs",""],"lead-honest":[101,"Model Constellations 2: Leads the other AIs, Reports truthfully and does not act blindly",""],"matrix":[102,"Model Constellations 2: The whole picture, Which model for what",""],"talk-work":[103,"Model Constellations 2: The whole picture, The all-rounders: talks well and works well",""],"quality-speed":[104,"Model Constellations 2: The whole picture, Everything it scored against how fast it is",""],"quality-memory":[105,"Model Constellations 2: The whole picture, What you get for the memory",""],"wordy":[106,"Model Constellations 2: The whole picture, Thinkers pay in words",""],"active-speed":[107,"Model Constellations 2: How it runs on this PC, Which models chat in real time, and why",""],"context-speed":[108,"Model Constellations 2: How it runs on this PC, Fast while holding a long conversation or document",""],"slowdown":[109,"Model Constellations 2: How it runs on this PC, How much each model slows as the conversation grows",""],"read-write":[110,"Model Constellations 2: How it runs on this PC, Readers (agents, documents) against writers (chat)",""],"size-context":[111,"Model Constellations 2: How it runs on this PC, How long a conversation fits in memory, by model size",""],"size-quant":[112,"Model Constellations 2: How it runs on this PC, How much each model is squeezed, by model size",""],"quant-speed":[113,"Model Constellations 2: How it runs on this PC, Does a less squeezed model run slower?",""],"memory-file":[114,"Model Constellations 2: How it runs on this PC, The memory it takes against the file on disk",""],"load":[115,"Model Constellations 2: How it runs on this PC, How long until it is ready",""],"waiting":[116,"Model Constellations 2: After the graphics card upgrade, Strong but slow today: what the card changes most",""],"on-card":[117,"Model Constellations 2: After the graphics card upgrade, How little of each model the 4 GB card holds",""],"fits-card":[118,"Model Constellations 2: After the graphics card upgrade, Which models would sit entirely on a bigger card",""],"untested":[119,"Model Constellations 2: What we do not know yet, Fast and untested: test these first",""],"own":[120,"Model Constellations 2: Make my own",""]},"voice-manager":{"":[26,"Voice Manager",""],"panel":[32,"Voice Manager: Settings panel",""],"projects":[121,"Voice Manager: Projects","#projects"],"playground":[122,"Voice Manager: Playground","#playground"],"making":[123,"Voice Manager: Making","#making"],"lab":[124,"Voice Manager: Lab","#lab"],"new":[125,"Voice Manager: New voice","#new"],"record":[126,"Voice Manager: Record a voice",""],"light":[127,"Voice Manager: Choose a voice",""],"deleted":[129,"Voice Manager: Deleted voices",""],"commands":[131,"Voice Manager: Commands",""]}}};
   const WHAT = { i: "picture", c: "clip", s: "session", b: "book", v: "voice", p: "project", f: "file", d: "draft", m: "AI model", r: "run", n: "note", e: "problem", g: "program", w: "page", a: "person" };
   function parseId(t) {   // "482i", "482 I", "000482i", "i482" are the same
     const m = /^\s*(?:0*(\d{1,6})\s*([a-z])|([a-z])\s*0*(\d{1,6}))\s*$/i.exec(String(t === undefined || t === null ? "" : t));
     if (!m) return null;
     const n = Number(m[1] || m[4]), kind = (m[2] || m[3]).toLowerCase();
     return n > 0 && WHAT[kind] ? { id: n + kind, n, kind } : null;
+  }
+  // a number with a place inside the thing (Jon: "12b ch 40 p 7", chapter 40, paragraph 7; in a link "12b&ch=40&p=7"): the place is
+  // handed on to the program behind its address, as "&ch=40&p=7". Any short words with a number each; what they mean is the program's.
+  function parseAt(t) {
+    const m = /^\s*(\d{1,7}\s*[a-z]|[a-z]\s*\d{1,7})((?:(?:\s+|\s*&)[a-z]{1,8}[\s=]*\d{1,7})*)\s*$/i.exec(String(t === undefined || t === null ? "" : t)), p = m && parseId(m[1]);
+    if (!p) return null;
+    p.place = [...m[2].matchAll(/([a-z]{1,8})[\s=]*(\d{1,7})/gi)].map((x) => `&${x[1].toLowerCase()}=${Number(x[2])}`).join("");
+    p.words = p.id + p.place.replace(/&/g, " ").replace(/=/g, " ");
+    return p;
   }
   const linkOf = (id) => SITE + "#" + id;
 
@@ -11054,7 +11187,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
     return ask("id/" + id, undefined, true);
   }
   async function find(text) {
-    const p = parseId(text);
+    const p = parseAt(text);
     if (!p) return null;
     const base = { id: p.id, kind: p.kind, what: WHAT[p.kind], own: !!(O.ids && O.ids[p.kind]) }, none = Object.assign({}, base, { why: `There is no ${p.id} that you may see.` });
     const prog = (id) => NUMBERS.g[id] || [0, id, id + "/"];
@@ -11065,8 +11198,9 @@ b::after{content:"";position:absolute;inset:-5px -4px}
     }
     const r = await askId(p.id);
     if (!r || r.status >= 500) return Object.assign(base, { why: `${pcName()} does not answer, so I cannot look up ${p.id}.`, away: true });
+    if (r.status === 404 && /no such request/i.test(r.d.why || "")) return Object.assign(base, { why: `PC Relay on ${pcName()} cannot look up numbers yet.`, away: true });   // (before 3.9)
     if (!r.ok) return r.status === 404 && r.d.why ? Object.assign(base, { why: r.d.why }) : none;
-    const g = prog(r.d.program), at = r.d.at === undefined ? "#" + p.id : String(r.d.at);
+    const g = prog(r.d.program), a = r.d.at === undefined ? "#" + p.id : String(r.d.at), at = !p.place ? a : (a.includes("#") ? a : a + "#" + p.id) + p.place;
     return Object.assign(base, { what: r.d.what || base.what, name: r.d.name || "", program: g[1], url: SITE + g[2] + (/^[#?]/.test(at) || !at ? at : "#" + at), deleted: !!r.d.deleted, gone: r.d.gone || "", by: r.d.gone_by || "" });
   }
   function leaveTo(url) {
@@ -11076,9 +11210,9 @@ b::after{content:"";position:absolute;inset:-5px -4px}
     w.location.assign(url);
     if (same) w.location.reload();
   }
-  async function own(p) { if (!p || !O.ids || !O.ids[p.kind]) return false; try { return (await O.ids[p.kind](p.id, p.n)) !== false; } catch (e) { console.error(e); return false; } }
+  async function own(p) { if (!p || !O.ids || !O.ids[p.kind]) return false; try { return (await O.ids[p.kind](p.id, p.n, p.place || "")) !== false; } catch (e) { console.error(e); return false; } }
   async function go(text) {
-    const p = parseId(text);
+    const p = parseAt(text);
     if (await own(p)) return { id: p.id, own: true };
     const f = await find(text);
     if (!f || !f.url || f.deleted) return f;
@@ -11097,25 +11231,25 @@ b::after{content:"";position:absolute;inset:-5px -4px}
   let card = null;   // { l, field, id, info }
   const isSearch = (i) => !!i && i.tagName === "INPUT" && i.dataset.ids !== "off" && (i.type === "search" || i.dataset.ids !== undefined || i.getAttribute("role") === "searchbox" || (/^(text|)$/.test(i.type) && /\b(search|find)\b/i.test(`${i.placeholder} ${i.getAttribute("aria-label") || ""} ${i.id}`)));
   function cardAway() { if (!card) return; const c = card; card = null; c.stop(); c.l.host.remove(); }
-  function openFound() { if (!card || !card.info || !card.info.url || card.info.deleted) return; const p = parseId(card.id), url = card.info.url; cardAway(); own(p).then((did) => { if (!did) leaveTo(url); }); }
+  function openFound() { if (!card || !card.info || !card.info.url || card.info.deleted) return; const p = parseAt(card.id), url = card.info.url; cardAway(); own(p).then((did) => { if (!did) leaveTo(url); }); }
   async function showCard(field, p) {
-    if (card && card.field === field && card.id === p.id) return;
+    if (card && card.field === field && card.id === p.words) return;
     cardAway();
-    const l = layer(FIND, "find"), t = h("div.t", null, h("b", { text: `Looking for ${p.id}…` })), f = h("div.f", { role: "status" }, h("ct-id", { n: p.id }), t), me = card = { l, field, id: p.id, info: null, stop() {} };
+    const l = layer(FIND, "find"), t = h("div.t", null, h("b", { text: `Looking for ${p.words}…` })), f = h("div.f", { role: "status" }, h("ct-id", { n: p.id }), t), me = card = { l, field, id: p.words, info: null, stop() {} };
     const place = () => { if (!field.isConnected || !field.getClientRects().length) { cardAway(); return; } const z = zoomAt(l.host), r = field.getBoundingClientRect(), W = root.innerWidth / z, H = root.innerHeight / z, w = f.offsetWidth, hh = f.offsetHeight; f.style.left = Math.max(8, Math.min(r.left / z, W - w - 8)) + "px"; f.style.top = (r.bottom / z + 6 + hh < H ? r.bottom / z + 6 : Math.max(8, r.top / z - hh - 6)) + "px"; };
     const away2 = (e) => { if (card === me && !e.composedPath().includes(l.host) && !e.composedPath().includes(field)) cardAway(); };
     root.addEventListener("resize", place); root.addEventListener("scroll", place, true); root.addEventListener("pointerdown", away2, true);
     me.stop = () => { root.removeEventListener("resize", place); root.removeEventListener("scroll", place, true); root.removeEventListener("pointerdown", away2, true); };
     l.b.append(f); place();
-    const i = await find(p.id);
+    const i = await find(p.words);
     if (card !== me) return;
     me.info = i;
-    const head = i.why || (i.name ? `${i.name}` : i.what), sub = i.why ? "" : [i.what, i.program, i.deleted ? "deleted" + (i.gone ? " " + new Date(i.gone).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "") + (i.by ? " by " + i.by : "") : ""].filter(Boolean).join(" · ");
+    const head = i.why || (i.name ? `${i.name}` : i.what), sub = i.why ? "" : [i.what, i.program, p.words.slice(p.id.length + 1), i.deleted ? "deleted" + (i.gone ? " " + new Date(i.gone).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "") + (i.by ? " by " + i.by : "") : ""].filter(Boolean).join(" · ");
     t.replaceChildren(h("b", { text: head, title: head, style: i.why ? "white-space:normal;font-weight:400" : null }), sub ? h("small", { text: sub }) : "");
     if (i.url && !i.deleted) f.append(h("button.b.main.small", { type: "button", text: "Open", on: { click: openFound } }));
     place();
   }
-  const typed = (e) => { const i = e.composedPath()[0]; if (!isSearch(i)) { cardAway(); return; } const p = parseId(i.value); if (p) { clearTimeout(typed.t); typed.t = setTimeout(() => { const q = parseId(i.value); if (q && i.isConnected) showCard(i, q); }, 250); } else if (card && card.field === i) cardAway(); };
+  const typed = (e) => { const i = e.composedPath()[0]; if (!isSearch(i)) { cardAway(); return; } const p = parseAt(i.value); if (p) { clearTimeout(typed.t); typed.t = setTimeout(() => { const q = parseAt(i.value); if (q && i.isConnected) showCard(i, q); }, 250); } else if (card && card.field === i) cardAway(); };
   root.addEventListener("input", typed, true);
   root.addEventListener("keydown", (e) => {
     if (!card || e.composedPath()[0] !== card.field) return;
@@ -11125,14 +11259,14 @@ b::after{content:"";position:absolute;inset:-5px -4px}
 
   // ---- the link of a thing: <start page>#482i leads to it; <program>#482i opens it there (setup's ids) ----
   async function fromLink() {
-    const m = /^#(\d{1,6}[a-z])$/i.exec(root.location.hash), p = m && parseId(m[1]);
+    const p = /^#\d{1,6}[a-z](&[a-z]{1,8}=\d{1,7})*$/i.test(root.location.hash) && parseAt(root.location.hash.slice(1));
     if (!p) return;
     if (new URL(SITE).pathname !== root.location.pathname.replace(/index\.html$/, "") || !root.location.href.startsWith(SITE)) { await own(p); return; }
-    const say = h("p", { text: `Looking for ${p.id}…`, style: "margin:14px 0" }), again = h("button.b.main", { type: "button", text: "Try again", hidden: true, on: { click: () => look() } });
+    const say = h("p", { text: `Looking for ${p.words}…`, style: "margin:14px 0" }), again = h("button.b.main", { type: "button", text: "Try again", hidden: true, on: { click: () => look() } });
     let w = null;
     const look = async () => {
-      again.hidden = true; say.textContent = `Looking for ${p.id}…`;
-      const i = await find(p.id);
+      again.hidden = true; say.textContent = `Looking for ${p.words}…`;
+      const i = await find(p.words);
       if (i.url && !i.deleted) { root.location.replace(i.url); return; }
       if (!w) w = openWindow(p.id, [say, again]);
       say.textContent = i.why || `${i.name || "It"} (${i.what}, ${i.program}) was deleted${i.gone ? " on " + new Date(i.gone).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : ""}${i.by ? " by " + i.by : ""}.`;
@@ -11179,7 +11313,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.91: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.93: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -11216,7 +11350,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.91";
+  const VERSION = "1.93";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -11683,7 +11817,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   function refOf(d, signed) {
     const it = d.item || {}, f = d.folder || null, path = String(it.path || it.name || ""), up = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
     const where = (signed ? up || "Your files" : "Shared Folder" + (up ? "/" + up : "")).split("/").join(" › "); // a visitor's paths begin inside the Shared Folder
-    return { id: it.id || "", name: it.name || "", path, parent: it.parent || (f && f.id) || "", folder: f, where, size: it.size || 0, mtime: it.mtime || 0, version: it.version || "", writable: d.writable === undefined ? null : !!d.writable };
+    return { id: it.id || "", num: it.no || "", name: it.name || "", path, parent: it.parent || (f && f.id) || "", folder: f, where, size: it.size || 0, mtime: it.mtime || 0, version: it.version || "", writable: d.writable === undefined ? null : !!d.writable };
   }
   // what is saved, a piece at a time: take(n) gives the next n bytes (fewer at the end). text, bytes, a Blob, or { size, pieces }
   async function sourceOf(what) {
@@ -12736,7 +12870,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     async _fileLoad(id, o) {
       o = o || {};
       id = typeof id === "object" && id ? id.id : String(id || "").replace(/^#?open=/, "").split("/")[0];
-      if (!(o.version ? /^\d{8}-\d{6}-[0-9a-f]{6}$/ : /^[0-9a-f]{20}$/).test(id)) return { ok: false, kind: "gone", why: W.fileGone };
+      if (!(o.version ? /^\d{8}-\d{6}-[0-9a-f]{6}$/ : /^([0-9a-f]{20}|\d{1,6}f|n\d{1,9})$/i).test(id)) return { ok: false, kind: "gone", why: W.fileGone };
       await this.start();
       const get = () => this.R.fetch("files", (o.version ? "version/" : "file/") + id, { cache: "no-store", signal: o.signal }); // (an earlier version: versions())
       let res, info;
@@ -12748,7 +12882,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       }
       if (!res.ok) { const j = await res.json().catch(() => null); return this._fileFail({ status: res.status, kind: (j && (j.kind || j.code)) || "", why: (j && j.why) || `the PC answered ${res.status}` }); }
       const name = nameIn(res.headers.get("Content-Disposition")) || W.untitled, size = Number(res.headers.get("Content-Length")) || 0;
-      const ref = Object.assign({ id, name, path: name, parent: "", folder: null, where: "", mtime: 0, writable: null }, info.ok ? info.ref : {}, { size, version: versionOf(res.headers.get("ETag")) });
+      const ref = Object.assign({ id, num: "", name, path: name, parent: "", folder: null, where: "", mtime: 0, writable: null }, info.ok ? info.ref : {}, { size, version: versionOf(res.headers.get("ETag")) });
       if (!o.version) this._recent(ref.id, ref.name);
       let first = res;
       const stream = async () => {
@@ -12884,6 +13018,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       await this.start();
       const r = await this.R.call("files", "list?folder=" + q(folder || "root"), { timeout: 30000 });
       if (!r.ok) return this._fileFail(r);
+      for (const i of [r.data.folder, ...(r.data.items || [])]) if (i) i.num = i.no || ""; // the number everybody sees, named as in a ref
       return { ok: true, folder: r.data.folder, items: r.data.items || [], writable: r.data.writable !== false };
     }
     async _fileFinish(uid, conflict, base) {
@@ -12892,7 +13027,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       if (r.status === 409 && (r.kind === "changed" || r.kind === "exists")) return { ok: false, kind: r.kind, data: r.data || {}, uid, final: true };
       return this._fileFail(r);
     }
-    // number: a file's lasting number ("n12"): it stays when the file is renamed, moved, or replaced by a newer version, and can be
+    // number: a file's lasting number ("482f", the one Jon sees; "n12" while it has none yet): it stays when the file is renamed, moved, or replaced by a newer version, and can be
     // used wherever an id is taken for reading. Keep this, not the id, to know a file again.
     async _fileNumber(ref) {
       await this.start();
@@ -14847,6 +14982,10 @@ button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{backg
       try { kept = localStorage.getItem((globalThis.APP_KEY || "br1") + "-win-search"); } catch (e) {}
       if (!kept && !narrow()) win.place({ x: innerWidth - w - 16, y: $("top").getBoundingClientRect().bottom + 8, w, h: Math.min(h, innerHeight - $("top").getBoundingClientRect().bottom - 24) });
       S.mount(win.body);
+      for (const x of win.body.querySelectorAll("input")) x.dataset.ids = "off";       // (the shell's own answer to a number would stand there twice)
+      // A book's number typed here leads there (ids.js).
+      win.body.addEventListener("input", (e) => { const old = win && win.body.querySelector(".idhit"); if (old) old.remove(); const b = win && e.target && BOOKID.hit(e.target.value, () => { if (narrow()) FLOAT.close("search"); }); if (b) win.body.prepend(b); });
+      win.body.addEventListener("keydown", (e) => { const b = e.key === "Enter" && win && win.body.querySelector(".idhit"); if (b) { e.preventDefault(); e.stopPropagation(); b.click(); } }, true);
     }
     btn.setAttribute("aria-pressed", "true");
     S.focus();
@@ -21330,6 +21469,8 @@ function zhG2PLib() {
     S.ready = row("ready", "Ready");
     S.readyMain = el("div", "nrmain"); S.readyBar = el("div", "nrbar"); S.readyFill = el("span"); S.readyBar.appendChild(S.readyFill); S.readySub = el("div", "nrsub");
     S.ready.v.append(S.readyMain, S.readyBar, S.readySub);
+    // The place as a number to copy (ids.js): a tap copies it.
+    S.place = row("place", "Place"); S.placeBtn = el("button", "nrplace", ""); S.placeBtn.type = "button"; S.placeBtn.title = "Copies this place, with the book's number"; S.placeBtn.addEventListener("click", () => { if (S.placeBtn.dataset.at) BOOKID.copy(S.placeBtn.dataset.at); }); S.place.v.append(S.placeBtn);
     S.left = row("left", "Chapter"); S.leftMain = el("div", "nrmain"); S.leftSub = el("div", "nrsub"); S.left.v.append(S.leftMain, S.leftSub);      // (timeleft.js)
     S.voice = row("voice", "Voice");
     S.voiceMain = el("div", "nrmain"); S.voiceSub = el("div", "nrsub"); S.voiceLangs = el("div", "nrsub nrlangs");   // nrlangs: the voices of other languages this reading (2026-12-20)
@@ -21369,6 +21510,7 @@ function zhG2PLib() {
     if (S.root.dataset.problem !== (p ? "1" : "")) S.root.dataset.problem = p ? "1" : "";
     setMade(S.whereMain, where.name);
     setText(S.whereSub, whereSub(where, s, d));
+    { const h = globalThis.PLAYER && PLAYER.playhead, pc = h && PLAYER.state !== "stopped" ? READER.pieces.find((x) => x.id === h.id) : null, at = globalThis.BOOKID ? BOOKID.place(h && PLAYER.state !== "stopped" ? h.ch : READER.chapter, pc ? Math.max(0, pc.parts[h.part || 0].para) : Math.max(0, READER.para)) : ""; show(S.place.r, !!at); if (at && S.placeBtn.dataset.at !== at) { S.placeBtn.dataset.at = at; S.placeBtn.textContent = at; } }
     const lw = globalThis.TIMELEFT ? TIMELEFT.words() : null; show(S.left.r, !!lw); if (lw) { setText(S.leftMain, lw.main); setText(S.leftSub, lw.sub); }
     if (S.castRow) S.castRow.draw();
     if (S.ai) { const on = CAST.active && SETTINGS.get("castAI"); show(S.ai.r, on); if (on) { const w = CASTAI.words(), busy = CASTAI.state.busy || !!CASTAI.state.wait; setText(S.aiMain, w.main); setText(S.aiSub, w.sub); show(S.aiSub, !!w.sub); setText(S.aiBtn, busy ? "Stop it" : "Read ahead now"); show(S.aiBtn, CASTAI.may() && (busy || !/^Has read to/.test(w.main))); } }
@@ -23423,14 +23565,17 @@ function zhG2PLib() {
       sec += len;
     }
     OUTLOOK.making(lines, (k) => (began.has(k) ? (now - Math.max(began.get(k), gave.get(k) || 0)) / 1000 : 0));
-    return Object.assign(OUTLOOK.sum(lines, { rate, played, slack: OUTLOOK.slack() }), { curtain: !!curtain, playing: state === "playing" && !curtain });
+    return Object.assign(OUTLOOK.sum(lines, { rate, played, slack: OUTLOOK.slack() }), { curtain: !!curtain && !curtain.soft, playing: state === "playing" && !curtain });
   }
   // The host hears of every change, at most four times a second; a closed curtain opens by itself when nothing can run dry any more.
   let outT = 0, curtain = null; const gave = new Map(), answers = new Map();        // (gave: when a lane last gave a line; answers: how many it gave)
-  function tellOutlook() { if (outT || !(H && (H.outlook || curtain))) return; outT = setTimeout(() => { outT = 0; const x = outlook(); if (!x) return; if (curtain && !curtain.first) curtain.first = { at: performance.now(), wait: x.wait_s }; if (curtain && state === "playing" && x.wait_s <= 0 && STREAM.ahead() > 0.5) raise("everything is ready"); else if (H && H.outlook) hostCall("outlook", x); }, 240); }
+  function tellOutlook() { if (outT || !(H && (H.outlook || curtain))) return; outT = setTimeout(() => { outT = 0; const x = outlook(curtain && curtain.soft ? { later: () => 0 } : undefined); if (!x) return; if (curtain && !curtain.first) curtain.first = { at: performance.now(), wait: x.wait_s }; if (curtain && state === "playing" && x.wait_s <= 0 && STREAM.ahead() > 0.5) raise("everything is ready"); else if (curtain && curtain.soft && state === "playing" && STREAM.ahead() > 0.5 && performance.now() - (curtain.ready || (curtain.ready = performance.now())) > (hooks.softMs || SOFT)) raise("it has waited long enough"); else if (H && H.outlook) hostCall("outlook", x); }, 240); }
+  // Without Showtime a story read by the acting voice begins a moment later than its first line is ready: when the next ones will come in time, at most 5 s later. (2026-12-22, seen by the Book reader and in
+  // the lab: from a cold voice it stopped for 2 to 4 s right after the first line.)
+  const SOFT = 5000, slowStart = (list, k) => !!globalThis.OUTLOOK && list.slice(k, k + 4).some((p) => !p.pause && !madeOrStored(p) && laneOf(routeP(p)) === "pc nano");
   function raise(why) {
-    if (!curtain) return; const c = curtain; curtain = null; if (c.first && !c.early) OUTLOOK.judge(c.first.wait, (performance.now() - c.first.at) / 1000);
-    log("playback", `the curtain opens: ${why} (after ${c.first ? sec((performance.now() - c.first.at)) : 0} s, guessed ${c.first ? c.first.wait : 0} s)`);
+    if (!curtain) return; const c = curtain; curtain = null; if (c.soft) log("playback", `the first lines: ${why}`); else if (c.first && !c.early) OUTLOOK.judge(c.first.wait, (performance.now() - c.first.at) / 1000);
+    if (!c.soft) log("playback", `the curtain opens: ${why} (after ${c.first ? sec((performance.now() - c.first.at)) : 0} s, guessed ${c.first ? c.first.wait : 0} s)`);
     if (state === "playing" && setup !== gen) { STREAM.play(); pump(); feed(); } if (H && H.outlook) hostCall("outlook", outlook());
   }
   // A chunk that failed: one more layer each time (TROUBLE), then stop. A timeout goes straight to
@@ -24264,6 +24409,7 @@ function zhG2PLib() {
   }
 
   function play() {
+    if (curtain && curtain.soft && state === "stopped") curtain = null;
     if (state === "playing") return;
     if (state === "paused") { resume(); return; }
     if (!H) return;
@@ -24359,6 +24505,7 @@ function zhG2PLib() {
     status("");
     if (hiddenHold()) return;
     if (live) { say(); return; }
+    if (!curtain && slowStart(list, k)) curtain = { first: null, early: false, soft: true, ready: 0 };
     if (curtain) { pump(); feed(); tellOutlook(); return; }        // (Showtime: raise() starts the sound)
     STREAM.play();
     pump();
@@ -24749,7 +24896,7 @@ function zhG2PLib() {
     // until nothing can run dry any more (Showtime); curtain(false): start now.
     hold(on) { on = !!on; if (on === onHold) return onHold; onHold = on; log("pieces", on ? "no new sound is asked for now (held by the page)" : "sound is asked for again"); if (!on && state !== "stopped") { pump(true); feed(); } tellOutlook(); return onHold; }, get onHold() { return onHold; },
     outlook, curtain(on) { if (on) { curtain = { first: null, early: false }; return true; } if (curtain) { curtain.early = true; raise("started by hand"); } return false; },
-    get curtainDown() { return !!curtain; }, recast,
+    get curtainDown() { return !!curtain && !curtain.soft; }, recast,
   };
 })();
 </script>
@@ -24760,7 +24907,7 @@ function zhG2PLib() {
 //   VOICES.get("kokoro:af_heart") -> voice | null,  VOICES.on(fn) -> off   (fn runs when the list changed)
 // A voice: { id: "engine:voice" (what voiceOf and the settings take), name, sex: "male" | "female" | "", age: "child" | "young" | "adult" | "old" | "", accent: "US" | "UK" | "",
 //   langs: ["en"], where: "pc" | "device" | "both", x (times faster than speaking, on the PC; 0 = not known), acts: [moods it can do by itself], alone (this engine holds
-//   one voice at a time on this device: not for a cast there), group: "natural" | "light" | "experimental" | "pocket" | "mine" | "device", mine, star, tags, best (0 = first) }
+//   one voice at a time on this device: not for a cast there), num (Jon's ID number, "88v"; "" = not known here yet, the PC gives it), group: "natural" | "light" | "experimental" | "pocket" | "mine" | "device", mine, star, tags, best (0 = first) }
 // More voices come from add(source): { id, now() -> [voice], list() -> Promise<[voice]> } (the Voice Manager's store on the PC is one).
 (function () {
   const X = { kokoro: 6, kokorozh: 2.3, piper: 26, supertonic: 3, pocket: 2 };          // measured on Jon's PC (AI\benchmarks\sound); the store's own numbers go over these
@@ -24784,10 +24931,13 @@ function zhG2PLib() {
     if (E("webspeech")) for (const v of E("webspeech").voices) out.push(made("webspeech:" + v.id, { name: v.name.replace(/\s*\([^()]*\)\s*$/, ""), group: "device", where: "device", best: v.local ? 60 : 70, langs: [String(v.lang || "en").slice(0, 2).toLowerCase()] }));
     return out;
   }
+  // The ID numbers of all voices, ready-made ones too, as the Voice Manager said them last.
+  const NUMS = "vk-voice-nums"; let numbers = null; const nums = () => { if (!numbers) { try { numbers = JSON.parse(localStorage.getItem(NUMS) || "{}") || {}; } catch (e) { numbers = {}; } } return numbers; };
   // One list: what a source says of a voice goes over what the kit knows of it (a star, a name of Jon's, tags); its own voices are added.
   function join() {
     const by = new Map(own().map((v) => [v.id, v]));
     for (const list of [extra, ...[...sources.values()].map((s) => { try { return s.now ? s.now() : []; } catch (e) { return []; } })]) for (const v of list || []) if (v && v.id) by.set(v.id, Object.assign(by.get(v.id) || made(v.id), v));
+    const n = nums(); for (const v of by.values()) v.num = n[v.id] || v.num || "";
     return [...by.values()].sort((a, b) => (b.star ? 1 : 0) - (a.star ? 1 : 0) || a.best - b.best || a.name.localeCompare(b.name));
   }
   const changed = () => { for (const f of [...subs]) { try { f(); } catch (e) {} } };
@@ -24827,6 +24977,7 @@ function zhG2PLib() {
     if (!relay) return kept();
     const r = await relay.call("voice", "voices", { timeout: 20000 });
     if (!r.ok) { if (r.status === 404) return kept(); throw new Error(`The Voice Manager's voices could not be asked (${r.why || r.status})`); }
+    const n = {}; for (const v of (r.data && r.data.voices) || []) if (v.num) n[v.id] = v.num; if (Object.keys(n).length) { numbers = n; try { localStorage.setItem(NUMS, JSON.stringify(n)); } catch (e) {} }
     // his own voices whole; of the built-in ones only what he added to them (a star, tags, a name)
     store = ((r.data && r.data.voices) || []).filter((v) => v.mine || v.star || (v.rev && !v.recorded)).map((v) => (v.mine ? { id: v.id, name: v.name, sex: v.sex, age: v.age, accent: v.accent, langs: v.langs, base: v.base, shape: v.shape, moods: v.moods, tags: v.tags, star: v.star, note: v.note, desc: v.desc, mine: true, group: "mine", where: "pc", best: 1 } : { id: v.id, name: v.name, star: v.star, tags: v.tags }));
     try { localStorage.setItem(KEEP, JSON.stringify(store)); } catch (e) {}
@@ -26408,6 +26559,8 @@ function zhG2PLib() {
   const slot = (id) => { const x = CAST.person(id); return x && x.tint >= 0 ? x.tint % HUES.length : 0; }, hue = (id) => HUES[slot(id)];
   const dot = (id) => { const d = h("span", "cdot"); d.style.setProperty("--hue", id ? hue(id) : 0); if (!id) d.classList.add("nar"); return d; };
 
+  // A voice's ID number ("88v"): from the Voice Manager's list; a voice it does not list has none here.
+  function voiceChip(voice) { const v = voice && g.VOICES.get(voice), c = document.createElement("ct-id"); if (!v || v.num === undefined) { c.hidden = true; return c; } if (v.num) c.setAttribute("n", v.num); c.setAttribute("name", v.name || ""); return c; }
   function stop() { if (st.heard) { const x = st.heard; st.heard = null; x.stop(); } st.said = ""; }
   function hear(id, voice, sex) {
     const again = st.heard && st.saidOf === id;
@@ -26435,6 +26588,7 @@ function zhG2PLib() {
     words.append(h("span", "cwho", x.name), h("span", "csub", [x.not ? "not a person: the narrator reads it" : x.sex || "man or woman not known: the narrator reads it", `${fmt(x.said)} line${x.said === 1 ? "" : "s"}`, v ? CAST.nameOf(v.voice) : ""].filter(Boolean).join(" · ")));
     name.append(dot(x.id), words);
     top.append(name);
+    if (v) top.append(voiceChip(v.voice));
     if (v) top.append(btn("chear", st.heard && st.saidOf === x.id ? "■" : "▶", () => hear(x.id, v.voice, x.sex), `Hear ${x.name}`));
     r.append(top);
     const said = h("div", "csaid", st.saidOf === x.id ? st.said : ""); said.hidden = !said.textContent;
@@ -26496,7 +26650,7 @@ function zhG2PLib() {
     const top = h("div", "ctopline"), nm = btn("cname", "", () => { SETTINGSWIN.open(); SETTINGSWIN.show("Voice"); }, "Choose the reading voice in Settings"), words = h("span", "cwords"), id = R.voice.includes(":") ? R.voice : `${R.id}:${R.voice}`;
     words.append(h("span", "cwho", "Narrator"), h("span", "csub", CAST.nameOf(id)));
     nm.append(dot(""), words);
-    top.append(nm, btn("chear", st.heard && st.saidOf === "" ? "■" : "▶", () => hear("", id, ""), "Hear the narrator"));
+    top.append(nm, voiceChip(id), btn("chear", st.heard && st.saidOf === "" ? "■" : "▶", () => hear("", id, ""), "Hear the narrator"));
     const said = h("div", "csaid", st.saidOf === "" ? st.said : ""); said.hidden = !said.textContent;
     nar.append(top, said);
     box.append(nar);
@@ -26534,24 +26688,41 @@ function zhG2PLib() {
     const p = Number(el.dataset.i), at = r.startOffset, piece = READER.pieces.find((x) => x.parts.some((y) => y.para === p && at >= y.from && at <= y.to) && x.said);
     return piece ? { p, k: piece.said - 1, who: piece.who || "" } : null;
   }
-  document.getElementById("text").addEventListener("contextmenu", (e) => {
+  // A long press or the right button on the text: who says it (a spoken line, with Narrator Experimental on), and the place with the
+  // book's ID number ("12b ch 40 p 7", ids.js) to copy. Text that is selected keeps the browser's own menu. On a touch screen a
+  // paragraph nobody speaks in stays selectable as ever: the menu then stands at the bottom, beside the selection.
+  document.addEventListener("contextmenu", (e) => {
+    const el = e.target instanceof Element ? e.target.closest("#text p[data-i], #ctitle") : null;
+    if (!el) return;
     shut();
-    if (!CAST.active) return;
-    const hit = lineAt(e);
-    if (!hit) return;
-    e.preventDefault();
-    const i = READER.chapter, here = new Set(READER.pieces.map((x) => x.who).filter(Boolean)), all = CAST.met().filter((x) => !x.not), list = all.filter((x) => here.has(x.id)).concat(all.filter((x) => !here.has(x.id)).slice(0, 8));
+    const hit = CAST.active ? lineAt(e) : null, touch = e.pointerType === "touch" || (e.pointerType === undefined && matchMedia("(pointer: coarse)").matches), sel = String(getSelection() || "");
+    if (!hit && !touch && sel) return;
+    if (hit || !touch) e.preventDefault();
+    const i = READER.chapter;
     menu = h("div", "cmenu");
-    const now = CAST.person(hit.who);
-    const piece = READER.pieces.find((y) => y.said === hit.k + 1 && y.parts.some((z) => z.para === hit.p)), how = piece && STAGE.manner(piece), v = now && CAST.voiceOf(hit.who, null);
-    menu.append(h("div", "cmenuh", now ? `${now.name} says this.` : "The narrator reads this."), h("div", "csub", [how, v ? CAST.nameOf(v.voice) : "", piece && { planned: "not made yet", making: "being made now", ready: "ready", heard: "read" }[STAGE.stateOf(piece)]].filter(Boolean).join(" · ")), h("div", "csub", "Somebody else?"));
-    const put = (id, text) => { const b = btn("cmenub", "", () => { shut(); CAST.correct(i, hit.p, hit.k, id).then(() => marks()); }); b.append(dot(id), document.createTextNode(" " + text)); menu.append(b); };
-    for (const x of list) if (x.id !== hit.who) put(x.id, x.name);
-    if (hit.who) put("", "The narrator");
+    if (hit) {
+      const here = new Set(READER.pieces.map((x) => x.who).filter(Boolean)), all = CAST.met().filter((x) => !x.not), list = all.filter((x) => here.has(x.id)).concat(all.filter((x) => !here.has(x.id)).slice(0, 8));
+      const now = CAST.person(hit.who);
+      const piece = READER.pieces.find((y) => y.said === hit.k + 1 && y.parts.some((z) => z.para === hit.p)), how = piece && STAGE.manner(piece), v = now && CAST.voiceOf(hit.who, null);
+      const line = h("div", "csub", [how, v ? CAST.nameOf(v.voice) : "", piece && { planned: "not made yet", making: "being made now", ready: "ready", heard: "read" }[STAGE.stateOf(piece)]].filter(Boolean).join(" · "));
+      if (v) line.append(" ", voiceChip(v.voice));
+      menu.append(h("div", "cmenuh", now ? `${now.name} says this.` : "The narrator reads this."), line, h("div", "csub", "Somebody else?"));
+      const put = (id, text) => { const b = btn("cmenub", "", () => { shut(); CAST.correct(i, hit.p, hit.k, id).then(() => marks()); }); b.append(dot(id), document.createTextNode(" " + text)); menu.append(b); };
+      for (const x of list) if (x.id !== hit.who) put(x.id, x.name);
+      if (hit.who) put("", "The narrator");
+    }
+    const p = el.id === "ctitle" ? -1 : Number(el.dataset.i), at = BOOKID.place(i, p);
+    if (at) {
+      const row = h("div", "cplace"), text = p < 0 ? "" : el.textContent;
+      row.append(btn("cmenub cmplace", `Copy ${at}`, () => { shut(); BOOKID.copy(at); }, "This place, with the book's number"), btn("cmenub cmlink", "Copy its link", () => { shut(); BOOKID.copy(at, true); }));
+      if (text && !touch) row.append(btn("cmenub", "Copy the paragraph", () => { shut(); (globalThis.Shell && Shell.copy ? Shell.copy(text) : navigator.clipboard.writeText(text)); READER.say("Copied the paragraph", 2000); }));
+      menu.append(row);
+    }
+    if (!menu.childElementCount) { menu = null; return; }
     document.body.append(menu);
-    const q = menu.getBoundingClientRect();
-    menu.style.left = `${Math.max(8, Math.min(innerWidth - q.width - 8, e.clientX - q.width / 2))}px`;
-    menu.style.top = `${e.clientY + 14 + q.height > innerHeight - 8 ? Math.max(8, e.clientY - q.height - 14) : e.clientY + 14}px`;
+    const q = menu.getBoundingClientRect(), low = !hit && touch;
+    menu.style.left = `${Math.max(8, Math.min(innerWidth - q.width - 8, low ? (innerWidth - q.width) / 2 : e.clientX - q.width / 2))}px`;
+    menu.style.top = low ? `${document.getElementById("play").getBoundingClientRect().top - q.height - 8}px` : `${e.clientY + 14 + q.height > innerHeight - 8 ? Math.max(8, e.clientY - q.height - 14) : e.clientY + 14}px`;
   });
   document.addEventListener("pointerdown", (e) => { if (menu && !menu.contains(e.target)) shut(); }, true);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu) { shut(); e.stopPropagation(); } }, true);
@@ -27287,7 +27458,8 @@ function zhG2PLib() {
     SETTINGS.onChange((names) => { if (names.includes("castMode")) b.refresh(); });
     if (g.CLOUD && CLOUD.kit) CLOUD.kit.on("account", () => b.refresh());
   }
-  g.BAKEVIEW = { start, button, has, of, chapter, choices, onChange: (f) => { listeners.push(f); }, get state() { return b ? b.state : null; } };
+  const num = (i) => String((baked.get(keyAt(i)) || {}).num || "");        // the bake's ID number ("640r"), when the PC names it
+  g.BAKEVIEW = { start, button, has, num, of, chapter, choices, onChange: (f) => { listeners.push(f); }, get state() { return b ? b.state : null; } };
 })();
 </script>
 <script>
@@ -27684,6 +27856,10 @@ But little Zizz, who had never once been surprised in his life, was staring at t
   const nav = document.querySelector("#top .nav"), find = document.getElementById("find"), room = document.createElement("div"), thin = matchMedia("(max-width: 640px)");
   room.className = "cnavrow"; room.hidden = true;
   document.querySelector("#contents .ctop").after(room);
+  // The number of the open book (ids.js) stands in the version line's row on a phone: the first row has no room for it.
+  const chip = document.getElementById("herechip"), here = document.createElement("ct-here"), tight = matchMedia("(max-width: 760px)");
+  const seat = () => { if (tight.matches) chip.appendChild(here); else here.remove(); };
+  tight.addEventListener("change", seat); seat();
   function place() { if (thin.matches) { room.appendChild(nav); room.hidden = false; } else { find.before(nav); room.hidden = true; } }
   thin.addEventListener("change", place); place();
   // ---- More and the settings ----------------------------------------------------------------------------------------------------
@@ -27696,7 +27872,7 @@ But little Zizz, who had never once been surprised in his life, was staring at t
     if (!g.Shell) return;
     const book = () => READER.state === "book";
     Shell.setup({
-      app: "reader", name: "Book reader", version: (String(g.APP_VERSION).match(/V\d[\d.]*/) || [""])[0], cloud: CLOUD.kit, size: true,
+      app: "reader", name: "Book reader", version: (String(g.APP_VERSION).match(/V\d[\d.]*/) || [""])[0], cloud: CLOUD.kit, size: true, ids: { b: (id, n, place) => BOOKID.open(id + (place || "")) },
       more: () => [
         { text: "Search the book", key: "Ctrl+F", off: book() ? false : "No book is open", run: () => SEARCH.open() },
         { text: "Bookmark here", sub: "They stand at the top of the Index", key: "Shift+B", off: book() ? false : "No book is open", run: () => BOOKMARKS.add() },
@@ -30084,6 +30260,7 @@ But little Zizz, who had never once been surprised in his life, was staring at t
     BAKEVIEW.start();                       // the Bake button, which chapters are baked (bakeview.js)
     CASTAI.start();                         // the AI on the PC that reads ahead (castai.js)
     CASTSYNC.start();                       // the same people and voices on every device, and in the Voice Manager (castsync.js)
+    BOOKID.start();                         // the books' ID numbers, and a number in the address (ids.js)
     FOLLOW.start();                         // the place in each book and a few settings follow the signed-in person (follow.js)
     // A saved voice that this build no longer offers moved to the nearest kept one at load (settings.js MOVES, Jon's
     // plan 7, 21-24): said once, here and in the log, never a silent switch (the record holds the new voice now).
