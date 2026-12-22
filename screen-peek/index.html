@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>Screen Peek</title>
 <!-- icons:begin (the Apps kit's Screen Peek icon, 16, 32 and 180 px: copied from Projects\app-kit\favicons\screen-peek.html by build_page.py) -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABQ0lEQVR42p2SsUoDQRCG/907LK4wlY3aCGpik943sLAQ03m+gO9gee8QsDetEUR8gyss1CYXCQhWSSUeSsLBzoyFGb3AmouZZobd+Xb/2f0NAOz0ixNhPhfHDSEyIIY4ghBDiCBumr/XRYj64jgZtuodM4UvtakCLmUCiGOz3Zv0xPHeEjDEcRZOZeNqN0IzCrBIPL5NcHA7gBA3Qp25GQWI9o9AzHPhwFqM066qMVZlA6iEyz06ktXCF3k7R97OvXv6TlaL/4Y+cqiFL2pntb8PcKrA/SoIrK28WXv0e0Mtnt4LjNPuQvIfRh8/njCbd6/iNwlhdNoEAKxd3HuNBWKYjZsXFmJThp+PG1hdmTVVXjhstdMZWIjErF8P/FaeY+lSX2bFcbIkDGFO7LBV74A4FseZEEslTCRCnAlz/Jkcdr4AzH7W8QJmx2EAAAAASUVORK5CYII=">
@@ -11,7 +12,7 @@
 <!-- icons:end -->
 <script>
 // apps:begin (the Apps button and the window kit it needs: copied from Projects\app-kit\dist\apps.js by build_page.py; edit it there)
-/* apps.js 1.67 (built 2026-12-22 4:58 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.69 (built 2026-12-22 5:12 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -140,6 +141,9 @@ if (!window.WindowKit) {
     };
     function layout() {
       const sheet = isSheet();
+      // a page that follows "Size of everything" by zooming its body: the window stays as it is (the page inside follows by itself)
+      const z = document.body.currentCSSZoom || parseFloat(getComputedStyle(document.body).zoom) || 1;
+      el.style.zoom = z === 1 ? "" : String(1 / z);
       el.classList.toggle("wk-sheet", sheet);
       el.classList.toggle("wk-maxed", maxed && !sheet);
       maxBtn.innerHTML = maxed ? ICON.restore : ICON.max;
@@ -338,7 +342,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.67, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.69, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -961,6 +965,82 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (L()) L().on(() => refresh());
   root.addEventListener("online", refresh); root.addEventListener("offline", refresh);
 
+  // ---- at each visit, on the live site: this device's mark, and "Please choose a password" ----------------------------
+  // Jon's rules of 2026-12-22 (PC Relay 3.6): somebody without a password signs in only on a device the PC knows, by a
+  // mark the browser keeps (localStorage "relay-mark", never deleted). A page with a new relay client fetches it by itself;
+  // for all others this does, once. And who has no password is asked for one, in a friendly way: at most once a day
+  // ("ct-askpw": { id, until }), never while somebody types or a window is open; "Later" is always there.
+  const kept = (k) => { try { return JSON.parse(root.localStorage.getItem(k) || "null") || {}; } catch (e) { return {}; } };
+  const keep = (k, v) => { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const HOUR = 3600000, MIN = 5;
+  let pcAt = "";
+  async function ask(path, json) {   // one request to the PC, as this browser's person: { status, d } or null
+    const pass = kept("relay-pass").pass, app = O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");
+    try {
+      if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
+      if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + "/relay/" + path, { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+        headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
+      let d = {};
+      try { d = await r.json(); } catch (e) {}
+      return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
+    } catch (e) { return null; }
+  }
+  async function visit() {
+    const a = account();
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    if (framed || !a || !kept("relay-pass").pass || !root.location.href.startsWith(SITE) || /\/account\.html/.test(root.location.pathname)) return;
+    if (!kept("relay-mark").mark && !(kept("ct-nomark").until > Date.now())) {
+      const r = await ask("mark", {});
+      if (r && r.ok && r.d.mark) { if (!kept("relay-mark").mark) keep("relay-mark", { mark: r.d.mark, at: Date.now() }); }
+      else if (r) keep("ct-nomark", { until: Date.now() + HOUR });   // (a relay before 3.6 does not know the request)
+    }
+    const last = kept("ct-askpw");
+    if ((a.kind !== "user" && a.kind !== "admin") || (last.id === a.id && last.until > Date.now())) return;
+    const r = await ask("me");
+    if (!r || !r.ok || !r.d.min_password) return;   // the PC is away, or an older relay: the next visit
+    if (!r.d.ask_password) { keep("ct-askpw", { id: a.id, until: Date.now() + 6 * HOUR }); return; }
+    const calm = () => { let e = doc.activeElement; while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement; return !doc.hidden && !win && !open && !(root.WindowKit && root.WindowKit.windows.length) && !(e && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.isContentEditable) && (e.value || e.textContent)) && !doc.querySelector("dialog[open]"); };
+    for (let i = 0; i < 120; i++) { if (calm()) return passwordCard(a); await new Promise((f) => setTimeout(f, 5000)); }
+  }
+  const CARD = `
+:host{position:fixed;inset:0;z-index:2147483000}
+.shade{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:14px;background:rgba(8,12,22,.55);overflow:auto}
+.card{width:min(460px,100%);padding:24px;border-radius:18px;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45);font-size:18px;outline:none}
+.card h2{margin:0 0 10px;font-size:25px;line-height:1.2}.card p{margin:0 0 14px}.card .n{font-size:16px;color:var(--mut)}
+.pw{position:relative;margin:0 0 12px}.pw input{width:100%;height:56px;padding:0 92px 0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px}
+.pw input:focus{border-color:var(--acc);outline:none}.pw button{position:absolute;right:6px;top:8px;height:40px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--acc);font-weight:650;font-size:17px}
+.say{min-height:1.4em;margin:0 0 8px!important;color:var(--bad,#d23b3b);font-weight:600}.say:empty{min-height:0;margin:0!important}
+.two{display:flex;gap:10px}.two .b{flex:1;min-height:54px;font-size:18px}`;
+  function passwordCard(a) {
+    const l = layer(CARD, "ask"), back = doc.activeElement;
+    const later = () => { keep("ct-askpw", { id: a.id, until: Date.now() + 20 * HOUR }); done(); };
+    const done = () => { l.host.remove(); if (back && back.focus && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {} };
+    const inp = h("input", { type: "password", "aria-label": "Your new password", autocomplete: "new-password", autocapitalize: "none", spellcheck: "false", maxlength: "200" });
+    const show = h("button", { type: "button", text: "Show", on: { click: () => { const on = inp.type === "password"; inp.type = on ? "text" : "password"; show.textContent = on ? "Hide" : "Show"; inp.focus(); } } });
+    const say = h("p.say", { role: "status" }), save = h("button.b.main", { type: "submit", text: "Save" });
+    const form = h("form", null, h("div.pw", null, inp, show), h("p.n", { text: "5 letters or numbers, or more. Jon can see this password, so take one you don't use anywhere else." }), say,
+      h("div.two", null, h("button.b", { type: "button", text: "Later", on: { click: later } }), save));
+    const card = h("div.card", { role: "dialog", "aria-modal": "true", "aria-label": "Please choose a password", tabindex: "-1" }, h("h2", { text: "Please choose a password" }),
+      h("p", { text: `Hello ${a.name}! With a password you can sign in on any phone or computer, and nobody else can use your name.` }), form);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (inp.value.length < MIN) { say.textContent = inp.value ? "That is too short: take 5 letters or numbers, or more." : "Type a password first."; inp.focus(); return; }
+      save.disabled = true; say.textContent = "";
+      const r = await ask("me", { password: inp.value });
+      save.disabled = false;
+      if (!r || !r.ok) { say.textContent = (r && r.d.why) || `${pcName()} did not answer. Try again, or press Later.`; return; }
+      keep("ct-askpw", { id: a.id, until: Date.now() + 24 * HOUR });
+      card.replaceChildren(h("h2", { text: "Thank you!" }), h("p", { text: "From now on you sign in with your name and this password." }), h("div.two", null, h("button.b.main", { type: "button", text: "Good", on: { click: done } })));
+      card.querySelector("button").focus();
+    });
+    // (its keys are not the page's: a letter typed here is no command there; Escape = Later)
+    for (const t of ["keydown", "keypress", "keyup"]) card.addEventListener(t, (e) => { e.stopPropagation(); if (t === "keydown" && e.key === "Escape") { e.preventDefault(); if (card.contains(form)) later(); else done(); } });
+    l.b.append(h("div.shade", null, card));
+    (phone() ? card : inp).focus({ preventScroll: true });
+  }
+  if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
+
   const api = {
     VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
     account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
@@ -971,7 +1051,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.67: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.69: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1008,7 +1088,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.67";
+  const VERSION = "1.69";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -1349,126 +1429,200 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 // apps:end
 </script>
 <style>
-  :root { color-scheme: dark; --bg: #111; --bar: #1d1d1d; --card: #222; --line: #444; --text: #eee; --dim: #9a9a9a;
-          --go: #2a6; --warn: #d9a400; --bad: #e05555; --off: #777; }
+  /* Always dark: the picture is the page. The bar, the settings and the circle are the shared shell's (app-kit\SHELL.md). */
+  :root { color-scheme: dark; --bg: #0c0c0e; --bar: #1b1b1f; --card: #222226; --line: #3a3a40; --text: #eee; --dim: #a2a2aa;
+          --go: #2a6; --warn: #d9a400; --bad: #e05555; --off: #777; --shell-bar: #1b1b1f; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 16px system-ui, sans-serif; background: var(--bg); color: var(--text); }
-  header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px; background: var(--bar); }
-  /* The Apps button (Projects\app-kit, 2026-11-07): first in the bar, the way out to Jon's other programs; its look is the
-     kit's. 48 px like the bar's buttons; its divider is the kit's own (the bar's text colour, faint). Its bars go above
-     the word (stack="430") on a phone narrower than about 436 px, where the full button would push Single to a second
-     row. */
-  header apps-button { --apps-h: 48px; }
-  button, select { min-height: 48px; padding: 0 16px; font-size: 1em; border-radius: 10px; border: 1px solid #555; background: #333; color: var(--text); }
-  button.on { background: var(--go); border-color: var(--go); }
-  #cont { min-width: 11.5em; font-weight: 600; }
-  #conn { display: flex; align-items: center; gap: 8px; flex: 1 1 14em; min-width: 0; font-size: 0.92em; }
-  #dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--off); }
+  html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text); font: 16px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  header { flex: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left)); background: var(--bar); border-bottom: 1px solid var(--line); }
+  apps-button { --apps-sep: var(--line); }
+  .name { font-size: 17px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grow { flex: 1; }
+  button { font: inherit; color: inherit; }
+  header > button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 10px; background: #2b2b31; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  header > button:focus-visible, #stage:focus-visible, #tools button:focus-visible, #fit:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #cont { min-width: 6.4em; } #cont.go { background: #1d7a4c; border-color: #1d7a4c; }
+  /* the picture: as big as fits, in the middle; two fingers, the wheel or a double tap make it bigger (Z in the script) */
+  #stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #000; touch-action: none; outline: none; user-select: none; -webkit-user-select: none; }
+  #stage.big { cursor: grab; } #stage.moving { cursor: grabbing; }
+  #pic { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #000; transition: opacity .2s; }
+  #pic.old { opacity: .45; }
+  #cover { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  #cover > * { pointer-events: auto; }
+  #cover:has(.shell-away):not(.line) { background: var(--bg); }
+  #cover.line { place-items: start stretch; }
+  #chip { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100% - 24px); display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(20, 20, 24, .86); border: 1px solid var(--line); font-size: 14.5px; pointer-events: none; }
+  #chip[hidden] { display: none; } #stage.big #chip { bottom: 64px; }
+  #chip i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--off); }
+  #chip i.wait { background: var(--warn); } #chip i.bad { background: var(--bad); } #chip i.ok { background: var(--go); }
+  #fit { position: absolute; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(20, 20, 24, .86); cursor: pointer; font-variant-numeric: tabular-nums; }
+  #fit[hidden] { display: none; }
+  /* full screen: the bar is gone; a tap on the picture brings these three for a moment */
+  #tools { position: absolute; left: 50%; top: max(12px, env(safe-area-inset-top)); transform: translateX(-50%); display: none; gap: 8px; padding: 6px; border-radius: 14px; background: rgba(20, 20, 24, .9); border: 1px solid var(--line); }
+  #tools button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #34343b; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  body.full header { display: none; } body.full.tools #tools { display: flex; }
+  body.gated header > button { display: none; } body.gated #pic, body.gated #fit, body.gated #chip { visibility: hidden; }
+  @media (max-width: 560px) { header { gap: 6px; padding: 6px 8px 3px; } .name { order: 1; flex: 1 1 calc(100% - 250px); min-width: 0; } shell-end { order: 2; } .grow { display: none; } header > button { order: 3; flex: 1; padding: 0 10px; } }
+  /* Debug: "Numbers and log under the picture" */
+  #lab { display: none; }
+  body.lab { height: auto; min-height: 100dvh; overflow: auto; } body.lab header { position: sticky; top: 0; z-index: 2; } body.lab #stage { flex: none; height: min(60vh, 56.25vw); touch-action: pan-y; } body.lab #stage.big { touch-action: none; }
+  body.lab #lab { display: block; padding: 8px; } body.full #lab { display: none; } body.lab.full #stage { height: 100dvh; }
+  #conn { display: flex; align-items: center; gap: 8px; padding: 4px 2px 10px; font-size: .92em; }
+  #dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--off); }
   #dot.live { background: var(--go); } #dot.wait { background: var(--warn); } #dot.bad { background: var(--bad); }
   #conntext { overflow-wrap: anywhere; }
-  canvas { display: block; width: 100%; height: auto; background: #000; }
-  #stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 6px; padding: 8px; }
+  #stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 6px; }
   .s { background: var(--card); border-radius: 8px; padding: 6px 8px; }
   .s b { display: block; font-size: 1.05em; font-variant-numeric: tabular-nums; }
-  .s span { font-size: 0.78em; color: var(--dim); }
-  details { margin: 8px; background: var(--card); border-radius: 10px; padding: 4px 10px 10px; }
-  summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12em, 1fr)); gap: 10px; }
-  label { display: grid; gap: 4px; font-size: 0.9em; color: var(--dim); min-width: 0; }
-  .grid select { width: 100%; min-width: 0; max-width: 100%; text-overflow: ellipsis; }   /* long option text stays inside its column */
-  label.chk { display: flex; align-items: center; gap: 10px; min-height: 48px; color: var(--text); }
-  label.chk input { width: 26px; height: 26px; }
-  html.zoomlock { touch-action: manipulation; }   /* Lock zoom on: a quick second tap is a tap, never a double-tap zoom */
-  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
-  .ver { margin: 10px 0 0; font-size: 0.85em; color: var(--dim); }
-  #log { max-height: 45vh; overflow: auto; margin: 6px 0 0; padding: 8px; background: #000; border-radius: 8px; font: 12px ui-monospace, Consolas, monospace; white-space: pre-wrap; }
-  .err { color: #f77; }
-  /* Without the right to use Screen Peek (relay 3's program access, "screen"): the page shows only this, one plain line
-     and one button that opens the account page. It is the page itself (opaque), not a pop-up over it. */
-  #login { position: fixed; inset: 0; z-index: 5; display: none; place-items: center; background: var(--bg); }
-  #login.show { display: grid; }
-  #login .box { display: grid; gap: 14px; width: min(22rem, calc(100vw - 32px)); padding: 20px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
-  #login h2 { margin: 0; font-size: 1.2em; }
-  #login p { margin: 0; font-size: 1em; }
-  #login p.err { font-size: 0.9em; }
-  #login p.err:empty { display: none; }
-  #login button { min-height: 56px; font-size: 1.1em; font-weight: 600; background: #2f5f9e; border-color: #2f5f9e; }
-  /* The way out stays: while the box shows, the bar sits above it with only the Apps button showing. */
-  body:has(#login.show) { overflow: hidden; }
-  body:has(#login.show) header { z-index: 6; background: transparent; }
-  body:has(#login.show) header > :not(apps-button) { visibility: hidden; }
+  .s span { font-size: .78em; color: var(--dim); }
+  #log { height: 45vh; overflow: auto; margin: 8px 0 0; padding: 8px; background: #000; border-radius: 8px; font: 12px ui-monospace, Consolas, monospace; white-space: pre-wrap; user-select: text; -webkit-user-select: text; }
 </style>
+<!-- look:begin (light or dark and the size as chosen for all programs: copied from Projects\app-kit\dist\look-head.html by build_page.py) -->
+<script>/* app-kit look.js 1.69 */
+(function (root) {
+  "use strict";
+  if (root.CTLook || !root.document) return;
+  const KEY = "ct-look", doc = root.document, html = doc.documentElement, subs = new Set();
+  const real = root.matchMedia ? root.matchMedia.bind(root) : null;
+  const device = real ? real("(prefers-color-scheme: dark)") : { matches: false };
+  const SIZES = [70, 150];
+  let now = read();
+  function read() {
+    let j = null;
+    try { j = JSON.parse(root.localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const light = j && (j.light === "light" || j.light === "dark") ? j.light : "auto", n = j && Number(j.size);
+    return { light, size: n >= SIZES[0] && n <= SIZES[1] ? Math.round(n) : 100 };
+  }
+  const meta = () => { const m = doc.querySelector('meta[name="color-scheme"]'), w = m ? m.content.toLowerCase().split(/[\s,]+/) : []; return { dark: w.includes("dark"), light: w.includes("light") }; };
+  const only = () => { const m = meta(); return m.dark && !m.light ? "dark" : m.light && !m.dark ? "light" : ""; };
+  const late = !!doc.body, own = () => late && html.hasAttribute("data-theme"), light = () => (own() ? "auto" : now.light);
+  const isDark = () => { const o = only(); return o ? o === "dark" : light() === "auto" ? !!device.matches : now.light === "dark"; };
+
+  const lists = [];
+  if (real) {
+    root.matchMedia = function (q) {
+      const m = /^\s*\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)\s*$/i.exec(String(q));
+      if (!m) return real(q);
+      const want = m[1].toLowerCase() === "dark", fns = new Set();
+      const list = {
+        media: String(q), onchange: null, get matches() { return isDark() === want; },
+        addEventListener(t, fn) { if (t === "change" && fn) fns.add(fn); }, removeEventListener(t, fn) { fns.delete(fn); },
+        addListener(fn) { if (fn) fns.add(fn); }, removeListener(fn) { fns.delete(fn); }, dispatchEvent() { return true; },
+        _tell() { const e = { matches: list.matches, media: list.media, type: "change" }; for (const fn of [...fns, list.onchange]) if (fn) try { typeof fn === "function" ? fn.call(list, e) : fn.handleEvent(e); } catch (x) { console.error(x); } },
+      };
+      lists.push(list);
+      return list;
+    };
+  }
+
+  const was = new Map();   // rule -> its own words
+  const YES = "(min-width: 0px)", NO = "(max-width: 0px)", ASK = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi;
+  function rules(list, dark) {
+    for (const r of list) {
+      if (r.media && r.cssRules) {
+        const words = was.has(r) ? was.get(r) : r.media.mediaText;
+        if (/prefers-color-scheme/i.test(words)) {
+          was.set(r, words);
+          const text = light() === "auto" ? words : words.replace(ASK, (_, w) => ((w.toLowerCase() === "dark") === dark ? YES : NO));
+          if (r.media.mediaText !== text) r.media.mediaText = text;
+        }
+      }
+      if (r.cssRules && r.cssRules.length) rules(r.cssRules, dark);
+    }
+  }
+  function sheets(where, dark) { for (const s of [...where.styleSheets, ...(where.adoptedStyleSheets || [])]) { let l = null; try { l = s.cssRules; } catch (e) {} if (l) rules(l, dark); } }
+  function apply() {
+    const dark = isDark();
+    html.dataset.look = dark ? "dark" : "light";
+    html.style.setProperty("--ct-size", String(now.size / 100));
+    if (only()) return;
+    html.style.removeProperty("color-scheme");
+    if (light() !== "auto" || was.size) sheets(doc, dark);
+    if (light() !== "auto") {
+      const m = meta(), cs = root.getComputedStyle(html).colorScheme || "";
+      if ((m.dark && m.light && cs === "normal") || (/\blight\b/.test(cs) && /\bdark\b/.test(cs))) html.style.setProperty("color-scheme", now.light);
+    }
+  }
+  let told = "";
+  function changed() {
+    apply();
+    const key = JSON.stringify([isDark(), now]);
+    if (key === told) return;
+    const darkWas = told ? JSON.parse(told)[0] : null;
+    told = key;
+    if (darkWas !== isDark()) for (const l of lists) l._tell();
+    for (const fn of subs) try { fn(api.get()); } catch (e) { console.error(e); }
+  }
+  const api = root.CTLook = {
+    KEY, SIZES,
+    get: () => ({ light: now.light, size: now.size, dark: isDark() }),
+    get dark() { return isDark(); },
+    get size() { return now.size / 100; },
+    set(o) {
+      const next = Object.assign({}, now, o || {});
+      try { if (next.light === "auto" && next.size === 100) root.localStorage.removeItem(KEY); else root.localStorage.setItem(KEY, JSON.stringify({ light: next.light, size: next.size })); } catch (e) {}
+      now = { light: next.light === "light" || next.light === "dark" ? next.light : "auto", size: Math.max(SIZES[0], Math.min(SIZES[1], Math.round(Number(next.size) || 100))) };
+      changed();
+    },
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    apply,
+  };
+  apply();
+  told = JSON.stringify([isDark(), now]);
+  root.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) { now = read(); changed(); } });   // another tab
+  if (device.addEventListener) device.addEventListener("change", changed);
+  doc.addEventListener("visibilitychange", () => { if (!doc.hidden) changed(); });   // (a page in the background hears of a change late or never)
+  if (root.MutationObserver) new MutationObserver((list) => {
+    if (light() === "auto") return;
+    for (const m of list) for (const n of m.addedNodes) if (n.nodeName === "STYLE" || n.nodeName === "LINK") { if (n.nodeName === "LINK") n.addEventListener("load", apply); apply(); return; }
+  }).observe(doc.head || html, { childList: true, subtree: true });
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", () => { if (light() !== "auto") apply(); });
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<!-- look:end -->
 </head>
 <body>
 <header>
-  <apps-button app="screen-peek" stack="430"></apps-button>
-  <button id="cont">Continuous: off</button>
-  <button id="one">Single</button>
-  <div id="conn"><span id="dot"></span><span id="conntext">Ready.</span></div>
+  <apps-button app="screen-peek" stack="560"></apps-button>
+  <span class="name">Screen Peek</span>
+  <button id="cont" type="button">Watch</button>
+  <button id="full" type="button" title="Full screen (F)">Full screen</button>
+  <span class="grow"></span>
+  <shell-end></shell-end>
+  <!-- version:begin (the version line: copied from Projects\app-kit\version-line.html by build_page.py) -->
+<div class="verbar" data-v="V1.0.18" data-at="1797945546011" title="This page's version, when it was made and how long ago"></div>
+<style>
+  .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  @media print { .verbar { display: none; } }
+</style>
+<script>
+(function () {
+  const el = document.querySelector(".verbar"), at = +el.dataset.at, v = (el.dataset.v.match(/V\d[\d.]*/) || [el.dataset.v])[0];
+  function draw() {
+    const d = new Date(at), s = Math.max(0, Math.round((Date.now() - at) / 1000));
+    const [n, word, short] = s < 60 ? [s, "second", "s"] : s < 3600 ? [Math.floor(s / 60), "minute", "min"] : s < 86400 ? [Math.floor(s / 3600), "hour", "h"] : [Math.floor(s / 86400), "day", "d"];
+    const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), day = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const t = innerWidth <= 720 ? `${v} · ${s < 86400 ? time : day} · ${n} ${short} ago` : `${v} · updated ${day}, ${time} · ${n} ${word}${n === 1 ? "" : "s"} ago`;
+    if (el.textContent !== t) el.textContent = t;
+  }
+  draw(); setInterval(draw, 1000); addEventListener("resize", draw);
+})();
+</script>
+<!-- version:end -->
 </header>
-<canvas id="pic" width="16" height="9"></canvas>
-<div id="stats"></div>
-<details id="setbox">
-  <summary>Settings</summary>
-  <div class="grid">
-    <label>Connection<select id="transport">
-      <option value="auto" selected>Automatic: through the relay at once, direct as soon as possible</option>
-      <option value="ws">TCP: WebSocket (one socket)</option>
-      <option value="stream">TCP: stream (one long response)</option>
-      <option value="pipe">TCP: pipelined requests</option>
-      <option value="pull">TCP: one request per frame</option>
-      <option value="udp-fast">UDP, fastest: lost pieces never resent</option>
-      <option value="udp-mid">UDP, middle: resent while fresh</option>
-      <option value="udp-rel">UDP, reliable (for comparison)</option>
-    </select></label>
-    <label>UDP middle: resend window<select id="life">
-      <option value="50">50 ms</option><option value="100">100 ms</option><option value="200" selected>200 ms</option><option value="500">500 ms</option>
-    </select></label>
-    <label>Quality mode<select id="mode">
-      <option value="auto" selected>Automatic: the best picture the line carries</option><option value="manual">By hand: width + quality below</option>
-    </select></label>
-    <label>Longest a picture may take on the line (Automatic keeps to it)<select id="target">
-      <option value="50">50 ms</option><option value="100" selected>100 ms</option><option value="200">200 ms</option><option value="400">400 ms</option>
-    </select></label>
-    <label>Picture width (by hand)<select id="w">
-      <option value="640">640 px</option><option value="960">960 px</option><option value="1280">1280 px</option><option value="0" selected>full</option>
-    </select></label>
-    <label>Quality (by hand)<select id="q">
-      <option value="40">40</option><option value="60">60</option><option value="75">75</option><option value="85" selected>85</option>
-    </select></label>
-    <label>Format<select id="fmt"><option value="jpeg" selected>JPEG</option><option value="webp">WebP (smaller, ~10× slower to make)</option></select></label>
-    <label>Frame-rate cap<select id="fps">
-      <option value="5">5 per s</option><option value="10">10 per s</option><option value="15">15 per s</option>
-      <option value="30">30 per s</option><option value="60">60 per s</option><option value="0" selected>no cap</option>
-    </select></label>
-    <label>Frames in flight at the start (then measured)<select id="win">
-      <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option>
-    </select></label>
-    <label>Full refresh (with partial updates)<select id="refresh">
-      <option value="5">every 5 s</option><option value="10">every 10 s</option><option value="30">every 30 s</option>
-      <option value="60">every 60 s</option><option value="0" selected>never</option>
-    </select></label>
-  </div>
-  <label class="chk"><input type="checkbox" id="partial" checked> Partial updates: send only the parts that changed</label>
-  <label class="chk"><input type="checkbox" id="force"> Send unchanged frames too (for measuring)</label>
-  <label class="chk"><input type="checkbox" id="verify"> Verify every frame (CRC32 check, counts mismatches)</label>
-  <label class="chk"><input type="checkbox" id="wake" checked> Keep the screen on (Wake Lock): <span id="wakestate">…</span></label>
-  <label class="chk"><input type="checkbox" id="zoomlock"> Lock zoom: the page keeps its size (pinch and double-tap don't zoom it)</label>
-  <p class="ver" id="ver"></p>
-</details>
-<details id="logbox" open>
-  <summary>Log</summary>
-  <div class="row"><button id="copy">Copy log</button><button id="save">Save log</button><button id="clear">Clear</button></div>
+<main id="stage" tabindex="0" aria-label="The PC's screen. Two fingers or the wheel make it bigger, a double tap too.">
+  <canvas id="pic" width="16" height="9"></canvas>
+  <div id="cover"></div>
+  <div id="chip" role="status" hidden><i></i><span></span></div>
+  <button id="fit" type="button" title="Back to the whole picture (0)" hidden></button>
+  <div id="tools"><button id="cont2" type="button">Pause</button><button id="set2" type="button">Settings</button><button id="full2" type="button">Leave full screen</button></div>
+</main>
+<section id="lab" aria-label="Numbers and log">
+  <div id="conn"><span id="dot"></span><span id="conntext">Ready.</span></div>
+  <div id="stats"></div>
   <pre id="log"></pre>
-</details>
-<div id="login">
-  <div class="box">
-    <h2>Screen Peek</h2>
-    <p id="lwhat">Sign in to watch your PC.</p>
-    <button id="signin" type="button">Sign in</button>
-    <p id="lerr" class="err"></p>
-  </div>
-</div>
+</section>
 <script>
 // relay-client:begin (copied from Projects\pc-relay\client\relay-client.js by build_page.py; edit it there)
 /* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
@@ -1971,7 +2125,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 "use strict";
 // The version (WEB-APP-CONVENTIONS.md 3): stamped here by build_page.py on every build (version.txt, CHANGES.md); shown
 // at the bottom of Settings and in the first log line; version.json beside the published page says the same.
-const APP_VERSION = "V1.0.16", APP_BUILT = "2026-12-22 5:00 AM";
+const APP_VERSION = "V1.0.18", APP_BUILT = "2026-12-22 5:19 AM";
 // Jon's PC through PC Relay 3: Screen Peek is the relay's "screen" program, under /svc/screen/. The relay starts it
 // on demand. Who may use it is the relay's program access (the "screen" right; by default the main admin only): the
 // page asks the PC (R.me(), R.canUse("screen")) and, without the right, shows one plain line and a Sign in button that
@@ -2011,36 +2165,51 @@ function clock12(ms, withMs = true) {
 function log(msg) {
   const line = `${clock12(now())}  ${msg}`;
   LOG.push(line);
+  if (LOG.length > 20000) LOG.shift();
+  if (!logShown) return;
   const nearEnd = logEl.scrollTop + logEl.clientHeight >= logEl.scrollHeight - 30;
   logEl.appendChild(document.createTextNode(line + "\n"));
-  if (LOG.length > 20000) { LOG.shift(); logEl.removeChild(logEl.firstChild); }
+  if (logEl.childNodes.length > 20000) logEl.removeChild(logEl.firstChild);
   if (nearEnd) logEl.scrollTop = logEl.scrollHeight;
 }
-$("copy").onclick = async () => {
+let logShown = false;                                  // (Debug: "Numbers and log under the picture")
+function showLab(on) {
+  document.body.classList.toggle("lab", on);
+  if (on !== logShown) { logShown = on; logEl.textContent = on ? LOG.join("\n") + (LOG.length ? "\n" : "") : ""; if (on) logEl.scrollTop = logEl.scrollHeight; }
+  if (typeof layout === "function") layout();
+}
+async function copyLog() {
   const text = LOG.join("\n");
   try { await navigator.clipboard.writeText(text); log(`log copied (${LOG.length} lines)`); }
   catch (e) {
     const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
-    const ok = document.execCommand("copy"); ta.remove(); log(ok ? `log copied (${LOG.length} lines)` : "copy failed: use Save log");
+    const ok = document.execCommand("copy"); ta.remove(); log(ok ? `log copied (${LOG.length} lines)` : "copy failed: use Save the log");
   }
-};
-$("save").onclick = () => {
+}
+function saveLog() {
   const a = document.createElement("a"), d = new Date();
   a.href = URL.createObjectURL(new Blob([LOG.join("\n") + "\n"], { type: "text/plain" }));
   a.download = `screen-peek-log-${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}-${clock12(now(), false).replace(/[: ]/g, "")}.txt`;
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-};
-$("clear").onclick = () => { LOG.length = 0; logEl.textContent = ""; };
+}
+function clearLog() { LOG.length = 0; logEl.textContent = ""; }
 
 // ---- Settings (remembered in this browser) ------------------------------------------------------------
-const KEYS = ["transport", "mode", "target", "w", "q", "fmt", "fps", "win", "refresh", "life"], CHECKS = ["partial", "force", "verify", "zoomlock"];
-const PAGE_ONLY = ["verify", "zoomlock"];                           // used only here: no new data path needed
-const S = {};
-function readSettings() {
-  for (const k of KEYS) S[k] = $(k).value;
-  for (const k of CHECKS) S[k] = $(k).checked;
-  S.auto = S.mode === "auto";
-}
+// OPT: what each may be, with the words of the settings panel. All of it is text or yes / no, as the PC reads it.
+const OPT = {
+  transport: [["auto", "Automatic"], ["udp-fast", "Direct: fastest, nothing is sent again"], ["udp-mid", "Direct: sent again while fresh"], ["udp-rel", "Direct: everything is sent again"],
+              ["ws", "Relay: one open line (WebSocket)"], ["stream", "Relay: one long answer"], ["pipe", "Relay: several requests at once"], ["pull", "Relay: one request for each picture"]],
+  mode: [["auto", "Automatic"], ["manual", "By hand"]],
+  w: [["640", "640"], ["960", "960"], ["1280", "1280"], ["0", "Full"]], q: [["40", "40"], ["60", "60"], ["75", "75"], ["85", "85"]],
+  fps: [["5", "5"], ["10", "10"], ["15", "15"], ["30", "30"], ["60", "60"], ["0", "As many as go"]],
+  target: [["50", "50 ms"], ["100", "100 ms"], ["200", "200 ms"], ["400", "400 ms"]], fmt: [["jpeg", "JPEG"], ["webp", "WebP"]],
+  win: [["1", "1"], ["2", "2"], ["3", "3"]], life: [["50", "50 ms"], ["100", "100 ms"], ["200", "200 ms"], ["500", "500 ms"]],
+  refresh: [["0", "Never"], ["5", "5 s"], ["10", "10 s"], ["30", "30 s"], ["60", "60 s"]],
+};
+const DEF = { transport: "auto", mode: "auto", target: "100", w: "0", q: "85", fmt: "jpeg", fps: "0", win: "3", refresh: "0", life: "200", partial: true, force: false, verify: false,
+              zoomlock: false, wake: true, autostart: true, background: false, lab: false };
+const PAGE_ONLY = ["verify", "zoomlock", "wake", "autostart", "background", "lab"];     // used only here: no new picture path needed
+const S = Object.assign({}, DEF);
 const PC_ = { srv: null, auto: null };                              // the PC's last per-second report of THIS data path, Auto's choice
 const FZ = { on: false, n: 0, longest: 0 }, AUTO_LOG = [];          // freezes: the PC sends, nothing gets drawn
 // peek-settings-v4 since V1.0.16 (Automatic became the standard for the connection and the quality). v3 was written at every
@@ -2056,32 +2225,32 @@ function savedSettings() {
   return old;
 }
 try { const saved = savedSettings();
-      for (const k of KEYS) if (saved[k] != null && [...$(k).options].some((o) => o.value === saved[k])) $(k).value = saved[k];
-      for (const k of CHECKS) if (saved[k] != null) $(k).checked = !!saved[k];
-      if (saved.wake != null) $("wake").checked = !!saved.wake; } catch (e) {}
-readSettings();
+      for (const k in DEF) if (saved[k] != null && (OPT[k] ? OPT[k].some((o) => o[0] === String(saved[k])) : typeof saved[k] === "boolean")) S[k] = OPT[k] ? String(saved[k]) : saved[k]; } catch (e) {}
+S.auto = S.mode === "auto";
+// Change settings: one, or several at once ({ mode: "manual", w: "960" }). Remembered at once.
+function setS(k, v) {
+  const many = typeof k === "object" ? k : { [k]: v }, changed = [];
+  for (const [n, x] of Object.entries(many)) {
+    const val = OPT[n] ? String(x) : !!x;
+    if (!(n in DEF) || (OPT[n] && !OPT[n].some((o) => o[0] === val)) || S[n] === val) continue;
+    S[n] = val; changed.push(n);
+  }
+  if (!changed.length) return;
+  S.auto = S.mode === "auto";
+  store.set(STORE, JSON.stringify(S));
+  log(`settings: ${changed.map((n) => n + " " + S[n]).join(", ")} (${settingsText()})`);
+  if (changed.includes("lab")) showLab(S.lab);
+  if (changed.includes("wake")) wake("setting");
+  if (changed.includes("zoomlock") && S.zoomlock) zoomTo(1);
+  if (changed.includes("background") && S.background) wakeUp("Go on in the background");
+  // Any change that matters to the PC gets a whole new data path: the old one is stopped on both sides first,
+  // and the new one starts with a full frame (round 5: a changed setting never rides on an old, possibly stuck path).
+  if (changed.some((n) => !PAGE_ONLY.includes(n)) && conn.want) dataStart(`settings changed (${changed.join(", ")})`);
+  if (window.Shell) Shell.refresh();
+}
 const qs = () => `w=${S.w}&q=${S.q}&fmt=${S.fmt}&fps=${S.fps}&win=${S.win}&force=${S.force ? 1 : 0}&partial=${S.partial ? 1 : 0}&refresh=${S.refresh}&auto=${S.auto ? 1 : 0}&target=${S.target}`;
 const settingsText = () => `${S.transport}, ${S.auto ? "Auto" : (S.w === "0" ? "full" : S.w + " px") + ", q" + S.q}, target ${S.target} ms, ${S.fmt}, cap ${S.fps === "0" ? "none" : S.fps + "/s"}, ` +
   `start window ${S.win}, ${S.partial ? "partial updates (full every " + (S.refresh === "0" ? "never" : S.refresh + " s") + ")" : "full frames"}${S.force ? ", unchanged frames too" : ""}`;
-for (const k of [...KEYS, ...CHECKS]) $(k).addEventListener("change", () => {
-  readSettings();
-  store.set(STORE, JSON.stringify({ ...S, wake: $("wake").checked }));
-  log(`settings: ${settingsText()}`);
-  // Any change that matters to the PC gets a whole new data path: the old one is stopped on both sides first,
-  // and the new one starts with a full frame (round 5: a changed setting never rides on an old, possibly stuck path).
-  if (!PAGE_ONLY.includes(k) && conn.want) dataStart(`settings changed (${k})`);
-});
-// Lock zoom (off by default; Jon, 2026-11-07). Off: pinch zooms the page as usual, to see the PC screen up close.
-// On: the page keeps its size: the viewport tag fixes the scale, and touch-action: manipulation (html.zoomlock)
-// makes a quick second tap a tap, never a double-tap zoom. Applied and removed at once; remembered with the rest.
-const VIEWPORT = document.querySelector('meta[name="viewport"]'), VIEW_FREE = VIEWPORT.content;
-function zoomLock() {
-  VIEWPORT.content = S.zoomlock ? VIEW_FREE + ", maximum-scale=1, user-scalable=no" : VIEW_FREE;
-  document.documentElement.classList.toggle("zoomlock", S.zoomlock);
-}
-zoomLock();
-$("zoomlock").addEventListener("change", () => { zoomLock(); log(`lock zoom ${S.zoomlock ? "on: the page keeps its size" : "off: pinch zooms the page"}`); });
-
 // ---- Clock sync with the PC (NTP-style, over the control connection) ---------------------------------
 // The sample with the smallest error bound wins: half its round trip, plus 0.1 ms per second of age (the two clocks
 // drift apart). So one quiet sample keeps beating many that queued behind other traffic (those made the
@@ -2104,6 +2273,117 @@ const canvas = $("pic"), ctx = canvas.getContext("2d", { alpha: false });
 // D.broken: a picture could not be unpacked: the canvas is not what D.seq said; only a full frame repairs it.
 const D = { ep: null, seq: 0, wait: [], waitSince: 0, askedAt: 0, broken: false }, Q = [];
 let drawing = false;
+
+// ---- The picture on the page: as big as fits; zoom is the picture's own (the page itself keeps its size) -------------
+// Z: aspect = the picture's width / height; s = how much bigger than fitting; cx, cy = which spot of the picture (0 to 1) is
+// in the middle, so turning the phone or a new picture size keeps the place. The canvas is only moved and stretched.
+const stage = $("stage"), Z = { aspect: 16 / 9, s: 1, cx: 0.5, cy: 0.5, fw: 0, fh: 0, x: 0, y: 0 }, MOST = 8;
+function layout() {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (!W || !H) return;
+  Z.fw = Math.min(W, H * Z.aspect); Z.fh = Z.fw / Z.aspect;
+  const w = Z.fw * Z.s, h = Z.fh * Z.s, put = (all, size, c) => (size <= all ? (all - size) / 2 : Math.min(0, Math.max(all - size, all / 2 - c * size)));
+  Z.x = put(W, w, Z.cx); Z.y = put(H, h, Z.cy);
+  if (w > W) Z.cx = (W / 2 - Z.x) / w;
+  if (h > H) Z.cy = (H / 2 - Z.y) / h;
+  canvas.style.width = Z.fw + "px"; canvas.style.height = Z.fh + "px";
+  canvas.style.transform = `translate(${Z.x}px, ${Z.y}px) scale(${Z.s})`;
+  const big = Z.s > 1.02;
+  stage.classList.toggle("big", big);
+  $("fit").hidden = !big;
+  if (big) $("fit").textContent = `${Z.s.toFixed(1)}× · whole picture`;
+}
+function zoomTo(k, px, py) {                         // px, py: the spot of the stage that stays where it is (default: the middle)
+  const W = stage.clientWidth, H = stage.clientHeight, x = px == null ? W / 2 : px, y = py == null ? H / 2 : py;
+  const u = (x - Z.x) / (Z.fw * Z.s), v = (y - Z.y) / (Z.fh * Z.s), n = Math.max(1, Math.min(MOST, k));
+  Z.s = n < 1.02 ? 1 : n;
+  Z.cx = u + (W / 2 - x) / (Z.fw * Z.s); Z.cy = v + (H / 2 - y) / (Z.fh * Z.s);
+  layout();
+}
+// One picture point for each point of this screen (then text is as sharp as it gets), at least 2.5 times
+const sharp = () => Math.max(2.5, Math.min(MOST, canvas.width / (Z.fw * (window.devicePixelRatio || 1))));
+new ResizeObserver(layout).observe(stage);
+{
+  const P = new Map();                                // the fingers (or the mouse) that are down
+  let g = null, tap = null, last = null;
+  const at = (e) => { const b = stage.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  const start = () => { const [a, b] = [...P.values()]; g = b ? { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: Z.s, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 } : a ? { x: a.x, y: a.y } : null; };
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, .shell-away") || (e.pointerType === "mouse" && e.button)) return;
+    P.set(e.pointerId, at(e)); try { stage.setPointerCapture(e.pointerId); } catch (x) {}
+    tap = P.size === 1 ? { t: now(), ...at(e) } : null;
+    start();
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!P.has(e.pointerId) || !g) return;
+    const p = at(e); P.set(e.pointerId, p);
+    if (tap && Math.hypot(p.x - tap.x, p.y - tap.y) > 10) tap = null;
+    if (g.d) {                                       // two fingers: bigger or smaller, and along with them
+      if (S.zoomlock) return;
+      const [a, b] = [...P.values()], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (Z.s > 1) { Z.cx -= (mx - g.mx) / (Z.fw * Z.s); Z.cy -= (my - g.my) / (Z.fh * Z.s); layout(); }
+      g.mx = mx; g.my = my;
+      zoomTo(g.s * d / g.d, mx, my);
+    } else if (Z.s > 1 && !tap) {                      // one: move the picture
+      stage.classList.add("moving");
+      Z.cx -= (p.x - g.x) / (Z.fw * Z.s); Z.cy -= (p.y - g.y) / (Z.fh * Z.s); g.x = p.x; g.y = p.y;
+      layout();
+    }
+  });
+  const up = (e) => {
+    if (!P.delete(e.pointerId)) return;
+    stage.classList.remove("moving");
+    const t = now();
+    if (e.type === "pointerup" && tap && !P.size && t - tap.t < 400) {
+      if (last && t - last.t < 330 && Math.hypot(tap.x - last.x, tap.y - last.y) < 40) {
+        last = null; hideTools();
+        if (!S.zoomlock) Z.s > 1.02 ? zoomTo(1) : zoomTo(sharp(), tap.x, tap.y);
+      } else { last = { t, x: tap.x, y: tap.y }; if (document.body.classList.contains("full")) setTimeout(() => { if (last && last.t === t) toggleTools(); }, 340); }
+    }
+    tap = null; start();
+  };
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  stage.addEventListener("wheel", (e) => {
+    if (S.zoomlock || (S.lab && !e.ctrlKey && Z.s <= 1)) return;   // (with the numbers under it the page scrolls)
+    e.preventDefault(); const p = at(e);
+    zoomTo(Z.s * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0018)), p.x, p.y);
+  }, { passive: false });
+}
+$("fit").onclick = () => zoomTo(1);
+// Full screen: the whole page goes full screen and the bar goes away, so the settings still open over the picture. Where the
+// browser has no full screen (an iPhone) the bar goes away all the same. The phone turns sideways for a wide picture.
+let toolsTimer = 0;
+function hideTools() { clearTimeout(toolsTimer); document.body.classList.remove("tools"); }
+function showTools() { document.body.classList.add("tools"); clearTimeout(toolsTimer); toolsTimer = setTimeout(hideTools, 3500); }
+function toggleTools() { document.body.classList.contains("tools") ? hideTools() : showTools(); }
+function setFull(on) {
+  document.body.classList.toggle("full", on);
+  if (on) showTools(); else hideTools();
+  layout();
+}
+async function goFull() {
+  setFull(true);
+  try {
+    await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+    if (Z.aspect > 1 && screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape").catch(() => {});
+  } catch (e) { log(`full screen: only the page's own (${e.name})`); }
+}
+function leaveFull() { if (document.fullscreenElement) document.exitFullscreen().catch(() => setFull(false)); else setFull(false); }
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) setFull(false); });
+$("full").onclick = goFull; $("full2").onclick = leaveFull; $("set2").onclick = () => { hideTools(); Shell.settings(); };
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.altKey || e.metaKey || (e.target.closest && e.target.closest("input, select, textarea, button, [contenteditable], shell-end, apps-button")) || document.querySelector("dialog[open]")) return;
+  const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (e.key === "f" || e.key === "F") document.body.classList.contains("full") ? leaveFull() : goFull();
+  else if (e.key === " ") setCont(!conn.want);
+  else if (e.key === "+" || e.key === "=") zoomTo(Z.s * 1.25);
+  else if (e.key === "-") zoomTo(Z.s / 1.25);
+  else if (e.key === "0") zoomTo(1);
+  else if (move && Z.s > 1) { Z.cx += move[0] * 0.1 / Z.s; Z.cy += move[1] * 0.1 / Z.s; layout(); }
+  else return;
+  e.preventDefault();
+});
+
 function show(hdr, blob, ack) {
   W.recv++; T.recv++; W.bytes += hdr.n; W.fullBytes += hdr.kind === "d" ? hdr.fn : hdr.n;
   T.bytes += hdr.n; T.fullBytes += hdr.kind === "d" ? hdr.fn : hdr.n;
@@ -2182,6 +2462,7 @@ async function paint(it) {
   const t1 = now();
   if (h.kind !== "d") {
     if (canvas.width !== bmp.width || canvas.height !== bmp.height) { canvas.width = bmp.width; canvas.height = bmp.height; }
+    if (Math.abs(Z.aspect - h.w / h.h) > 0.004) { Z.aspect = h.w / h.h; layout(); }
     ctx.drawImage(bmp, 0, 0);
   } else {
     for (const [x, y, w, hh, ax, ay] of h.rects) ctx.drawImage(bmp, ax, ay, w, hh, x, y, w, hh);
@@ -2201,7 +2482,8 @@ function drawn(hdr, it, dec, drw) {
   const t = now();
   W.drawn++; T.drawn++; hdr.kind === "d" ? T.part++ : T.full++;
   if (T.lastDraw) { W.iv.push(t - T.lastDraw); T.ivs.push(t - T.lastDraw); }
-  T.lastDraw = t;
+  T.lastDraw = seenAt = t;
+  if (!$("chip").hidden && !sayTimer) tell();        // (words such as "Connecting…" go with the first picture)
   W.dec.push(dec); W.drw.push(drw); T.decs.push(dec);
   if (sync.ok) {
     const lat = t - (hdr.cap - sync.offset), net = it.at - (hdr.cap - sync.offset) - (hdr.r || 0) - (hdr.c || 0) - (hdr.e || 0);
@@ -2274,7 +2556,7 @@ function tick() {                                   // once a second (browsers s
     if (!FZ.on) { FZ.on = true; FZ.n++; log(`freeze: nothing drawn for ${r0(since)} ms while the PC is sending (usual gap ${r0(usual)} ms); asked for a keyframe`); D.askedAt = 0; needFull(true); }
     FZ.longest = Math.max(FZ.longest, since);
   } else if (FZ.on && since < usual) { FZ.on = false; log(`freeze over (longest so far ${(FZ.longest / 1000).toFixed(1)} s)`); }
-  if (conn.want && live && live.ready && conn.firstOnPath == null && !live.slow && t - conn.upAt > 5000) {
+  if (conn.want && live && live.ready && conn.firstOnPath == null && !live.slow && !pcLocked && t - conn.upAt > 5000) {
     live.slow = true; log(`slow start: data path ${live.gen} is open but has drawn nothing ${r0((t - conn.pathAt) / 1000)} s after it started`);
   }
   if (conn.down && !live) setState("bad", `Disconnected, retrying… (attempt ${conn.attempt}, ${r0((t - conn.down) / 1000)} s): ${conn.why}`);
@@ -2287,6 +2569,7 @@ function tick() {                                   // once a second (browsers s
     live.fail(`stalled: nothing on the data path for ${r0(quiet / 1000)} s${pcBusy ? " (the PC still had frames on the way)" : ""}`);
   heartbeat(late);
   if (conn.live && conn.live.tick) conn.live.tick();
+  tell();
   if (automatic() && conn.firstOnPath != null && t >= AUTO.next && t >= AUTO.soon) probeStart();
 }
 setInterval(tick, 1000);
@@ -2300,7 +2583,7 @@ setInterval(tick, 1000);
 // The DATA path (conn.live: a data WebSocket, a stream, requests, or UDP channels) carries the frames. It is made new,
 // with a full frame first, on Continuous on, on every settings change, on every transport switch and after any failure;
 // the old one is torn down on this side (sockets, fetches, channels, timers) and stopped on the PC at once.
-const conn = { want: false, live: null, probe: null, gen: 0, attempt: 0, retries: 0, down: 0, why: "", timer: 0, lastData: 0, onAt: 0, warmAtOn: false,
+const conn = { want: false, asleep: false, live: null, probe: null, gen: 0, attempt: 0, retries: 0, down: 0, why: "", timer: 0, lastData: 0, onAt: 0, warmAtOn: false,
                upAt: 0, pathAt: 0, firstOnPath: null };
 const C = { ws: null, ready: false, sid: "", boot: "", attempt: 0, timer: 0, down: 0, why: "", unanswered: 0, lastPing: 0, lastRx: 0,
             openedAt: 0, connectTimer: 0, mute: false, rtts: [] };
@@ -2311,7 +2594,44 @@ function setState(kind, text) {
   lastState = { kind, text };
   $("dot").className = kind;
   $("conntext").textContent = text.split("{pc}").join(R.pcName());
+  tell();
 }
+// What a person sees of it: nothing while pictures come; else a few words on the picture (the chip), the dot and the words in
+// the person's circle, and, when the PC cannot be reached at all, the shared screen "Can't reach ...". The exact state with
+// its reasons stays in the line above the numbers (Debug) and in the log.
+let seenAt = 0, pcLocked = false, answer = null;     // when the picture was right last; the lock screen; the PC's last answer to R.me()
+function alive() { if (seenAt && !behind()) seenAt = now(); }
+const live = () => !!conn.live && conn.live.ready && lastState.kind === "live";
+const since = () => (C.down ? now() - C.down : conn.down ? now() - conn.down : !ACCESS.known && accessTries ? now() - firstAsked : 0);
+const picture = () => (seenAt ? ` · picture from ${clock12(seenAt, false)}` : "");
+function told() {                                    // { tone, words, chip: { kind, text } | null }
+  if (!ACCESS.ok && ACCESS.known) return { tone: "", words: "" };
+  if (!conn.want) return { tone: "wait", words: "Paused", chip: { kind: "", text: "Paused" + picture() } };
+  if (conn.asleep) return { tone: "wait", words: "Waits until you look", chip: null };
+  if (pcLocked) return { tone: "wait", words: `${upper(R.pcName())} is locked`, chip: { kind: "wait", text: `${upper(R.pcName())} is locked` + picture() } };
+  if (live()) return { tone: "ok", words: `Live, ${wayText()}`, chip: seenAt ? null : { kind: "wait", text: "The first picture is on its way…" } };
+  if (since() || lastState.kind === "bad") return { tone: "bad", words: "Connecting again…", chip: { kind: "bad", text: "Connecting again…" + picture() } };
+  return { tone: "busy", words: "Connecting…", chip: { kind: "wait", text: "Connecting…" } };
+}
+const upper = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+let toldWas = "", awayWas = "";
+function tell() {
+  const t = told(), chip = $("chip");
+  canvas.classList.toggle("old", t.tone === "bad" || (pcLocked && conn.want));
+  // The PC cannot be reached: at once a whole screen when there is no picture, else after 30 s a line above it
+  const gone = conn.want && !pcLocked && !live() && !conn.asleep && ACCESS_wait() && since() > (seenAt ? 30000 : 4000), kind = gone ? (seenAt ? "line" : "all") : "";
+  if (kind !== awayWas && awayWas !== "gate") {
+    awayWas = kind; Shell.back($("cover")); $("cover").classList.toggle("line", kind === "line");
+    if (kind) Shell.away($("cover"), { why: (answer && !answer.ok && answer.why) || C.why || conn.why, kind: answer && answer.kind, info: answer && answer.info, line: kind === "line", retry: () => connectAgain("Try again") });
+  }
+  const key = JSON.stringify(t) + kind;
+  if (key === toldWas) return;
+  toldWas = key;
+  chip.hidden = !t.chip || kind === "all";
+  if (t.chip) { chip.firstChild.className = t.chip.kind; chip.lastChild.textContent = t.chip.text; }
+  if (window.Shell) Shell.refresh();
+}
+const ACCESS_wait = () => ACCESS.ok || !ACCESS.known;  // (not signed in is another screen: gate)
 const sentence = (s) => { s = String(s || "").trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) + (/[.!?]$/.test(s) ? "" : ".") : ""; };
 const backoff = (n) => Math.round(Math.min(2500, 250 * 2 ** (n - 1)) * (0.8 + Math.random() * 0.4));
 function httpWhy(status) {
@@ -2329,8 +2649,10 @@ async function httpWhyOf(r) {                         // the relay's own reason 
 }
 function setCont(on) {
   conn.want = on;
-  $("cont").textContent = "Continuous: " + (on ? "on" : "off");
-  $("cont").classList.toggle("on", on);
+  $("cont").textContent = $("cont2").textContent = on ? "Pause" : "Watch";
+  $("cont").classList.toggle("go", !on);
+  clearTimeout(restTimer);
+  wake(on ? "watching" : "paused");
   if (on) {
     resetT(); resetW(); conn.onAt = now(); conn.warmAtOn = C.ready;
     log(`Continuous ON (${settingsText()})`);
@@ -2342,7 +2664,47 @@ function setCont(on) {
     clearTimeout(conn.timer); conn.timer = 0; conn.down = 0; conn.attempt = 0;
     dataStop("Continuous off");
     setState(C.ready ? "wait" : "", C.ready ? "Connected to {pc} (Continuous off)." : "Off.");
+    restTimer = setTimeout(() => rest("paused for 5 minutes"), 300000);
   }
+}
+// -- Nobody looks: the pictures stop, the program on the PC may end --
+// The page is behind another tab or the phone is dark: the pictures stop after 1.5 s (a busy screen is 4.5 GB an hour at
+// 10 Mbit/s) and start again when it is looked at. "Go on in the background" (Advanced) keeps them, as until V1.0.16. After
+// a minute like that, or 5 minutes paused, the page hangs up altogether, so the PC's program can end: a hidden page's slow
+// clock made the PC hang up and the page call again, for ever (SP-15).
+let restTimer = 0, hideTimer = 0;
+function rest(why) {
+  if (conn.want && !conn.asleep) return;
+  log(`control: closed (${why}); it opens again when you watch`);
+  clearTimeout(C.timer); C.timer = 0; clearTimeout(C.connectTimer); C.down = 0; C.attempt = 0;
+  ctlDrop();
+  setState("", conn.want ? "Asleep: nobody looks." : "Off.");
+}
+function sleepNow() {
+  if (document.visibilityState !== "hidden" || S.background || conn.asleep) return;
+  conn.asleep = true;
+  if (conn.want) log("the pictures stop: nobody looks");
+  clearTimeout(conn.timer); conn.timer = 0; conn.down = 0; conn.attempt = 0;
+  dataStop("nobody looks");
+  setState("wait", "Asleep: nobody looks.");
+  clearTimeout(restTimer); restTimer = setTimeout(() => rest("nobody looked for a minute"), 60000);
+}
+function wakeUp(why) {
+  clearTimeout(hideTimer);
+  if (!conn.asleep) return;
+  conn.asleep = false;
+  if (conn.want) { clearTimeout(restTimer); log(`the pictures go on: ${why}`); }
+  else { clearTimeout(restTimer); restTimer = setTimeout(() => rest("paused for 5 minutes"), 300000); }
+  if (!signedIn()) return;
+  if (C.ready) { if (conn.want) dataStart(why); else setState("wait", "Connected to {pc} (Continuous off)."); }
+  else if (conn.want && !C.ws && !C.timer) ctlOpen(why);
+}
+function connectAgain(why) {
+  C.attempt = 0; conn.attempt = 0;
+  if (!signedIn()) return access(why);
+  clearTimeout(C.timer); C.timer = 0;
+  ctlOpen(why);
+  return new Promise((ok) => setTimeout(ok, 1500));
 }
 
 // -- the control connection --
@@ -2372,6 +2734,7 @@ function ctlOpen(why) {
   };
 }
 function ctlDrop() {                                // forget the control connection object (it is never reused)
+  pcLocked = false;
   const ws = C.ws; C.ws = null; C.ready = false;
   if (ws) { ws.onopen = ws.onmessage = ws.onclose = null; try { ws.close(); } catch (e) {} }
 }
@@ -2387,6 +2750,7 @@ function ctlDown(why, kind) {
     access("the PC refused the connection");
   } else if (!was && (C.attempt === 0 || C.attempt % 10 === 9)) access("could not connect");   // (a right taken away)
   if (!signedIn()) return;
+  if (conn.asleep || (!conn.want && !was)) { setState("", conn.want ? "Asleep: nobody looks." : "Off."); return; }   // (looked at again, it opens)
   if (!C.down) C.down = now();
   C.attempt++; C.why = why;
   const delay = backoff(C.attempt);
@@ -2408,7 +2772,7 @@ function ctlMsg(m) {
     log(`control: signed in in ${r0(now() - C.openedAt)} ms (PC capture ${m.be})`);
     C.attempt = 0; C.down = 0; C.unanswered = 0;
     for (let i = 0; i < 5; i++) setTimeout(() => ctlPing(true), i * 150);    // a burst for clock sync
-    if (conn.want) dataStart("control connected");
+    if (conn.want && !conn.asleep) dataStart("control connected");
     else setState("wait", "Connected to {pc} (Continuous off).");
     return;
   }
@@ -2418,6 +2782,10 @@ function ctlMsg(m) {
     return;
   }
   if (m.type === "auth") return ctlDown("the PC refused this account", "auth");
+  if (m.type === "pc") {                              // locked: Windows gives no picture until somebody unlocks it (SP-5)
+    if (pcLocked !== (m.state === "locked")) { pcLocked = !pcLocked; log(pcLocked ? "the PC is locked: no pictures until it is unlocked" : "the PC is unlocked"); }
+    return tell();
+  }
   if (conn.probe && m.gen === conn.probe.gen) { conn.probe.rtc(m); return; }   // about the direct path being tried
   if (m.gen == null || !conn.live || m.gen !== conn.live.gen) return;      // about an older data path: ignored
   if (m.type === "srv" || m.type === "auto") pcReport(m);
@@ -2494,7 +2862,7 @@ function probeUp(t, what) {                          // both channels are open: 
 function dataStart(why) {
   dataStop(why);                                   // never reused: the old one is stopped first, on both sides
   clearTimeout(conn.timer); conn.timer = 0;
-  if (!conn.want || !signedIn()) return;
+  if (!conn.want || conn.asleep || !signedIn()) return;
   if (!C.ready) { if (!C.ws && !C.timer) ctlOpen("the data path needs it"); return; }
   const gen = ++conn.gen;
   D.ep = null; D.seq = 0; D.waitSince = 0; D.askedAt = 0;
@@ -2572,7 +2940,7 @@ const TRANSPORTS = {
       if (typeof ev.data === "string") {
         let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
         if (m.type === "hello") { clearTimeout(startTimer); t.ready = true; onUp(gen, `WebSocket, PC capture ${m.be}`); }
-        else if (m.type === "ka") { W.idle++; T.idle++; }
+        else if (m.type === "ka") { W.idle++; T.idle++; alive(); }
         else if (m.type === "auth") t.fail("the PC refused this account", "auth");
         else if (m.type === "gone") t.fail("the PC does not know this page's control session", "session");
         else if (m.type === "reload") t.fail(m.why || "reload the page");
@@ -2627,7 +2995,7 @@ const TRANSPORTS = {
               show(hdr, new Blob([body], { type: "image/" + hdr.fmt }), ackTcp(gen, hdr));
             }
             else if (hdr.type === "hello") { clearTimeout(startTimer); t.ready = true; onUp(gen, `stream, PC capture ${hdr.be}`); }
-            else if (hdr.type === "ka") { W.idle++; T.idle++; }
+            else if (hdr.type === "ka") { W.idle++; T.idle++; alive(); }
             else if (hdr.type === "auth") return t.fail("the PC refused this account", "auth");
             else if (hdr.type === "bye") return t.fail(`the PC said: ${hdr.why}`);
             off += 8 + hl + pl;
@@ -2667,7 +3035,7 @@ function pullers(gen, n, kind) {                     // n requests in flight; ea
         if (r.status !== 200 && r.status !== 204) { const why = await httpWhyOf(r); return t.fail(why, r.status === 410 ? "session" : undefined); }
         if (!t.ready) { clearTimeout(startTimer); t.ready = true; onUp(gen, kind === "pipe" ? `${n} requests in flight` : "one request per frame"); }
         conn.lastData = now();
-        if (r.status === 204) { W.idle++; T.idle++; continue; }
+        if (r.status === 204) { W.idle++; T.idle++; alive(); continue; }
         const hdr = JSON.parse(r.headers.get("X-Frame"));
         const reader = r.body.getReader(), parts = [];
         let got = 0;
@@ -2786,7 +3154,7 @@ function udp(gen, mode, probe) {                     // probe: only tried beside
     if (dead) return;
     lastDc = now();
     if (conn.live === t) conn.lastData = lastDc;     // (the keepalive counts too: a still screen is no dead path, SP-20)
-    if (typeof ev.data === "string") return;         // the PC's keepalive ("ka")
+    if (typeof ev.data === "string") { if (conn.live === t) alive(); return; }   // the PC's keepalive ("ka")
     const dv = new DataView(ev.data), idx = dv.getUint16(2), n = dv.getUint16(4), total = dv.getUint32(12);
     const fid = dv.getUint8(1) * 4294967296 + dv.getUint32(8);   // flag 1 = the keyframe channel's own numbering
     U.chunks++;
@@ -2846,7 +3214,8 @@ function udp(gen, mode, probe) {                     // probe: only tried beside
 for (const m of ["fast", "mid", "rel"]) TRANSPORTS["udp-" + m] = (gen) => udp(gen, m);
 
 // ---- Single picture (any transport, Continuous on or off) ---------------------------------------------
-$("one").onclick = async () => {
+async function onePicture() {
+  if (pcLocked) { tell(); return; }
   if (!signedIn()) return access("Single");
   await ADDR;
   const t0 = now(), ac = new AbortController(), timer = setTimeout(() => ac.abort(), 10000);
@@ -2859,15 +3228,33 @@ $("one").onclick = async () => {
     show(hdr, await r.blob(), null);
     log(`single picture: ${r0(now() - t0)} ms round trip, ${r0(hdr.n / 1024)} KB, PC grab ${hdr.g} ms + encode ${hdr.e} ms`);
   } catch (e) { log(`single picture failed: ${e.name === "AbortError" ? "no answer within 10 s" : e.message === "Failed to fetch" ? "the PC did not answer (sharing off, or no network)" : e.message}`); }
-  finally { clearTimeout(timer); }
-};
-$("cont").onclick = () => setCont(!conn.want);
+  finally { clearTimeout(timer); tell(); }
+}
+$("cont").onclick = $("cont2").onclick = () => setCont(!conn.want);
+// The picture as it is on the page, as a file or into the clipboard
+const pngOf = () => new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("no picture"))), "image/png"));
+async function copyPicture() {
+  try { await navigator.clipboard.write([new ClipboardItem({ "image/png": pngOf() })]); say("The picture is copied"); }
+  catch (e) { log(`copy the picture: ${e.name}: ${e.message}`); say("This browser does not copy pictures: save it"); }
+}
+async function savePicture() {
+  const d = new Date(seenAt || now()), p = (n) => String(n).padStart(2, "0"), a = document.createElement("a");
+  a.href = URL.createObjectURL(await pngOf());
+  a.download = `Screen ${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${clock12(d.getTime(), false).replace(/:/g, ".")}.png`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+let sayTimer = 0;
+function say(text) {                                  // a short word on the picture
+  const c = $("chip"); clearTimeout(sayTimer);
+  c.hidden = false; c.firstChild.className = "ok"; c.lastChild.textContent = text;
+  sayTimer = setTimeout(() => { sayTimer = 0; toldWas = ""; tell(); }, 2200);
+}
 // ---- Access: may this browser's account use Screen Peek? (relay 3's program access, the "screen" right) --------
 // The PC decides (R.me(), then R.canUse("screen")). Asked at the start, when the account changes in any tab of this
 // browser (the account page signs in there), when the account window closes, and when the PC refuses a connection.
 // No right: the box with one line and one button (the account page); the control connection is closed. Could not ask
 // (the PC off, no network): what was known stays; nothing known yet: the status line says why and it asks again.
-let accessJob = null, accessTimer = 0, accessTries = 0, accountWin = null;
+let accessJob = null, accessTimer = 0, accessTries = 0, firstAsked = now(), gateTimer = 0;
 function access(why) {
   if (!accessJob) accessJob = checkAccess(why).finally(() => { accessJob = null; });
   return accessJob;
@@ -2879,6 +3266,7 @@ async function checkAccess(why) {
   // relay-client 3 (as of relay 3.1.1) throws in me() when the PC answers "no account" for an account this browser
   // still remembered (it forgets it, then reads what it just cleared): asked again, the second answer is plain.
   try { r = await R.me(); } catch (e) { log(`access: asked again (relay-client: ${e.message})`); r = await R.me(); }
+  answer = r;
   if (!r.ok) {
     log(`access: could not ask the PC (${why}): ${r.why}`);
     if (!ACCESS.known) {
@@ -2897,37 +3285,33 @@ async function checkAccess(why) {
     gate(false);
     if (opening) {
       log(`access: ${who} may use Screen Peek${r.local ? " (at the computer)" : ""} (${why})`);
-      if (accountWin) accountWin.close();            // signed in through the account window: back to the picture
     }
-    if (!C.ws && !C.timer) ctlOpen(opening ? "allowed" : why);
+    if (!C.ws && !C.timer && !conn.asleep && (conn.want || opening)) ctlOpen(opening ? "allowed" : why);
   } else {
     if (was || !wasKnown) log(`access: ${who} may not use Screen Peek (${why})`);
     lockOut();
-    gate(true);
+    if (awayWas !== "gate" || gateFor !== (a ? a.id || a.name : "")) { gateFor = a ? a.id || a.name : ""; gate(true); }
   }
   return ACCESS.ok;
 }
+let gateFor = null;                                   // whose gate shows (the same one is not drawn again)
 function lockOut() {                                // everything that carried this browser's pass is closed
   dataStop("no access"); ctlDrop();
   clearTimeout(C.timer); C.timer = 0; C.down = 0; C.attempt = 0;
   clearTimeout(conn.timer); conn.timer = 0; conn.down = 0; conn.attempt = 0;
 }
+// Not allowed: the shared screen with one line and one button (Shell.gate). Asked again every half minute while it shows
+// and somebody looks: Jon may have given the right meanwhile.
 function gate(show) {
-  $("login").classList.toggle("show", show);
-  if (!show) return;
+  document.body.classList.toggle("gated", show);
+  clearInterval(gateTimer);
+  if (!show) { Shell.back($("cover")); awayWas = ""; return; }
   const a = ACCESS.account;
-  $("lwhat").textContent = a ? `${a.name} may not watch ${R.pcName()}.` : `Sign in to watch ${R.pcName()}.`;
-  $("signin").textContent = a ? "Switch user" : "Sign in";
-  $("lerr").textContent = "";
+  leaveFull(); $("cover").classList.remove("line"); Shell.back($("cover")); awayWas = "gate";
+  Shell.gate($("cover"), { need: a ? "right" : "signin", program: "Screen Peek" });
+  gateTimer = setInterval(() => { if (document.visibilityState === "visible") access("asked again"); }, 30000);
   setState("", "Sign in needed.");
 }
-$("signin").onclick = () => {
-  if (own) { location.href = SITE_PAGE; return; }   // served by the relay: the account page lives on the Cool tools site
-  if (accountWin) { accountWin.front(); return; }
-  if (!window.WindowKit) { $("lerr").textContent = "The account page could not be opened on this page."; return; }
-  accountWin = WindowKit.open("../settings/account.html", { title: "Account", name: "account", width: 440, height: 660,
-    onClose: () => { accountWin = null; access("the account window closed"); } });
-};
 R.on("account", (a) => {                            // signed in, out or switched, in any tab of this browser
   log(`account: ${a ? a.name : "nobody"} is signed in in this browser now`);
   if (C.ws || C.timer || conn.live) lockOut();      // those carried the old pass
@@ -2937,10 +3321,10 @@ R.on("account", (a) => {                            // signed in, out or switche
 
 // ---- Screen Wake Lock (on by default): asked for whenever the page is shown -------------------------
 let wakeLock = null;
-const wakeState = (s) => { $("wakestate").textContent = s; };
+let wakeText = "";
+const wakeState = (s) => { wakeText = s; };
 async function wake(why) {
-  store.set(STORE, JSON.stringify({ ...S, wake: $("wake").checked }));
-  if (!$("wake").checked) { if (wakeLock) { const w = wakeLock; wakeLock = null; await w.release().catch(() => {}); } wakeState("off"); return; }
+  if (!S.wake || !conn.want || conn.asleep) { if (wakeLock) { const w = wakeLock; wakeLock = null; await w.release().catch(() => {}); } wakeState("off"); return; }
   if (!("wakeLock" in navigator)) { wakeState("not supported here"); log("wake lock: not supported by this browser"); return; }
   if (document.visibilityState !== "visible") { wakeState("waits until the page is shown"); return; }
   if (wakeLock && !wakeLock.released) return;
@@ -2959,19 +3343,21 @@ async function wake(why) {
     if (e.name === "NotAllowedError") document.addEventListener("pointerdown", () => wake("after a tap"), { once: true });
   }
 }
-$("wake").onchange = () => wake("toggle");
 
 // ---- Page lifecycle: never pause; log what the browser does to us ------------------------------------
 function cameBack() { conn.lastData = Math.max(conn.lastData, now() - 3000); heartbeat(true); }
 document.addEventListener("visibilitychange", () => {
   log(`visibilitychange: ${document.visibilityState}`);
-  if (document.visibilityState === "visible") { cameBack(); wake("page shown again"); }
+  clearTimeout(hideTimer);
+  if (document.visibilityState === "visible") { wakeUp("you look again"); cameBack(); wake("page shown again"); }
+  else if (!S.background) hideTimer = setTimeout(sleepNow, 1500);
 });
+window.addEventListener("focus", () => { if (document.body.classList.contains("gated")) access("you are back"); });   // (from the account window)
 window.addEventListener("pagehide", (e) => log(`pagehide (persisted: ${e.persisted})`));
 window.addEventListener("pageshow", (e) => log(`pageshow (persisted: ${e.persisted})`));
 document.addEventListener("freeze", () => log("freeze: the browser froze this page"));
-document.addEventListener("resume", () => { log("resume: the page runs again"); cameBack(); });
-window.addEventListener("online", () => { log("online"); probeWhen("tried again (back online)", 1000); if (!ACCESS.known) access("back online"); else if (signedIn() && !C.ready) { C.attempt = 0; ctlOpen("back online"); } });
+document.addEventListener("resume", () => { log("resume: the page runs again"); if (document.visibilityState === "visible") wakeUp("you look again"); cameBack(); });
+window.addEventListener("online", () => { log("online"); probeWhen("tried again (back online)", 1000); if (!ACCESS.known) access("back online"); else if (signedIn() && !C.ready && conn.want && !conn.asleep) { C.attempt = 0; ctlOpen("back online"); } });
 window.addEventListener("offline", () => log("offline"));
 if (navigator.connection && navigator.connection.addEventListener) {   // Wi-Fi to mobile data and back (Chrome on Android)
   let was = navigator.connection.type;
@@ -2987,7 +3373,7 @@ window.PEEK = { S, sync, conn, C, log: LOG, cont: setCont,
   killUdp: () => (conn.live && conn.live.killPc ? conn.live.killPc() : "no UDP connection"),
   muteCtl: () => { C.mute = true; return "test: the control connection's messages are ignored from now on (a stalled connection)"; },
   dropCtl: () => { if (C.ws) { const ws = C.ws; ws.onclose = null; try { ws.close(); } catch (e) {} } return "test: closed the control WebSocket with no event"; },
-  set: (k, v) => { const e = $(k); if (e.type === "checkbox") e.checked = !!v; else e.value = String(v); e.dispatchEvent(new Event("change")); return `${k} = ${v}`; },
+  set: (k, v) => { setS(k, v); return `${k} = ${v}`; }, one: onePicture, sleep: sleepNow, told, zoom: zoomTo, Z,
   state: () => ({ live: conn.live ? conn.live.kind : null, gen: conn.live ? conn.live.gen : null, ready: !!(conn.live && conn.live.ready), want: conn.want,
                   ctl: C.ready, retries: conn.retries, text: $("conntext").textContent, first: T.first, firstOnPath: conn.firstOnPath,
                   drawn: T.drawn, lastDraw: T.lastDraw ? Math.round(now() - T.lastDraw) : null, warm: conn.warmAtOn }),
@@ -3019,13 +3405,68 @@ window.PEEK = { S, sync, conn, C, log: LOG, cont: setCont,
     };
   })() };
 
-$("ver").textContent = `Screen Peek ${APP_VERSION}${APP_BUILT ? " · built " + APP_BUILT : ""}`;
+// ---- The shared right end of the bar: More, Settings, the circle (app-kit\\SHELL.md) ------------------------------------
+const row = (kind, key, label, more) => Object.assign({ kind, label, get: () => S[key], set: (v) => setS(key, v), def: DEF[key] }, OPT[key] ? { options: OPT[key] } : {}, more || {});
+// "Picture" and "Connection" in front are plain names for a few of the settings under Advanced; what fits none is "By hand"
+const PICTURE = { auto: { mode: "auto" }, sharp: { mode: "manual", w: "0", q: "85", fps: "0" }, light: { mode: "manual", w: "960", q: "40", fps: "10" } };
+const fitsPicture = () => (S.mode === "auto" ? "auto" : Object.keys(PICTURE).find((k) => k !== "auto" && Object.entries(PICTURE[k]).every(([n, v]) => S[n] === v)) || "own");
+const LINE = { auto: "auto", direct: "udp-fast", relay: "ws" };
+const fitsLine = () => Object.keys(LINE).find((k) => LINE[k] === S.transport) || "own";
+Shell.setup({
+  app: "screen-peek", name: "Screen Peek", version: APP_VERSION, relay: R, dark: true, light: false,
+  state: () => { const t = told(); return { tone: t.tone, words: t.words }; },
+  more: () => [
+    { text: "One picture now", sub: "A whole new one, also while it is paused", off: signedIn() ? false : "Sign in first", run: onePicture },
+    { text: "Copy the picture", off: seenAt ? false : "No picture yet", run: copyPicture },
+    { text: "Save the picture", off: seenAt ? false : "No picture yet", run: savePicture },
+    "-",
+    { text: "Connect again", sub: "When something hangs", off: signedIn() ? false : "Sign in first", run: () => { if (!conn.want) setCont(true); else connectAgain("asked for"); } },
+  ],
+  settings: () => [
+    { title: "Picture", rows: [
+      { kind: "choice", label: "Quality", options: [["auto", "Automatic"], ["sharp", "Sharp"], ["light", "Light on data"], ["own", "By hand"]], get: fitsPicture, def: "auto",
+        set: (v) => setS(PICTURE[v] || { mode: "manual" }), help: "Automatic: the best the line carries. By hand: size and quality are under Advanced." },
+      row("switch", "wake", "Keep the screen on while watching"),
+      row("switch", "zoomlock", "Lock the zoom", { help: "Two fingers and a double tap then do nothing." }),
+    ] },
+    { title: "Connection", advanced: true, rows: [
+      { kind: "choice", label: "Way", options: [["auto", "Automatic"], ["direct", "Direct"], ["relay", "Through the relay"]].concat(fitsLine() === "own" ? [["own", "Other"]] : []), get: fitsLine, def: "auto",
+        set: (v) => { if (LINE[v]) setS("transport", LINE[v]); }, help: "Automatic starts through the relay and moves to the direct way when there is one." },
+      row("switch", "autostart", "Start watching when the page opens"),
+      row("switch", "background", "Go on in the background", { help: "Off: the pictures stop while you look at something else. On: they go on and use data." }),
+    ] },
+    { title: "Picture by hand", advanced: true, rows: [
+      row("choice", "w", "Width", { when: () => S.mode === "manual" }), row("choice", "q", "Quality", { when: () => S.mode === "manual" }),
+      row("choice", "fps", "Pictures a second, at most"),
+    ] },
+  ],
+  debug: () => [
+    row("switch", "lab", "Numbers and log under the picture"),
+    { kind: "button", about: "The log of this page", text: "Copy the log", run: copyLog },
+    { kind: "button", about: "The same as a file", text: "Save the log", run: saveLog },
+    { kind: "button", about: "Start the log anew", text: "Clear", run: clearLog },
+    row("choice", "transport", "Way of sending", { help: "All seven ways, for comparing them." }),
+    row("choice", "life", "Direct, while fresh: for how long", { when: () => S.transport === "udp-mid" }),
+    row("choice", "target", "Longest a picture may need the line"),
+    row("choice", "fmt", "Format", { help: "WebP is smaller and takes about 10 times longer to make." }),
+    row("choice", "win", "Pictures on their way at the start"),
+    row("choice", "refresh", "A whole picture every"),
+    row("switch", "partial", "Send only what changed"),
+    row("switch", "force", "Send pictures that did not change too"),
+    row("switch", "verify", "Check every picture", { help: "Counts pictures that arrive damaged." }),
+    { kind: "note", text: `Keeping the screen on: ${wakeText || "not asked for"}.` },
+  ],
+});
+showLab(S.lab);
 log(`Screen Peek ${APP_VERSION}${APP_BUILT ? " (built " + APP_BUILT + ")" : ""}: page loaded (${own ? "served by the PC" : "Cool tools"}); ${settingsText()}`);
 ADDR.then(() => log(R.base ? `talks to ${BASE}${own ? " (the relay that served this page)" : " (from the Cool tools address file)"}` : `no PC to talk to: ${R.where.why}`));
 // the PC's name ("Jon's desktop") from one light check at the start: the connection line and the Sign in box
-ADDR.then(() => R.ping(8000)).then(() => { setState(lastState.kind, lastState.text); if ($("login").classList.contains("show")) gate(true); }).catch(() => {});
-wake("page loaded");
-access("page loaded");                             // allowed: the control connection opens and stays, so Continuous starts warm
+ADDR.then(() => R.ping(8000)).then(() => { setState(lastState.kind, lastState.text); }).catch(() => {});
+layout();
+conn.want = S.autostart;                           // opening the page means wanting to see the PC (Jon's plan, 2026-12-22)
+setCont(conn.want);                                // (asks for the right first: access; then the connection, then the pictures)
+if (!conn.want) access("page loaded");
+if (document.visibilityState === "hidden" && !S.background) hideTimer = setTimeout(sleepNow, 1500);   // opened in a tab behind
 </script>
 </body>
 </html>
