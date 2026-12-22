@@ -151,7 +151,7 @@ header.bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wra
 header.bar apps-button { --apps-h: 36px; --apps-sep: var(--line); flex: none; }
 header.bar h1 { font-size: 1.15em; font-weight: 700; white-space: nowrap; }
 .framed header.bar, .door header.bar apps-button, .framed footer { display: none; }
-body.account { background: var(--card); }
+body.account { background: var(--card); zoom: var(--ct-size, 1); }
 main#acct { width: min(440px, 100%); margin: 0 auto; padding: 16px 16px 28px; display: flex; flex-direction: column; gap: 14px; }
 footer { text-align: center; color: var(--muted); font-size: 0.8em; padding: 0 16px 20px; }
 .topline { display: flex; margin: -6px 0 -6px -10px; }
@@ -200,12 +200,113 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
 @media (max-width: 380px) { main#acct { padding: 12px 12px 24px; } }
 
 </style>
+<script>/* app-kit look.js 1.68 */
+(function (root) {
+  "use strict";
+  if (root.CTLook || !root.document) return;
+  const KEY = "ct-look", doc = root.document, html = doc.documentElement, subs = new Set();
+  const real = root.matchMedia ? root.matchMedia.bind(root) : null;
+  const device = real ? real("(prefers-color-scheme: dark)") : { matches: false };
+  const SIZES = [70, 150];
+  let now = read();
+  function read() {
+    let j = null;
+    try { j = JSON.parse(root.localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const light = j && (j.light === "light" || j.light === "dark") ? j.light : "auto", n = j && Number(j.size);
+    return { light, size: n >= SIZES[0] && n <= SIZES[1] ? Math.round(n) : 100 };
+  }
+  const meta = () => { const m = doc.querySelector('meta[name="color-scheme"]'), w = m ? m.content.toLowerCase().split(/[\s,]+/) : []; return { dark: w.includes("dark"), light: w.includes("light") }; };
+  const only = () => { const m = meta(); return m.dark && !m.light ? "dark" : m.light && !m.dark ? "light" : ""; };
+  const late = !!doc.body, own = () => late && html.hasAttribute("data-theme"), light = () => (own() ? "auto" : now.light);
+  const isDark = () => { const o = only(); return o ? o === "dark" : light() === "auto" ? !!device.matches : now.light === "dark"; };
+
+  const lists = [];
+  if (real) {
+    root.matchMedia = function (q) {
+      const m = /^\s*\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)\s*$/i.exec(String(q));
+      if (!m) return real(q);
+      const want = m[1].toLowerCase() === "dark", fns = new Set();
+      const list = {
+        media: String(q), onchange: null, get matches() { return isDark() === want; },
+        addEventListener(t, fn) { if (t === "change" && fn) fns.add(fn); }, removeEventListener(t, fn) { fns.delete(fn); },
+        addListener(fn) { if (fn) fns.add(fn); }, removeListener(fn) { fns.delete(fn); }, dispatchEvent() { return true; },
+        _tell() { const e = { matches: list.matches, media: list.media, type: "change" }; for (const fn of [...fns, list.onchange]) if (fn) try { typeof fn === "function" ? fn.call(list, e) : fn.handleEvent(e); } catch (x) { console.error(x); } },
+      };
+      lists.push(list);
+      return list;
+    };
+  }
+
+  const was = new Map();   // rule -> its own words
+  const YES = "(min-width: 0px)", NO = "(max-width: 0px)", ASK = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi;
+  function rules(list, dark) {
+    for (const r of list) {
+      if (r.media && r.cssRules) {
+        const words = was.has(r) ? was.get(r) : r.media.mediaText;
+        if (/prefers-color-scheme/i.test(words)) {
+          was.set(r, words);
+          const text = light() === "auto" ? words : words.replace(ASK, (_, w) => ((w.toLowerCase() === "dark") === dark ? YES : NO));
+          if (r.media.mediaText !== text) r.media.mediaText = text;
+        }
+      }
+      if (r.cssRules && r.cssRules.length) rules(r.cssRules, dark);
+    }
+  }
+  function sheets(where, dark) { for (const s of [...where.styleSheets, ...(where.adoptedStyleSheets || [])]) { let l = null; try { l = s.cssRules; } catch (e) {} if (l) rules(l, dark); } }
+  function apply() {
+    const dark = isDark();
+    html.dataset.look = dark ? "dark" : "light";
+    html.style.setProperty("--ct-size", String(now.size / 100));
+    if (only()) return;
+    html.style.removeProperty("color-scheme");
+    if (light() !== "auto" || was.size) sheets(doc, dark);
+    if (light() !== "auto") {
+      const m = meta(), cs = root.getComputedStyle(html).colorScheme || "";
+      if ((m.dark && m.light && cs === "normal") || (/\blight\b/.test(cs) && /\bdark\b/.test(cs))) html.style.setProperty("color-scheme", now.light);
+    }
+  }
+  let told = "";
+  function changed() {
+    apply();
+    const key = JSON.stringify([isDark(), now]);
+    if (key === told) return;
+    const darkWas = told ? JSON.parse(told)[0] : null;
+    told = key;
+    if (darkWas !== isDark()) for (const l of lists) l._tell();
+    for (const fn of subs) try { fn(api.get()); } catch (e) { console.error(e); }
+  }
+  const api = root.CTLook = {
+    KEY, SIZES,
+    get: () => ({ light: now.light, size: now.size, dark: isDark() }),
+    get dark() { return isDark(); },
+    get size() { return now.size / 100; },
+    set(o) {
+      const next = Object.assign({}, now, o || {});
+      try { if (next.light === "auto" && next.size === 100) root.localStorage.removeItem(KEY); else root.localStorage.setItem(KEY, JSON.stringify({ light: next.light, size: next.size })); } catch (e) {}
+      now = { light: next.light === "light" || next.light === "dark" ? next.light : "auto", size: Math.max(SIZES[0], Math.min(SIZES[1], Math.round(Number(next.size) || 100))) };
+      changed();
+    },
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    apply,
+  };
+  apply();
+  told = JSON.stringify([isDark(), now]);
+  root.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) { now = read(); changed(); } });   // another tab
+  if (device.addEventListener) device.addEventListener("change", changed);
+  doc.addEventListener("visibilitychange", () => { if (!doc.hidden) changed(); });   // (a page in the background hears of a change late or never)
+  if (root.MutationObserver) new MutationObserver((list) => {
+    if (light() === "auto") return;
+    for (const m of list) for (const n of m.addedNodes) if (n.nodeName === "STYLE" || n.nodeName === "LINK") { if (n.nodeName === "LINK") n.addEventListener("load", apply); apply(); return; }
+  }).observe(doc.head || html, { childList: true, subtree: true });
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", () => { if (light() !== "auto") apply(); });
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
 </head>
 <body class="account">
 <header class="bar">
   <apps-button app="settings" stack="560"></apps-button>
   <h1>Account</h1>
-  <div class="verbar" data-v="V2.0.48" data-at="1797941421807" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="V2.0.52" data-at="1797944496737" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -241,7 +342,9 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
      instead (tests, the relay's own window on the local door).
    - Kept in this browser (localStorage, shared by every page of the site): "relay-pass" ({pass, device, at}) and
      "relay-account" ({id, name, kind, number, at}), so the name shows at once, even with the cloud off. Another tab's
-     sign-in, sign-out or change arrives as an "account" event.
+     sign-in, sign-out or change arrives as an "account" event. And "relay-mark" ({mark, at}; relay 3.6): the PC knows this
+     device by it. It stays after signing out (never delete it): somebody without a password signs in only on a device they
+     have used before. me() gets one for a browser that is signed in without; signIn() and setup() send it.
    - The pass goes in the X-Relay-Pass header (HTTP) or the WebSocket subprotocol "pass.<p>"; never in a URL.
    - When the PC says the pass is not valid any more (X-Relay-Info: pass-unknown, or the ping's pass "unknown"), the
      pass and the account are forgotten and "account" fires with null. me() forgets them only on a whole answer that
@@ -252,13 +355,14 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
    const R = RelayClient.create({ app: "plan-cutter", log });
    await R.ping();                 // { ok, latency, info }
    R.account();                    // at once, from this browser: { id, name, kind, number } or null
-   await R.me();                   // from the PC: { ok, account, can, programs, network, limited }
+   await R.me();                   // from the PC: { ok, account, can, programs, network, limited, askPassword, guests, waiting }
    R.can("files.shared.change");  R.canUse("voice");      // from the last me()
    await R.accountsHere();         // { ok, accounts: [{ id, name, kind, number, picture, hasPassword }] }
-   await R.signIn(name, password); // { ok, kind, why, account }
+   await R.signIn(name, password); // { ok, kind, why, account, wait }   wait: seconds until the next try counts (kind
+                                   //   "wrong-password", "wait"); kind "asked": Jon was asked about this device
    await R.signOut();              // { ok }
    await R.guest();                // { ok, account }  (a guest for this browser; itself when it has an account)
-   await R.setup({ name, password });   // { ok, kind, why, account }
+   await R.setup({ name, password });   // { ok, kind, why, account }   kind "asked": the account waits for Jon's yes
    await R.update({ name, password });  // { ok, kind, why, account }   (password: null removes it)
    R.seen();                       // "this app is open" (call once a minute while the page is visible)
    R.on("account", fn);            // fn(account or null)
@@ -270,7 +374,7 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
   "use strict";
   const VERSION = 3;
   const RECHECK_MS = 60000, ADDRESS_MS = 6000;
-  const PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
+  const MARK_KEY = "relay-mark", PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
   const trim = (u) => String(u || "").trim().replace(/\/+$/, "");
   const goodAddress = (a) =>
     /^https:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*(:\d{1,5})?$/i.test(a) ||
@@ -428,6 +532,14 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
     _info(r, sent) { // every answer: the PC may say the pass is not valid any more
       const i = (r.headers && r.headers.get("X-Relay-Info")) || "";
       if (/pass-unknown/.test(i) && this._current(sent)) this._forget("the PC does not know it");
+    }
+    // the device's mark: kept when the PC gives one, in a yes and in a "Jon was asked" alike
+    _mark() { const r = json(MARK_KEY); return r && typeof r.mark === "string" ? r.mark : ""; }
+    _keepMark(d) { if (d && typeof d.mark === "string" && d.mark) store.set(MARK_KEY, JSON.stringify({ mark: d.mark, at: Date.now() })); }
+    async _getMark() { // a browser signed in since before there were marks
+      if (this._marking || this._mark() || !this._pass()) return;
+      this._marking = true;
+      try { const r = await this.api("mark", { method: "POST", json: {} }); if (r.ok && r.current && !this._mark()) this._keepMark(r.data); } finally { this._marking = false; }
     }
     account() { return shortAcct(json(ACCOUNT_KEY)); }
     signedIn() { return !!this._pass(); }
@@ -593,7 +705,9 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
       // Only an answer that says so itself ({account: null}) ends the sign-in; anything else changes nothing.
       if (!r.data || typeof r.data !== "object" || !("account" in r.data)) return { ok: false, status: r.status, data: r.data, why: "the PC's answer could not be read: try again", kind: "network", current: r.current };
       const d = r.data;
-      const me = { account: shortAcct(d.account), can: d.can || [], programs: d.programs || [], network: d.network || "", limited: !!d.limited };
+      const me = { account: shortAcct(d.account), can: d.can || [], programs: d.programs || [], network: d.network || "", limited: !!d.limited,
+        askPassword: !!d.ask_password, guests: d.guests || "store", waiting: d.people_waiting || 0 };
+      if (d.account && r.current && !d.local) this._getMark().catch(() => {});
       this._me = me;
       if (!r.current) { /* still changing: nothing kept or forgotten from an answer about an older sign-in */ }
       else if (d.account && this._pass()) this._keep(undefined, d.account);
@@ -601,21 +715,26 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
         this._forget(""); // (it clears _me: the PC no longer knows this browser's account)
         this._me = me;     // what the PC just said is true now: a plain visitor
       }
-      return { ok: true, account: d.account || null, can: me.can, programs: me.programs, network: me.network, limited: me.limited, local: !!d.local };
+      return { ok: true, account: d.account || null, can: me.can, programs: me.programs, network: me.network, limited: me.limited, local: !!d.local,
+        askPassword: me.askPassword, guests: me.guests, waiting: me.waiting };
     }
     async accountsHere() {
-      const r = await this.api("accounts/here");
+      const mark = this._mark();
+      let r = await this.api("accounts/here", mark ? { method: "POST", json: { mark } } : undefined);
+      if (r.status === 405) r = await this.api("accounts/here"); // (a relay before 3.6)
       return r.ok ? { ok: true, accounts: (r.data && r.data.accounts) || [], network: r.data && r.data.network } : r;
     }
     _signed(r) {
-      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status };
+      this._keepMark(r.data);
+      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status, wait: (r.data && r.data.wait) || 0 };
       const d = r.data || {};
+      if (d.asked) return { ok: false, kind: "asked", why: d.why || "", status: r.status, wait: 0 };
       if (d.pass) this._keep(d.pass, d.account); else if (d.account) this._keep(undefined, d.account);
       this._me = null;
       return { ok: true, kind: "", why: "", account: d.account || null };
     }
     async signIn(name, password) {
-      return this._signed(await this.api("signin", { method: "POST", json: { name: String(name || ""), password: password == null ? "" : String(password) } }));
+      return this._signed(await this.api("signin", { method: "POST", json: { name: String(name || ""), password: password == null ? "" : String(password), mark: this._mark() || undefined } }));
     }
     async signOut() {
       const had = this._pass();
@@ -628,7 +747,7 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
     async guest() { return this._signed(await this.api("guest", { method: "POST" })); }
     async setup(o) {
       o = o || {};
-      const body = { name: String(o.name || "") };
+      const body = { name: String(o.name || ""), mark: this._mark() || undefined };
       if (o.password) body.password = String(o.password);
       return this._signed(await this.api("setup", { method: "POST", json: body }));
     }
@@ -706,7 +825,7 @@ input[type="text"], input[type="password"] { min-height: 48px; font-size: 1.05em
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps.js ----
-/* apps.js 1.61 (built 2026-12-22 4:10 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.68 (built 2026-12-22 5:01 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -732,7 +851,7 @@ if (!window.WindowKit) {
    origin, local file pages), and refuses to run inside any other site (location.ancestorOrigins). */
 (function (root) {
   "use strict";
-  const VERSION = 4;
+  const VERSION = 5;
   const MIN_W = 320, MIN_H = 220, MARGIN = 8, HEAD = 40;
   const SHEET = "(max-width: 640px), (max-height: 480px) and (pointer: coarse)";
   const KEY = "wk-win:";
@@ -908,6 +1027,8 @@ if (!window.WindowKit) {
     if (m.type === "ready") win._ready(m);
     else if (m.type === "escape") { if (win.ask()) win.close(); }
     else if (m.type === "close") win.close();
+    else if (m.type === "maximize") win.maximize();
+    else if (m.type === "restore") win.restore();
     else if (m.type === "title" && typeof m.text === "string") win.title(m.text.slice(0, 200));
     else if (m.type === "busy") win.busy = typeof m.why === "string" ? m.why.slice(0, 200) : "";
     win._emit(m.type, m);
@@ -958,7 +1079,7 @@ if (!window.WindowKit) {
           else if (d.type === "error") end(reject, new Error(d.why || "The file manager could not give the files."));
         };
         const req = { wk: 1, type: "pick", version: VERSION, accept: accepts(o.accept), multiple: !!o.multiple, files: o.files !== false, folder: o.folder || false,
-          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60),
+          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60), refs: !!o.refs, want: o.want === undefined ? null : o.want,
           keep: o.keep && o.keep.label ? { label: String(o.keep.label).slice(0, 80) } : null, start: String(o.start || "").slice(0, 400) };
         if (save) Object.assign(req, { accept: [], multiple: false, files: false, folder: false, keep: null, save });
         win.post(req, [ch.port2]);
@@ -980,6 +1101,8 @@ if (!window.WindowKit) {
     return { kind: "save", folderId: s(d.folderId), folder: s(d.folder), path: s(d.path), name: s(d.name), replace: !!d.replace };
   }
   function result(d) {
+    if (d.kind === "item") return { kind: "item", item: d.item || null, items: Array.isArray(d.items) ? d.items : d.item ? [d.item] : [], keep: !!d.keep }; // another program's chooser (want): a voice, a card
+    if (d.kind === "refs") return { kind: "refs", items: Array.isArray(d.items) ? d.items : [], keep: !!d.keep }; // refs: what was chosen, not its content
     const files = Array.isArray(d.files) ? d.files : [];
     const paths = Array.isArray(d.paths) ? d.paths : files.map((f) => f.name);
     const ids = files.map((f, i) => (Array.isArray(d.ids) && typeof d.ids[i] === "string" ? d.ids[i] : ""));
@@ -1006,6 +1129,8 @@ if (!window.WindowKit) {
     ready(info) { autoEscape = true; if (inWindow && !ancestors()) root.parent.postMessage(Object.assign({ wk: 1, type: "ready", version: VERSION }, info || {}), "*"); },
     title(text) { if (inWindow) root.parent.postMessage({ wk: 1, type: "title", text: String(text) }, "*"); },
     close() { if (inWindow) root.parent.postMessage({ wk: 1, type: "close" }, "*"); },
+    maximize() { if (inWindow) root.parent.postMessage({ wk: 1, type: "maximize" }, "*"); }, // as big as the page around it
+    restore() { if (inWindow) root.parent.postMessage({ wk: 1, type: "restore" }, "*"); },
     escape() { if (inWindow) root.parent.postMessage({ wk: 1, type: "escape" }, "*"); },
     busy(why) { if (inWindow) root.parent.postMessage({ wk: 1, type: "busy", why: why || "" }, "*"); }, // "" = nothing running
     onPick(fn) { pickHandler = fn; },
@@ -1020,10 +1145,14 @@ if (!window.WindowKit) {
   // Escape the page inside did not use: the window closes (the page's own listeners run first, on document).
   root.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.defaultPrevented && autoEscape && inWindow) child.escape(); });
 
+  // A phone's sheet is a step of its own in the history (Back closes it). When someone leaves through the sheet to another
+  // program that step stays behind, and coming back here Back did nothing at first: the page goes over it (kit 5, FM-34).
+  try { if (history.state && history.state.wkSheet) history.back(); } catch (e) {}
+
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.61, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.68, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1034,9 +1163,140 @@ if (!window.WindowKit) {
    test page, PC Relay's own window), when the live file cannot be loaded (offline: an error comes at once), or when it
    has not come after 4 seconds. Whichever runs first serves; the other sees window.AppsKit and stands aside.
    While the live button loads, the place of <apps-button> is kept, so the bar does not jump.
-   The live button runs on the page's own window kit (window-kit.js 3, in the page): it must keep working with it. */
+   The live button runs on the page's own window kit (window-kit.js 3, in the page): it must keep working with it.
+   Since 2026-12-22 two more things come with the button, in the same file: the look all programs share (look.js, at once,
+   so a page is light or dark before it is seen) and the shell (shell.js: More, Settings, the circle, menus, "Can't reach
+   Jon's desktop"). A page may call Shell.setup(...) right away: until the live file is there the calls are kept here. */
+/* look.js: the look all programs share on a device: light or dark, and the size of everything (Jon's go of 2026-12-22,
+   "one way for all"). ONE source: Projects\app-kit\look.js. It travels in two ways, and the first one there serves:
+     - app-kit\dist\look-head.html, which a program's build pastes at the END of its <head>, after its styles
+       (at its LOOK mark): then the page is right from the first picture on;
+     - inside the Apps button's files (dist\apps.js, dist\apps-button.js, the live apps/button.js): then a page that was
+       not built again follows too, a moment after it has loaded.
+   Kept in this browser: localStorage "ct-look" = {"light": "auto" | "light" | "dark", "size": 100}. Nothing kept: the
+   device's own choice and 100%.
+
+   A page needs no change to follow light or dark: when a person chose one, the page's own "prefers-color-scheme" rules
+   and window.matchMedia answer as if the device had chosen it. For a page that wants to know: <html data-look="dark">
+   (always there, "light" or "dark"), CTLook.dark, CTLook.on(fn).
+   The size is only offered: --ct-size on <html> (1 = 100%) and CTLook.size; a page decides what it does with it
+   (most: zoom, or a factor in its own sizes) and tells the shell that it does (shell.js, size: true).
+
+     CTLook.get()  { light, size }     CTLook.set({ light: "dark" })     CTLook.on(fn)  fn({ light, size, dark })
+     CTLook.dark   true or false       CTLook.size   1.15                CTLook.apply() after adding styles by hand   */
 (function (root) {
   "use strict";
+  if (root.CTLook || !root.document) return;
+  const KEY = "ct-look", doc = root.document, html = doc.documentElement, subs = new Set();
+  const real = root.matchMedia ? root.matchMedia.bind(root) : null;
+  const device = real ? real("(prefers-color-scheme: dark)") : { matches: false };
+  const SIZES = [70, 150];
+  let now = read();
+  function read() {
+    let j = null;
+    try { j = JSON.parse(root.localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const light = j && (j.light === "light" || j.light === "dark") ? j.light : "auto", n = j && Number(j.size);
+    return { light, size: n >= SIZES[0] && n <= SIZES[1] ? Math.round(n) : 100 };
+  }
+  // A page that has only one look (<meta name="color-scheme" content="dark">: the games) keeps it, whatever was chosen.
+  const meta = () => { const m = doc.querySelector('meta[name="color-scheme"]'), w = m ? m.content.toLowerCase().split(/[\s,]+/) : []; return { dark: w.includes("dark"), light: w.includes("light") }; };
+  const only = () => { const m = meta(); return m.dark && !m.light ? "dark" : m.light && !m.dark ? "light" : ""; };
+  // A page with its own light/dark choice (<html data-theme>) that was not built with this file in its head: it asked the
+  // device before this file came, so half of it would follow and half not. It keeps its own look until its next build.
+  const late = !!doc.body, own = () => late && html.hasAttribute("data-theme"), light = () => (own() ? "auto" : now.light);
+  const isDark = () => { const o = only(); return o ? o === "dark" : light() === "auto" ? !!device.matches : now.light === "dark"; };
+
+  // ---- window.matchMedia answers for the look, not for the device (only the plain question; everything else is the
+  // browser's own answer) ----
+  const lists = [];
+  if (real) {
+    root.matchMedia = function (q) {
+      const m = /^\s*\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)\s*$/i.exec(String(q));
+      if (!m) return real(q);
+      const want = m[1].toLowerCase() === "dark", fns = new Set();
+      const list = {
+        media: String(q), onchange: null, get matches() { return isDark() === want; },
+        addEventListener(t, fn) { if (t === "change" && fn) fns.add(fn); }, removeEventListener(t, fn) { fns.delete(fn); },
+        addListener(fn) { if (fn) fns.add(fn); }, removeListener(fn) { fns.delete(fn); }, dispatchEvent() { return true; },
+        _tell() { const e = { matches: list.matches, media: list.media, type: "change" }; for (const fn of [...fns, list.onchange]) if (fn) try { typeof fn === "function" ? fn.call(list, e) : fn.handleEvent(e); } catch (x) { console.error(x); } },
+      };
+      lists.push(list);
+      return list;
+    };
+  }
+
+  // ---- the page's own "@media (prefers-color-scheme: ...)" rules: their question is replaced by a yes or a no ----
+  const was = new Map();   // rule -> its own words
+  const YES = "(min-width: 0px)", NO = "(max-width: 0px)", ASK = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi;
+  function rules(list, dark) {
+    for (const r of list) {
+      if (r.media && r.cssRules) {
+        const words = was.has(r) ? was.get(r) : r.media.mediaText;
+        if (/prefers-color-scheme/i.test(words)) {
+          was.set(r, words);
+          const text = light() === "auto" ? words : words.replace(ASK, (_, w) => ((w.toLowerCase() === "dark") === dark ? YES : NO));
+          if (r.media.mediaText !== text) r.media.mediaText = text;
+        }
+      }
+      if (r.cssRules && r.cssRules.length) rules(r.cssRules, dark);
+    }
+  }
+  function sheets(where, dark) { for (const s of [...where.styleSheets, ...(where.adoptedStyleSheets || [])]) { let l = null; try { l = s.cssRules; } catch (e) {} if (l) rules(l, dark); } }
+  function apply() {
+    const dark = isDark();
+    html.dataset.look = dark ? "dark" : "light";
+    html.style.setProperty("--ct-size", String(now.size / 100));
+    if (only()) return;
+    html.style.removeProperty("color-scheme");
+    if (light() !== "auto" || was.size) sheets(doc, dark);
+    // color-scheme (the browser's own parts, and light-dark() in a page's colours): only where the page says it has both
+    if (light() !== "auto") {
+      const m = meta(), cs = root.getComputedStyle(html).colorScheme || "";
+      if ((m.dark && m.light && cs === "normal") || (/\blight\b/.test(cs) && /\bdark\b/.test(cs))) html.style.setProperty("color-scheme", now.light);
+    }
+  }
+  let told = "";
+  function changed() {
+    apply();
+    const key = JSON.stringify([isDark(), now]);
+    if (key === told) return;
+    const darkWas = told ? JSON.parse(told)[0] : null;
+    told = key;
+    if (darkWas !== isDark()) for (const l of lists) l._tell();
+    for (const fn of subs) try { fn(api.get()); } catch (e) { console.error(e); }
+  }
+  const api = root.CTLook = {
+    KEY, SIZES,
+    get: () => ({ light: now.light, size: now.size, dark: isDark() }),
+    get dark() { return isDark(); },
+    get size() { return now.size / 100; },
+    set(o) {
+      const next = Object.assign({}, now, o || {});
+      try { if (next.light === "auto" && next.size === 100) root.localStorage.removeItem(KEY); else root.localStorage.setItem(KEY, JSON.stringify({ light: next.light, size: next.size })); } catch (e) {}
+      now = { light: next.light === "light" || next.light === "dark" ? next.light : "auto", size: Math.max(SIZES[0], Math.min(SIZES[1], Math.round(Number(next.size) || 100))) };
+      changed();
+    },
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    apply,
+  };
+  apply();
+  told = JSON.stringify([isDark(), now]);
+  root.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) { now = read(); changed(); } });   // another tab
+  if (device.addEventListener) device.addEventListener("change", changed);
+  doc.addEventListener("visibilitychange", () => { if (!doc.hidden) changed(); });   // (a page in the background hears of a change late or never)
+  // styles that come later (a window's, a part of the page made by script)
+  if (root.MutationObserver) new MutationObserver((list) => {
+    if (light() === "auto") return;
+    for (const m of list) for (const n of m.addedNodes) if (n.nodeName === "STYLE" || n.nodeName === "LINK") { if (n.nodeName === "LINK") n.addEventListener("load", apply); apply(); return; }
+  }).observe(doc.head || html, { childList: true, subtree: true });
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", () => { if (light() !== "auto") apply(); });
+})(typeof window !== "undefined" ? window : globalThis);
+(function (root) {
+  "use strict";
+  if (!root.Shell) {
+    const q = [], S = root.Shell = { q };
+    for (const n of ["setup", "refresh", "settings", "menu", "window", "away", "back", "gate", "account", "close", "closeMenu"]) S[n] = (...a) => { q.push([n, a]); };
+  }
   if (root.AppsKit || root.__appsKitLoading) return;
   root.__appsKitLoading = true;
   const SITE = "https://jonnystokes.github.io/cooltools/";
@@ -1046,7 +1306,486 @@ if (!window.WindowKit) {
   function builtIn() {
     if (ran || root.AppsKit) return;
     ran = true;
-/* apps-button.js 1.61: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* shell.js: the parts every program of Cool tools shows in the same way (Jon's go of 2026-12-22, "one way for all";
+   system-review\cool-tools-settings.md, section 6). ONE source: Projects\app-kit\shell.js. It is inside the Apps button's
+   files, so a page has it as soon as it has the button, and on the live site it is the LIVE one (apps/button.js): a
+   change here reaches every program when the Apps kit is published. So: only add, never change what a call means.
+   How to use it, with examples: Projects\app-kit\SHELL.md.
+
+     <shell-end></shell-end>          the last thing in the bar's first row: More (three dots), Settings (gear), the circle
+     Shell.setup({ app, name, relay | cloud | state, more, settings, sound, size, lookRows, debug, version, account })
+     Shell.menu(anchor, items)        a menu; a press beside it only closes it
+     Shell.settings(part?)            opens the settings (part: a title to scroll to)
+     Shell.window(title, element)     a small window of the program's own ("Keys")
+     Shell.away(box, { why, retry })  "Can't reach Jon's desktop", the same words everywhere;  Shell.back(box)
+     Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
+     Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
+     Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.refresh()                  something shown here changed (the state, a setting)
+   Before this file has come the page's copy of the loader keeps the calls and hands them over (apps-loader.js). */
+(function (root) {
+  "use strict";
+  const stub = root.Shell;
+  if (stub && stub.VERSION) return;
+  const VERSION = 1, doc = root.document, SITE = "https://jonnystokes.github.io/cooltools/";
+  if (!doc || !root.customElements) return;
+  const L = () => root.CTLook;
+  const phone = () => root.matchMedia("(max-width: 640px), (max-height: 480px) and (pointer: coarse)").matches;
+  let O = {}, relayOff = [];
+
+  // ---- small helpers -----------------------------------------------------------------------------------------------
+  function h(spec, props, ...kids) {   // h("div.row#id", { text, on: { click } }, ...children)
+    const m = /^([a-z0-9-]+)((?:[.#][\w-]+)*)$/i.exec(spec), e = doc.createElement(m[1]);
+    for (const part of m[2].match(/[.#][\w-]+/g) || []) part[0] === "." ? e.classList.add(part.slice(1)) : (e.id = part.slice(1));
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === "text") e.textContent = v; else if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
+      else if (["value", "checked", "disabled", "hidden"].includes(k)) e[k] = v; else e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat(3)) if (kid !== null && kid !== undefined && kid !== false) e.append(kid instanceof Node ? kid : String(kid));
+    return e;
+  }
+  const ICON = {
+    more: '<circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/>',
+    gear: '<path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm9 4.9v-2.6l-2.5-.5a6.8 6.8 0 0 0-.7-1.6l1.4-2.1-1.8-1.8-2.1 1.4a6.8 6.8 0 0 0-1.6-.7L13.3 3h-2.6l-.5 2.4a6.8 6.8 0 0 0-1.6.7L6.500 4.700 4.700 6.500l1.400 2.100a6.800 6.800 0 0 0-.7 1.600L3 10.700v2.600l2.400.5c.2.6.4 1.100.7 1.600l-1.400 2.100 1.800 1.800 2.100-1.400c.5.300 1 .5 1.600.7l.5 2.400h2.600l.5-2.400c.6-.2 1.100-.4 1.600-.7l2.100 1.400 1.800-1.800-1.400-2.100c.3-.5.5-1 .7-1.600Z" fill-rule="evenodd"/>',
+    person: '<circle cx="12" cy="8.300" r="4"/><path d="M4.200 20.500c.6-4.300 3.800-6.700 7.800-6.700s7.200 2.400 7.800 6.700z"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    tick: '<path d="M5 12.500 10 17.500 19 7" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>',
+    next: '<path d="M9.500 5 16 12l-6.500 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  };
+  function icon(name, size) { const s = h("span.i"); s.innerHTML = `<svg viewBox="0 0 24 24" width="${size || 22}" height="${size || 22}" fill="currentColor" aria-hidden="true">${ICON[name] || ""}</svg>`; return s; }
+
+  const CSS = `
+:host{all:initial;color:inherit;font:15px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.s{--bg:var(--shell-bg,#fff);--fg:var(--shell-fg,#171c28);--mut:var(--shell-muted,#586174);--line:var(--shell-line,#dce1ea);--soft:var(--shell-soft,#f1f3f8);--acc:var(--shell-accent,#2f5fd0);--accfg:var(--shell-accent-text,#fff);--off:#9aa3b2;--ok:#17a34a;--wait:#e08a00;--bad:#d13a34;color-scheme:light}
+.s.d{--bg:var(--shell-bg,#171b22);--fg:var(--shell-fg,#e7ecf3);--mut:var(--shell-muted,#a0a9b8);--line:var(--shell-line,#303845);--soft:var(--shell-soft,#222834);--acc:var(--shell-accent,#84a2ff);--accfg:var(--shell-accent-text,#0b1020);--off:#6f7887;--ok:#35b56a;--wait:#f2b33d;--bad:#f0645c;color-scheme:dark}
+*{box-sizing:border-box}button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+.i{display:grid;place-items:center;flex:none}.i svg{display:block}
+:is(button,select,input,summary,[tabindex]):focus-visible{outline:2px solid var(--acc,#2f5fd0);outline-offset:2px}
+.b{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.b:hover:not(:disabled){border-color:var(--acc)}.b.main{background:var(--acc);border-color:var(--acc);color:var(--accfg)}.b.small{min-height:36px;padding:0 12px;font-size:.92em}
+.b.armed{background:var(--wait);border-color:var(--wait);color:#171107}`;
+  const END = `
+:host{display:inline-flex;flex:none;margin-left:auto;vertical-align:middle}
+.end{display:inline-flex;align-items:center;gap:2px;color:inherit}
+.ib{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:var(--shell-h,40px);height:var(--shell-h,40px);border-radius:10px;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ib::after{content:"";position:absolute;inset:calc((var(--shell-h,40px) - 44px)/2) 0}
+.ib:hover,.ib[aria-expanded=true]{background:rgba(127,127,127,.18)}.ib:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.me{margin-left:4px}.av{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font:700 15px/1 "Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.av.none{background:rgba(127,127,127,.35);color:inherit}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dot{position:absolute;right:calc(50% - 18px);bottom:calc(50% - 18px);width:12px;height:12px;border-radius:50%;background:var(--off);box-shadow:0 0 0 2px var(--shell-bar,var(--ring,#fff))}
+.d{--ring:#171b22}.dot.ok,.dot.busy{background:var(--ok)}.dot.wait{background:var(--wait)}.dot.bad{background:var(--bad)}.dot.busy{animation:p 1s ease-in-out infinite alternate}@keyframes p{to{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.dot.busy{animation:none}}`;
+  const LAYER = `
+:host{position:fixed;inset:0;z-index:2147481600;pointer-events:none}
+.shield{position:fixed;inset:0;pointer-events:auto}
+.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
+.mi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.mi:hover,.mi:focus-visible{background:var(--soft)}.mi[aria-disabled=true]{opacity:.45;cursor:default}.mi .t{flex:1;min-width:0;overflow-wrap:anywhere}.mi .t small{display:block;color:var(--mut);font-size:.85em}.mi .k{color:var(--mut);font-size:.85em;white-space:nowrap}.mi .i{width:20px;color:var(--acc)}
+@media (pointer:coarse){.mi .k{display:none}}
+.sep{height:1px;margin:6px 8px;background:var(--line)}.mh{padding:8px 12px 4px;color:var(--mut);font-size:.82em;font-weight:650}
+.who{width:min(320px,calc(100vw - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who .n{font-size:1.15em;font-weight:700;overflow-wrap:anywhere}.who .st{display:flex;align-items:baseline;gap:8px;margin:12px 0 14px;color:var(--mut)}.who .st i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.who .st .ok,.who .st .busy{background:var(--ok)}.who .st .wait{background:var(--wait)}.who .st .bad{background:var(--bad)}.who .btns{display:grid;gap:8px}`;
+  const PANEL = `
+:host{position:fixed;inset:0;z-index:2147481500;pointer-events:none}
+.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw - 16px));max-height:calc(100vh - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
+.p.sheet{inset:0;width:auto;max-height:none;border:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+.ph{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 6px 0 18px;border-bottom:1px solid var(--line)}.p.sheet .ph{padding-top:env(safe-area-inset-top)}
+.ph h2{flex:1;margin:0;font-size:1.12em;font-weight:700}.x{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;cursor:pointer}.x:hover{background:var(--soft)}
+.pb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 22px}`;
+  const ROWS = `
+section{padding:14px 0 4px}section+section{border-top:1px solid var(--line)}
+h3{margin:0 0 2px;font-size:1em;font-weight:700}.sn{margin:0 0 4px;color:var(--mut);font-size:.87em}
+.r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px 0;min-height:48px}.r .l{flex:1 1 9em;min-width:0}.r .l b{font-weight:600}.r .l small{display:block;color:var(--mut);font-size:.87em;overflow-wrap:anywhere}.r .c{flex:0 1 auto;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;max-width:100%}
+.r.wide .c{flex:1 1 100%;justify-content:flex-start}.r.note{min-height:0;padding:4px 0;color:var(--mut);font-size:.9em}
+.sw{all:unset;box-sizing:border-box;position:relative;flex:none;width:52px;height:30px;border-radius:99px;background:var(--off);cursor:pointer;transition:background .15s}.sw::before{content:"";position:absolute;inset:-7px -4px}.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.35);transition:left .15s}.sw[aria-checked=true]{background:var(--ok)}.sw[aria-checked=true]::after{left:25px}.sw:disabled{opacity:.45;cursor:default}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:100%}.seg button{all:unset;box-sizing:border-box;min-height:40px;padding:0 13px;display:grid;place-items:center;cursor:pointer;font-weight:500;font-size:.95em}.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--acc);color:var(--accfg);font-weight:650}.seg button:focus-visible{outline:2px solid var(--fg);outline-offset:-3px}
+select,input[type=text]{min-height:42px;max-width:100%;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.am{display:flex;align-items:center;gap:10px;flex:1 1 100%}.r.amount .c{flex:1 1 12em}.am input{flex:1;min-width:90px;height:32px;margin:0;accent-color:var(--acc)}.am output{min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
+.pk{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:42px;padding:0 6px 0 13px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}.pk span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk:hover{border-color:var(--acc)}
+.norm{margin:4px 0 8px}details.adv{border-top:1px solid var(--line);margin-top:8px}details.adv>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:52px;font-weight:700;cursor:pointer;color:var(--acc)}details.adv>summary::-webkit-details-marker{display:none}details.adv>summary .i{transition:transform .12s}details.adv[open]>summary .i{transform:rotate(90deg)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-size:.9em}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}`;
+  const AWAY = `
+:host{display:block}.w{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:min(60vh,420px);padding:24px;text-align:center;color:var(--fg);background:transparent}
+.w i{width:22px;height:22px;border-radius:50%;background:var(--off)}.w h2{margin:4px 0 0;font-size:1.35em;font-weight:700}.w p{margin:0;max-width:30em;color:var(--mut)}.w .b{margin-top:8px}
+.line{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--fg)}.line i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.line span{flex:1;min-width:0}`;
+
+  const dark = () => (O.dark !== undefined ? !!O.dark : L() ? L().dark : root.matchMedia("(prefers-color-scheme: dark)").matches);
+  const themed = new Set();   // every ".s" box on the page: light or dark with the look
+  function box(cls) { const e = h("div.s" + (cls ? "." + cls : "")); e.classList.toggle("d", dark()); themed.add(e); return e; }
+  const paint = () => { for (const e of themed) { if (e.isConnected || e.keep) e.classList.toggle("d", dark()); else themed.delete(e); } };
+  function layer(css, name) {
+    const host = h("div", { class: "shell-" + name }), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + css }), b);
+    // (its keys are its own: a page that takes Space or Enter on document must not take them from a control in here)
+    host.addEventListener("keydown", (e) => { if (e.key !== "Escape") e.stopPropagation(); });
+    (doc.fullscreenElement || doc.body).append(host);
+    return { host, sr, b };
+  }
+
+  // ---- who is at this browser, and how the PC is ----------------------------------------------------------------------
+  const hue = (s) => { let n = 0; for (const c of String(s)) n = (n * 31 + c.codePointAt(0)) % 360; return n; };
+  const KIND = { main: "Main admin", admin: "Admin", guest: "Guest" };
+  function account() {
+    const R = relay();
+    if (R && R.account) return R.account();
+    try { return JSON.parse(root.localStorage.getItem("relay-account") || "null"); } catch (e) { return null; }
+  }
+  const relay = () => O.relay || (O.cloud && O.cloud.R) || null;   // (R: the cloud kit's relay client)
+  const nameOf = (a) => (!a ? "" : a.kind === "guest" && !/\d/.test(a.name) && a.number ? "guest " + a.number : a.name);
+  function avatar(a, cls) {
+    const e = h("span.av" + (cls || ""));
+    if (!a) { e.classList.add("none"); e.append(icon("person", 20)); return e; }
+    e.style.setProperty("--hue", hue(a.id || a.name));
+    e.append(a.kind === "guest" ? "G" : (Array.from(String(nameOf(a)).trim())[0] || "?").toUpperCase());
+    const base = relay() && relay().base;
+    if (base && a.id) {
+      let v = ""; try { v = root.localStorage.getItem("relay-picture") || ""; } catch (x) {}
+      const img = new Image(); img.alt = ""; img.onload = () => { if (img.naturalWidth) e.append(img); };
+      img.src = `${base}/svc/files/picture/${encodeURIComponent(a.id)}?v=${encodeURIComponent(v)}`;
+    }
+    return e;
+  }
+  const pcName = () => { const R = relay(), n = R && R.pcName ? R.pcName() : ""; return n && n !== "your PC" ? n : "Jon's desktop"; };
+  // { tone: "ok" | "busy" | "wait" | "bad" | "off" | "", words }
+  function state() {
+    if (typeof O.state === "function") return O.state() || { tone: "", words: "" };
+    if (O.cloud && O.cloud.state) { const s = O.cloud.state; return { tone: s.tone || "off", words: (s.words || []).join(" ") }; }
+    const R = relay(), s = R && R.status ? R.status.state : "";
+    if (!R) return { tone: "", words: "" };
+    if (s === "connected" || s === "ready") return { tone: "ok", words: "Connected to " + pcName() };
+    if (s === "starting") return { tone: "busy", words: R.status.why || "Starting…" };
+    if (s === "off") return { tone: "off", words: away.words({ kind: "off", info: R.status.info }).head };
+    if (s === "offline") return { tone: "off", words: `Can't reach ${pcName()}.` };
+    if (s === "reload") return { tone: "wait", words: "This page is out of date: reload it." };
+    return R._me ? { tone: "ok", words: "Connected to " + pcName() } : { tone: "off", words: "Not connected yet" };
+  }
+  function openAccount() {
+    if (O.account) return O.account();
+    if (O.cloud && O.cloud.account) return O.cloud.account();
+    const live = root.location.href.startsWith(SITE) || /^https?:\/\/(127\.0\.0\.1|localhost)/.test(root.location.href);
+    const url = live ? new URL("../settings/account.html", root.location.href.split("#")[0]).href : SITE + "settings/account.html";
+    if (root.WindowKit) root.WindowKit.open(url, { title: "Account", name: "account", width: 440, height: 660 }); else root.open(url, "_blank", "noopener");
+  }
+  function whoCard(anchor) {
+    const a = account(), s = state();
+    const go = (words, main) => h("button.b" + (main ? ".main" : ""), { type: "button", text: words, on: { click: () => { closeMenu(); openAccount(); } } });
+    const card = h("div.who", null, h("div.top", null, avatar(a), h("div", null, h("div.n", { text: a ? nameOf(a) : "Not signed in" }), a && KIND[a.kind] ? h("div", { text: KIND[a.kind], style: "color:var(--mut);font-size:.9em" }) : null)),
+      s.words ? h("div.st", null, h("i." + (s.tone || "off")), h("span", { text: s.words })) : h("div", { style: "height:14px" }),
+      h("div.btns", null, !a ? go("Sign in", true) : a.kind === "guest" ? go("Set up user", true) : go("Account", true)));
+    popup(anchor, card);
+  }
+
+  // ---- menus --------------------------------------------------------------------------------------------------------
+  let open = null;   // { l, anchor }
+  function closeMenu(pressed) {
+    if (!open) return;
+    const m = open; open = null;
+    if (m.anchor && m.anchor.setAttribute) m.anchor.setAttribute("aria-expanded", "false");
+    if (m.stop) m.stop();
+    if (pressed) { m.panel.remove(); setTimeout(() => m.l.host.remove(), 1500); } else m.l.host.remove();
+    if (!pressed && m.back && m.back.focus) try { m.back.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function popup(anchor, content, at) {
+    const same = open && open.anchor === anchor;
+    closeMenu();
+    if (same) return null;
+    const l = layer(LAYER, "layer"), shield = h("div.shield"), panel = h("div.menu", { tabindex: "-1" }, content), eat = (e) => { e.preventDefault(); e.stopPropagation(); };
+    // the rule for every menu (Jon, 2026-11-12): a press beside it only closes it. The layer stays until that press's
+    // click has come and been stopped: a click goes to whatever is under the finger when it lifts.
+    shield.addEventListener("pointerdown", (e) => { eat(e); closeMenu(true); });
+    for (const t of ["pointerup", "mousedown", "touchstart"]) shield.addEventListener(t, eat, { passive: false });
+    shield.addEventListener("click", (e) => { eat(e); closeMenu(); l.host.remove(); });
+    shield.addEventListener("contextmenu", (e) => { eat(e); closeMenu(); l.host.remove(); });
+    l.b.append(shield, panel);
+    const place = () => {
+      const W = root.innerWidth, H = root.innerHeight, r = at ? { left: at.x, right: at.x, top: at.y, bottom: at.y } : anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
+      const w = panel.offsetWidth, hh = panel.offsetHeight, right = r.left + r.right > W;
+      panel.style.left = Math.max(8, Math.min(right ? r.right - w : r.left, W - w - 8)) + "px";
+      panel.style.top = Math.max(8, r.bottom + 6 + hh <= H - 8 ? r.bottom + 6 : r.top - hh - 6 >= 8 ? r.top - hh - 6 : H - hh - 8) + "px";
+    };
+    const key = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMenu(); return; }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const all = [...panel.querySelectorAll(".mi:not([aria-disabled=true]), button.b")], i = all.indexOf(l.sr.activeElement);
+      if (all.length) { e.preventDefault(); e.stopPropagation(); all[(i + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length].focus(); }
+    };
+    root.addEventListener("keydown", key, true);
+    root.addEventListener("resize", closeSoon);
+    const back = doc.activeElement;
+    open = { l, panel, anchor, back: back && back !== doc.body ? back : null, stop() { root.removeEventListener("keydown", key, true); root.removeEventListener("resize", closeSoon); } };
+    if (anchor && anchor.setAttribute) anchor.setAttribute("aria-expanded", "true");
+    place();
+    const first = panel.querySelector(".mi:not([aria-disabled=true]), button.b");
+    (first || panel).focus({ preventScroll: true });
+    return panel;
+  }
+  const closeSoon = () => closeMenu();
+  // items: { text, sub, key, on (a tick), off (cannot be used now), run }, "-" (a line), { head: "words" }; null is left out
+  function menu(anchor, items, at) {
+    const kids = [];
+    for (const it of (typeof items === "function" ? items() : items) || []) {
+      if (!it) continue;
+      if (it === "-") { if (kids.length && !kids[kids.length - 1].classList.contains("sep")) kids.push(h("div.sep")); continue; }
+      if (it.head) { kids.push(h("div.mh", { text: it.head })); continue; }
+      const tick = it.on !== undefined;
+      kids.push(h("button.mi", { type: "button", role: tick ? "menuitemcheckbox" : "menuitem", "aria-checked": tick ? String(!!it.on) : null, "aria-disabled": it.off ? "true" : null, title: typeof it.off === "string" ? it.off : null,
+        on: { click: () => { if (it.off) return; closeMenu(); if (it.run) it.run(); } } },
+      tick ? (it.on ? icon("tick", 18) : h("span.i")) : null, h("span.t", null, it.text, typeof it.off === "string" ? h("small", { text: it.off }) : it.sub ? h("small", { text: it.sub }) : null), it.key ? h("span.k", { text: it.key }) : null));
+    }
+    while (kids.length && kids[kids.length - 1].classList.contains("sep")) kids.pop();
+    const list = h("div", { role: "menu" }, kids);
+    return popup(anchor, list, at);
+  }
+
+  // ---- windows of the page itself: the settings, "Keys" -------------------------------------------------------------
+  // On a computer at the right, under the bar, open until closed (so a change is seen while it is made); on a phone a
+  // sheet over everything, and the phone's Back closes it (a step in the history that never stays behind).
+  let win = null;
+  function openWindow(title, body, o) {
+    o = o || {};
+    if (win) win.close();
+    const l = layer(PANEL + ROWS, "panel"), back = doc.activeElement;
+    const p = h("div.p", { role: "dialog", "aria-label": title, tabindex: "-1" }, h("div.ph", null, h("h2", { text: title }), h("button.x", { type: "button", "aria-label": "Close", title: "Close (Escape)", on: { click: () => me.close() } }, icon("close"))), h("div.pb", null, body));
+    l.b.append(p);
+    let step = false;
+    const place = () => {
+      const sheet = phone();
+      p.classList.toggle("sheet", sheet);
+      if (sheet) { p.style.cssText = ""; if (!step) try { root.history.pushState(Object.assign({}, root.history.state, { shellSheet: 1 }), ""); step = true; } catch (e) {} return; }
+      const a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom + 8 : 60, root.innerHeight - 260);
+      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? root.innerWidth - a.right - 40 : 8) + "px"; p.style.maxHeight = root.innerHeight - Math.max(8, top) - 8 + "px";
+    };
+    const pop = () => { if (step && !(root.history.state && root.history.state.shellSheet)) { step = false; me.close(); } };
+    const key = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !open && !(root.WindowKit && root.WindowKit.windows.length)) { e.preventDefault(); me.close(); } };
+    const me = win = {
+      el: p, title, close() {
+        if (win !== me) return;
+        win = null;
+        root.removeEventListener("resize", place); root.removeEventListener("popstate", pop); root.removeEventListener("keydown", key);
+        l.host.remove();
+        if (step && root.history.state && root.history.state.shellSheet) root.history.back();
+        if (o.anchor) o.anchor.setAttribute("aria-expanded", "false");
+        if (back && back.focus && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {}
+        if (o.onClose) o.onClose();
+      },
+    };
+    root.addEventListener("resize", place); root.addEventListener("popstate", pop); root.addEventListener("keydown", key);
+    if (o.anchor) o.anchor.setAttribute("aria-expanded", "true");
+    place();
+    p.focus({ preventScroll: true });
+    return me;
+  }
+
+  // ---- the settings ---------------------------------------------------------------------------------------------------
+  // A row: { kind, label, help, get(), set(v), when(), def }; kinds: switch, choice, amount, pick, button, text, note, custom.
+  let drawn = [];   // the rows on the screen: { sync() }
+  const val = (x, ...a) => (typeof x === "function" ? x(...a) : x);
+  function row(r) {
+    if (!r) return null;
+    if (r instanceof Node) return r;
+    if (typeof r === "string") r = { kind: "note", text: r };
+    const kind = r.kind || (r.options ? "choice" : r.max !== undefined ? "amount" : r.run ? "button" : r.el ? "custom" : "switch");
+    const small = h("small"), label = h("div.l", null, h("b", { text: val(r.label) || "" }), small), c = h("div.c");
+    const e = h("div.r." + kind + (r.wide ? ".wide" : ""), null, kind === "note" || (kind === "custom" && !r.label) ? null : label, c);
+    let sync = () => {};
+    const put = async (v) => { try { await r.set(v); } catch (x) { console.error(x); } refresh(); };
+    if (kind === "note") { e.replaceChildren(val(r.text)); sync = () => { e.textContent = val(r.text); }; }
+    else if (kind === "switch") {
+      const b = h("button.sw", { type: "button", role: "switch", "aria-label": val(r.label) });
+      b.addEventListener("click", () => put(b.getAttribute("aria-checked") !== "true"));
+      label.addEventListener("click", () => { if (!b.disabled) b.click(); });
+      c.append(b); sync = () => { b.setAttribute("aria-checked", String(!!r.get())); b.disabled = !!val(r.off); };
+    } else if (kind === "choice") {
+      const opts = val(r.options), short = !r.list && opts.length <= 4 && opts.reduce((n, o) => n + String(o[1]).length, 0) <= 38;
+      if (short) {
+        const seg = h("div.seg", { role: "group", "aria-label": val(r.label) }, opts.map(([v, words]) => { const b = h("button", { type: "button", text: words, on: { click: () => put(v) } }); b.v = v; return b; }));
+        c.append(seg); sync = () => { const now = r.get(); for (const b of seg.children) { b.setAttribute("aria-pressed", String(b.v === now)); b.disabled = !!val(r.off); } };
+      } else {
+        const s = h("select", { "aria-label": val(r.label) }, opts.map(([v, words], i) => h("option", { value: String(i), text: words })));
+        s.addEventListener("change", () => put(opts[Number(s.value)][0]));
+        c.append(s); sync = () => { s.value = String(opts.findIndex((o) => o[0] === r.get())); s.disabled = !!val(r.off); };
+      }
+    } else if (kind === "amount") {
+      const words = (v) => (r.show ? r.show(v) : v + (r.unit || "")), i = h("input", { type: "range", min: r.min, max: r.max, step: r.step || 1, "aria-label": val(r.label) }), o = h("output");
+      let mine = false;
+      i.addEventListener("input", () => { mine = true; o.textContent = words(Number(i.value)); if (r.live) r.set(Number(i.value)); });
+      i.addEventListener("change", () => { mine = false; put(Number(i.value)); });
+      c.append(h("div.am", null, i, o)); sync = () => { if (mine) return; i.value = r.get(); o.textContent = words(r.get()); i.disabled = !!val(r.off); };
+    } else if (kind === "pick") {
+      const t = h("span"), b = h("button.pk", { type: "button", on: { click: () => r.run(b) } }, t, icon("next", 18));
+      c.append(b); sync = () => { t.textContent = val(r.value) || "Choose…"; b.disabled = !!val(r.off); };
+    } else if (kind === "button") {
+      const b = h("button.b.small", { type: "button", text: val(r.text) || val(r.label) });
+      if (r.twice) twice(b, r.twice, () => { r.run(b); refresh(); }); else b.addEventListener("click", () => { r.run(b); refresh(); });
+      if (!r.text) label.querySelector("b").textContent = val(r.about) || "";
+      c.append(b); sync = () => { b.disabled = !!val(r.off); };
+    } else if (kind === "text") {
+      const i = h("input", { type: "text", "aria-label": val(r.label), placeholder: r.placeholder || "" });
+      i.addEventListener("change", () => put(i.value)); c.append(i); sync = () => { if (i.getRootNode().activeElement !== i) i.value = r.get() || ""; };
+    } else { const x = val(r.el); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
+    const all = () => { const help = val(r.help); small.textContent = help || ""; small.hidden = !help; e.hidden = r.when ? !r.when() : false; sync(); };
+    all();
+    drawn.push({ e, sync: all });
+    return e;
+  }
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function section(s) {
+    const rows = (val(s.rows) || []).filter(Boolean), e = h("section", { "data-part": s.title || "" }, s.title ? h("h3", { text: s.title }) : null, s.note ? h("p.sn", { text: s.note }) : null, rows.map(row));
+    const defs = rows.filter((r) => r.def !== undefined && r.set && r.get);
+    if (defs.length || s.reset) {
+      const b = h("button.b.small.norm", { type: "button", text: "Back to normal", on: { click: async () => { for (const r of defs) if (!same(r.get(), r.def)) await r.set(r.def); if (s.reset) await s.reset(); refresh(); } } });
+      e.append(b);
+      drawn.push({ e: b, sync: () => { b.hidden = !(s.changed ? s.changed() : defs.some((r) => (!r.when || r.when()) && !same(r.get(), r.def))); } });
+      drawn[drawn.length - 1].sync();
+    }
+    return e;
+  }
+  function lookPart() {
+    const rows = [];
+    if (O.light !== false && L()) rows.push({ kind: "choice", label: "Light or dark", options: [["auto", "Automatic"], ["light", "Light"], ["dark", "Dark"]], get: () => L().get().light, set: (v) => L().set({ light: v }), def: "auto" });
+    if (O.size && L()) rows.push({ kind: "amount", label: "Size of everything", min: L().SIZES[0], max: L().SIZES[1], step: 5, unit: "%", get: () => L().get().size, set: (v) => L().set({ size: v }), def: 100 });
+    const shared = rows.length;
+    rows.push(...(val(O.lookRows) || []));
+    return rows.length ? { title: "Look", note: shared ? (shared > 1 ? "Light or dark and the size count for all programs on this device." : "Light or dark counts for all programs on this device.") : "", rows } : null;
+  }
+  function debugPart() {
+    const facts = [["This program", `${O.name || doc.title} ${val(O.version) || (root.AppsKit && root.AppsKit.version ? root.AppsKit.version.own : "")}`.trim()], ["Apps kit", root.AppsKit ? root.AppsKit.VERSION : ""],
+      ["Signed in as", (() => { const a = account(); return a ? nameOf(a) + (KIND[a.kind] ? ` (${KIND[a.kind].toLowerCase()})` : "") : "nobody"; })()], ["State", state().words]].filter((f) => f[1]);
+    return { title: "Debug", rows: [h("dl", null, facts.map(([k, v]) => [h("dt", { text: k }), h("dd", { text: v })]))].concat(val(O.debug) || []) };
+  }
+  function body() {
+    drawn = [];
+    const own = (val(O.settings) || []).filter(Boolean), sound = O.sound ? (() => { const s = val(O.sound); return Array.isArray(s) ? { title: "Sound and voice", rows: s.filter((r) => !(r && r.advanced)), adv: s.filter((r) => r && r.advanced) } : s && s.rows ? Object.assign({ title: "Sound and voice" }, s) : null; })() : null;
+    const front = [lookPart(), sound, ...own.filter((s) => !s.advanced)].filter(Boolean), deep = [...(sound && sound.adv && sound.adv.length ? [{ title: "Sound and voice", rows: sound.adv }] : []), ...own.filter((s) => s.advanced), debugPart()];
+    return [front.map(section), h("details.adv", null, h("summary", null, icon("next", 18), "Advanced"), deep.map(section))];
+  }
+  function settings(part, anchor) {
+    if (win && win.isSettings && !part) { win.close(); return null; }
+    const a = anchor || gearOf(), w = openWindow("Settings", body(), { anchor: a });
+    w.isSettings = true;
+    if (part) { const e = [...w.el.querySelectorAll("[data-part]")].find((x) => x.dataset.part === part); if (e) { const d = e.closest("details"); if (d) d.open = true; e.scrollIntoView({ block: "start" }); } }
+    return w;
+  }
+  const gearOf = () => { for (const e of doc.querySelectorAll("shell-end")) if (e.offsetParent !== null || e.getClientRects().length) return e._gear; return null; };
+  function rowsElement(sections) {   // a page's own settings, in the page (the Settings program)
+    const host = h("div"), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + ROWS + ".s section:first-child{padding-top:0}" }), b);
+    b.append(...(Array.isArray(sections) && sections.length && (sections[0].rows || sections[0].title) ? sections : [{ rows: sections }]).map(section));
+    return host;
+  }
+
+  // ---- a second tap ----------------------------------------------------------------------------------------------------
+  function twice(btn, words, fn) {
+    const own = btn.textContent;
+    let until = 0, t = 0;
+    const calm = () => { until = 0; clearTimeout(t); btn.textContent = own; btn.classList.remove("armed"); };
+    btn.addEventListener("click", (e) => {
+      const now = Date.now();
+      if (now < until - 2500) return;   // (the second half of a double click)
+      if (now < until) { calm(); fn(e); return; }
+      until = now + 3000; btn.textContent = words; btn.classList.add("armed"); clearTimeout(t); t = setTimeout(calm, 3000);
+    });
+    return btn;
+  }
+
+  // ---- the PC is away, or may not be used -------------------------------------------------------------------------------
+  function away(where, o) {
+    o = o || {};
+    back(where);
+    const w = away.words(o), host = h("div", { class: "shell-away" }), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + AWAY }), b);
+    const btn = o.retry ? h("button.b" + (o.line ? ".small" : ""), { type: "button", text: "Try again", on: { click: async () => { btn.disabled = true; try { await o.retry(); } finally { btn.disabled = false; } } } }) : null;
+    // line: true = something is on the screen already and stays: one line above it
+    b.append(o.line ? h("div.line", { role: "status" }, h("i"), h("span", { text: w.head }), btn) : h("div.w", { role: "status" }, h("i"), h("h2", { text: w.head }), h("p", { text: w.text }), btn));
+    o.line ? where.prepend(host) : where.append(host);
+    return host;
+  }
+  // o: what relay-client answered ({ why, kind, info, status }), or nothing
+  away.words = (o) => {
+    o = o || {};
+    const pc = pcName(), self = o.retry === undefined && !o.waits ? "" : " Trying again by itself.";
+    if (o.kind === "offline" || root.navigator.onLine === false) return { head: "No internet here.", text: "This device is offline." + self };
+    if (o.kind === "off" && o.info && o.info.on === false) return { head: `PC Relay is switched off on ${pc}.`, text: "It is switched on at the computer." + self };
+    if (o.kind === "reload") return { head: "This page is out of date.", text: "Reload it." };
+    return { head: `Can't reach ${pc}.`, text: "It may be off or asleep, or there is no internet here." + self };
+  };
+  function back(where) { for (const e of [...where.children]) if (e.classList.contains("shell-away")) e.remove(); }
+  // need: "signin" (nobody is signed in), "right" (this person may not), "offer" (the PC does not offer it)
+  function gate(where, o) {
+    back(where);
+    const a = account(), what = o.program || O.name || "this", pc = pcName(), main = a && a.kind === "main";
+    const T = o.need === "signin" ? { head: `Sign in to use ${what}.`, text: "", btn: "Sign in" }
+      : o.need === "right" && !main ? { head: `${nameOf(a) || "You"} may not use ${what}.`, text: "Jon can allow it in Settings.", btn: "Switch user" }
+      : { head: `${what} is not running on ${pc}.`, text: main ? "It is not in PC Relay's list of programs, or it is switched off there (Settings, Programs)." : "Try again later.", btn: "" };
+    const host = h("div", { class: "shell-away" }), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + AWAY }), b);
+    b.append(h("div.w", { role: "status" }, h("h2", { text: T.head }), T.text ? h("p", { text: T.text }) : null, T.btn ? h("button.b.main", { type: "button", text: T.btn, on: { click: openAccount } }) : o.retry ? h("button.b", { type: "button", text: "Try again", on: { click: o.retry } }) : null));
+    where.append(host);
+    return host;
+  }
+
+  // ---- <shell-end> -----------------------------------------------------------------------------------------------------
+  const ends = new Set();
+  class End extends HTMLElement {
+    constructor() {
+      super();
+      const sr = this.attachShadow({ mode: "open" });
+      this._b = box("end"); this._b.keep = true;
+      this._more = h("button.ib.more", { type: "button", "aria-label": "More", title: "More", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => menu(this._more, O.more) } }, icon("more"));
+      this._gear = h("button.ib.gear", { type: "button", "aria-label": "Settings", title: "Settings", "aria-haspopup": "dialog", "aria-expanded": "false", on: { click: () => settings("", this._gear) } }, icon("gear"));
+      this._me = h("button.ib.me", { type: "button", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => whoCard(this._me) } });
+      this._b.append(this._more, this._gear, this._me);
+      sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + END }), this._b);
+      for (const t of ["keydown", "keypress", "keyup"]) sr.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
+    }
+    connectedCallback() { ends.add(this); this.draw(); }
+    disconnectedCallback() { ends.delete(this); }
+    draw() {
+      const a = account(), s = state(), items = O.more ? (typeof O.more === "function" ? null : O.more) : [];
+      this._more.hidden = !O.more || (items && !items.length);
+      this._gear.hidden = O.settings === false;
+      this._me.hidden = O.person === false;
+      const who = JSON.stringify([a, relay() && relay().base, (() => { try { return root.localStorage.getItem("relay-picture"); } catch (e) { return ""; } })()]);
+      if (who !== this._who) { this._who = who; for (const x of this._me.querySelectorAll(".av")) x.remove(); this._me.prepend(avatar(a)); }
+      let dot = this._me.querySelector(".dot");
+      if (!s.tone) { if (dot) dot.remove(); } else { if (!dot) this._me.append(dot = h("span.dot")); dot.className = "dot " + s.tone; }
+      const words = (a ? nameOf(a) : "Not signed in") + (s.words ? " · " + s.words : "");
+      this._me.title = words; this._me.setAttribute("aria-label", "You: " + words);
+    }
+  }
+
+  function refresh() {
+    paint();
+    for (const e of ends) e.draw();
+    drawn = drawn.filter((r) => r.e.isConnected || !r.e.parentNode);
+    for (const r of drawn) try { r.sync(); } catch (e) { console.error(e); }
+  }
+  function setup(o) {
+    O = Object.assign({}, O, o || {});
+    for (const off of relayOff) try { off(); } catch (e) {}
+    relayOff = [];
+    const R = relay();
+    if (R && R.on) relayOff.push(R.on("account", refresh), R.on("status", refresh));
+    if (O.cloud && O.cloud.on) { const off = O.cloud.on("state", refresh); if (typeof off === "function") relayOff.push(off); }
+    refresh();
+  }
+  root.addEventListener("storage", (e) => { if (e.key === "relay-picture" || e.key === "relay-account" || e.key === null) refresh(); });
+  if (L()) L().on(() => refresh());
+  root.addEventListener("online", refresh); root.addEventListener("offline", refresh);
+
+  const api = {
+    VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
+    account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+  };
+  const waiting = (stub && stub.q) || [];
+  root.Shell = stub ? Object.assign(stub, api) : api;
+  delete root.Shell.q;
+  if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
+  for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
+})(typeof window !== "undefined" ? window : globalThis);
+/* apps-button.js 1.68: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1083,7 +1822,7 @@ if (!window.WindowKit) {
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.61";
+  const VERSION = "1.68";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -1410,7 +2149,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   if (!href.startsWith(SITE) || !root.document || !root.customElements) { builtIn(); return; }
   try {
     const keep = root.document.createElement("style");
-    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}";
+    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}shell-end:not(:defined){display:inline-block;flex:none;margin-left:auto;width:128px;height:var(--shell-h,40px)}";
     (root.document.head || root.document.documentElement).appendChild(keep);
     const s = root.document.createElement("script");
     s.src = LIVE;
@@ -1843,9 +2582,10 @@ S.every = (ms, fn, wanted) => {
       }
       const shield = menuShield();
       document.body.append(shield, el);
-      const r = btn.getBoundingClientRect(), w = el.offsetWidth, hh = el.offsetHeight;
-      el.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - w - 8)) + "px";
-      el.style.top = (r.bottom + hh + 8 > innerHeight && r.top - hh - 6 > 0 ? r.top + scrollY - hh - 6 : r.bottom + scrollY + 6) + "px";
+      // (the places are measured on the screen; the page itself may be drawn larger or smaller: z, look.js)
+      const z = (window.CTLook && CTLook.size) || 1, r = btn.getBoundingClientRect(), m = el.getBoundingClientRect(), w = m.width, hh = m.height;
+      el.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - w - 8)) / z + "px";
+      el.style.top = (r.bottom + hh + 8 > innerHeight && r.top - hh - 6 > 0 ? r.top + scrollY - hh - 6 : r.bottom + scrollY + 6) / z + "px";
       btn.setAttribute("aria-expanded", "true");
       openMenu = { el, btn, shield };
       const first = el.querySelector("button:not(:disabled), input, select");
@@ -2289,7 +3029,7 @@ S.every = (ms, fn, wanted) => {
 
 </script>
 <script>
-S.VERSION = "2.0.48"; S.BUILT = "2026-12-22 4:10 AM";
+S.VERSION = "2.0.52"; S.BUILT = "2026-12-22 5:01 AM";
 S.acct.start();
 </script>
 </body>

@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="icons/apps-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/apps-32.png">
 <link rel="apple-touch-icon" href="icons/apps-180.png">
-<!-- The Apps menu (1.62, built 2026-12-22 4:17 AM). Written by Projects\app-kit\build.py from launcher.html and
+<!-- The Apps menu (1.68, built 2026-12-22 5:01 AM). Written by Projects\app-kit\build.py from launcher.html and
      programs.json: edit those, never this file. Each program's Apps button opens this page in a floating window
      (?app=<id> marks the program it came from). A tap goes to a program in the same tab (the whole tab, not this
      window); Ctrl+click, a middle click or a long press open it in a new tab, as links do. -->
@@ -62,6 +62,7 @@
   <section class="group now" style="--accent: 255, 210, 61" aria-labelledby="g-now">
     <h2 id="g-now">Current Projects</h2>
     <a class="app" data-id="reader" data-ver=".t" href="../reader/" target="_top"><img src="icons/reader-48.png" srcset="icons/reader-96.png 2x, icons/reader-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Book reader</b><span class="d">Reads books aloud with AI voices</span><span class="ver"></span></span></a>
+    <a class="app" data-id="voice-manager" data-ver=".t" href="../voice-manager/" target="_top"><img src="icons/voice-manager-48.png" srcset="icons/voice-manager-96.png 2x, icons/voice-manager-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Voice Manager</b><span class="d">Make voices and give them to the people of your books</span><span class="ver"></span></span></a>
     <a class="app" data-id="file-manager" data-ver=".t" href="../file-manager/" target="_top"><img src="icons/file-manager-48.png" srcset="icons/file-manager-96.png 2x, icons/file-manager-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Cloud File Manager</b><span class="d">Your files and the Shared Folder</span><span class="ver"></span></span></a>
     <a class="app" data-id="settings" data-ver=".t" href="../settings/" target="_top"><img src="icons/settings-48.png" srcset="icons/settings-96.png 2x, icons/settings-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Settings</b><span class="d">Your account, and the PC's settings</span><span class="ver"></span></span></a>
     <a class="app" data-id="text-editor" data-ver=".t" href="../text-editor/" target="_top"><img src="icons/text-editor-48.png" srcset="icons/text-editor-96.png 2x, icons/text-editor-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Text editor</b><span class="d">Write and change plain text files</span><span class="ver"></span></span></a>
@@ -95,7 +96,7 @@
     <h2 id="g-archived">Archived</h2>
     <a class="app" data-id="hyperwave" data-ver=".t" href="../hyperwave/" target="_top"><img src="icons/hyperwave-48.png" srcset="icons/hyperwave-96.png 2x, icons/hyperwave-144.png 3x" width="48" height="48" alt=""><span class="t"><b>HYPERWAVE Studio</b><span class="d">Experimental, no longer worked on</span><span class="ver"></span></span></a>
   </section>
-  <p class="foot"><a href="../" target="_top">The Cool tools front page</a><span>Apps 1.62</span></p>
+  <p class="foot"><a href="../" target="_top">The Cool tools front page</a><span>Apps 1.68</span></p>
 </main>
 <script>
 (function () {
@@ -160,7 +161,7 @@
     start();
     window.addEventListener("focus", () => setTimeout(start, 0), { once: true });
   }
-  window.APPS_MENU = { version: "1.62", here, framed };
+  window.APPS_MENU = { version: "1.68", here, framed };
   // Back from the account page (it goes back in this frame's history): the window's title is the menu's again.
   if (framed) post({ type: "title", text: "Apps" });
 })();
@@ -179,7 +180,9 @@
      instead (tests, the relay's own window on the local door).
    - Kept in this browser (localStorage, shared by every page of the site): "relay-pass" ({pass, device, at}) and
      "relay-account" ({id, name, kind, number, at}), so the name shows at once, even with the cloud off. Another tab's
-     sign-in, sign-out or change arrives as an "account" event.
+     sign-in, sign-out or change arrives as an "account" event. And "relay-mark" ({mark, at}; relay 3.6): the PC knows this
+     device by it. It stays after signing out (never delete it): somebody without a password signs in only on a device they
+     have used before. me() gets one for a browser that is signed in without; signIn() and setup() send it.
    - The pass goes in the X-Relay-Pass header (HTTP) or the WebSocket subprotocol "pass.<p>"; never in a URL.
    - When the PC says the pass is not valid any more (X-Relay-Info: pass-unknown, or the ping's pass "unknown"), the
      pass and the account are forgotten and "account" fires with null. me() forgets them only on a whole answer that
@@ -190,13 +193,14 @@
    const R = RelayClient.create({ app: "plan-cutter", log });
    await R.ping();                 // { ok, latency, info }
    R.account();                    // at once, from this browser: { id, name, kind, number } or null
-   await R.me();                   // from the PC: { ok, account, can, programs, network, limited }
+   await R.me();                   // from the PC: { ok, account, can, programs, network, limited, askPassword, guests, waiting }
    R.can("files.shared.change");  R.canUse("voice");      // from the last me()
    await R.accountsHere();         // { ok, accounts: [{ id, name, kind, number, picture, hasPassword }] }
-   await R.signIn(name, password); // { ok, kind, why, account }
+   await R.signIn(name, password); // { ok, kind, why, account, wait }   wait: seconds until the next try counts (kind
+                                   //   "wrong-password", "wait"); kind "asked": Jon was asked about this device
    await R.signOut();              // { ok }
    await R.guest();                // { ok, account }  (a guest for this browser; itself when it has an account)
-   await R.setup({ name, password });   // { ok, kind, why, account }
+   await R.setup({ name, password });   // { ok, kind, why, account }   kind "asked": the account waits for Jon's yes
    await R.update({ name, password });  // { ok, kind, why, account }   (password: null removes it)
    R.seen();                       // "this app is open" (call once a minute while the page is visible)
    R.on("account", fn);            // fn(account or null)
@@ -208,7 +212,7 @@
   "use strict";
   const VERSION = 3;
   const RECHECK_MS = 60000, ADDRESS_MS = 6000;
-  const PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
+  const MARK_KEY = "relay-mark", PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
   const trim = (u) => String(u || "").trim().replace(/\/+$/, "");
   const goodAddress = (a) =>
     /^https:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*(:\d{1,5})?$/i.test(a) ||
@@ -366,6 +370,14 @@
     _info(r, sent) { // every answer: the PC may say the pass is not valid any more
       const i = (r.headers && r.headers.get("X-Relay-Info")) || "";
       if (/pass-unknown/.test(i) && this._current(sent)) this._forget("the PC does not know it");
+    }
+    // the device's mark: kept when the PC gives one, in a yes and in a "Jon was asked" alike
+    _mark() { const r = json(MARK_KEY); return r && typeof r.mark === "string" ? r.mark : ""; }
+    _keepMark(d) { if (d && typeof d.mark === "string" && d.mark) store.set(MARK_KEY, JSON.stringify({ mark: d.mark, at: Date.now() })); }
+    async _getMark() { // a browser signed in since before there were marks
+      if (this._marking || this._mark() || !this._pass()) return;
+      this._marking = true;
+      try { const r = await this.api("mark", { method: "POST", json: {} }); if (r.ok && r.current && !this._mark()) this._keepMark(r.data); } finally { this._marking = false; }
     }
     account() { return shortAcct(json(ACCOUNT_KEY)); }
     signedIn() { return !!this._pass(); }
@@ -531,7 +543,9 @@
       // Only an answer that says so itself ({account: null}) ends the sign-in; anything else changes nothing.
       if (!r.data || typeof r.data !== "object" || !("account" in r.data)) return { ok: false, status: r.status, data: r.data, why: "the PC's answer could not be read: try again", kind: "network", current: r.current };
       const d = r.data;
-      const me = { account: shortAcct(d.account), can: d.can || [], programs: d.programs || [], network: d.network || "", limited: !!d.limited };
+      const me = { account: shortAcct(d.account), can: d.can || [], programs: d.programs || [], network: d.network || "", limited: !!d.limited,
+        askPassword: !!d.ask_password, guests: d.guests || "store", waiting: d.people_waiting || 0 };
+      if (d.account && r.current && !d.local) this._getMark().catch(() => {});
       this._me = me;
       if (!r.current) { /* still changing: nothing kept or forgotten from an answer about an older sign-in */ }
       else if (d.account && this._pass()) this._keep(undefined, d.account);
@@ -539,21 +553,26 @@
         this._forget(""); // (it clears _me: the PC no longer knows this browser's account)
         this._me = me;     // what the PC just said is true now: a plain visitor
       }
-      return { ok: true, account: d.account || null, can: me.can, programs: me.programs, network: me.network, limited: me.limited, local: !!d.local };
+      return { ok: true, account: d.account || null, can: me.can, programs: me.programs, network: me.network, limited: me.limited, local: !!d.local,
+        askPassword: me.askPassword, guests: me.guests, waiting: me.waiting };
     }
     async accountsHere() {
-      const r = await this.api("accounts/here");
+      const mark = this._mark();
+      let r = await this.api("accounts/here", mark ? { method: "POST", json: { mark } } : undefined);
+      if (r.status === 405) r = await this.api("accounts/here"); // (a relay before 3.6)
       return r.ok ? { ok: true, accounts: (r.data && r.data.accounts) || [], network: r.data && r.data.network } : r;
     }
     _signed(r) {
-      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status };
+      this._keepMark(r.data);
+      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status, wait: (r.data && r.data.wait) || 0 };
       const d = r.data || {};
+      if (d.asked) return { ok: false, kind: "asked", why: d.why || "", status: r.status, wait: 0 };
       if (d.pass) this._keep(d.pass, d.account); else if (d.account) this._keep(undefined, d.account);
       this._me = null;
       return { ok: true, kind: "", why: "", account: d.account || null };
     }
     async signIn(name, password) {
-      return this._signed(await this.api("signin", { method: "POST", json: { name: String(name || ""), password: password == null ? "" : String(password) } }));
+      return this._signed(await this.api("signin", { method: "POST", json: { name: String(name || ""), password: password == null ? "" : String(password), mark: this._mark() || undefined } }));
     }
     async signOut() {
       const had = this._pass();
@@ -566,7 +585,7 @@
     async guest() { return this._signed(await this.api("guest", { method: "POST" })); }
     async setup(o) {
       o = o || {};
-      const body = { name: String(o.name || "") };
+      const body = { name: String(o.name || ""), mark: this._mark() || undefined };
       if (o.password) body.password = String(o.password);
       return this._signed(await this.api("setup", { method: "POST", json: body }));
     }
@@ -712,7 +731,7 @@
 })();
 </script>
 <script>
-/* versions.js 1.62: each program's version, the date it was last built and how long ago that was, under its line
+/* versions.js 1.68: each program's version, the date it was last built and how long ago that was, under its line
    on the Cool tools front page and in the Apps menu. ONE source: Projects\app-kit\versions.js (built into the menu;
    published as https://jonnystokes.github.io/cooltools/apps/versions.js, which the front page loads).
 

@@ -1,0 +1,101 @@
+<script>/* app-kit look.js 1.68 */
+(function (root) {
+  "use strict";
+  if (root.CTLook || !root.document) return;
+  const KEY = "ct-look", doc = root.document, html = doc.documentElement, subs = new Set();
+  const real = root.matchMedia ? root.matchMedia.bind(root) : null;
+  const device = real ? real("(prefers-color-scheme: dark)") : { matches: false };
+  const SIZES = [70, 150];
+  let now = read();
+  function read() {
+    let j = null;
+    try { j = JSON.parse(root.localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const light = j && (j.light === "light" || j.light === "dark") ? j.light : "auto", n = j && Number(j.size);
+    return { light, size: n >= SIZES[0] && n <= SIZES[1] ? Math.round(n) : 100 };
+  }
+  const meta = () => { const m = doc.querySelector('meta[name="color-scheme"]'), w = m ? m.content.toLowerCase().split(/[\s,]+/) : []; return { dark: w.includes("dark"), light: w.includes("light") }; };
+  const only = () => { const m = meta(); return m.dark && !m.light ? "dark" : m.light && !m.dark ? "light" : ""; };
+  const late = !!doc.body, own = () => late && html.hasAttribute("data-theme"), light = () => (own() ? "auto" : now.light);
+  const isDark = () => { const o = only(); return o ? o === "dark" : light() === "auto" ? !!device.matches : now.light === "dark"; };
+
+  const lists = [];
+  if (real) {
+    root.matchMedia = function (q) {
+      const m = /^\s*\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)\s*$/i.exec(String(q));
+      if (!m) return real(q);
+      const want = m[1].toLowerCase() === "dark", fns = new Set();
+      const list = {
+        media: String(q), onchange: null, get matches() { return isDark() === want; },
+        addEventListener(t, fn) { if (t === "change" && fn) fns.add(fn); }, removeEventListener(t, fn) { fns.delete(fn); },
+        addListener(fn) { if (fn) fns.add(fn); }, removeListener(fn) { fns.delete(fn); }, dispatchEvent() { return true; },
+        _tell() { const e = { matches: list.matches, media: list.media, type: "change" }; for (const fn of [...fns, list.onchange]) if (fn) try { typeof fn === "function" ? fn.call(list, e) : fn.handleEvent(e); } catch (x) { console.error(x); } },
+      };
+      lists.push(list);
+      return list;
+    };
+  }
+
+  const was = new Map();   // rule -> its own words
+  const YES = "(min-width: 0px)", NO = "(max-width: 0px)", ASK = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi;
+  function rules(list, dark) {
+    for (const r of list) {
+      if (r.media && r.cssRules) {
+        const words = was.has(r) ? was.get(r) : r.media.mediaText;
+        if (/prefers-color-scheme/i.test(words)) {
+          was.set(r, words);
+          const text = light() === "auto" ? words : words.replace(ASK, (_, w) => ((w.toLowerCase() === "dark") === dark ? YES : NO));
+          if (r.media.mediaText !== text) r.media.mediaText = text;
+        }
+      }
+      if (r.cssRules && r.cssRules.length) rules(r.cssRules, dark);
+    }
+  }
+  function sheets(where, dark) { for (const s of [...where.styleSheets, ...(where.adoptedStyleSheets || [])]) { let l = null; try { l = s.cssRules; } catch (e) {} if (l) rules(l, dark); } }
+  function apply() {
+    const dark = isDark();
+    html.dataset.look = dark ? "dark" : "light";
+    html.style.setProperty("--ct-size", String(now.size / 100));
+    if (only()) return;
+    html.style.removeProperty("color-scheme");
+    if (light() !== "auto" || was.size) sheets(doc, dark);
+    if (light() !== "auto") {
+      const m = meta(), cs = root.getComputedStyle(html).colorScheme || "";
+      if ((m.dark && m.light && cs === "normal") || (/\blight\b/.test(cs) && /\bdark\b/.test(cs))) html.style.setProperty("color-scheme", now.light);
+    }
+  }
+  let told = "";
+  function changed() {
+    apply();
+    const key = JSON.stringify([isDark(), now]);
+    if (key === told) return;
+    const darkWas = told ? JSON.parse(told)[0] : null;
+    told = key;
+    if (darkWas !== isDark()) for (const l of lists) l._tell();
+    for (const fn of subs) try { fn(api.get()); } catch (e) { console.error(e); }
+  }
+  const api = root.CTLook = {
+    KEY, SIZES,
+    get: () => ({ light: now.light, size: now.size, dark: isDark() }),
+    get dark() { return isDark(); },
+    get size() { return now.size / 100; },
+    set(o) {
+      const next = Object.assign({}, now, o || {});
+      try { if (next.light === "auto" && next.size === 100) root.localStorage.removeItem(KEY); else root.localStorage.setItem(KEY, JSON.stringify({ light: next.light, size: next.size })); } catch (e) {}
+      now = { light: next.light === "light" || next.light === "dark" ? next.light : "auto", size: Math.max(SIZES[0], Math.min(SIZES[1], Math.round(Number(next.size) || 100))) };
+      changed();
+    },
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    apply,
+  };
+  apply();
+  told = JSON.stringify([isDark(), now]);
+  root.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) { now = read(); changed(); } });   // another tab
+  if (device.addEventListener) device.addEventListener("change", changed);
+  doc.addEventListener("visibilitychange", () => { if (!doc.hidden) changed(); });   // (a page in the background hears of a change late or never)
+  if (root.MutationObserver) new MutationObserver((list) => {
+    if (light() === "auto") return;
+    for (const m of list) for (const n of m.addedNodes) if (n.nodeName === "STYLE" || n.nodeName === "LINK") { if (n.nodeName === "LINK") n.addEventListener("load", apply); apply(); return; }
+  }).observe(doc.head || html, { childList: true, subtree: true });
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", () => { if (light() !== "auto") apply(); });
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
