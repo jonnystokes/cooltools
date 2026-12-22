@@ -746,13 +746,13 @@
     }
     async _last(name) { // this is what was open last: said here, and to the cloud
       const me = this._owner(), said = me + SEP + lower(name);
-      if (this._lastSaid === said) return;
-      this._lastSaid = said;
+      if (this._lastSaid === said && (this._lastSent || !me || !this._reach)) return;
+      this._lastSaid = said; this._lastSent = false;
       const mark = { key: this._key(me, "") + "last", name, at: Date.now(), sent: false };
       await soft(this._dev.put("marks", mark));
       if (!me || !this._reach) return;
       const r = await this.R.call("files", `app/${this.app}/last`, { method: "PUT", json: { name, at: mark.at }, timeout: 15000 });
-      if (r.ok) { mark.sent = true; await soft(this._dev.put("marks", mark)); }
+      if (r.ok) { this._lastSent = mark.sent = true; await soft(this._dev.put("marks", mark)); }
     }
     async _trim(owner) { // the browser keeps the newest few documents that are safe in the cloud, and everything that is not
       const recs = (await soft(this._dev.docs(this.app, owner), [])).filter((r) => !r.kept).sort((a, b) => b.at - a.at);
@@ -812,7 +812,7 @@
       await this.start();
       const r = this._reach ? await this._push(doc) : { kind: "later" };
       const up = r.kind === "saved" || r.kind === "same";
-      if (!up && w.ok) this._persist();
+      if (!up && w.ok) { this._persist(); this._last(doc.name); } // (only on this device so far: opened again after a reload all the same)
       if (!up && !w.ok) { this._set({ unsaved: true }); this._refused(); } // neither the cloud nor this browser has it
       await this._count();
       if (!up) this._later();
@@ -846,7 +846,7 @@
           const m = meta(doc);
           if (m.owner === undefined) m.owner = kit._owner();
           const rec = kit._rec(doc, m, "", 0);
-          if (kit._dev.putNow(rec, data)) { m.rev = rec.rev; m.done = ++m.seq; m.cur = { rec, data, ok: true, keepalive: true }; kit._remember(doc); }
+          if (kit._dev.putNow(rec, data)) { m.rev = rec.rev; m.done = ++m.seq; m.cur = { rec, data, ok: true, keepalive: true }; kit._remember(doc); kit._last(doc.name); }
           kit.save(doc, data);
         },
       };
@@ -963,7 +963,7 @@
         } else if (!r.ok && isLater(r)) this._down(r.why);
       }
       if (!mark || !mark.name) return null;
-      this._lastSaid = me + SEP + lower(mark.name);
+      this._lastSaid = me + SEP + lower(mark.name); this._lastSent = !!mark.sent;
       return this.openDoc(mark.name);
     }
     // openDoc: one of this person's documents, by its name (as list() gives them). Or null.
@@ -1203,7 +1203,9 @@
         let parts = [], got = 0, since = Date.now(), tries = 0;
         // the rest of it, after a break (a phone in a tunnel): from the byte where it stopped, while it is still the same file
         const rest = async () => {
-          const r = await this.R.fetch("files", (o.version ? "version/" : "file/") + id, { cache: "no-store", signal: o.signal, headers: { Range: `bytes=${got}-` } });
+          const ac = new AbortController(), stop = () => ac.abort(), late = setTimeout(stop, 8000); // no answer: the browser took another of its dead connections, the next try takes the next
+          if (o.signal) o.signal.addEventListener("abort", stop);
+          const r = await this.R.fetch("files", (o.version ? "version/" : "file/") + id, { cache: "no-store", signal: ac.signal, headers: { Range: `bytes=${got}-` } }).finally(() => clearTimeout(late));
           if (!r.ok) throw Object.assign(new Error(r.status === 404 ? W.fileGone : "The PC does not answer."), { over: r.status === 404 });
           if (versionOf(r.headers.get("ETag")) !== ref.version) throw Object.assign(new Error(W.fileChanged), { kind: "changed", over: true });
           if (r.status !== 206) { parts = []; got = 0; }
