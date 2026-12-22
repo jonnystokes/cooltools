@@ -82,8 +82,6 @@
     ".text",
     ".md",
     ".markdown",
-    ".csv",
-    ".tsv",
     ".log",
     ".ini",
     ".cfg",
@@ -95,6 +93,8 @@
     ".vtt"
    ],
    "opens": [
+    ".csv",
+    ".tsv",
     ".json",
     ".xml",
     ".html",
@@ -144,17 +144,20 @@
    "short": "View, sort, filter and edit tables",
    "about": "Opens CSV and spreadsheet files, shows them as tables you can sort, filter, tidy and calculate on, with formulas that find themselves as you type. Saves back as CSV, Excel or JSON.",
    "source": "Projects\\table-reader",
-   "extensions": [],
-   "opens": [
+   "extensions": [
     ".csv",
     ".tsv",
     ".xlsx",
     ".xls",
-    ".ods",
+    ".xlsm",
+    ".xlsb",
+    ".ods"
+   ],
+   "opens": [
     ".json",
+    ".jsonl",
     ".md",
-    ".txt",
-    ".tablestate"
+    ".txt"
    ]
   },
   {
