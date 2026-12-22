@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1173 and 2026-12-22 1:50 PM appear. -->
+     Book reader V1.0.1180 and 2026-12-22 2:02 PM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1173</title>
+<title>Book reader V1.0.1180</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1173";
-  window.APP_BUILT = "2026-12-22 1:50 PM";
-  window.APP_NOTE = "Every book has a number: copy it with a touch, type it anywhere, a place inside a book too (12b ch 40 p 7)";
+  window.APP_VERSION = "Book reader V1.0.1180";
+  window.APP_BUILT = "2026-12-22 2:02 PM";
+  window.APP_NOTE = "A copy of your books on your PC for the AIs there (pc book); a voice's number in the cast; kit 2.6.1";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1352,7 +1352,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
   <span class="herechip" id="herechip"></span>
-  <div class="verbar" data-v="Book reader V1.0.1173" data-at="1797976205771" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1180" data-at="1797976936158" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1670,6 +1670,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
     speed: 1,                      // Playback speed (Voice tab): the finished sound faster or slower, pitch kept; 1 = real time
     volume: 1,                     // 0..1 (shown as a percentage)
     readTitle: true,               // say the chapter title first
+    bookOnPC: true,                // a copy of each book on the person's PC, for "pc book" and AI projects (bookpc.js); only where that program may be used
     continueChapters: true,        // keep reading into the next chapter
     theme: "auto",                 // "auto" (follows the device: Jon's F1, 2026-11-08, for new users), "light" or "dark"; a device set up before keeps "light" (LAYOUT below)
     textSize: 100,                 // the book text, % of normal (20 px); 50..250
@@ -9450,11 +9451,13 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
 
    - Nothing happens until the page calls something: no background traffic of its own (seen() is the page's call).
    - The PC's address: read from relay.json beside the programs ("../relay.json" from a program's page, or
-     opts.addressFile), fresh before the first connection and again after a failed one (at most once a minute).
+     opts.addressFile), fresh before the first connection and again after a failed one (at most once a minute). The
+     last address read is kept in this browser ("relay-address"): a page that starts while the line is away begins with
+     it, and reads the file again every few seconds until it comes; the file always wins.
      {"address": "https://..."}; http only for 127.0.0.1 and localhost (the stage). No address is built in: if the file
      cannot be read the cloud is simply off, with a plain reason (status "off", where.why). opts.base names the address
      instead (tests, the relay's own window on the local door).
-   - Kept in this browser (localStorage, shared by every page of the site): "relay-pass" ({pass, device, at}) and
+   - Kept in this browser (localStorage, shared by every page of the site): "relay-address", "relay-pass" ({pass, device, at}) and
      "relay-account" ({id, name, kind, number, at}), so the name shows at once, even with the cloud off. Another tab's
      sign-in, sign-out or change arrives as an "account" event. And "relay-mark" ({mark, at}; relay 3.6): the PC knows this
      device by it. It stays after signing out (never delete it): somebody without a password signs in only on a device they
@@ -9488,7 +9491,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
 (function (root) {
   "use strict";
   const VERSION = 3;
-  const RECHECK_MS = 60000, ADDRESS_MS = 6000;
+  const RECHECK_MS = 60000, ADDRESS_MS = 6000, AGAIN_MS = 4000, BEGIN_MS = 1500, ADDRESS_KEY = "relay-address";
   const MARK_KEY = "relay-mark", PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
   const trim = (u) => String(u || "").trim().replace(/\/+$/, "");
   const goodAddress = (a) =>
@@ -9560,14 +9563,28 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     async _ready() {
       if (this.given) return;
       const w = this.where.from;
-      if (w === "unread" || (w === "none" && Date.now() - this._readAt >= RECHECK_MS)) await this._read();
+      if (w === "file") return;
+      const due = w === "unread" || Date.now() - this._readAt >= AGAIN_MS;
+      if (this.base) { if (due) this._read(); return; }                  // (the kept address works meanwhile)
+      if (!due && !this._job) return;
+      const kept = this._kept();
+      if (!kept) { if (due || this._job) await this._read(); return; }
+      let timer = 0;
+      await Promise.race([this._read(), new Promise((go) => { timer = setTimeout(go, BEGIN_MS); })]);
+      clearTimeout(timer);
+      if (!this.base && !this.given && this.where.from === "unread") this._useKept(kept, "still reading " + this._fileUrl()); // a slow line: begin with it
     }
+    _kept() {
+      const k = json(ADDRESS_KEY);
+      return k && !Array.isArray(k) && k.file === this._fileUrl() && goodAddress(k.url) ? k.url : "";
+    }
+    _useKept(url, why) { this.base = url; this.where = { url, from: "kept", why }; }
     _read() {
       if (!this._job) this._job = this._readNow().finally(() => { this._job = null; });
       return this._job;
     }
     async _recheck() {
-      if (this.given || this._job || Date.now() - this._readAt < RECHECK_MS) return false;
+      if (this.given || this._job || Date.now() - this._readAt < (this.where.from === "file" ? RECHECK_MS : AGAIN_MS)) return false;
       const was = this.base;
       await this._read();
       return this.base !== was;
@@ -9576,10 +9593,11 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       this._readAt = Date.now();
       const file = this._fileUrl(), was = this.where;
       const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ADDRESS_MS);
-      let why = "";
+      let why = "", away = true; // away: no answer from the site at all (an answer that says "there is none" counts)
       try {
         const sep = file.includes("?") ? "&" : "?";
         const r = await fetch(`${file}${sep}t=${Date.now()}`, { cache: "no-store", credentials: "omit", signal: ac.signal });
+        away = r.status >= 500;
         if (!r.ok) throw new Error(`the site answered ${r.status}`);
         const j = await r.json().catch(() => null);
         const a = trim(j && j.address);
@@ -9587,6 +9605,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
         if (this.given) return;
         this.base = a;
         this.where = { url: a, from: "file", why: "" };
+        store.set(ADDRESS_KEY, JSON.stringify({ file, url: a, at: Date.now() }));
         if (was.url !== a) this._note(`the PC's address: ${a} (from ${file})`, false);
         return;
       } catch (e) {
@@ -9596,6 +9615,13 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
           : String((e && e.message) || e);
       } finally { clearTimeout(timer); }
       if (this.given || was.from === "file") return; // read fine earlier in this page's life: that address stays
+      const kept = away ? this._kept() : "";
+      if (kept) {
+        if (this.where.from !== "kept") this._note(`the PC's address (${file}) could not be read (${why}): the last one is used, ${kept}`, false);
+        this._useKept(kept, why);
+        return;
+      }
+      if (!away) store.set(ADDRESS_KEY, "");
       const text = `the PC's address (${file}) could not be read (${why}): the cloud is off`;
       this.base = "";
       this.where = { url: "", from: "none", why: text };
@@ -9645,6 +9671,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     // the pass sent is still the one kept.
     _current(sent) { return sent === this._pass(); }
     _info(r, sent) { // every answer: the PC may say the pass is not valid any more
+      this._heard = Date.now();
       const i = (r.headers && r.headers.get("X-Relay-Info")) || "";
       if (/pass-unknown/.test(i) && this._current(sent)) this._forget("the PC does not know it");
     }
@@ -9776,6 +9803,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     // ---- the light check ----
     async ping(timeoutMs) {
       timeoutMs = timeoutMs || 8000;
+      const was = this.status.state;
       this._set("checking", { why: "checking the connection…" });
       await this._ready();
       if (!this.base) { const why = this.where.why || "the cloud is off"; this._set("off", { why }); return { ok: false, why, kind: "off" }; }
@@ -9800,9 +9828,12 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       } catch (err) {
         clearTimeout(timer);
         if (await this._recheck()) return this.ping(timeoutMs);
-        const why = netWhy(err, timeoutMs);
+        const why = netWhy(err, timeoutMs), kind = netKind(err);
+        // a phone with one bar stands still for seconds: one check that takes too long is "slow", not "offline", while the PC was
+        // heard a moment ago. The next check, a second later (watch), decides. (2026-12-22, test/slow.test.mjs)
+        if (kind === "timeout" && was === "connected" && Date.now() - (this._heard || 0) < 25000) { this._set("connected", { why: "the connection is slow", slow: true, info: this.info, latency: this.latency }); return { ok: false, slow: true, why, kind }; }
         this._set("offline", { why });
-        return { ok: false, why, kind: netKind(err) };
+        return { ok: false, why, kind };
       } finally { clearTimeout(timer); }
     }
     service(id) { return ((this.info && this.info.services) || []).find((s) => s.id === id) || null; }
@@ -19810,7 +19841,7 @@ function zhG2PLib() {
     const keep = hooks.keepBehind || KEEP_BEHIND_SEC;
     const gone = S.entries.filter((x) => x !== e && x.end < e.start - keep);
     if (gone.length) { S.entries = S.entries.filter((x) => !gone.includes(x)); for (const x of gone) emit("dropped", x); }
-    S.cur = e; S.last = e; S.parked = false;
+    S.cur = e; S.last = e; S.parked = false; e.out = true;
     audio.src = e.url;
     apply();
     if (off > 0) audio.addEventListener("loadedmetadata", () => { try { if (S.cur === e) audio.currentTime = off; } catch (x) {} }, { once: true });
@@ -19823,10 +19854,14 @@ function zhG2PLib() {
     emit("blocked", e);
   }
 
+  // Clips that went in before anything was played (behind Showtime's curtain): the first of them, not heard yet. (2026-12-22: they counted as nothing, so the curtain never opened, or the reading
+  // was "finished" before its first word.)
+  const unheard = () => (S.mode === "clips" && !S.cur ? S.entries.find((e) => e.run === S.run && !e.out) : null) || null;
   function play() {
     if (!audio) return;
     S.playing = true;
     timer(true);
+    if (S.mode === "clips" && !S.cur && !S.parkAt && unheard()) { load(unheard(), 0); return; }
     if (S.mode === "clips" && !S.cur) { S.parked = true; return; }   // the next entry (or the one asked for) starts it
     audio.play().then(() => { S.started = true; }, blocked);
   }
@@ -19871,7 +19906,7 @@ function zhG2PLib() {
       if (!ms || ms.readyState !== "open") return;
       const end = () => { try { if (ms.readyState === "open") ms.endOfStream(); } catch (e) {} };
       if (sb && sb.updating) sb.addEventListener("updateend", end, { once: true }); else end();
-    } else if (!S.cur) emit("ended");
+    } else if (!S.cur && !unheard()) emit("ended");
   }
 
   // Stop: everything goes; the element is left empty. (Blob URLs belong to the caller.)
@@ -19924,7 +19959,7 @@ function zhG2PLib() {
   // Seconds of sound ready beyond the playhead.
   function ahead() {
     if (S.mode === "stream") return S.parked ? 0 : Math.max(0, bufferedEnd() - audio.currentTime);
-    if (!S.cur) return 0;
+    if (!S.cur) { if (S.parked || !unheard()) return 0; let s = 0; for (const e of S.entries) if (e.run === S.run && !e.out) s += e.dur; return s; }
     let s = Math.max(0, S.cur.dur - audio.currentTime);
     for (let n = S.entries.indexOf(S.cur) + 1; n < S.entries.length && S.entries[n].run === S.run; n++) s += S.entries[n].dur;
     return s;
@@ -25246,11 +25281,11 @@ function zhG2PLib() {
     Reading: ["volume", "textSize", "uiSize", "theme", "readTitle", "continueChapters", "wordHighlight", "screenAwake", "backgroundPlay", "keepAlive", "keepAliveIdle"],
     Voice: ["useMyPC", "pcVoice", "pcChip", "pcSteps", "pcPickedAt", "voice", "pace", "speed", "langVoice", "castMode", "castStart", "castMan", "castWoman", "castNarrator", "acting", "castThoughts", "castMarks", "castAI", "castModel", "runOn", "precision", "steps", "readAhead", "readAheadUnit", "holdOnScroll"].concat(LISTEN_KEYS),
     Text: ["skipWatermarks", "watermarkRules", "spelling", "capsAsWords", "numbersToWords", "joinShort"],
-    Storage: ["offline"],
+    Storage: ["offline", "bookOnPC"],
     Debug: ["detailedMarks", "logTypesOff"].concat(LISTEN_KEYS),
   };
   const LABELS = {
-    skipWatermarks: "Skip website junk", watermarkRules: "Watermark rules", speed: "Playback speed", volume: "Volume", readTitle: "Read chapter titles",
+    bookOnPC: "My books on the PC too", skipWatermarks: "Skip website junk", watermarkRules: "Watermark rules", speed: "Playback speed", volume: "Volume", readTitle: "Read chapter titles",
     continueChapters: "Keep reading into the next chapter", theme: "Theme", textSize: "Text size", uiSize: "Button size", spelling: "Say these words differently",
     capsAsWords: "Read CAPITALS as normal words", numbersToWords: "Say numbers as words", joinShort: "Read short lines together", voice: "Voice", runOn: "Runs on",
     precision: "Quality", pace: "Talking speed", steps: "Steps", readAhead: "Read ahead", readAheadUnit: "Read ahead", wordHighlight: "Highlight the word being read",
@@ -25264,7 +25299,7 @@ function zhG2PLib() {
   // Saved and applied the moment they change (Jon, 2026-10-20). Everything else a tab owns waits for Apply. The PC's
   // own voice (pcVoice, pcChip, pcSteps) too: nothing is checked or downloaded on this device for it, and a row of the
   // speed check is used the moment it is tapped (plan 5: "Tap a row to use it").
-  const LIVE = ["theme", "textSize", "uiSize", "speed", "pace", "volume", "readTitle", "continueChapters", "wordHighlight", "holdOnScroll", "keepAlive", "keepAliveIdle", "screenAwake", "detailedMarks", "logTypesOff", "readAhead", "readAheadUnit", "pcVoice", "pcChip", "pcSteps", "pcPickedAt",
+  const LIVE = ["bookOnPC", "theme", "textSize", "uiSize", "speed", "pace", "volume", "readTitle", "continueChapters", "wordHighlight", "holdOnScroll", "keepAlive", "keepAliveIdle", "screenAwake", "detailedMarks", "logTypesOff", "readAhead", "readAheadUnit", "pcVoice", "pcChip", "pcSteps", "pcPickedAt",
     "castMode", "castStart", "castMan", "castWoman", "castNarrator", "acting", "castThoughts", "castMarks", "castAI", "castModel",   // Narrator Experimental (cast.js): nothing to download on its own
     "langVoice"];   // Other languages (2026-12-20): saved at once like the kit's; the voice downloads at its first piece, its size said on the row
   const HEAVY = new Set(Object.values(OWNS).flat().filter((n) => !LIVE.includes(n)));
@@ -27731,6 +27766,70 @@ But little Zizz, who had never once been surprised in his life, was staring at t
 })();
 </script>
 <script>
+// bookpc.js: a copy of each book on the person's PC (pc-book\book.mjs, "pc book"), so that programs and AIs there can read it by its
+// number ("pc book 12b ch 40"): sent once, in the background, again only what an Update changed; and how far the person has read (what is
+// found beyond that is never shown unasked). Only for who may use that program (the main admin until he opens it to more), only while the PC is
+// there, not over mobile data. Setting bookOnPC. What was sent is remembered here (localStorage br1-pcbook: { <book's ref>: "<updated>|<title>" }).
+//   BOOKPC.sync(why) -> Promise<number of parts sent> · BOOKPC.state { busy, left, said } · hooks: the tests
+(function () {
+  const g = globalThis, KEY = (g.APP_KEY || "br1") + "-pcbook", PER = 100, hooks = { call: null, wait: 20000, rest: 60 }, st = { busy: false, left: 0, said: "", read: "", quiet: 0 };
+  const call = (path, o) => (hooks.call ? hooks.call(path, o) : PCRELAY.client().call("book", path, Object.assign({ timeout: 60000 }, o)));
+  const may = () => SETTINGS.get("bookOnPC") && !!BOOK.row && !BOOK.row.temp && !BOOK.quick && (!!hooks.call || !!(g.CLOUD && CLOUD.on && CLOUD.canUse("book")));
+  const cheap = () => { const c = navigator.connection; return !(c && (c.saveData || c.type === "cellular")); };
+  const sent = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } };
+  const keep = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
+  const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+  const hex = (b) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, "0")).join("");
+  const zip = async (t) => new Response(new Blob([t]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer();
+  const mark = (row) => `${row.updated || 0}|${BOOKID.of(row.id)}|${row.title}`;
+  async function part(k) { const l = await BOOK.some(k * PER, PER); return l.map((r) => [r.c, r.text.map(String)]); }
+  async function sync(why) {
+    if (st.busy || !may() || !cheap() || !BOOK.row.idref || Date.now() < st.quiet) return 0;
+    const row = BOOK.row, id = BOOK.current, ref = row.idref, m = mark(row), here = () => BOOK.current === id && may();
+    if (sent()[ref] === m) return 0;
+    st.busy = true;
+    let n = 0;
+    try {
+      const count = BOOK.count, index = [], hashes = [], t0 = Date.now();
+      for (let k = 0; k * PER < count; k++) {
+        const l = await part(k);
+        if (!here()) return n;
+        l.forEach(([c, paras], j) => { const e = BOOK.info(k * PER + j); index.push([c, (e && e.title) || "", paras.reduce((s, p) => s + p.split(/\s+/).length, 0)]); });
+        hashes.push(hex(await crypto.subtle.digest("SHA-1", new TextEncoder().encode(JSON.stringify(l)))).slice(0, 16));
+        await nap(hooks.rest);
+      }
+      const p = BOOK.pos(), r = await call(`books/${ref}`, { method: "PUT", json: { title: row.title, num: BOOKID.of(id), numbered: BOOK.numbered, updated: row.updated || 0, added: row.added || 0, author: row.author || "", lang: row.lang || row.found || "", index, hashes, read: p ? { c: p.c, p: p.p || 0 } : null } });
+      if (!r.ok) { st.quiet = Date.now() + 600000; const t = r.why || `error ${r.status}`; if (t !== st.said) { st.said = t; log("book", `the copy of "${row.title}" on your PC: not now (${t})`); } return 0; }
+      st.said = "";
+      const need = (r.data && r.data.need) || []; st.left = need.length;
+      for (const k of need) {
+        if (!here() || !cheap()) return n;
+        const a = await call(`books/${ref}/text/${k}`, { method: "PUT", headers: { "Content-Type": "application/gzip" }, body: await zip(JSON.stringify(await part(k))) });
+        if (!a.ok) throw new Error(a.why || `error ${a.status}`);
+        n++; st.left--; await nap(hooks.rest);
+      }
+      const all = sent(); all[ref] = m; keep(all);
+      log("book", `${BOOKID.of(id) || "new"} "${row.title}" is on your PC too ("pc book"): ${n ? `${n} part${n === 1 ? "" : "s"} sent` : "nothing had changed"} in ${((Date.now() - t0) / 1000).toFixed(0)} s (${why})`);
+    } catch (e) { st.quiet = Date.now() + 300000; log("book", `the copy of "${row.title}" on your PC was not finished: ${e.message}; it goes on later`); }
+    finally { st.busy = false; st.left = 0; }
+    return n;
+  }
+  // How far: told when another chapter is read, at most once a minute.
+  let readT = 0;
+  function read() { clearTimeout(readT); readT = setTimeout(() => { const p = BOOK.pos(), row = BOOK.row; if (!p || !may() || !row.idref || !sent()[row.idref]) return; const k = `${row.idref}:${p.c}`; if (k === st.read) return; st.read = k; call(`books/${row.idref}/read`, { method: "POST", json: { c: p.c, p: p.p || 0 } }).catch(() => {}); }, hooks.wait * 3); }
+  let t = 0;
+  const soon = (why) => { clearTimeout(t); t = setTimeout(() => sync(why).catch((e) => log("error", "the copy of a book on the PC", e)), hooks.wait); };
+  function start() {
+    READER.onChange((what) => { if (what === "book") soon("opened"); else if (what === "books" || what === "added") soon("the Library changed"); else if (what === "chapter") read(); });
+    BOOKID.onChange(() => soon("its number came"));
+    if (g.CLOUD && CLOUD.kit) { let on = false; CLOUD.kit.on("state", (s) => { const now = s.cloud === "on"; if (now && !on) { st.quiet = 0; soon("the PC is there"); } on = now; }); }
+    SETTINGS.onChange((names) => { if (names.includes("bookOnPC")) soon("switched on"); });
+    soon("the start");
+  }
+  g.BOOKPC = { start, sync, hooks, get may() { return may(); }, get state() { return Object.assign({}, st); } };
+})();
+</script>
+<script>
 // bookmarks.js: bookmarks with a word of your own (2026-12-22). A book has one reading place, which moves; a bookmark stays. Set
 // with "Bookmark here" in the Index (the paragraph marked as the place) or Shift + B; listed at the top of the Index: a tap goes there, the
 // pencil changes the words, the bin takes it away (with Undo). A small ribbon marks the paragraph. Kept in this browser
@@ -27954,6 +28053,8 @@ But little Zizz, who had never once been surprised in his life, was staring at t
 
   // ---- Storage: the downloaded voices, Never download --------------------------------------------------
   function storage(body) {
+    // A copy of each book on the PC (bookpc.js): only for who may use that program there.
+    if (globalThis.CLOUD && CLOUD.canUse("book")) { const s = BOOKPC.state; body.appendChild(U.toggle("bookOnPC", "My books on the PC too", `A copy of each book you open goes to your PC, so that the AIs there can read it by its number.${s.busy ? ` Sending${s.left ? `: ${s.left} parts left` : ""}…` : ""}`)); }
     body.appendChild(storedRow());
     const t = U.toggle("offline", "Never download", "Voices come only from an offline package.");
     if (navigator.onLine === false) t.querySelector(".slab").appendChild(h("div", "swhy", "No internet right now: nothing downloads either way."));
@@ -30261,6 +30362,7 @@ But little Zizz, who had never once been surprised in his life, was staring at t
     CASTAI.start();                         // the AI on the PC that reads ahead (castai.js)
     CASTSYNC.start();                       // the same people and voices on every device, and in the Voice Manager (castsync.js)
     BOOKID.start();                         // the books' ID numbers, and a number in the address (ids.js)
+    BOOKPC.start();                         // a copy of each book on the PC, for the programs and AIs there (bookpc.js)
     FOLLOW.start();                         // the place in each book and a few settings follow the signed-in person (follow.js)
     // A saved voice that this build no longer offers moved to the nearest kept one at load (settings.js MOVES, Jon's
     // plan 7, 21-24): said once, here and in the log, never a silent switch (the record holds the new voice now).
