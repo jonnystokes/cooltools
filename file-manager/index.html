@@ -270,6 +270,15 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 .dialog .d-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 .dialog .d-check { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--text); font-size: 13.5px; }
 
+/* the earlier versions of a file (ops.js versions) */
+.vers .ver { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 9px 0; border-bottom: 1px solid var(--line-2); }
+.vers .ver:last-child { border-bottom: 0; }
+.vers .ver-text { flex: 1 1 11em; min-width: 0; }
+.vers .ver-text b { display: block; }
+.vers .ver-text small { font-size: 13px; }
+.vers .btn.small { height: 36px; font-size: 14px; }
+.vers .btn.small.bare { width: 36px; padding: 0; }
+
 .toasts { position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%); z-index: 70; display: flex; flex-direction: column; gap: 8px; align-items: center; width: min(560px, calc(100vw / var(--ct-size, 1) - 24px)); pointer-events: none; }
 .toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px 11px 16px; border-radius: 12px; background: #1f2633; color: #f1f4fa; box-shadow: var(--shadow-lg); animation: pop .16s ease-out; }
 @media (prefers-color-scheme: dark) { .toast { background: #e8ecf6; color: #121826; } }
@@ -475,7 +484,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 }
 
 </style>
-<script>/* app-kit look.js 1.69 */
+<script>/* app-kit look.js 1.76 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -623,7 +632,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1"/></symbol>
 </svg>
-<div id="app" class="app" data-build="V2.0.107">
+<div id="app" class="app" data-build="V2.0.109">
   <header class="top">
     <div class="top-row">
       <!-- The Apps button (Projectspp-kit, WEB-APP-CONVENTIONS.md): top left, before everything, its separator built in;
@@ -660,7 +669,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 </div>
 <input type="file" id="pick-files" multiple hidden>
 <input type="file" id="pick-folder" webkitdirectory multiple hidden>
-<script>window.FM_BUILD = { version: "V2.0.107", built: "2026-12-22 5:21 AM", at: 1797945688344, note: "the bar and the menus every program shares: More, Settings and the circle at the right; Back, Upload, New; light or dark and the size of everything; one's own words when the PC is away" };</script>
+<script>window.FM_BUILD = { version: "V2.0.109", built: "2026-12-22 11:25 AM", at: 1797967534420, note: "earlier versions of a file: look, bring back; the trash has no rows for them" };</script>
 <script>
 // ---- relay-client.js ----
 /* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
@@ -702,6 +711,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
    R.on("account", fn);            // fn(account or null)
    R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
    await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
+   await R.link("home-link", "api/...", "clip.mp4");   // { ok, url }: for <video src>: read in pieces, no sign-in to send
    R.call, R.fetch, R.url, R.ws, R.open, R.pcName, R.address, R.watch     // as in relay-client 2
 */
 (function (root) {
@@ -984,6 +994,13 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
         this._recheck().catch(() => {});
         return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
       } finally { clearTimeout(timer); }
+    }
+    // link: an address for one file of a program that the browser reads by itself, in pieces: <video src>, <audio src>, a
+    // download (relay 3.7). path as in url(); name: what the file is called. { ok, url, until, why, kind }. It is this
+    // person's on this device, for 12 hours after its last use; when it has ended (the video's "error"), ask again.
+    async link(service, path, name) {
+      const r = await this.api("link", { method: "POST", json: { path: `/svc/${service}/${String(path || "").replace(/^\/+/, "")}`, name: name || "" } });
+      return r.ok ? { ok: true, url: this.base + r.data.url, until: r.data.until, why: "", kind: "" } : { ok: false, url: "", until: 0, why: r.why, kind: r.kind };
     }
     // ---- the light check ----
     async ping(timeoutMs) {
@@ -1486,7 +1503,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps-button.js ----
-/* apps-button.js 1.69, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.76, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1655,6 +1672,8 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
      Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
+     Shell.look()                     the part Look, for a page that shows it among its own (Settings, This device)
      Shell.refresh()                  something shown here changed (the state, a setting)
    Before this file has come the page's copy of the loader keeps the calls and hands them over (apps-loader.js). */
 (function (root) {
@@ -1714,16 +1733,16 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:
   const LAYER = `
 :host{position:fixed;inset:0;z-index:2147481600;pointer-events:none}
 .shield{position:fixed;inset:0;pointer-events:auto}
-.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
+.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw / var(--z,1) - 16px));max-height:calc(100vh / var(--z,1) - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
 .mi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border-radius:8px;cursor:pointer;touch-action:manipulation}
 .mi:hover,.mi:focus-visible{background:var(--soft)}.mi[aria-disabled=true]{opacity:.45;cursor:default}.mi .t{flex:1;min-width:0;overflow-wrap:anywhere}.mi .t small{display:block;color:var(--mut);font-size:.85em}.mi .k{color:var(--mut);font-size:.85em;white-space:nowrap}.mi .i{width:20px;color:var(--acc)}
 @media (pointer:coarse){.mi .k{display:none}}
 .sep{height:1px;margin:6px 8px;background:var(--line)}.mh{padding:8px 12px 4px;color:var(--mut);font-size:.82em;font-weight:650}
-.who{width:min(320px,calc(100vw - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who{width:min(320px,calc(100vw / var(--z,1) - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .who .n{font-size:1.15em;font-weight:700;overflow-wrap:anywhere}.who .st{display:flex;align-items:baseline;gap:8px;margin:12px 0 14px;color:var(--mut)}.who .st i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.who .st .ok,.who .st .busy{background:var(--ok)}.who .st .wait{background:var(--wait)}.who .st .bad{background:var(--bad)}.who .btns{display:grid;gap:8px}`;
   const PANEL = `
 :host{position:fixed;inset:0;z-index:2147481500;pointer-events:none}
-.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw - 16px));max-height:calc(100vh - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
+.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw / var(--z,1) - 16px));max-height:calc(100vh / var(--z,1) - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
 .p.sheet{inset:0;width:auto;max-height:none;border:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
 .ph{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 6px 0 18px;border-bottom:1px solid var(--line)}.p.sheet .ph{padding-top:env(safe-area-inset-top)}
 .ph h2{flex:1;margin:0;font-size:1.12em;font-weight:700}.x{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;cursor:pointer}.x:hover{background:var(--soft)}
@@ -1755,8 +1774,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     // (its keys are its own: a page that takes Space or Enter on document must not take them from a control in here)
     host.addEventListener("keydown", (e) => { if (e.key !== "Escape") e.stopPropagation(); });
     (doc.fullscreenElement || doc.body).append(host);
+    b.style.setProperty("--z", String(zoomAt(host)));
     return { host, sr, b };
   }
+  // A page that zooms its body ("Size of everything") zooms these layers too: what is measured on the screen
+  // (getBoundingClientRect, innerWidth, a pointer's place) is divided by it before it becomes a place in here.
+  const zoomAt = (e) => (e && e.currentCSSZoom) || parseFloat(root.getComputedStyle(doc.body).zoom) || 1;
 
   // ---- who is at this browser, and how the PC is ----------------------------------------------------------------------
   const hue = (s) => { let n = 0; for (const c of String(s)) n = (n * 31 + c.codePointAt(0)) % 360; return n; };
@@ -1834,7 +1857,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     shield.addEventListener("contextmenu", (e) => { eat(e); closeMenu(); l.host.remove(); });
     l.b.append(shield, panel);
     const place = () => {
-      const W = root.innerWidth, H = root.innerHeight, r = at ? { left: at.x, right: at.x, top: at.y, bottom: at.y } : anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
+      const z = zoomAt(l.host), W = root.innerWidth / z, H = root.innerHeight / z, m = anchor && anchor.getBoundingClientRect && !at ? anchor.getBoundingClientRect() : null;
+      const r = at ? { left: at.x / z, right: at.x / z, top: at.y / z, bottom: at.y / z } : m ? { left: m.left / z, right: m.right / z, top: m.top / z, bottom: m.bottom / z } : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
       const w = panel.offsetWidth, hh = panel.offsetHeight, right = r.left + r.right > W;
       panel.style.left = Math.max(8, Math.min(right ? r.right - w : r.left, W - w - 8)) + "px";
       panel.style.top = Math.max(8, r.bottom + 6 + hh <= H - 8 ? r.bottom + 6 : r.top - hh - 6 >= 8 ? r.top - hh - 6 : H - hh - 8) + "px";
@@ -1888,13 +1912,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       const sheet = phone();
       p.classList.toggle("sheet", sheet);
       if (sheet) { p.style.cssText = ""; if (!step) try { root.history.pushState(Object.assign({}, root.history.state, { shellSheet: 1 }), ""); step = true; } catch (e) {} return; }
-      const a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom + 8 : 60, root.innerHeight - 260);
-      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? root.innerWidth - a.right - 40 : 8) + "px"; p.style.maxHeight = root.innerHeight - Math.max(8, top) - 8 + "px";
+      const z = zoomAt(l.host), W = root.innerWidth / z, H = root.innerHeight / z, a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom / z + 8 : 60, H - 260);
+      l.b.style.setProperty("--z", String(z));
+      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? W - a.right / z - 40 : 8) + "px"; p.style.maxHeight = H - Math.max(8, top) - 8 + "px";
     };
     const pop = () => { if (step && !(root.history.state && root.history.state.shellSheet)) { step = false; me.close(); } };
     const key = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !open && !(root.WindowKit && root.WindowKit.windows.length)) { e.preventDefault(); me.close(); } };
     const me = win = {
-      el: p, title, close() {
+      el: p, title, place, close() {
         if (win !== me) return;
         win = null;
         root.removeEventListener("resize", place); root.removeEventListener("popstate", pop); root.removeEventListener("keydown", key);
@@ -1958,7 +1983,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     } else if (kind === "text") {
       const i = h("input", { type: "text", "aria-label": val(r.label), placeholder: r.placeholder || "" });
       i.addEventListener("change", () => put(i.value)); c.append(i); sync = () => { if (i.getRootNode().activeElement !== i) i.value = r.get() || ""; };
-    } else { const x = val(r.el); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
+    } else { const x = val(r.el); if (r.css) c.append(Object.assign(doc.createElement("style"), { textContent: r.css })); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
     const all = () => { const help = val(r.help); small.textContent = help || ""; small.hidden = !help; e.hidden = r.when ? !r.when() : false; sync(); };
     all();
     drawn.push({ e, sync: all });
@@ -2092,6 +2117,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 
   function refresh() {
     paint();
+    if (win && !phone()) win.place();
     for (const e of ends) e.draw();
     drawn = drawn.filter((r) => r.e.isConnected || !r.e.parentNode);
     for (const r of drawn) try { r.sync(); } catch (e) { console.error(e); }
@@ -2123,12 +2149,21 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     try {
       if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
       if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
-      const r = await root.fetch(pcAt.replace(/\/+$/, "") + "/relay/" + path, { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + (path[0] === "/" ? path : "/relay/" + path), { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
         headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
       let d = {};
       try { d = await r.json(); } catch (e) {}
       return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
     } catch (e) { return null; }
+  }
+  // Has the main admin muted notifications here or everywhere (the bell in Home Link; Settings, Notifications)? A page that
+  // rings by itself asks this first. No answer, another person, no Home Link: not muted.
+  async function quiet() {
+    const a = account();
+    if (!a || a.kind !== "main") return false;
+    const r = await Promise.race([ask("/svc/home-link/api/notify"), new Promise((f) => setTimeout(() => f(null), 2500))]);
+    const m = (r && r.ok && r.d.mute) || {}, on = (k) => !!k && (m[k] === true || m[k] > Date.now() / 1000);
+    return on("all") || on(r && r.d && r.d.here);
   }
   async function visit() {
     const a = account();
@@ -2183,19 +2218,29 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     l.b.append(h("div.shade", null, card));
     (phone() ? card : inp).focus({ preventScroll: true });
   }
+  // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
+  function used() {
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    const b = doc.querySelector("apps-button[app]"), id = O.app || (b && b.getAttribute("app")) || "";
+    if (framed || !id || !root.location.href.startsWith(SITE)) return;
+    const all = kept("ct-used");
+    all[id] = Date.now();
+    keep("ct-used", Object.fromEntries(Object.entries(all).filter(([, t]) => Number(t) > 0).sort((a, b) => b[1] - a[1]).slice(0, 40)));
+  }
+  if (root.location && root.location.href.startsWith(SITE)) { if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", used); else used(); }
   if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
 
   const api = {
-    VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
-    account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+    VERSION, look: lookPart, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
+    account: openAccount, quiet, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
-  root.Shell = stub ? Object.assign(stub, api) : api;
+  root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
   delete root.Shell.q;
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.69: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.76: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -2232,7 +2277,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.69";
+  const VERSION = "1.76";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -2654,6 +2699,8 @@ FM.dotExt = (name) => { const e = FM.ext(name); return e ? "." + e : ""; };
 // Whose files: "maria's files", "James' files".
 FM.owned = (name) => `${name}${/s$/i.test(name) ? "'" : "'s"} files`;
 
+// Is the files program on the PC at least this version ("3.7")? A page may be newer than the PC's program for a while.
+FM.has = (v) => { const a = String((FM.S && FM.S.version) || "0").split(".").map(Number), b = v.split(".").map(Number); return a[0] !== b[0] ? a[0] > b[0] : (a[1] || 0) >= (b[1] || 0); };
 FM.uid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
 FM.sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 FM.cmpName = (a, b) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" });
@@ -3653,7 +3700,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     me: { account: null },   // the browser's account: { id, name, kind, number }, or null for a visitor
     rights: { shared: false, private: false, everyone: false },   // from the PC: change the Shared Folder, see private things, Users and Guests
     writable: false,         // this person may change things in the folder shown (the PC's word)
-    version: "", storage: null, trashBytes: 0,   // the files program's version; { bytes, low, limit }; the trash's size
+    version: "", storage: null, trashBytes: 0, trashVersions: null,   // the files program's version; { bytes, low, limit }; the trash's size
     conn: { state: "wait", why: "Connecting…" },
     pick: null, picking: null,   // a program is choosing (pick.js): its request, the hand-over
     loading: false, refreshing: false, error: null,
@@ -3766,7 +3813,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   FM.parentPath = parentPath;
   const fromText = (it) => it.from || topName();
   function subLine(it) {
-    if (S.view === "trash") return `From ${fromText(it)} · ${FM.when(it.deleted)}${S.rights.everyone && it.by_name ? " · by " + it.by_name : ""}`;
+    if (S.view === "trash") return `From ${fromText(it)} · ${FM.when(it.deleted)}${it.versions ? ` · with ${FM.plural(it.versions, "earlier version")}` : ""}${S.rights.everyone && it.by_name ? " · by " + it.by_name : ""}`;
     if (it.locked) return "Private";
     if (WAYS[it.kind]) return WAYS[it.kind];
     if (it.unreadable) return "The PC cannot read this folder";
@@ -3844,7 +3891,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     el.append(check, signFor(it), name, h("span.sub", { text: subLine(it) }));
     if (S.view === "trash") {
       const who = S.rights.everyone && it.by_name ? ` · by ${it.by_name}` : "";
-      el.append(h("span.from", { text: fromText(it), title: fromText(it) }), h("span.size", { text: it.dir ? `${FM.plural(it.files || 0, "file")} · ${FM.size(it.size)}` : FM.size(it.size) }), h("span.when", { text: FM.when(it.deleted) + who }), h("span"));
+      el.append(h("span.from", { text: fromText(it) + (it.versions ? ` · with ${FM.plural(it.versions, "earlier version")}` : ""), title: fromText(it) }), h("span.size", { text: it.dir ? `${FM.plural(it.files || 0, "file")} · ${FM.size(it.size)}` : FM.size(it.size) }), h("span.when", { text: FM.when(it.deleted) + who }), h("span"));
       return el;
     }
     if (S.view === "search") el.append(h("span.from", { text: parentPath(it), title: parentPath(it) }));
@@ -3935,6 +3982,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     // a new person's own files: only the ways in are there yet
     if (items.length && items.every((i) => WAYS[i.kind]) && S.view === "folder" && S.writable && !S.pick && !S.loading)
       frag.append(h("div.list-hint", { text: "Nothing of yours is here yet. Press Upload to add files." }));
+    const tv = S.view === "trash" && !S.loading && S.trashVersions;
+    if (tv && tv.items) frag.append(h("div.list-hint", { text: `Beside this, ${FM.plural(tv.items, "earlier version")} of ${FM.plural(tv.files, "file")} ${tv.items === 1 ? "is" : "are"} kept: ${FM.size(tv.bytes)}. You find them in each file's menu.` }));
     list.replaceChildren(frag);
     if (shown.box) { drawRows(top); list.scrollTop = top; drawRows(); }
     else { list.scrollTop = top; FM.thumbs.attach(list); }
@@ -4139,7 +4188,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     } else if (S.view === "trash") {
       kids.push(n && phone ? count() : backBtn());
       if (n) kids.push(tb("restore", "restore", "Restore", { primary: true }), tb("purge", "trash", "Delete forever", { danger: true }));
-      else kids.push(tb("empty", "trash", "Empty trash", { disabled: !S.items.length, danger: true }));
+      else kids.push(tb("empty", "trash", "Empty trash", { disabled: !S.items.length && !(S.trashVersions && S.trashVersions.items), danger: true }));
       if (!phone) { kids.push(h("span.grow")); if (n) kids.push(countEnd()); kids.push(refreshBtn()); }
     } else if (S.clip) {
       // something is picked up to move or copy: go to the folder, then Paste here
@@ -4445,15 +4494,15 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
 
   // ---- questions ------------------------------------------------------------------------------------------
-  async function askConflicts(conflicts, where, merge) {
+  async function askConflicts(conflicts, where, merge, save) { // save: files from this device, over the ones there
     const n = conflicts.length, both = (c) => !!(c.dir && c.existing && c.existing.dir), dirs = conflicts.filter(both).length;
     const isNow = (c) => (c.existing ? (c.existing.dir ? "a folder" : `${FM.size(c.existing.size)}, ${FM.when(c.existing.mtime)}`) : "");
     const rows = conflicts.map((c) => FM.h("div", null, FM.h("b", { text: c.name || c.path }), FM.h("span.d-meta", { text: c.existing ? `  (there now: ${isNow(c)})` : "" })));
     const one = conflicts[0], can = !!merge && dirs > 0;
     const body = n === 1
       ? both(one) ? [`${where ? `“${where}” has` : "That folder has"} a folder with this name.`, can ? "Put together: everything of both in one folder; files of the same name are both kept. Replace: the whole folder there, with all that is in it, goes into the trash." : "Replace: the whole folder there, with all that is in it, goes into the trash."]
-        : [`${where ? `“${where}” has` : "That folder has"} ${one.existing && one.existing.dir ? "a folder" : "a file"} with this name${isNow(one) && !one.existing.dir ? ` (${isNow(one)})` : ""}. A replaced one goes into the trash.`]
-      : [`${where ? `“${where}” has` : "That folder has"} ${n} things with the same name. A replaced one goes into the trash${dirs ? ", a folder with all that is in it" : ""}.`];
+        : [`${where ? `“${where}” has` : "That folder has"} ${one.existing && one.existing.dir ? "a folder" : "a file"} with this name${isNow(one) && !one.existing.dir ? ` (${isNow(one)})` : ""}. ${save && FM.has("3.7") && !(one.existing && one.existing.dir) ? "Replace: the one there stays as an earlier version of it." : "A replaced one goes into the trash."}`]
+      : [`${where ? `“${where}” has` : "That folder has"} ${n} things with the same name. ${save && FM.has("3.7") && !dirs ? "Replaced ones stay as earlier versions" : "A replaced one goes into the trash"}${dirs ? ", a folder with all that is in it" : ""}.`];
     const actions = [{ text: "Cancel", value: false }, { text: "Skip", value: "skip" }, { text: "Replace", value: "replace" }, { text: "Keep both", value: "keep" }];
     if (can) actions.push({ text: n === 1 ? "Put together" : "Put folders together", value: "merge", title: n > 1 ? "Files of the same name are both kept" : null });
     actions[actions.length - 1].primary = true; // the answer that loses nothing
@@ -4775,14 +4824,62 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       if (ok.length) toast(`Deleted ${FM.plural(ok.length, "item")} for good.`);
     } catch (e) { fail(e, "Nothing was deleted", { action: "delete-forever", items }); }
   }
+  // ---- the earlier versions of a file (files 3.7.0): what each save over it replaced ---------------------------------------
+  async function versions(it) {
+    let r = null, dlg = null;
+    const low = (ms) => FM.when(ms).replace(/^(Today|Yesterday)/, (w) => w.toLowerCase());
+    const list = FM.h("div.vers", null, FM.h("p", { text: "Looking…" }));
+    const link = (v, inline) => FM.api.json("POST", "ticket", { json: { version: v.tid, inline } }).then((t) => FM.api.client.url("files", t.url));
+    const wrong = (e, what) => fail(e, what, { action: "versions", items: [it] });
+    const btn = (icon, text, act, bare) => { const b = FM.h("button.btn.small" + (bare ? ".bare" : ""), { type: "button", title: bare ? text : null, "aria-label": bare ? text : null }, icon ? FM.icon(icon) : null, bare ? null : FM.h("span", { text })); b.addEventListener("click", () => act(b)); return b; };
+    const look = async (v) => { try { tab(await link(v, true), it.name); } catch (e) { wrong(e, "It could not be opened"); } };
+    const save = async (v) => { try { FM.navigateDownload(await link(v, false)); } catch (e) { wrong(e, "It could not be downloaded"); } };
+    const back = async (v, base) => {
+      const b = await FM.api.post("version/back", { tid: v.tid, base });
+      reload();
+      return b;
+    };
+    const bring = async (v) => {
+      try {
+        const b = await back(v, r.item.version);
+        if (dlg) dlg.close();
+        toast(`“${it.name}” is as it was ${low(v.modified)} again. What was there is kept as an earlier version.`, { action: () => back({ tid: b.replaced }, b.item.version).then(() => toast(`“${it.name}” is as it was.`), (e) => wrong(e, "It could not be put back")) });
+      } catch (e) {
+        if (e.status === 409 && e.code === "changed") { toast(`“${it.name}” was changed meanwhile. The list is up to date now: choose again.`, { bad: true, ms: 8000 }); return draw(); }
+        wrong(e, "It could not be brought back");
+      }
+    };
+    const drop = async (v) => {
+      if (!(await FM.ui.confirm("Delete this version for good?", [`“${it.name}” as it was ${low(v.modified)} (${FM.size(v.size)}). This cannot be undone.`], "Delete for good", { danger: true }))) return;
+      try { sayResults((await FM.api.post("trash/delete", { tids: [v.tid] })).results, "deleted"); draw(); } catch (e) { wrong(e, "It was not deleted"); }
+    };
+    async function draw() {
+      try { r = await FM.api.json("GET", `item/${it.id}/versions`); }
+      catch (e) { list.replaceChildren(FM.h("p", { text: e.message })); return; }
+      const row = (when, sub, ...kids) => FM.h("div.ver", null, FM.h("div.ver-text", null, FM.h("b", { text: when }), FM.h("small", { text: sub })), ...kids);
+      const rows = [row(FM.when(r.item.mtime), `${FM.size(r.item.size)} · as it is now`)];
+      for (const v of r.versions) rows.push(row(FM.when(v.modified), `${FM.size(v.size)} · until ${low(v.replaced)}${v.by_name && S.me.account && v.by_name !== S.me.account.name ? `, when ${v.by_name} saved` : ""}`,
+        btn("", "Look", () => look(v)), btn("", "Bring back", () => bring(v)),
+        btn("dots", "More", (b) => FM.ui.menu([{ icon: "download", text: "Download", act: () => save(v) }, { icon: "trash", text: "Delete for good", danger: true, act: () => drop(v) }], { anchor: b, alignRight: true }), true)));
+      if (!r.versions.length) rows.push(FM.h("p", { text: "There is no earlier one yet. Each time somebody saves over this file, the one before is kept here." }));
+      list.replaceChildren(...rows);
+    }
+    draw();
+    await FM.ui.dialog({ title: `Earlier versions of “${it.name}”`, body: [list], actions: [{ text: "Close", value: true, primary: true }], ref: (d) => { dlg = d; } });
+    dlg = null;
+  }
+
   async function emptyTrash() {
+    const v = S.trashVersions && S.trashVersions.items ? S.trashVersions : null;
     const n = S.items.length, size = S.items.reduce((a, i) => a + (i.size || 0), 0);
-    if (!n) return;
+    if (!n && !v) return;
     // with the right to everyone's files the trash holds what everyone deleted, and Empty removes all of it
-    const whose = S.rights.everyone ? `Everything in the trash, from everyone: ${FM.plural(n, "item")} (${FM.size(size)}).` : `All ${FM.plural(n, "item")} (${FM.size(size)}).`;
-    if (!(await FM.ui.confirm("Empty the trash?", [`${whose} This cannot be undone.`], "Empty the trash", { danger: true }))) return;
+    const whose = !n ? "Nothing deleted is in it." : S.rights.everyone ? `Everything in the trash, from everyone: ${FM.plural(n, "item")} (${FM.size(size)}).` : `All ${FM.plural(n, "item")} (${FM.size(size)}).`;
+    const a = await FM.ui.dialog({ title: "Empty the trash?", body: [`${whose} This cannot be undone.`], check: v ? { text: `Also the ${FM.plural(v.items, "earlier version")} of ${v.files === 1 ? "a file that is" : "files that are"} still there (${FM.size(v.bytes)})`, checked: false } : null,
+      actions: [{ text: "Cancel", value: false }, { text: "Empty the trash", value: true, primary: true, danger: true }] });
+    if (!a) return;
     try {
-      const r = await FM.api.post("trash/empty", {});
+      const r = await FM.api.post("trash/empty", { versions: !!a.checked });
       sayResults(r.results, "deleted");
       await reload();
       toast("The trash is empty.");
@@ -4806,7 +4903,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (copied) return toast(what, { ms: 12000 });
     window.prompt(what.replace(" is copied.", " could not be copied by itself: copy it from here."), url);
   }
-  FM.ops = { copyLink, fail, account, newFolder, newFile, rename, del, pickUp, paste, moveTo, setPrivate, download, open, openWith, openMany, openTabs, restore, purge, emptyTrash, askConflicts, asking };
+  FM.ops = { copyLink, fail, account, newFolder, newFile, rename, del, pickUp, paste, moveTo, setPrivate, download, open, openWith, openMany, openTabs, restore, purge, emptyTrash, versions, askConflicts, asking };
 })();
 
 // ---- upload.js ----
@@ -4886,7 +4983,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     let policy = "ask";
     const clash = new Set();
     if (check.conflicts.length) {
-      policy = await FM.ops.askConflicts(check.conflicts, toName);
+      policy = await FM.ops.askConflicts(check.conflicts, toName, false, true);
       if (!policy) return;
       for (const c of check.conflicts) clash.add(c.path);
     }
@@ -4954,7 +5051,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
         continue;
       }
       if (res.status === 409 && (d.kind || d.code) === "exists") {
-        const pol = await FM.ops.askConflicts(d.conflicts || [], toName);
+        const pol = await FM.ops.askConflicts(d.conflicts || [], toName, false, true);
         if (!pol) { FM.api.uploadCancel(uid); return { cancelled: true }; }
         if (d.final) {
           const r2 = await FM.api.uploadFinish(uid, pol);
@@ -5367,7 +5464,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (same && same.dir) return FM.ui.toast(`“${name}” is a folder here. Type another name.`, { bad: true, ms: 6000 });
     let replace = false;
     if (same) {
-      if (!(await FM.ui.confirm(`Replace “${same.name}”?`, ["The one there now goes into the trash, where Restore brings it back."], "Replace"))) return;
+      if (!(await FM.ui.confirm(`Replace “${same.name}”?`, [FM.has("3.7") ? "The one there now stays as an earlier version of it." : "The one there now goes into the trash, where Restore brings it back."], "Replace"))) return;
       replace = true;
     }
     send({ type: "picked", kind: "save", folderId: S.folder.id, folder: S.folder.name, path: S.folder.path || "", name, replace }, true);
@@ -5646,7 +5743,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       const r = await FM.api.trash();
       if (my !== seq) return;
       if (S.view !== "trash") { S.sel.clear(); S.focus = null; }
-      S.view = "trash"; S.items = r.items; S.trashBytes = r.bytes; S.loading = false; S.error = null;
+      S.view = "trash"; S.items = r.items; S.trashBytes = r.bytes; S.trashVersions = r.versions || null; S.loading = false; S.error = null;
       const ids = new Set(S.items.map((i) => i.tid));
       for (const k of [...S.sel]) if (!ids.has(k)) S.sel.delete(k);
       FM.view.render();
@@ -5709,6 +5806,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (a.rename) out.push({ icon: "rename", text: "Rename", key: "F2", act: () => FM.ops.rename(a.one) });
     if (a.move) out.push({ icon: "move", text: "Move", key: "Ctrl+X", act: () => FM.ops.pickUp(sel, "cut") });
     if (a.copy) out.push({ icon: "copy", text: "Copy", key: "Ctrl+C", act: () => FM.ops.pickUp(sel, "copy") });
+    if (a.one && !a.one.dir && a.rename && FM.has("3.7")) out.push({ icon: "restore", text: "Earlier versions", act: () => FM.ops.versions(a.one) });
     if (a.mark === "private") out.push({ icon: "lock", text: "Make private", act: () => FM.ops.setPrivate(a.one, true) });
     if (a.mark === "public") out.push({ icon: "unlock", text: "Make public", act: () => FM.ops.setPrivate(a.one, false) });
     return out;

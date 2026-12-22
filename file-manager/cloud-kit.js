@@ -326,7 +326,8 @@
       this.state = { cloud: "checking", why: "", account: this.R.account(), saving: false, kept: 0, savedAt: 0, device: true, problem: "", signIn: false, unsaved: false, notice: "" };
       Object.assign(this.state, wordsFor(this.state));
       this.files = { open: (o) => this._fileOpen(o), load: (id, o) => this._fileLoad(id, o), info: (id) => this.start().then(() => this._fileInfo(id)), save: (ref, what, o) => this._fileSave(ref, what, o),
-        saveAs: (what, o) => this._fileSaveAs(what, o), create: (at, what, o) => this._fileCreate(at, what, o), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder),
+        saveAs: (what, o) => this._fileSaveAs(what, o), create: (at, what, o) => this._fileCreate(at, what, o),
+        versions: (ref) => this._fileVersions(ref), version: (v, o) => this._fileLoad(v, Object.assign({}, o, { version: true })), bringBack: (ref, v) => this._fileBack(ref, v), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder),
         number: (ref) => this._fileNumber(ref), notes: { list: (ref, o) => this._noteList(ref, o), get: (ref, key, o) => this._noteGet(ref, key, o), set: (ref, key, data, o) => this._noteSet(ref, key, data, o), remove: (ref, key, o) => this._noteRemove(ref, key, o) } };
       this.data = { get: (k) => this._dataGet(k), set: (k, v) => this._dataSet(k, v), update: (k, fn) => this._dataUpdate(k, fn) };
     }
@@ -1142,6 +1143,23 @@
     // wants the other version: ref is it), or the PC's own word.
 
     // info: a file by its id, as it is at this moment (an id from before a rename or a move gives the file with its new one).
+    // versions: the earlier versions of a file, the newest first: what each save over it replaced. modified: when it was written;
+    // replaced: until when it was the file; by: who saved over it; auto: written by a program saving by itself.
+    async _fileVersions(ref) {
+      await this.start();
+      const r = await this.R.call("files", `item/${q((ref && (ref.num || ref.id)) || ref)}/versions`, { timeout: 30000, cache: "no-store" });
+      if (!r.ok) return this._fileFail(r);
+      return { ok: true, ref: refOf({ item: r.data.item, writable: true }, !!this._owner()), bytes: r.data.bytes || 0,
+        versions: (r.data.versions || []).map((v) => ({ id: v.tid, name: v.name, size: v.size, modified: v.modified, replaced: v.replaced, by: v.by_name || "", auto: !!v.auto })) };
+    }
+    // bringBack: that version is the file again; what is there now becomes an earlier version. ref.version is what the program has
+    // open: when the file is another one by now nothing is done (kind "changed").
+    async _fileBack(ref, v) {
+      await this.start();
+      const r = await this.R.call("files", "version/back", { method: "POST", json: { tid: (v && v.id) || v, base: (ref && ref.version) || "" }, timeout: 60000 });
+      if (!r.ok) return r.kind === "changed" ? { ok: false, kind: "changed", why: sentence(r.why), data: r.data } : this._fileFail(r);
+      return Object.assign(this._fileSaved(r.data.item, false), { replaced: r.data.replaced || "" });
+    }
     async _fileInfo(id) {
       const r = await this.R.call("files", "item/" + q(id), { timeout: 15000, cache: "no-store" });
       if (!r.ok) return this._fileFail(r);
@@ -1158,11 +1176,11 @@
     async _fileLoad(id, o) {
       o = o || {};
       id = typeof id === "object" && id ? id.id : String(id || "").replace(/^#?open=/, "").split("/")[0];
-      if (!/^[0-9a-f]{20}$/.test(id)) return { ok: false, kind: "gone", why: W.fileGone };
+      if (!(o.version ? /^\d{8}-\d{6}-[0-9a-f]{6}$/ : /^[0-9a-f]{20}$/).test(id)) return { ok: false, kind: "gone", why: W.fileGone };
       await this.start();
-      const get = () => this.R.fetch("files", "file/" + id, { cache: "no-store", signal: o.signal });
+      const get = () => this.R.fetch("files", (o.version ? "version/" : "file/") + id, { cache: "no-store", signal: o.signal }); // (an earlier version: versions())
       let res, info;
-      try { [res, info] = await Promise.all([get(), this._fileInfo(id)]); }
+      try { [res, info] = await Promise.all([get(), o.version ? { ok: false } : this._fileInfo(id)]); }
       catch (e) {
         if (o.signal && o.signal.aborted) return { ok: false, kind: "stopped", why: "" };
         this._down("");
@@ -1171,7 +1189,7 @@
       if (!res.ok) { const j = await res.json().catch(() => null); return this._fileFail({ status: res.status, kind: (j && (j.kind || j.code)) || "", why: (j && j.why) || `the PC answered ${res.status}` }); }
       const name = nameIn(res.headers.get("Content-Disposition")) || W.untitled, size = Number(res.headers.get("Content-Length")) || 0;
       const ref = Object.assign({ id, name, path: name, parent: "", folder: null, where: "", mtime: 0, writable: null }, info.ok ? info.ref : {}, { size, version: versionOf(res.headers.get("ETag")) });
-      this._recent(ref.id, ref.name);
+      if (!o.version) this._recent(ref.id, ref.name);
       let first = res;
       const stream = async () => {
         const r = first || (await get());
@@ -1224,7 +1242,8 @@
     }
     // save: into the file it came from. what: text, bytes, a Blob, or { size, pieces } for something made piece by piece:
     // pieces gives an iterable of Uint8Arrays (a function, so that it can be asked again), size is their exact sum.
-    // o: { onProgress(fraction), signal, empty: true (it is meant to be empty), ask }. { ok, ref (its new version), kept }.
+    // o: { onProgress(fraction), signal, empty: true (it is meant to be empty), auto: true (the program saves by itself, nobody
+    // pressed Save), ask }. { ok, ref (its new version), kept }.
     // Changed elsewhere meanwhile: the person is asked, Keep both first (kept: true, and ref is the new file beside it).
     async _fileSave(ref, what, o) {
       o = o || {};
@@ -1373,6 +1392,7 @@
         if (o.conflict) p.conflict = o.conflict;
         if (o.base) p.base = o.base;
         if (o.empty) p.empty = 1;
+        if (o.auto) p.auto = 1; // saved by itself: of a run of these only one in ten minutes is kept as an earlier version
         const body = have ? (isBlob(piece) ? piece.slice(have) : piece.subarray(have)) : piece;
         const r = await this.R.call("files", "upload?" + new URLSearchParams(p), { method: "PUT", body: new Blob([body]), timeout: 300000, signal: o.signal });
         const d = r.data || {};
