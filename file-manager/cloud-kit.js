@@ -1,4 +1,4 @@
-/* cloud-kit.js 1: every program opens and saves through the Cloud File Manager with this one script.
+/* cloud-kit.js 2: every program opens and saves through the Cloud File Manager with this one script.
    ONE source: Projects\file-manager\kit\cloud-kit.js. A program's build copies it in after relay-client.js (3) and
    window-kit.js; never edit a copy. How to use it, with an example to copy: kit\CLOUD-KIT.md.
 
@@ -13,11 +13,16 @@
      await cloud.rename(doc, "Garage");   await cloud.list();
      await cloud.data.get("settings");    await cloud.data.set("settings", value);    // small things that follow the person
      <cloud-status></cloud-status>                 // the dot and the few words, in the program's bar
+     // a program that works on people's own files (the Text editor, the Table reader):
+     const [f] = (await cloud.files.open({ anchor: button, accept: [".txt"] })) || [];   // { ref } or { file }
+     const got = await cloud.files.load(f.ref);    // { ok, ref, size, stream(), bytes() }
+     const r = await cloud.files.save(got.ref, text);   // asks when it was changed elsewhere; r.ref is the new version
+     await cloud.files.saveAs(text, { name: "New file.txt" });
 
    What it holds to (each has a test in test\cloud-kit.test.mjs):
    - A save goes into this browser first (IndexedDB "cloud-kit"), then to the cloud as that day's file. The cloud off,
      or not answering: the work stays in this browser, the words say so, and it goes up by itself when the cloud is back.
-   - Nobody signed in: the first save makes a guest, silently. A document whose owner signed out waits for them.
+   - Nobody signed in: the first save makes a guest, silently, where guests may store; else "Sign in to save. Saved on this device." A document whose owner signed out waits for them.
    - A new day starts a new dated file. Another device saved the same day's file: both are kept (theirs as
      "<name> <date> (2)"), a small notice says so, nobody is asked anything.
    - The browser refuses to keep a copy (full, private mode): said once, plainly; saving to the cloud goes on.
@@ -26,7 +31,8 @@
    Nothing here throws for a failure it expects: results carry ok and why, and cloud.state says where things stand. */
 (function (root) {
   "use strict";
-  const VERSION = 1;
+  const VERSION = 2;
+  const F_SINGLE = 16 * 1048576, F_PIECE = 8 * 1048576; // a file goes up in one request, or in pieces
   const DB = "cloud-kit", SEP = "\n", HIGH = String.fromCharCode(0xffff);
   const SAVE_AFTER = 1500, SAVE_MAX = 8000, SEEN_EVERY = 60000, RETRY = [5000, 10000, 20000, 30000], NOTE_MS = 15000, KEEP_DOCS = 12;
   const KEY = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}$/;
@@ -46,6 +52,17 @@
     clashTab: (n) => `“${n}” was changed in another tab too. Both versions are kept.`,
     taken: (n) => `There is already a document named “${n}”.`,
     savedAs: (was, now) => `Saved as “${now}”: there is already a document named “${was}”.`,
+    fileGone: "That file is not in the Cloud File Manager any more.", fileChanged: "The file was changed meanwhile.", noRight: "You may not change this file.",
+    lost: "The PC lost part of the file on the way. Save again.", nameTaken: (n) => `There is already a file named “${n}”.`,
+    // the question every program asks when a file is not what it was (files.save, files.saveAs): the answer that loses nothing first
+    ask: {
+      changed: { title: (n) => `“${n}” was changed`, text: (when) => `It was changed ${when || "meanwhile"}, on another device or by another program, after you opened it here.`,
+        rows: () => [["keep", "Keep both", "Yours is saved beside it, with a number in its name"], ["replace", "Replace it", "Yours takes its place; the other one goes into the trash"], ["theirs", "Open that one", "Yours is not saved"], ["", "Cancel", ""]] },
+      gone: { title: (n) => `“${n}” is not there any more`, text: () => "It was deleted after you opened it here.",
+        rows: () => [["replace", "Save it there again", ""], ["", "Cancel", "Then you can choose Save as"]] },
+      exists: { title: (n) => `“${n}” is there already`, text: () => "It appeared in that folder just now.",
+        rows: () => [["keep", "Keep both", "Yours gets a number in its name"], ["replace", "Replace it", "The one there goes into the trash"], ["", "Cancel", ""]] },
+    },
     cantOpen: (n, why) => `${n ? `“${n}”` : "That file"} could not be opened${why ? ": " + why : "."}`,
   };
 
@@ -92,6 +109,42 @@
     if (/^(\.|~\$)/.test(n) || /\.(tmp|part|partial|crdownload)$/i.test(n) || /^(desktop\.ini|thumbs\.db)$/i.test(n)) return "That name cannot be used. Choose another.";
     if (/^(con|prn|aux|nul|conin\$|conout\$|com\d|lpt\d)$/i.test(n.split(".")[0].trim())) return "Windows keeps that name for itself. Choose another.";
     return "";
+  }
+  // a file's name: as badName, but longer ones are fine
+  const badFile = (n) => (n.length > 80 && n.length <= 255 ? badName(n.slice(-80)) : badName(n));
+  // ---- files (kit 2): small pieces ----
+  const versionOf = (etag) => { const x = String(etag || "").replace(/^W\//, "").replace(/"/g, ""), m = /^(.+-.+)-[0-9a-f]{8}$/.exec(x); return m ? m[1] : x; };
+  const uid24 = () => Array.from(root.crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const whenText = (ms) => {
+    const d = new Date(ms), time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    return d.toDateString() === new Date().toDateString() ? `at ${time}` : `on ${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} at ${time}`;
+  };
+  // the PC's answer about a file (item/<id>, an upload, a list) as the ref a program keeps
+  function refOf(d, signed) {
+    const it = d.item || {}, f = d.folder || null, path = String(it.path || it.name || ""), up = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
+    const where = (signed ? up || "Your files" : "Shared Folder" + (up ? "/" + up : "")).split("/").join(" › "); // a visitor's paths begin inside the Shared Folder
+    return { id: it.id || "", name: it.name || "", path, parent: it.parent || (f && f.id) || "", folder: f, where, size: it.size || 0, mtime: it.mtime || 0, version: it.version || "", writable: d.writable === undefined ? null : !!d.writable };
+  }
+  // what is saved, a piece at a time: take(n) gives the next n bytes (fewer at the end). text, bytes, a Blob, or { size, pieces }
+  async function sourceOf(what) {
+    if (what && !isBlob(what) && typeof what === "object" && what.pieces) {
+      const p = typeof what.pieces === "function" ? what.pieces() : what.pieces, it = (p[Symbol.asyncIterator] || p[Symbol.iterator]).call(p);
+      let left = null, at = 0;
+      return { size: what.size, async take(n) {
+        const out = new Uint8Array(n);
+        let fill = 0;
+        while (fill < n) {
+          if (!left || at >= left.length) { const s = await it.next(); if (s.done) break; left = s.value; at = 0; continue; }
+          const k = Math.min(n - fill, left.length - at);
+          out.set(left.subarray(at, at + k), fill);
+          fill += k; at += k;
+        }
+        return fill === n ? out : out.subarray(0, fill);
+      } };
+    }
+    const b = isBlob(what) ? what : new Blob([what]);
+    let at = 0;
+    return { size: b.size, async take(n) { const p = b.slice(at, at + n); at += p.size; return p; } };
   }
   function unique(name, taken) { // taken: lower-case names
     if (!taken.has(lower(name))) return name;
@@ -270,6 +323,9 @@
       this._tries = 0;
       this.state = { cloud: "checking", why: "", account: this.R.account(), saving: false, kept: 0, savedAt: 0, device: true, problem: "", signIn: false, unsaved: false, notice: "" };
       Object.assign(this.state, wordsFor(this.state));
+      this.files = { open: (o) => this._fileOpen(o), load: (id, o) => this._fileLoad(id, o), info: (id) => this.start().then(() => this._fileInfo(id)), save: (ref, what, o) => this._fileSave(ref, what, o),
+        saveAs: (what, o) => this._fileSaveAs(what, o), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder),
+        number: (ref) => this._fileNumber(ref), notes: { list: (ref, o) => this._noteList(ref, o), get: (ref, key, o) => this._noteGet(ref, key, o), set: (ref, key, data, o) => this._noteSet(ref, key, data, o), remove: (ref, key, o) => this._noteRemove(ref, key, o) } };
       this.data = { get: (k) => this._dataGet(k), set: (k, v) => this._dataSet(k, v), update: (k, fn) => this._dataUpdate(k, fn) };
     }
 
@@ -301,6 +357,14 @@
       if (this._told.has(text) || !this._started) return;
       this._told.add(text);
       this._notice(text);
+    }
+    // Work that is on this device only: the browser is asked to keep it (without that it may clear it when the disk is
+    // full, and an iPhone after about a week without a visit). Asked once, and only when there is such work.
+    _persist() {
+      const s = root.navigator && root.navigator.storage;
+      if (this._persisted || !s || !s.persist) return;
+      this._persisted = true;
+      s.persisted().then((p) => p || s.persist()).catch(() => {});
     }
     _away() { return !!this._leaving || hidden(); }
     _owner() { const a = this.R.account(); return (a && a.id) || ""; }
@@ -366,6 +430,7 @@
     // a failed answer from the cloud: off for now (it is tried again by itself), or refused (said plainly)
     _verdict(r) {
       r = r || {};
+      if (r.kind === "guests-look" || r.kind === "guest-look-only") { this._set({ signIn: true }); return { kind: "signin", why: W.signIn }; } // guests store nothing (Jon, 2026-12-22): it waits here until somebody signs in
       if (isLater(r)) { this._down(r.why); return { kind: "later", why: r.why || "" }; }
       this._set({ problem: r.why || W.notInCloud });
       return { kind: "refused", why: r.why || "" };
@@ -539,6 +604,8 @@
       const make = async () => {
         if (this._owner()) return { ok: true };
         this._quiet = true; // the open document simply becomes theirs: no "account" event for the program
+        const i = await this.R.call("files", "info", { timeout: 15000 }); // guests store nothing: none is made for nothing
+        if (i.ok && i.data && i.data.guests_may_store === false) { this._quiet = false; return { ok: false, status: 403, why: W.signIn, kind: "guests-look" }; }
         const r = await this.R.guest().then((x) => x, () => ({ ok: false }));
         this._quiet = false;
         return r.ok ? { ok: true } : { ok: false, status: r.status || 0, why: r.why, kind: r.kind };
@@ -742,6 +809,7 @@
       await this.start();
       const r = this._reach ? await this._push(doc) : { kind: "later" };
       const up = r.kind === "saved" || r.kind === "same";
+      if (!up && w.ok) this._persist();
       if (!up && !w.ok) { this._set({ unsaved: true }); this._refused(); } // neither the cloud nor this browser has it
       await this._count();
       if (!up) this._later();
@@ -1063,6 +1131,262 @@
       return root.WindowKit.open(this.accountPage, { title: W.account, name: "account", width: 440, height: 660 });
     }
 
+    // ---- files: any file of the Cloud File Manager, opened and saved in its place (kit 2, 2026-12-22) ----
+    // For a program that works on people's own files (the Text editor, the Table reader), not on documents of its own.
+    // A file is known by its ref: { id, name, path, parent, folder, where, size, mtime, version, writable }. version is the
+    // one that was opened: a save replaces the file only while it is still that one, else the person is asked.
+    // Nothing here throws: { ok: false, kind, why } says what went wrong. kind: "off" (the PC does not answer), "gone",
+    // "no-right", "cancelled" (the person closed the question or the chooser), "stopped" (o.signal), "theirs" (the person
+    // wants the other version: ref is it), or the PC's own word.
+
+    // info: a file by its id, as it is at this moment (an id from before a rename or a move gives the file with its new one).
+    async _fileInfo(id) {
+      const r = await this.R.call("files", "item/" + q(id), { timeout: 15000, cache: "no-store" });
+      if (!r.ok) return this._fileFail(r);
+      return { ok: true, ref: refOf(r.data, !!this._owner()), moved: !!r.data.moved };
+    }
+    _fileFail(r) {
+      if (r.status === 404) return { ok: false, kind: "gone", status: 404, why: sentence(r.why) || W.fileGone };
+      if (r.status === 401 || r.status === 403) return { ok: false, kind: r.kind === "private" ? "private" : "no-right", status: r.status, why: sentence(r.why) };
+      if (isLater(r)) { this._down(r.why); return { ok: false, kind: "off", status: r.status || 0, why: sentence(r.why) || W.off }; }
+      return { ok: false, kind: r.kind || "refused", status: r.status, why: sentence(r.why) || W.notInCloud, data: r.data };
+    }
+    // load: a file's content. { ok, ref, size, type, stream(), bytes({ onProgress }) }: stream() as often as wanted (each one
+    // reads it again), bytes() the whole of it. o.signal stops it.
+    async _fileLoad(id, o) {
+      o = o || {};
+      id = typeof id === "object" && id ? id.id : String(id || "").replace(/^#?open=/, "").split("/")[0];
+      if (!/^[0-9a-f]{20}$/.test(id)) return { ok: false, kind: "gone", why: W.fileGone };
+      await this.start();
+      const get = () => this.R.fetch("files", "file/" + id, { cache: "no-store", signal: o.signal });
+      let res, info;
+      try { [res, info] = await Promise.all([get(), this._fileInfo(id)]); }
+      catch (e) {
+        if (o.signal && o.signal.aborted) return { ok: false, kind: "stopped", why: "" };
+        this._down("");
+        return { ok: false, kind: "off", why: W.off };
+      }
+      if (!res.ok) { const j = await res.json().catch(() => null); return this._fileFail({ status: res.status, kind: (j && (j.kind || j.code)) || "", why: (j && j.why) || `the PC answered ${res.status}` }); }
+      const name = nameIn(res.headers.get("Content-Disposition")) || W.untitled, size = Number(res.headers.get("Content-Length")) || 0;
+      const ref = Object.assign({ id, name, path: name, parent: "", folder: null, where: "", mtime: 0, writable: null }, info.ok ? info.ref : {}, { size, version: versionOf(res.headers.get("ETag")) });
+      this._recent(ref.id, ref.name);
+      let first = res;
+      const stream = async () => {
+        const r = first || (await get());
+        first = null;
+        if (!r.ok) throw new Error(W.fileGone);
+        if (versionOf(r.headers.get("ETag")) !== ref.version) throw Object.assign(new Error(W.fileChanged), { kind: "changed" });
+        return r.body;
+      };
+      const bytes = async (b) => {
+        b = b || {};
+        const rd = (await stream()).getReader(), parts = [];
+        let got = 0, timer = 0, silent = false;
+        const arm = () => { clearTimeout(timer); timer = setTimeout(() => { silent = true; rd.cancel().catch(() => {}); }, 60000); }; // a minute without a byte: the connection is dead
+        try {
+          for (;;) {
+            arm();
+            const s = await rd.read();
+            if (silent) throw new Error("The PC stopped sending.");
+            if (s.done) break;
+            parts.push(s.value); got += s.value.length;
+            if (b.onProgress) b.onProgress(size ? got / size : 0, got, size);
+          }
+        } finally { clearTimeout(timer); }
+        if (size && got < size) throw new Error("The connection broke before the whole file was here."); // never a part of a file taken for all of it
+        const out = new Uint8Array(got);
+        let at = 0;
+        for (const p of parts) { out.set(p, at); at += p.length; }
+        return out;
+      };
+      return { ok: true, ref, size, type: res.headers.get("Content-Type") || "", stream, bytes };
+    }
+    // open: the same small chooser as cloud.open (Cloud File Manager, This device), for files as they are. A list, one entry
+    // for each: { ref } (load it with cloud.files.load) or { file } (from this device). null: closed.
+    async _fileOpen(o) {
+      o = o || {};
+      await this.start();
+      const accept = accepts(o.accept || []);
+      const rows = [{ id: "cloud", label: W.cloud, sub: this._reach ? "" : W.isOff, off: !this._reach, run: () => this._filePick(o, accept) },
+        { id: "file", label: W.device, run: () => pickFiles(false, accept, !!o.multiple).then((fs) => (fs && fs.length ? fs.map((file) => ({ file })) : null)) }];
+      return (await menu(o.anchor, rows)) || null;
+    }
+    async _filePick(o, accept) {
+      let got;
+      try {
+        got = await root.WindowKit.pick(this.fileManager, { app: this.app, host: this.name || document.title, accept, multiple: !!o.multiple, refs: true, start: typeof o.start === "string" ? o.start : "" });
+      } catch (e) { this._notice(W.cantOpen("", String((e && e.message) || e))); return null; }
+      if (!got) return null;
+      if (got.kind === "refs") return got.items.map((it) => ({ ref: Object.assign(refOf({ item: it }, !!this._owner()), { writable: null }) }));
+      return (got.files || []).map((file, i) => ({ file, ref: got.ids && got.ids[i] ? { id: got.ids[i], name: file.name, size: file.size } : undefined })); // a File Manager from before kit 2
+    }
+    // save: into the file it came from. what: text, bytes, a Blob, or { size, pieces } for something made piece by piece:
+    // pieces gives an iterable of Uint8Arrays (a function, so that it can be asked again), size is their exact sum.
+    // o: { onProgress(fraction), signal, empty: true (it is meant to be empty), ask }. { ok, ref (its new version), kept }.
+    // Changed elsewhere meanwhile: the person is asked, Keep both first (kept: true, and ref is the new file beside it).
+    async _fileSave(ref, what, o) {
+      o = o || {};
+      if (!ref || !ref.id) return { ok: false, kind: "gone", why: W.fileGone };
+      await this.start();
+      this._work(1);
+      try {
+        const now = await this._fileInfo(ref.id), base = ref.version || "";
+        if (!now.ok && now.kind !== "gone") return now;
+        let at = now.ok ? now.ref : ref, conflict = "replace", over = base || at.version, r = null;
+        if (now.ok && at.writable === false) return { ok: false, kind: "no-right", why: W.noRight };
+        if (!now.ok || (base && at.version !== base)) r = { kind: "changed", data: now.ok ? { version: at.version, modified: at.mtime, size: at.size } : { gone: true } };
+        for (let round = 0; round < 12; round++) {
+          if (r && r.kind === "changed") {
+            const gone = !!r.data.gone, say = await this._ask(o, gone ? "gone" : "changed", at.name, r.data);
+            if (say !== "keep" && say !== "replace") {
+              if (r.uid) this.R.call("files", "upload?uid=" + r.uid, { method: "DELETE", timeout: 10000 });
+              if (say === "theirs") { const t = await this._fileInfo(at.id); return t.ok ? { ok: false, kind: "theirs", ref: t.ref, why: "" } : t; }
+              return { ok: false, kind: "cancelled", why: "" };
+            }
+            conflict = say; over = say === "replace" && !gone ? r.data.version : "";
+            if (r.final) r = await this._fileFinish(r.uid, conflict, over);
+            else r = await this._upload(at.parent, at.name, what, Object.assign({}, o, { conflict, base: over }));
+          } else r = await this._upload(at.parent, at.name, what, Object.assign({}, o, { conflict, base: over }));
+          if (r.ok) return this._fileSaved(r.item, conflict === "keep");
+          if (r.kind !== "changed") return r;
+        }
+        return { ok: false, kind: "refused", why: W.fileChanged };
+      } finally { this._work(-1); }
+    }
+    _fileSaved(item, kept) {
+      this._set({ savedAt: Date.now(), problem: "" });
+      this._recent(item.id, item.name);
+      return { ok: true, ref: refOf({ item, writable: true }, !!this._owner()), kept: !!kept, why: "" };
+    }
+    // saveAs: the person chooses a folder and a name (the File Manager's Save as), then it is saved there. o.name: the name
+    // offered; o.fixed: the person typed it already. Nobody signed in: a guest is made first, so there is a place to save.
+    async _fileSaveAs(what, o) {
+      o = o || {};
+      await this.start();
+      if (!this._reach) await this._check();
+      if (!this._reach) return { ok: false, kind: "off", why: sentence(this.state.why) || W.off };
+      if (!this._owner() && !(await this._guest()).ok) { this._set({ signIn: true }); return { ok: false, kind: "no-right", why: W.signIn }; }
+      let at;
+      try { at = await root.WindowKit.pick(this.fileManager, { app: this.app, host: this.name || document.title, save: { name: o.name || W.untitled, fixed: !!o.fixed } }); }
+      catch (e) { return { ok: false, kind: "refused", why: sentence((e && e.message) || e) }; }
+      if (!at) return { ok: false, kind: "cancelled", why: "" };
+      this._work(1);
+      try {
+        let conflict = at.replace ? "replace" : "ask", r = await this._upload(at.folderId, at.name, what, Object.assign({}, o, { conflict }));
+        if (r.kind === "exists") { // it appeared there while the person was choosing
+          conflict = await this._ask(o, "exists", at.name, {});
+          if (conflict !== "keep" && conflict !== "replace") { if (r.uid) this.R.call("files", "upload?uid=" + r.uid, { method: "DELETE", timeout: 10000 }); return { ok: false, kind: "cancelled", why: "" }; }
+          r = r.final ? await this._fileFinish(r.uid, conflict, "") : await this._upload(at.folderId, at.name, what, Object.assign({}, o, { conflict }));
+        }
+        return r.ok ? this._fileSaved(r.item, conflict === "keep") : r;
+      } finally { this._work(-1); }
+    }
+    async _fileRename(ref, name) {
+      await this.start();
+      const why = badFile(String(name || "").trim());
+      if (why) return { ok: false, kind: "bad-name", why };
+      const r = await this.R.call("files", "rename", { method: "POST", json: { id: ref.id, name: String(name).trim() }, timeout: 30000 });
+      if (!r.ok) return r.kind === "exists" ? { ok: false, kind: "exists", why: W.nameTaken(String(name).trim()) } : this._fileFail(r);
+      return { ok: true, ref: refOf({ item: r.data.item, writable: true }, !!this._owner()), why: "" };
+    }
+    async _fileList(folder) {
+      await this.start();
+      const r = await this.R.call("files", "list?folder=" + q(folder || "root"), { timeout: 30000 });
+      if (!r.ok) return this._fileFail(r);
+      return { ok: true, folder: r.data.folder, items: r.data.items || [], writable: r.data.writable !== false };
+    }
+    async _fileFinish(uid, conflict, base) {
+      const r = await this.R.call("files", "upload/finish?" + new URLSearchParams(Object.assign({ uid, conflict }, base ? { base } : {})), { method: "POST", json: {}, timeout: 60000 });
+      if (r.ok && r.data && r.data.item) return { ok: true, item: r.data.item };
+      if (r.status === 409 && (r.kind === "changed" || r.kind === "exists")) return { ok: false, kind: r.kind, data: r.data || {}, uid, final: true };
+      return this._fileFail(r);
+    }
+    // number: a file's lasting number ("n12"): it stays when the file is renamed, moved, or replaced by a newer version, and can be
+    // used wherever an id is taken for reading. Keep this, not the id, to know a file again.
+    async _fileNumber(ref) {
+      await this.start();
+      const r = await this.R.call("files", `item/${q((ref && (ref.num || ref.id)) || ref)}?num=1`, { timeout: 15000 });
+      return r.ok ? { ok: true, num: r.data.num || "", ref: refOf(r.data, !!this._owner()) } : this._fileFail(r);
+    }
+    // notes: small things this program keeps about a file, out of everybody's sight, that go along when the file is renamed,
+    // moved, or copied inside the cloud. ref: a ref, an id or a number. o.mine: this person's own about the file (anybody
+    // may have those); without it they belong to the file (written by who may change it, read by who may see it).
+    _notePath(ref, key, o) { return `note/${q((ref && (ref.num || ref.id)) || ref)}/${this.app}${key ? "/" + q(key) : ""}${o && o.mine ? "?mine=1" : ""}`; }
+    async _noteList(ref, o) {
+      await this.start();
+      const r = await this.R.call("files", this._notePath(ref, "", o), { timeout: 15000 });
+      return r.ok ? { ok: true, num: r.data.num || "", notes: r.data.notes || [] } : this._fileFail(r);
+    }
+    async _noteGet(ref, key, o) { // { ok, data: ArrayBuffer } or, with o.json, { ok, value }; none yet: ok with null
+      await this.start();
+      let res, body;
+      try { res = await this.R.fetch("files", this._notePath(ref, key, o), { cache: "no-store", timeout: 30000 }); body = await res.arrayBuffer(); }
+      catch (e) { this._down(""); return { ok: false, kind: "off", why: W.off }; }
+      if (!res.ok) {
+        let j = null; try { j = JSON.parse(dec.decode(body)); } catch (e) {}
+        if (res.status === 404 && j && j.kind === "none") return { ok: true, data: null, value: null };
+        return this._fileFail({ status: res.status, kind: (j && j.kind) || "", why: (j && j.why) || "" });
+      }
+      if (!o || !o.json) return { ok: true, data: body };
+      try { return { ok: true, value: JSON.parse(dec.decode(body)) }; } catch (e) { return { ok: true, value: null }; }
+    }
+    async _noteSet(ref, key, data, o) { // data: text, bytes, a Blob; anything else is kept as JSON. Up to 8 MB
+      await this.start();
+      const r = await this.R.call("files", this._notePath(ref, key, o), { method: "PUT", body: new Blob([savable(data) ? data : JSON.stringify(data)]), timeout: 60000 });
+      return r.ok ? { ok: true, num: r.data.num, size: r.data.size } : this._fileFail(r);
+    }
+    async _noteRemove(ref, key, o) {
+      await this.start();
+      const r = await this.R.call("files", this._notePath(ref, key, o), { method: "DELETE", timeout: 15000 });
+      return r.ok ? { ok: true } : this._fileFail(r);
+    }
+    // _upload: the bytes into the folder `to` as `name`: in one request up to 16 MB, else 8 MB at a time. A connection that
+    // breaks is asked about and goes on from the byte the PC has. With the PC away a small save says so after some seconds;
+    // one that is under way keeps trying for two minutes.
+    async _upload(to, name, what, o) {
+      const src = await sourceOf(what), total = src.size, one = total <= F_SINGLE ? total : F_PIECE, uid = uid24();
+      const len = (p) => (isBlob(p) ? p.size : p.byteLength), stop = () => !!(o.signal && o.signal.aborted);
+      let offset = 0, piece = await src.take(one), have = 0, since = 0, wait = 500; // have: how much of this piece the PC has
+      const halt = () => { this.R.call("files", "upload?uid=" + uid, { method: "DELETE", timeout: 10000 }); return { ok: false, kind: "stopped", why: "" }; };
+      const next = async () => { offset += len(piece); have = 0; if (o.onProgress) o.onProgress(total ? offset / total : 1); piece = await src.take(Math.min(one, total - offset)); };
+      const got = async (n) => { // the PC has n bytes: what is still to send
+        if (n < offset || n > offset + len(piece)) return false;
+        have = n - offset;
+        if (have === len(piece) && offset + have < total) await next();
+        return true;
+      };
+      for (;;) {
+        if (stop()) return halt();
+        const p = { uid, to, path: name, offset: offset + have, total, mtime: o.mtime || Date.now() };
+        if (o.conflict) p.conflict = o.conflict;
+        if (o.base) p.base = o.base;
+        if (o.empty) p.empty = 1;
+        const body = have ? (isBlob(piece) ? piece.slice(have) : piece.subarray(have)) : piece;
+        const r = await this.R.call("files", "upload?" + new URLSearchParams(p), { method: "PUT", body: new Blob([body]), timeout: 300000, signal: o.signal });
+        const d = r.data || {};
+        if (r.ok && d.done) return d.item ? { ok: true, item: d.item } : { ok: false, kind: "refused", why: W.notInCloud };
+        if (r.ok && d.received != null) { since = 0; wait = 500; if (await got(d.received)) continue; return { ok: false, kind: "refused", why: W.lost }; }
+        if (stop()) return halt();
+        if (r.status === 409 && (r.kind === "changed" || r.kind === "exists")) return { ok: false, kind: r.kind, data: d, uid, final: !!d.final };
+        if (r.status === 409 && d.received != null) { if (await got(d.received)) continue; return { ok: false, kind: "refused", why: W.lost }; }
+        if (!isLater(r)) return this._fileFail(r);
+        const t = Date.now();
+        since = since || t;
+        if (t - since > (offset + have ? 120000 : 5000)) return this._fileFail(Object.assign({}, r, { status: 0 }));
+        await new Promise((res) => setTimeout(res, wait));
+        wait = Math.min(8000, wait * 2);
+        const s = await this.R.call("files", "upload?uid=" + uid, { timeout: 5000, cache: "no-store" });
+        if (s.ok && s.data) { if (s.data.done) return { ok: true, item: s.data.item }; if (!(await got(s.data.received || 0))) return { ok: false, kind: "refused", why: W.lost }; }
+        else if (s.status === 404) { if (offset) return { ok: false, kind: "refused", why: W.lost }; have = 0; }
+      }
+    }
+    // _ask: the one question every program asks: what: "changed", "gone" or "exists". "keep", "replace", "theirs" or null.
+    _ask(o, what, name, d) {
+      if (o.ask) return Promise.resolve(o.ask(what, { name, modified: d.modified || 0, size: d.size || 0, version: d.version || "" }));
+      const A = W.ask[what], when = d.modified ? whenText(d.modified) : "";
+      return askBox(A.title(name), A.text(when), A.rows(name));
+    }
+
     // ---- data: small values that follow the person (settings, places) ----
     _vkey(owner, key) { return this.app + SEP + owner + SEP + key; }
     _vjob(key, fn) { // one at a time per key, in the order asked
@@ -1272,14 +1596,67 @@ button:disabled{cursor:default;opacity:.55;background:none}
       if (first) first.focus({ preventScroll: true });
     });
   }
+  // askBox: one question in the middle of the page (at the bottom of a phone), a big button for each answer, the first one
+  // the safe one and ready for Enter. Escape, or a tap beside it: null, and nothing happens. The same in every program.
+  function askBox(title, text, rows) {
+    return new Promise((resolve) => {
+      const host = document.createElement("div"), back = document.activeElement;
+      host.className = "cloud-kit-ask";
+      const sh = host.attachShadow({ mode: "open" });
+      sh.innerHTML = `<style>
+.v{position:fixed;inset:0;z-index:2147481600;display:grid;place-items:center;padding:12px;background:rgba(8,12,22,.5);touch-action:none}
+.b{box-sizing:border-box;width:min(440px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border-radius:16px;background:var(--cloud-bg,#fff);color:var(--cloud-fg,#171c28);border:1px solid var(--cloud-line,rgba(15,23,42,.16));box-shadow:0 20px 60px rgba(0,0,0,.35);font:15px/1.4 "Segoe UI",system-ui,-apple-system,sans-serif}
+.v.dark .b{background:var(--cloud-bg,#1b2130);color:var(--cloud-fg,#e8ecf6);border-color:var(--cloud-line,rgba(255,255,255,.18))}
+h2{margin:0 0 8px;font-size:18px;line-height:1.25;overflow-wrap:anywhere}p{margin:0 0 14px;opacity:.85}
+button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;width:100%;min-height:48px;margin-top:8px;padding:8px 14px;border-radius:10px;border:1px solid rgba(127,127,127,.35);cursor:pointer;font-weight:600}
+button:hover{background:rgba(127,127,127,.16)}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{background:#1d4fd0}
+.s{font-weight:400;font-size:13px;opacity:.85}.s:empty{display:none}
+@media (max-width:560px){.v{place-items:end center;padding:0}.b{width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+</style><div class="v${isDark() ? " dark" : ""}"><div class="b" role="alertdialog" aria-modal="true" aria-labelledby="t" aria-describedby="x"><h2 id="t"></h2><p id="x"></p></div></div>`;
+      const box = sh.querySelector(".b"), veil = sh.querySelector(".v"), opened = Date.now();
+      sh.querySelector("h2").textContent = title;
+      sh.querySelector("p").textContent = text;
+      const end = (v) => {
+        document.removeEventListener("keydown", keys, true);
+        host.remove();
+        if (back && back.focus && document.contains(back)) try { back.focus({ preventScroll: true }); } catch (e) {}
+        resolve(v || null);
+      };
+      rows.forEach((r, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.id = r[0];
+        if (!i) b.className = "m";
+        b.innerHTML = '<span class="l"></span><span class="s"></span>';
+        b.querySelector(".l").textContent = r[1];
+        b.querySelector(".s").textContent = r[2] || "";
+        b.addEventListener("click", () => end(r[0]));
+        box.appendChild(b);
+      });
+      veil.addEventListener("click", (e) => { if (e.target === veil && Date.now() - opened > 400) end(null); });
+      const keys = (e) => { // the page underneath hears no key while the question stands
+        const list = Array.from(box.querySelectorAll("button")), i = list.indexOf(sh.activeElement);
+        e.stopPropagation();
+        if (e.key === "Escape") { e.preventDefault(); return end(null); }
+        if (e.key === "Tab" || e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const back = e.key === "ArrowUp" || e.shiftKey; list[(i + (back ? list.length - 1 : 1)) % list.length].focus(); }
+        else if ((e.key === "Enter" || e.key === " ") && i >= 0) { e.preventDefault(); if (!e.repeat) list[i].click(); }
+        else if (!e.ctrlKey && !e.metaKey) e.preventDefault();
+      };
+      document.addEventListener("keydown", keys, true);
+      document.body.appendChild(host);
+      box.querySelector("button").focus({ preventScroll: true });
+    });
+  }
   // the browser's own picker for this device: a file, or a folder (the browser has two pickers)
-  function pickFiles(folder, accept) {
+  function pickFiles(folder, accept, multiple) {
     return new Promise((resolve) => {
       for (const old of document.querySelectorAll("input.cloud-kit-file")) old.remove();
       const inp = document.createElement("input");
       inp.type = "file";
       inp.className = "cloud-kit-file";
       inp.style.display = "none";
+      if (multiple) inp.multiple = true;
       if (folder) inp.webkitdirectory = true;
       else if (accept.length && !accept.includes("*")) inp.accept = accept.join(",");
       inp.addEventListener("change", () => { const files = Array.from(inp.files || []); inp.remove(); resolve(files); });

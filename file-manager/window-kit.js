@@ -20,7 +20,7 @@
    origin, local file pages), and refuses to run inside any other site (location.ancestorOrigins). */
 (function (root) {
   "use strict";
-  const VERSION = 4;
+  const VERSION = 5;
   const MIN_W = 320, MIN_H = 220, MARGIN = 8, HEAD = 40;
   const SHEET = "(max-width: 640px), (max-height: 480px) and (pointer: coarse)";
   const KEY = "wk-win:";
@@ -196,6 +196,8 @@
     if (m.type === "ready") win._ready(m);
     else if (m.type === "escape") { if (win.ask()) win.close(); }
     else if (m.type === "close") win.close();
+    else if (m.type === "maximize") win.maximize();
+    else if (m.type === "restore") win.restore();
     else if (m.type === "title" && typeof m.text === "string") win.title(m.text.slice(0, 200));
     else if (m.type === "busy") win.busy = typeof m.why === "string" ? m.why.slice(0, 200) : "";
     win._emit(m.type, m);
@@ -246,7 +248,7 @@
           else if (d.type === "error") end(reject, new Error(d.why || "The file manager could not give the files."));
         };
         const req = { wk: 1, type: "pick", version: VERSION, accept: accepts(o.accept), multiple: !!o.multiple, files: o.files !== false, folder: o.folder || false,
-          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60),
+          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60), refs: !!o.refs, want: o.want === undefined ? null : o.want,
           keep: o.keep && o.keep.label ? { label: String(o.keep.label).slice(0, 80) } : null, start: String(o.start || "").slice(0, 400) };
         if (save) Object.assign(req, { accept: [], multiple: false, files: false, folder: false, keep: null, save });
         win.post(req, [ch.port2]);
@@ -268,6 +270,8 @@
     return { kind: "save", folderId: s(d.folderId), folder: s(d.folder), path: s(d.path), name: s(d.name), replace: !!d.replace };
   }
   function result(d) {
+    if (d.kind === "item") return { kind: "item", item: d.item || null, items: Array.isArray(d.items) ? d.items : d.item ? [d.item] : [], keep: !!d.keep }; // another program's chooser (want): a voice, a card
+    if (d.kind === "refs") return { kind: "refs", items: Array.isArray(d.items) ? d.items : [], keep: !!d.keep }; // refs: what was chosen, not its content
     const files = Array.isArray(d.files) ? d.files : [];
     const paths = Array.isArray(d.paths) ? d.paths : files.map((f) => f.name);
     const ids = files.map((f, i) => (Array.isArray(d.ids) && typeof d.ids[i] === "string" ? d.ids[i] : ""));
@@ -294,6 +298,8 @@
     ready(info) { autoEscape = true; if (inWindow && !ancestors()) root.parent.postMessage(Object.assign({ wk: 1, type: "ready", version: VERSION }, info || {}), "*"); },
     title(text) { if (inWindow) root.parent.postMessage({ wk: 1, type: "title", text: String(text) }, "*"); },
     close() { if (inWindow) root.parent.postMessage({ wk: 1, type: "close" }, "*"); },
+    maximize() { if (inWindow) root.parent.postMessage({ wk: 1, type: "maximize" }, "*"); }, // as big as the page around it
+    restore() { if (inWindow) root.parent.postMessage({ wk: 1, type: "restore" }, "*"); },
     escape() { if (inWindow) root.parent.postMessage({ wk: 1, type: "escape" }, "*"); },
     busy(why) { if (inWindow) root.parent.postMessage({ wk: 1, type: "busy", why: why || "" }, "*"); }, // "" = nothing running
     onPick(fn) { pickHandler = fn; },
@@ -307,6 +313,10 @@
   });
   // Escape the page inside did not use: the window closes (the page's own listeners run first, on document).
   root.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.defaultPrevented && autoEscape && inWindow) child.escape(); });
+
+  // A phone's sheet is a step of its own in the history (Back closes it). When someone leaves through the sheet to another
+  // program that step stays behind, and coming back here Back did nothing at first: the page goes over it (kit 5, FM-34).
+  try { if (history.state && history.state.wkSheet) history.back(); } catch (e) {}
 
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);

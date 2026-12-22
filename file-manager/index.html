@@ -62,6 +62,8 @@ apps-button { --apps-sep: var(--line); --apps-h: 40px; }  /* the Apps button's p
 .verbar { padding: 0 0 4px; margin-top: -5px; font-size: 11.5px; line-height: 1.3; color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 16.5px; white-space: nowrap; color: var(--text); }
 .brand-name { display: block; }
+.app.choosing .verbar, .app.choosing .brand { display: none; }  /* in a program's window the window's own title says what this is */
+.app.choosing .top-row > .crumbs { border-left: 0; margin-left: 0; padding-left: 0; }
 @media (min-width: 721px) and (max-width: 900px) { .brand-name { display: none; } }  /* a narrow window: the room goes to the path */
 .brand-mark { width: 28px; height: 28px; padding: 4px; border-radius: 8px; background: var(--accent); color: #fff; }
 .crumbs { display: flex; align-items: center; gap: 2px; min-width: 0; flex: 1; overflow: hidden; }
@@ -164,7 +166,6 @@ apps-button { --apps-sep: var(--line); --apps-h: 40px; }  /* the Apps button's p
 .list-head, .row { display: grid; grid-template-columns: 40px 30px minmax(120px, 1fr) 150px 190px 40px; align-items: center; column-gap: 8px; padding: 0 12px 0 8px; }
 .list.trash-view .list-head, .list.trash-view .row { grid-template-columns: 40px 30px minmax(120px, 1fr) minmax(90px, .6fr) 110px 250px 8px; }
 .list.search-view .list-head, .list.search-view .row { grid-template-columns: 40px 30px minmax(120px, 1fr) minmax(90px, .7fr) 120px 170px 40px; }
-.list .row.recent { grid-template-columns: 40px 30px minmax(120px, 1fr) minmax(90px, .7fr) 190px 40px; }  /* a program's recent files: name, where, when */
 .list-head { position: sticky; top: 0; z-index: 2; height: 36px; background: var(--surface-2); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: .01em; }
 .list-head .col { border: 0; background: none; padding: 4px 6px; margin-left: -6px; border-radius: 6px; text-align: left; color: inherit; font-weight: inherit; display: inline-flex; align-items: center; gap: 4px; justify-self: start; }
 .list-head .col.num { justify-self: end; margin-left: 0; margin-right: -6px; }
@@ -176,6 +177,8 @@ apps-button { --apps-sep: var(--line); --apps-h: 40px; }  /* the Apps button's p
 .row { height: var(--row); border-bottom: 1px solid var(--line-2); cursor: pointer; user-select: none; -webkit-user-select: none; position: relative; }
 a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /* a row is its item's link (view.js linkOf): it looks like a row */
 .row:hover { background: var(--surface-2); }
+.gap { pointer-events: none; }
+.grid > .gap { grid-column: 1 / -1; }
 .row.sel { background: var(--accent-soft); }
 .row.sel:hover { background: var(--accent-soft-2); }
 .row.focus { box-shadow: inset 2px 0 0 var(--accent); }
@@ -302,6 +305,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 .transfers .tr-list { overflow: auto; }
 .transfers.collapsed .tr-list { display: none; }
 .tr-item { display: grid; grid-template-columns: 22px 1fr auto; gap: 4px 10px; align-items: center; padding: 9px 10px 9px 14px; border-bottom: 1px solid var(--line-2); }
+.tr-more { padding: 10px 14px; color: var(--muted); font-size: 13px; }
 .tr-item svg { width: 18px; height: 18px; color: var(--muted); }
 .tr-item .tr-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 550; }
 .tr-item .tr-line { grid-column: 2; color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
@@ -355,8 +359,12 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   .keep-check { flex: 1; font-size: 13.5px; line-height: 1.2; }
   .notice, .whose { padding: 7px 12px; font-size: 13.5px; }
 
+  .app.choosing .top-row > .crumbs { display: flex; flex: 1; min-width: 0; padding-left: 8px; }  /* the path stands where the name was */
+  .app.choosing .crumbs-row { display: none; }
+  .app.saving .toolbar { flex-wrap: wrap; }
+  .app.saving .save-name { order: -1; flex: 1 0 100%; height: 46px; font-size: 16px; }  /* the name has a line of its own */
   .list-head { display: none; }
-  .row, .list.trash-view .row, .list.search-view .row, .list .row.recent { grid-template-columns: 38px 30px minmax(0, 1fr) 44px; grid-template-rows: auto auto; column-gap: 8px; row-gap: 0; padding: 0 2px 0 4px; height: var(--row); align-content: center; }
+  .row, .list.trash-view .row, .list.search-view .row { grid-template-columns: 38px 30px minmax(0, 1fr) 44px; grid-template-rows: auto auto; column-gap: 8px; row-gap: 0; padding: 0 2px 0 4px; height: var(--row); align-content: center; }
   .row .check, .row .nocheck { grid-row: 1 / 3; grid-column: 1; width: 28px; height: 28px; }
   .row .ico { grid-row: 1 / 3; grid-column: 2; width: 28px; height: 28px; }
   .row .name { grid-column: 3; grid-row: 1; }
@@ -531,7 +539,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1"/></symbol>
 </svg>
-<div id="app" class="app" data-build="V2.0.96">
+<div id="app" class="app" data-build="V2.0.101">
   <header class="top">
     <div class="top-row">
       <!-- The Apps button (Projectspp-kit, WEB-APP-CONVENTIONS.md): top left, before everything, its separator built in;
@@ -570,7 +578,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 </div>
 <input type="file" id="pick-files" multiple hidden>
 <input type="file" id="pick-folder" webkitdirectory multiple hidden>
-<script>window.FM_BUILD = { version: "V2.0.96", built: "2026-12-19 10:24 PM", at: 1797747850818, note: "Thumbnails show the whole picture, with bars" };</script>
+<script>window.FM_BUILD = { version: "V2.0.101", built: "2026-12-22 4:58 AM", at: 1797944331296, note: "Repairs of the system review: big folders open at once, uploads that go on by themselves, Undo to the right folder, the list after a sleep; two folders put together; the chooser opens with a double-click; guests look and download" };</script>
 <script>
 // ---- relay-client.js ----
 /* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
@@ -586,7 +594,9 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
      instead (tests, the relay's own window on the local door).
    - Kept in this browser (localStorage, shared by every page of the site): "relay-pass" ({pass, device, at}) and
      "relay-account" ({id, name, kind, number, at}), so the name shows at once, even with the cloud off. Another tab's
-     sign-in, sign-out or change arrives as an "account" event.
+     sign-in, sign-out or change arrives as an "account" event. And "relay-mark" ({mark, at}; relay 3.6): the PC knows this
+     device by it. It stays after signing out (never delete it): somebody without a password signs in only on a device they
+     have used before. me() gets one for a browser that is signed in without; signIn() and setup() send it.
    - The pass goes in the X-Relay-Pass header (HTTP) or the WebSocket subprotocol "pass.<p>"; never in a URL.
    - When the PC says the pass is not valid any more (X-Relay-Info: pass-unknown, or the ping's pass "unknown"), the
      pass and the account are forgotten and "account" fires with null. me() forgets them only on a whole answer that
@@ -597,13 +607,14 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
    const R = RelayClient.create({ app: "plan-cutter", log });
    await R.ping();                 // { ok, latency, info }
    R.account();                    // at once, from this browser: { id, name, kind, number } or null
-   await R.me();                   // from the PC: { ok, account, can, programs, network, limited }
+   await R.me();                   // from the PC: { ok, account, can, programs, network, limited, askPassword, guests, waiting }
    R.can("files.shared.change");  R.canUse("voice");      // from the last me()
    await R.accountsHere();         // { ok, accounts: [{ id, name, kind, number, picture, hasPassword }] }
-   await R.signIn(name, password); // { ok, kind, why, account }
+   await R.signIn(name, password); // { ok, kind, why, account, wait }   wait: seconds until the next try counts (kind
+                                   //   "wrong-password", "wait"); kind "asked": Jon was asked about this device
    await R.signOut();              // { ok }
    await R.guest();                // { ok, account }  (a guest for this browser; itself when it has an account)
-   await R.setup({ name, password });   // { ok, kind, why, account }
+   await R.setup({ name, password });   // { ok, kind, why, account }   kind "asked": the account waits for Jon's yes
    await R.update({ name, password });  // { ok, kind, why, account }   (password: null removes it)
    R.seen();                       // "this app is open" (call once a minute while the page is visible)
    R.on("account", fn);            // fn(account or null)
@@ -615,7 +626,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   "use strict";
   const VERSION = 3;
   const RECHECK_MS = 60000, ADDRESS_MS = 6000;
-  const PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
+  const MARK_KEY = "relay-mark", PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
   const trim = (u) => String(u || "").trim().replace(/\/+$/, "");
   const goodAddress = (a) =>
     /^https:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*(:\d{1,5})?$/i.test(a) ||
@@ -774,6 +785,14 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
       const i = (r.headers && r.headers.get("X-Relay-Info")) || "";
       if (/pass-unknown/.test(i) && this._current(sent)) this._forget("the PC does not know it");
     }
+    // the device's mark: kept when the PC gives one, in a yes and in a "Jon was asked" alike
+    _mark() { const r = json(MARK_KEY); return r && typeof r.mark === "string" ? r.mark : ""; }
+    _keepMark(d) { if (d && typeof d.mark === "string" && d.mark) store.set(MARK_KEY, JSON.stringify({ mark: d.mark, at: Date.now() })); }
+    async _getMark() { // a browser signed in since before there were marks
+      if (this._marking || this._mark() || !this._pass()) return;
+      this._marking = true;
+      try { const r = await this.api("mark", { method: "POST", json: {} }); if (r.ok && r.current && !this._mark()) this._keepMark(r.data); } finally { this._marking = false; }
+    }
     account() { return shortAcct(json(ACCOUNT_KEY)); }
     signedIn() { return !!this._pass(); }
     can(flag) { return !!(this._me && this._me.can.includes(flag)); }
@@ -790,7 +809,8 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
     wsProtocols() { const p = this._pass(); return p ? ["relay", "pass." + p] : ["relay"]; }
     ws(service, path) { return new WebSocket(this.wsUrl(service, path), this.wsProtocols()); }
     _off() { return { ok: false, status: 0, data: null, why: this.where.why || "the cloud is off", kind: "off" }; }
-    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known)
+    // fetch through the relay: a Response (throws when the PC cannot be reached, or the address is not known).
+    // timeout: until the answer begins; reading its body is the page's own (call() below counts to the end).
     async fetch(service, path, opts) {
       opts = Object.assign({}, opts || {});
       const timeout = opts.timeout || 0; delete opts.timeout;
@@ -838,14 +858,28 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
       }
       return opts;
     }
-    // call: a program's request with a JSON answer: { ok, status, data, why, kind }
+    // call: a program's request with a JSON answer: { ok, status, data, why, kind }. timeout counts until the whole
+    // answer is here: one that stalls after its first bytes (a phone changing networks) ends too (2026-12-22, PR-12).
     async call(service, path, opts) {
       opts = this._body(opts);
-      const ms = opts.timeout || 0;
-      let r;
-      try { r = await this.fetch(service, path, opts); }
-      catch (err) { return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off(); }
-      return this._result(r);
+      const ms = opts.timeout || 0, given = opts.signal; delete opts.timeout;
+      let ac = null, timer = 0, late = false;
+      const off = () => ac.abort();
+      if (ms) {
+        ac = new AbortController();
+        timer = setTimeout(() => { late = true; ac.abort(); }, ms);
+        if (given) { if (given.aborted) ac.abort(); else given.addEventListener("abort", off, { once: true }); }
+        opts.signal = ac.signal;
+      }
+      try {
+        let r;
+        try { r = await this.fetch(service, path, opts); }
+        catch (err) {
+          if (late) this._recheck().catch(() => {});
+          return this.base ? { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) } : this._off();
+        }
+        return await this._result(r);
+      } finally { clearTimeout(timer); if (given && ac) given.removeEventListener("abort", off); }
     }
     // api: the relay's own request /relay/<path>: { ok, status, data, why, kind, current }. current: this browser
     // still holds the pass the request carried (false: its sign-in changed meanwhile, the answer is about the old one).
@@ -923,7 +957,9 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
       // Only an answer that says so itself ({account: null}) ends the sign-in; anything else changes nothing.
       if (!r.data || typeof r.data !== "object" || !("account" in r.data)) return { ok: false, status: r.status, data: r.data, why: "the PC's answer could not be read: try again", kind: "network", current: r.current };
       const d = r.data;
-      const me = { account: shortAcct(d.account), can: d.can || [], programs: d.programs || [], network: d.network || "", limited: !!d.limited };
+      const me = { account: shortAcct(d.account), can: d.can || [], programs: d.programs || [], network: d.network || "", limited: !!d.limited,
+        askPassword: !!d.ask_password, guests: d.guests || "store", waiting: d.people_waiting || 0 };
+      if (d.account && r.current && !d.local) this._getMark().catch(() => {});
       this._me = me;
       if (!r.current) { /* still changing: nothing kept or forgotten from an answer about an older sign-in */ }
       else if (d.account && this._pass()) this._keep(undefined, d.account);
@@ -931,21 +967,26 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
         this._forget(""); // (it clears _me: the PC no longer knows this browser's account)
         this._me = me;     // what the PC just said is true now: a plain visitor
       }
-      return { ok: true, account: d.account || null, can: me.can, programs: me.programs, network: me.network, limited: me.limited, local: !!d.local };
+      return { ok: true, account: d.account || null, can: me.can, programs: me.programs, network: me.network, limited: me.limited, local: !!d.local,
+        askPassword: me.askPassword, guests: me.guests, waiting: me.waiting };
     }
     async accountsHere() {
-      const r = await this.api("accounts/here");
+      const mark = this._mark();
+      let r = await this.api("accounts/here", mark ? { method: "POST", json: { mark } } : undefined);
+      if (r.status === 405) r = await this.api("accounts/here"); // (a relay before 3.6)
       return r.ok ? { ok: true, accounts: (r.data && r.data.accounts) || [], network: r.data && r.data.network } : r;
     }
     _signed(r) {
-      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status };
+      this._keepMark(r.data);
+      if (!r.ok) return { ok: false, kind: r.kind, why: r.why, status: r.status, wait: (r.data && r.data.wait) || 0 };
       const d = r.data || {};
+      if (d.asked) return { ok: false, kind: "asked", why: d.why || "", status: r.status, wait: 0 };
       if (d.pass) this._keep(d.pass, d.account); else if (d.account) this._keep(undefined, d.account);
       this._me = null;
       return { ok: true, kind: "", why: "", account: d.account || null };
     }
     async signIn(name, password) {
-      return this._signed(await this.api("signin", { method: "POST", json: { name: String(name || ""), password: password == null ? "" : String(password) } }));
+      return this._signed(await this.api("signin", { method: "POST", json: { name: String(name || ""), password: password == null ? "" : String(password), mark: this._mark() || undefined } }));
     }
     async signOut() {
       const had = this._pass();
@@ -958,7 +999,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
     async guest() { return this._signed(await this.api("guest", { method: "POST" })); }
     async setup(o) {
       o = o || {};
-      const body = { name: String(o.name || "") };
+      const body = { name: String(o.name || ""), mark: this._mark() || undefined };
       if (o.password) body.password = String(o.password);
       return this._signed(await this.api("setup", { method: "POST", json: body }));
     }
@@ -1016,10 +1057,11 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
     // ---- keep checking (only while the page wants it) ----
     watch(everyMs) {
       everyMs = everyMs || 15000;
-      let stopped = false, timer = 0, fails = 0;
+      let stopped = false, timer = 0, fails = 0, busy = false;
       const tick = async () => {
-        if (stopped) return;
-        const r = await this.ping();
+        if (stopped || busy) return; // (an "online" event during a check must not start a second round of checks)
+        busy = true;
+        const r = await this.ping().finally(() => { busy = false; });
         fails = r.ok ? 0 : fails + 1;
         const wait = r.ok ? everyMs : Math.min(30000, 1000 * 2 ** Math.min(fails - 1, 5));
         if (!stopped) timer = setTimeout(tick, wait * (0.9 + Math.random() * 0.2));
@@ -1057,7 +1099,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
    origin, local file pages), and refuses to run inside any other site (location.ancestorOrigins). */
 (function (root) {
   "use strict";
-  const VERSION = 4;
+  const VERSION = 5;
   const MIN_W = 320, MIN_H = 220, MARGIN = 8, HEAD = 40;
   const SHEET = "(max-width: 640px), (max-height: 480px) and (pointer: coarse)";
   const KEY = "wk-win:";
@@ -1233,6 +1275,8 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
     if (m.type === "ready") win._ready(m);
     else if (m.type === "escape") { if (win.ask()) win.close(); }
     else if (m.type === "close") win.close();
+    else if (m.type === "maximize") win.maximize();
+    else if (m.type === "restore") win.restore();
     else if (m.type === "title" && typeof m.text === "string") win.title(m.text.slice(0, 200));
     else if (m.type === "busy") win.busy = typeof m.why === "string" ? m.why.slice(0, 200) : "";
     win._emit(m.type, m);
@@ -1283,7 +1327,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
           else if (d.type === "error") end(reject, new Error(d.why || "The file manager could not give the files."));
         };
         const req = { wk: 1, type: "pick", version: VERSION, accept: accepts(o.accept), multiple: !!o.multiple, files: o.files !== false, folder: o.folder || false,
-          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60),
+          host: String(o.host || document.title || location.host).slice(0, 80), app: String(o.app || "").slice(0, 60), refs: !!o.refs, want: o.want === undefined ? null : o.want,
           keep: o.keep && o.keep.label ? { label: String(o.keep.label).slice(0, 80) } : null, start: String(o.start || "").slice(0, 400) };
         if (save) Object.assign(req, { accept: [], multiple: false, files: false, folder: false, keep: null, save });
         win.post(req, [ch.port2]);
@@ -1305,6 +1349,8 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
     return { kind: "save", folderId: s(d.folderId), folder: s(d.folder), path: s(d.path), name: s(d.name), replace: !!d.replace };
   }
   function result(d) {
+    if (d.kind === "item") return { kind: "item", item: d.item || null, items: Array.isArray(d.items) ? d.items : d.item ? [d.item] : [], keep: !!d.keep }; // another program's chooser (want): a voice, a card
+    if (d.kind === "refs") return { kind: "refs", items: Array.isArray(d.items) ? d.items : [], keep: !!d.keep }; // refs: what was chosen, not its content
     const files = Array.isArray(d.files) ? d.files : [];
     const paths = Array.isArray(d.paths) ? d.paths : files.map((f) => f.name);
     const ids = files.map((f, i) => (Array.isArray(d.ids) && typeof d.ids[i] === "string" ? d.ids[i] : ""));
@@ -1331,6 +1377,8 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
     ready(info) { autoEscape = true; if (inWindow && !ancestors()) root.parent.postMessage(Object.assign({ wk: 1, type: "ready", version: VERSION }, info || {}), "*"); },
     title(text) { if (inWindow) root.parent.postMessage({ wk: 1, type: "title", text: String(text) }, "*"); },
     close() { if (inWindow) root.parent.postMessage({ wk: 1, type: "close" }, "*"); },
+    maximize() { if (inWindow) root.parent.postMessage({ wk: 1, type: "maximize" }, "*"); }, // as big as the page around it
+    restore() { if (inWindow) root.parent.postMessage({ wk: 1, type: "restore" }, "*"); },
     escape() { if (inWindow) root.parent.postMessage({ wk: 1, type: "escape" }, "*"); },
     busy(why) { if (inWindow) root.parent.postMessage({ wk: 1, type: "busy", why: why || "" }, "*"); }, // "" = nothing running
     onPick(fn) { pickHandler = fn; },
@@ -1345,11 +1393,15 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   // Escape the page inside did not use: the window closes (the page's own listeners run first, on document).
   root.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.defaultPrevented && autoEscape && inWindow) child.escape(); });
 
+  // A phone's sheet is a step of its own in the history (Back closes it). When someone leaves through the sheet to another
+  // program that step stays behind, and coming back here Back did nothing at first: the page goes over it (kit 5, FM-34).
+  try { if (history.state && history.state.wkSheet) history.back(); } catch (e) {}
+
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps-button.js ----
-/* apps-button.js 1.52, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.66, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1360,9 +1412,140 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
    test page, PC Relay's own window), when the live file cannot be loaded (offline: an error comes at once), or when it
    has not come after 4 seconds. Whichever runs first serves; the other sees window.AppsKit and stands aside.
    While the live button loads, the place of <apps-button> is kept, so the bar does not jump.
-   The live button runs on the page's own window kit (window-kit.js 3, in the page): it must keep working with it. */
+   The live button runs on the page's own window kit (window-kit.js 3, in the page): it must keep working with it.
+   Since 2026-12-22 two more things come with the button, in the same file: the look all programs share (look.js, at once,
+   so a page is light or dark before it is seen) and the shell (shell.js: More, Settings, the circle, menus, "Can't reach
+   Jon's desktop"). A page may call Shell.setup(...) right away: until the live file is there the calls are kept here. */
+/* look.js: the look all programs share on a device: light or dark, and the size of everything (Jon's go of 2026-12-22,
+   "one way for all"). ONE source: Projects\app-kit\look.js. It travels in two ways, and the first one there serves:
+     - app-kit\dist\look-head.html, which a program's build pastes at the END of its <head>, after its styles
+       (at its LOOK mark): then the page is right from the first picture on;
+     - inside the Apps button's files (dist\apps.js, dist\apps-button.js, the live apps/button.js): then a page that was
+       not built again follows too, a moment after it has loaded.
+   Kept in this browser: localStorage "ct-look" = {"light": "auto" | "light" | "dark", "size": 100}. Nothing kept: the
+   device's own choice and 100%.
+
+   A page needs no change to follow light or dark: when a person chose one, the page's own "prefers-color-scheme" rules
+   and window.matchMedia answer as if the device had chosen it. For a page that wants to know: <html data-look="dark">
+   (always there, "light" or "dark"), CTLook.dark, CTLook.on(fn).
+   The size is only offered: --ct-size on <html> (1 = 100%) and CTLook.size; a page decides what it does with it
+   (most: zoom, or a factor in its own sizes) and tells the shell that it does (shell.js, size: true).
+
+     CTLook.get()  { light, size }     CTLook.set({ light: "dark" })     CTLook.on(fn)  fn({ light, size, dark })
+     CTLook.dark   true or false       CTLook.size   1.15                CTLook.apply() after adding styles by hand   */
 (function (root) {
   "use strict";
+  if (root.CTLook || !root.document) return;
+  const KEY = "ct-look", doc = root.document, html = doc.documentElement, subs = new Set();
+  const real = root.matchMedia ? root.matchMedia.bind(root) : null;
+  const device = real ? real("(prefers-color-scheme: dark)") : { matches: false };
+  const SIZES = [70, 150];
+  let now = read();
+  function read() {
+    let j = null;
+    try { j = JSON.parse(root.localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const light = j && (j.light === "light" || j.light === "dark") ? j.light : "auto", n = j && Number(j.size);
+    return { light, size: n >= SIZES[0] && n <= SIZES[1] ? Math.round(n) : 100 };
+  }
+  // A page that has only one look (<meta name="color-scheme" content="dark">: the games) keeps it, whatever was chosen.
+  const meta = () => { const m = doc.querySelector('meta[name="color-scheme"]'), w = m ? m.content.toLowerCase().split(/[\s,]+/) : []; return { dark: w.includes("dark"), light: w.includes("light") }; };
+  const only = () => { const m = meta(); return m.dark && !m.light ? "dark" : m.light && !m.dark ? "light" : ""; };
+  // A page with its own light/dark choice (<html data-theme>) that was not built with this file in its head: it asked the
+  // device before this file came, so half of it would follow and half not. It keeps its own look until its next build.
+  const late = !!doc.body, own = () => late && html.hasAttribute("data-theme"), light = () => (own() ? "auto" : now.light);
+  const isDark = () => { const o = only(); return o ? o === "dark" : light() === "auto" ? !!device.matches : now.light === "dark"; };
+
+  // ---- window.matchMedia answers for the look, not for the device (only the plain question; everything else is the
+  // browser's own answer) ----
+  const lists = [];
+  if (real) {
+    root.matchMedia = function (q) {
+      const m = /^\s*\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)\s*$/i.exec(String(q));
+      if (!m) return real(q);
+      const want = m[1].toLowerCase() === "dark", fns = new Set();
+      const list = {
+        media: String(q), onchange: null, get matches() { return isDark() === want; },
+        addEventListener(t, fn) { if (t === "change" && fn) fns.add(fn); }, removeEventListener(t, fn) { fns.delete(fn); },
+        addListener(fn) { if (fn) fns.add(fn); }, removeListener(fn) { fns.delete(fn); }, dispatchEvent() { return true; },
+        _tell() { const e = { matches: list.matches, media: list.media, type: "change" }; for (const fn of [...fns, list.onchange]) if (fn) try { typeof fn === "function" ? fn.call(list, e) : fn.handleEvent(e); } catch (x) { console.error(x); } },
+      };
+      lists.push(list);
+      return list;
+    };
+  }
+
+  // ---- the page's own "@media (prefers-color-scheme: ...)" rules: their question is replaced by a yes or a no ----
+  const was = new Map();   // rule -> its own words
+  const YES = "(min-width: 0px)", NO = "(max-width: 0px)", ASK = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi;
+  function rules(list, dark) {
+    for (const r of list) {
+      if (r.media && r.cssRules) {
+        const words = was.has(r) ? was.get(r) : r.media.mediaText;
+        if (/prefers-color-scheme/i.test(words)) {
+          was.set(r, words);
+          const text = light() === "auto" ? words : words.replace(ASK, (_, w) => ((w.toLowerCase() === "dark") === dark ? YES : NO));
+          if (r.media.mediaText !== text) r.media.mediaText = text;
+        }
+      }
+      if (r.cssRules && r.cssRules.length) rules(r.cssRules, dark);
+    }
+  }
+  function sheets(where, dark) { for (const s of [...where.styleSheets, ...(where.adoptedStyleSheets || [])]) { let l = null; try { l = s.cssRules; } catch (e) {} if (l) rules(l, dark); } }
+  function apply() {
+    const dark = isDark();
+    html.dataset.look = dark ? "dark" : "light";
+    html.style.setProperty("--ct-size", String(now.size / 100));
+    if (only()) return;
+    html.style.removeProperty("color-scheme");
+    if (light() !== "auto" || was.size) sheets(doc, dark);
+    // color-scheme (the browser's own parts, and light-dark() in a page's colours): only where the page says it has both
+    if (light() !== "auto") {
+      const m = meta(), cs = root.getComputedStyle(html).colorScheme || "";
+      if ((m.dark && m.light && cs === "normal") || (/\blight\b/.test(cs) && /\bdark\b/.test(cs))) html.style.setProperty("color-scheme", now.light);
+    }
+  }
+  let told = "";
+  function changed() {
+    apply();
+    const key = JSON.stringify([isDark(), now]);
+    if (key === told) return;
+    const darkWas = told ? JSON.parse(told)[0] : null;
+    told = key;
+    if (darkWas !== isDark()) for (const l of lists) l._tell();
+    for (const fn of subs) try { fn(api.get()); } catch (e) { console.error(e); }
+  }
+  const api = root.CTLook = {
+    KEY, SIZES,
+    get: () => ({ light: now.light, size: now.size, dark: isDark() }),
+    get dark() { return isDark(); },
+    get size() { return now.size / 100; },
+    set(o) {
+      const next = Object.assign({}, now, o || {});
+      try { if (next.light === "auto" && next.size === 100) root.localStorage.removeItem(KEY); else root.localStorage.setItem(KEY, JSON.stringify({ light: next.light, size: next.size })); } catch (e) {}
+      now = { light: next.light === "light" || next.light === "dark" ? next.light : "auto", size: Math.max(SIZES[0], Math.min(SIZES[1], Math.round(Number(next.size) || 100))) };
+      changed();
+    },
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    apply,
+  };
+  apply();
+  told = JSON.stringify([isDark(), now]);
+  root.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) { now = read(); changed(); } });   // another tab
+  if (device.addEventListener) device.addEventListener("change", changed);
+  doc.addEventListener("visibilitychange", () => { if (!doc.hidden) changed(); });   // (a page in the background hears of a change late or never)
+  // styles that come later (a window's, a part of the page made by script)
+  if (root.MutationObserver) new MutationObserver((list) => {
+    if (light() === "auto") return;
+    for (const m of list) for (const n of m.addedNodes) if (n.nodeName === "STYLE" || n.nodeName === "LINK") { if (n.nodeName === "LINK") n.addEventListener("load", apply); apply(); return; }
+  }).observe(doc.head || html, { childList: true, subtree: true });
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", () => { if (light() !== "auto") apply(); });
+})(typeof window !== "undefined" ? window : globalThis);
+(function (root) {
+  "use strict";
+  if (!root.Shell) {
+    const q = [], S = root.Shell = { q };
+    for (const n of ["setup", "refresh", "settings", "menu", "window", "away", "back", "gate", "account", "close", "closeMenu"]) S[n] = (...a) => { q.push([n, a]); };
+  }
   if (root.AppsKit || root.__appsKitLoading) return;
   root.__appsKitLoading = true;
   const SITE = "https://jonnystokes.github.io/cooltools/";
@@ -1372,7 +1555,486 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
   function builtIn() {
     if (ran || root.AppsKit) return;
     ran = true;
-/* apps-button.js 1.52: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* shell.js: the parts every program of Cool tools shows in the same way (Jon's go of 2026-12-22, "one way for all";
+   system-review\cool-tools-settings.md, section 6). ONE source: Projects\app-kit\shell.js. It is inside the Apps button's
+   files, so a page has it as soon as it has the button, and on the live site it is the LIVE one (apps/button.js): a
+   change here reaches every program when the Apps kit is published. So: only add, never change what a call means.
+   How to use it, with examples: Projects\app-kit\SHELL.md.
+
+     <shell-end></shell-end>          the last thing in the bar's first row: More (three dots), Settings (gear), the circle
+     Shell.setup({ app, name, relay | cloud | state, more, settings, sound, size, lookRows, debug, version, account })
+     Shell.menu(anchor, items)        a menu; a press beside it only closes it
+     Shell.settings(part?)            opens the settings (part: a title to scroll to)
+     Shell.window(title, element)     a small window of the program's own ("Keys")
+     Shell.away(box, { why, retry })  "Can't reach Jon's desktop", the same words everywhere;  Shell.back(box)
+     Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
+     Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
+     Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.refresh()                  something shown here changed (the state, a setting)
+   Before this file has come the page's copy of the loader keeps the calls and hands them over (apps-loader.js). */
+(function (root) {
+  "use strict";
+  const stub = root.Shell;
+  if (stub && stub.VERSION) return;
+  const VERSION = 1, doc = root.document, SITE = "https://jonnystokes.github.io/cooltools/";
+  if (!doc || !root.customElements) return;
+  const L = () => root.CTLook;
+  const phone = () => root.matchMedia("(max-width: 640px), (max-height: 480px) and (pointer: coarse)").matches;
+  let O = {}, relayOff = [];
+
+  // ---- small helpers -----------------------------------------------------------------------------------------------
+  function h(spec, props, ...kids) {   // h("div.row#id", { text, on: { click } }, ...children)
+    const m = /^([a-z0-9-]+)((?:[.#][\w-]+)*)$/i.exec(spec), e = doc.createElement(m[1]);
+    for (const part of m[2].match(/[.#][\w-]+/g) || []) part[0] === "." ? e.classList.add(part.slice(1)) : (e.id = part.slice(1));
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === "text") e.textContent = v; else if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
+      else if (["value", "checked", "disabled", "hidden"].includes(k)) e[k] = v; else e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat(3)) if (kid !== null && kid !== undefined && kid !== false) e.append(kid instanceof Node ? kid : String(kid));
+    return e;
+  }
+  const ICON = {
+    more: '<circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/>',
+    gear: '<path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm9 4.9v-2.6l-2.5-.5a6.8 6.8 0 0 0-.7-1.6l1.4-2.1-1.8-1.8-2.1 1.4a6.8 6.8 0 0 0-1.6-.7L13.3 3h-2.6l-.5 2.4a6.8 6.8 0 0 0-1.6.7L6.500 4.700 4.700 6.500l1.400 2.100a6.800 6.800 0 0 0-.7 1.600L3 10.700v2.600l2.400.5c.2.6.4 1.100.7 1.600l-1.400 2.100 1.800 1.800 2.100-1.400c.5.300 1 .5 1.600.7l.5 2.400h2.600l.5-2.400c.6-.2 1.100-.4 1.600-.7l2.100 1.400 1.800-1.800-1.400-2.100c.3-.5.5-1 .7-1.600Z" fill-rule="evenodd"/>',
+    person: '<circle cx="12" cy="8.300" r="4"/><path d="M4.200 20.500c.6-4.300 3.800-6.700 7.800-6.700s7.200 2.400 7.800 6.700z"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    tick: '<path d="M5 12.500 10 17.500 19 7" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>',
+    next: '<path d="M9.500 5 16 12l-6.500 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  };
+  function icon(name, size) { const s = h("span.i"); s.innerHTML = `<svg viewBox="0 0 24 24" width="${size || 22}" height="${size || 22}" fill="currentColor" aria-hidden="true">${ICON[name] || ""}</svg>`; return s; }
+
+  const CSS = `
+:host{all:initial;color:inherit;font:15px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.s{--bg:var(--shell-bg,#fff);--fg:var(--shell-fg,#171c28);--mut:var(--shell-muted,#586174);--line:var(--shell-line,#dce1ea);--soft:var(--shell-soft,#f1f3f8);--acc:var(--shell-accent,#2f5fd0);--accfg:var(--shell-accent-text,#fff);--off:#9aa3b2;--ok:#17a34a;--wait:#e08a00;--bad:#d13a34;color-scheme:light}
+.s.d{--bg:var(--shell-bg,#171b22);--fg:var(--shell-fg,#e7ecf3);--mut:var(--shell-muted,#a0a9b8);--line:var(--shell-line,#303845);--soft:var(--shell-soft,#222834);--acc:var(--shell-accent,#84a2ff);--accfg:var(--shell-accent-text,#0b1020);--off:#6f7887;--ok:#35b56a;--wait:#f2b33d;--bad:#f0645c;color-scheme:dark}
+*{box-sizing:border-box}button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+.i{display:grid;place-items:center;flex:none}.i svg{display:block}
+:is(button,select,input,summary,[tabindex]):focus-visible{outline:2px solid var(--acc,#2f5fd0);outline-offset:2px}
+.b{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.b:hover:not(:disabled){border-color:var(--acc)}.b.main{background:var(--acc);border-color:var(--acc);color:var(--accfg)}.b.small{min-height:36px;padding:0 12px;font-size:.92em}
+.b.armed{background:var(--wait);border-color:var(--wait);color:#171107}`;
+  const END = `
+:host{display:inline-flex;flex:none;margin-left:auto;vertical-align:middle}
+.end{display:inline-flex;align-items:center;gap:2px;color:inherit}
+.ib{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:var(--shell-h,40px);height:var(--shell-h,40px);border-radius:10px;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ib::after{content:"";position:absolute;inset:calc((var(--shell-h,40px) - 44px)/2) 0}
+.ib:hover,.ib[aria-expanded=true]{background:rgba(127,127,127,.18)}.ib:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.me{margin-left:4px}.av{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font:700 15px/1 "Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.av.none{background:rgba(127,127,127,.35);color:inherit}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dot{position:absolute;right:calc(50% - 18px);bottom:calc(50% - 18px);width:12px;height:12px;border-radius:50%;background:var(--off);box-shadow:0 0 0 2px var(--shell-bar,var(--ring,#fff))}
+.d{--ring:#171b22}.dot.ok,.dot.busy{background:var(--ok)}.dot.wait{background:var(--wait)}.dot.bad{background:var(--bad)}.dot.busy{animation:p 1s ease-in-out infinite alternate}@keyframes p{to{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.dot.busy{animation:none}}`;
+  const LAYER = `
+:host{position:fixed;inset:0;z-index:2147481600;pointer-events:none}
+.shield{position:fixed;inset:0;pointer-events:auto}
+.menu{position:fixed;pointer-events:auto;min-width:200px;max-width:min(360px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 12px 34px rgb(0 0 0/.28)}
+.mi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.mi:hover,.mi:focus-visible{background:var(--soft)}.mi[aria-disabled=true]{opacity:.45;cursor:default}.mi .t{flex:1;min-width:0;overflow-wrap:anywhere}.mi .t small{display:block;color:var(--mut);font-size:.85em}.mi .k{color:var(--mut);font-size:.85em;white-space:nowrap}.mi .i{width:20px;color:var(--acc)}
+@media (pointer:coarse){.mi .k{display:none}}
+.sep{height:1px;margin:6px 8px;background:var(--line)}.mh{padding:8px 12px 4px;color:var(--mut);font-size:.82em;font-weight:650}
+.who{width:min(320px,calc(100vw - 16px));padding:16px}.who .top{display:flex;align-items:center;gap:14px}.who .av{width:52px;height:52px;font-size:23px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font-weight:700}.who .av.none{background:var(--soft);color:var(--mut)}.who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who .n{font-size:1.15em;font-weight:700;overflow-wrap:anywhere}.who .st{display:flex;align-items:baseline;gap:8px;margin:12px 0 14px;color:var(--mut)}.who .st i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.who .st .ok,.who .st .busy{background:var(--ok)}.who .st .wait{background:var(--wait)}.who .st .bad{background:var(--bad)}.who .btns{display:grid;gap:8px}`;
+  const PANEL = `
+:host{position:fixed;inset:0;z-index:2147481500;pointer-events:none}
+.p{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(440px,calc(100vw - 16px));max-height:calc(100vh - 16px);border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgb(0 0 0/.32);overflow:hidden}
+.p.sheet{inset:0;width:auto;max-height:none;border:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+.ph{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 6px 0 18px;border-bottom:1px solid var(--line)}.p.sheet .ph{padding-top:env(safe-area-inset-top)}
+.ph h2{flex:1;margin:0;font-size:1.12em;font-weight:700}.x{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;cursor:pointer}.x:hover{background:var(--soft)}
+.pb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 22px}`;
+  const ROWS = `
+section{padding:14px 0 4px}section+section{border-top:1px solid var(--line)}
+h3{margin:0 0 2px;font-size:1em;font-weight:700}.sn{margin:0 0 4px;color:var(--mut);font-size:.87em}
+.r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px 0;min-height:48px}.r .l{flex:1 1 9em;min-width:0}.r .l b{font-weight:600}.r .l small{display:block;color:var(--mut);font-size:.87em;overflow-wrap:anywhere}.r .c{flex:0 1 auto;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;max-width:100%}
+.r.wide .c{flex:1 1 100%;justify-content:flex-start}.r.note{min-height:0;padding:4px 0;color:var(--mut);font-size:.9em}
+.sw{all:unset;box-sizing:border-box;position:relative;flex:none;width:52px;height:30px;border-radius:99px;background:var(--off);cursor:pointer;transition:background .15s}.sw::before{content:"";position:absolute;inset:-7px -4px}.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.35);transition:left .15s}.sw[aria-checked=true]{background:var(--ok)}.sw[aria-checked=true]::after{left:25px}.sw:disabled{opacity:.45;cursor:default}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:100%}.seg button{all:unset;box-sizing:border-box;min-height:40px;padding:0 13px;display:grid;place-items:center;cursor:pointer;font-weight:500;font-size:.95em}.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--acc);color:var(--accfg);font-weight:650}.seg button:focus-visible{outline:2px solid var(--fg);outline-offset:-3px}
+select,input[type=text]{min-height:42px;max-width:100%;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.am{display:flex;align-items:center;gap:10px;flex:1 1 100%}.r.amount .c{flex:1 1 12em}.am input{flex:1;min-width:90px;height:32px;margin:0;accent-color:var(--acc)}.am output{min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
+.pk{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:42px;padding:0 6px 0 13px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}.pk span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk:hover{border-color:var(--acc)}
+.norm{margin:4px 0 8px}details.adv{border-top:1px solid var(--line);margin-top:8px}details.adv>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:52px;font-weight:700;cursor:pointer;color:var(--acc)}details.adv>summary::-webkit-details-marker{display:none}details.adv>summary .i{transition:transform .12s}details.adv[open]>summary .i{transform:rotate(90deg)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-size:.9em}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}`;
+  const AWAY = `
+:host{display:block}.w{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:min(60vh,420px);padding:24px;text-align:center;color:var(--fg);background:transparent}
+.w i{width:22px;height:22px;border-radius:50%;background:var(--off)}.w h2{margin:4px 0 0;font-size:1.35em;font-weight:700}.w p{margin:0;max-width:30em;color:var(--mut)}.w .b{margin-top:8px}
+.line{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--fg)}.line i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--off)}.line span{flex:1;min-width:0}`;
+
+  const dark = () => (O.dark !== undefined ? !!O.dark : L() ? L().dark : root.matchMedia("(prefers-color-scheme: dark)").matches);
+  const themed = new Set();   // every ".s" box on the page: light or dark with the look
+  function box(cls) { const e = h("div.s" + (cls ? "." + cls : "")); e.classList.toggle("d", dark()); themed.add(e); return e; }
+  const paint = () => { for (const e of themed) { if (e.isConnected || e.keep) e.classList.toggle("d", dark()); else themed.delete(e); } };
+  function layer(css, name) {
+    const host = h("div", { class: "shell-" + name }), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + css }), b);
+    // (its keys are its own: a page that takes Space or Enter on document must not take them from a control in here)
+    host.addEventListener("keydown", (e) => { if (e.key !== "Escape") e.stopPropagation(); });
+    (doc.fullscreenElement || doc.body).append(host);
+    return { host, sr, b };
+  }
+
+  // ---- who is at this browser, and how the PC is ----------------------------------------------------------------------
+  const hue = (s) => { let n = 0; for (const c of String(s)) n = (n * 31 + c.codePointAt(0)) % 360; return n; };
+  const KIND = { main: "Main admin", admin: "Admin", guest: "Guest" };
+  function account() {
+    const R = relay();
+    if (R && R.account) return R.account();
+    try { return JSON.parse(root.localStorage.getItem("relay-account") || "null"); } catch (e) { return null; }
+  }
+  const relay = () => O.relay || (O.cloud && O.cloud.R) || null;   // (R: the cloud kit's relay client)
+  const nameOf = (a) => (!a ? "" : a.kind === "guest" && !/\d/.test(a.name) && a.number ? "guest " + a.number : a.name);
+  function avatar(a, cls) {
+    const e = h("span.av" + (cls || ""));
+    if (!a) { e.classList.add("none"); e.append(icon("person", 20)); return e; }
+    e.style.setProperty("--hue", hue(a.id || a.name));
+    e.append(a.kind === "guest" ? "G" : (Array.from(String(nameOf(a)).trim())[0] || "?").toUpperCase());
+    const base = relay() && relay().base;
+    if (base && a.id) {
+      let v = ""; try { v = root.localStorage.getItem("relay-picture") || ""; } catch (x) {}
+      const img = new Image(); img.alt = ""; img.onload = () => { if (img.naturalWidth) e.append(img); };
+      img.src = `${base}/svc/files/picture/${encodeURIComponent(a.id)}?v=${encodeURIComponent(v)}`;
+    }
+    return e;
+  }
+  const pcName = () => { const R = relay(), n = R && R.pcName ? R.pcName() : ""; return n && n !== "your PC" ? n : "Jon's desktop"; };
+  // { tone: "ok" | "busy" | "wait" | "bad" | "off" | "", words }
+  function state() {
+    if (typeof O.state === "function") return O.state() || { tone: "", words: "" };
+    if (O.cloud && O.cloud.state) { const s = O.cloud.state; return { tone: s.tone || "off", words: (s.words || []).join(" ") }; }
+    const R = relay(), s = R && R.status ? R.status.state : "";
+    if (!R) return { tone: "", words: "" };
+    if (s === "connected" || s === "ready") return { tone: "ok", words: "Connected to " + pcName() };
+    if (s === "starting") return { tone: "busy", words: R.status.why || "Starting…" };
+    if (s === "off") return { tone: "off", words: away.words({ kind: "off", info: R.status.info }).head };
+    if (s === "offline") return { tone: "off", words: `Can't reach ${pcName()}.` };
+    if (s === "reload") return { tone: "wait", words: "This page is out of date: reload it." };
+    return R._me ? { tone: "ok", words: "Connected to " + pcName() } : { tone: "off", words: "Not connected yet" };
+  }
+  function openAccount() {
+    if (O.account) return O.account();
+    if (O.cloud && O.cloud.account) return O.cloud.account();
+    const live = root.location.href.startsWith(SITE) || /^https?:\/\/(127\.0\.0\.1|localhost)/.test(root.location.href);
+    const url = live ? new URL("../settings/account.html", root.location.href.split("#")[0]).href : SITE + "settings/account.html";
+    if (root.WindowKit) root.WindowKit.open(url, { title: "Account", name: "account", width: 440, height: 660 }); else root.open(url, "_blank", "noopener");
+  }
+  function whoCard(anchor) {
+    const a = account(), s = state();
+    const go = (words, main) => h("button.b" + (main ? ".main" : ""), { type: "button", text: words, on: { click: () => { closeMenu(); openAccount(); } } });
+    const card = h("div.who", null, h("div.top", null, avatar(a), h("div", null, h("div.n", { text: a ? nameOf(a) : "Not signed in" }), a && KIND[a.kind] ? h("div", { text: KIND[a.kind], style: "color:var(--mut);font-size:.9em" }) : null)),
+      s.words ? h("div.st", null, h("i." + (s.tone || "off")), h("span", { text: s.words })) : h("div", { style: "height:14px" }),
+      h("div.btns", null, !a ? go("Sign in", true) : a.kind === "guest" ? go("Set up user", true) : go("Account", true)));
+    popup(anchor, card);
+  }
+
+  // ---- menus --------------------------------------------------------------------------------------------------------
+  let open = null;   // { l, anchor }
+  function closeMenu(pressed) {
+    if (!open) return;
+    const m = open; open = null;
+    if (m.anchor && m.anchor.setAttribute) m.anchor.setAttribute("aria-expanded", "false");
+    if (m.stop) m.stop();
+    if (pressed) { m.panel.remove(); setTimeout(() => m.l.host.remove(), 1500); } else m.l.host.remove();
+    if (!pressed && m.back && m.back.focus) try { m.back.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function popup(anchor, content, at) {
+    const same = open && open.anchor === anchor;
+    closeMenu();
+    if (same) return null;
+    const l = layer(LAYER, "layer"), shield = h("div.shield"), panel = h("div.menu", { tabindex: "-1" }, content), eat = (e) => { e.preventDefault(); e.stopPropagation(); };
+    // the rule for every menu (Jon, 2026-11-12): a press beside it only closes it. The layer stays until that press's
+    // click has come and been stopped: a click goes to whatever is under the finger when it lifts.
+    shield.addEventListener("pointerdown", (e) => { eat(e); closeMenu(true); });
+    for (const t of ["pointerup", "mousedown", "touchstart"]) shield.addEventListener(t, eat, { passive: false });
+    shield.addEventListener("click", (e) => { eat(e); closeMenu(); l.host.remove(); });
+    shield.addEventListener("contextmenu", (e) => { eat(e); closeMenu(); l.host.remove(); });
+    l.b.append(shield, panel);
+    const place = () => {
+      const W = root.innerWidth, H = root.innerHeight, r = at ? { left: at.x, right: at.x, top: at.y, bottom: at.y } : anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: W - 8, right: W - 8, top: 8, bottom: 8 };
+      const w = panel.offsetWidth, hh = panel.offsetHeight, right = r.left + r.right > W;
+      panel.style.left = Math.max(8, Math.min(right ? r.right - w : r.left, W - w - 8)) + "px";
+      panel.style.top = Math.max(8, r.bottom + 6 + hh <= H - 8 ? r.bottom + 6 : r.top - hh - 6 >= 8 ? r.top - hh - 6 : H - hh - 8) + "px";
+    };
+    const key = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMenu(); return; }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const all = [...panel.querySelectorAll(".mi:not([aria-disabled=true]), button.b")], i = all.indexOf(l.sr.activeElement);
+      if (all.length) { e.preventDefault(); e.stopPropagation(); all[(i + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length].focus(); }
+    };
+    root.addEventListener("keydown", key, true);
+    root.addEventListener("resize", closeSoon);
+    const back = doc.activeElement;
+    open = { l, panel, anchor, back: back && back !== doc.body ? back : null, stop() { root.removeEventListener("keydown", key, true); root.removeEventListener("resize", closeSoon); } };
+    if (anchor && anchor.setAttribute) anchor.setAttribute("aria-expanded", "true");
+    place();
+    const first = panel.querySelector(".mi:not([aria-disabled=true]), button.b");
+    (first || panel).focus({ preventScroll: true });
+    return panel;
+  }
+  const closeSoon = () => closeMenu();
+  // items: { text, sub, key, on (a tick), off (cannot be used now), run }, "-" (a line), { head: "words" }; null is left out
+  function menu(anchor, items, at) {
+    const kids = [];
+    for (const it of (typeof items === "function" ? items() : items) || []) {
+      if (!it) continue;
+      if (it === "-") { if (kids.length && !kids[kids.length - 1].classList.contains("sep")) kids.push(h("div.sep")); continue; }
+      if (it.head) { kids.push(h("div.mh", { text: it.head })); continue; }
+      const tick = it.on !== undefined;
+      kids.push(h("button.mi", { type: "button", role: tick ? "menuitemcheckbox" : "menuitem", "aria-checked": tick ? String(!!it.on) : null, "aria-disabled": it.off ? "true" : null, title: typeof it.off === "string" ? it.off : null,
+        on: { click: () => { if (it.off) return; closeMenu(); if (it.run) it.run(); } } },
+      tick ? (it.on ? icon("tick", 18) : h("span.i")) : null, h("span.t", null, it.text, typeof it.off === "string" ? h("small", { text: it.off }) : it.sub ? h("small", { text: it.sub }) : null), it.key ? h("span.k", { text: it.key }) : null));
+    }
+    while (kids.length && kids[kids.length - 1].classList.contains("sep")) kids.pop();
+    const list = h("div", { role: "menu" }, kids);
+    return popup(anchor, list, at);
+  }
+
+  // ---- windows of the page itself: the settings, "Keys" -------------------------------------------------------------
+  // On a computer at the right, under the bar, open until closed (so a change is seen while it is made); on a phone a
+  // sheet over everything, and the phone's Back closes it (a step in the history that never stays behind).
+  let win = null;
+  function openWindow(title, body, o) {
+    o = o || {};
+    if (win) win.close();
+    const l = layer(PANEL + ROWS, "panel"), back = doc.activeElement;
+    const p = h("div.p", { role: "dialog", "aria-label": title, tabindex: "-1" }, h("div.ph", null, h("h2", { text: title }), h("button.x", { type: "button", "aria-label": "Close", title: "Close (Escape)", on: { click: () => me.close() } }, icon("close"))), h("div.pb", null, body));
+    l.b.append(p);
+    let step = false;
+    const place = () => {
+      const sheet = phone();
+      p.classList.toggle("sheet", sheet);
+      if (sheet) { p.style.cssText = ""; if (!step) try { root.history.pushState(Object.assign({}, root.history.state, { shellSheet: 1 }), ""); step = true; } catch (e) {} return; }
+      const a = o.anchor && o.anchor.isConnected ? o.anchor.getBoundingClientRect() : null, top = Math.min(a ? a.bottom + 8 : 60, root.innerHeight - 260);
+      p.style.top = Math.max(8, top) + "px"; p.style.right = Math.max(8, a ? root.innerWidth - a.right - 40 : 8) + "px"; p.style.maxHeight = root.innerHeight - Math.max(8, top) - 8 + "px";
+    };
+    const pop = () => { if (step && !(root.history.state && root.history.state.shellSheet)) { step = false; me.close(); } };
+    const key = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !open && !(root.WindowKit && root.WindowKit.windows.length)) { e.preventDefault(); me.close(); } };
+    const me = win = {
+      el: p, title, close() {
+        if (win !== me) return;
+        win = null;
+        root.removeEventListener("resize", place); root.removeEventListener("popstate", pop); root.removeEventListener("keydown", key);
+        l.host.remove();
+        if (step && root.history.state && root.history.state.shellSheet) root.history.back();
+        if (o.anchor) o.anchor.setAttribute("aria-expanded", "false");
+        if (back && back.focus && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {}
+        if (o.onClose) o.onClose();
+      },
+    };
+    root.addEventListener("resize", place); root.addEventListener("popstate", pop); root.addEventListener("keydown", key);
+    if (o.anchor) o.anchor.setAttribute("aria-expanded", "true");
+    place();
+    p.focus({ preventScroll: true });
+    return me;
+  }
+
+  // ---- the settings ---------------------------------------------------------------------------------------------------
+  // A row: { kind, label, help, get(), set(v), when(), def }; kinds: switch, choice, amount, pick, button, text, note, custom.
+  let drawn = [];   // the rows on the screen: { sync() }
+  const val = (x, ...a) => (typeof x === "function" ? x(...a) : x);
+  function row(r) {
+    if (!r) return null;
+    if (r instanceof Node) return r;
+    if (typeof r === "string") r = { kind: "note", text: r };
+    const kind = r.kind || (r.options ? "choice" : r.max !== undefined ? "amount" : r.run ? "button" : r.el ? "custom" : "switch");
+    const small = h("small"), label = h("div.l", null, h("b", { text: val(r.label) || "" }), small), c = h("div.c");
+    const e = h("div.r." + kind + (r.wide ? ".wide" : ""), null, kind === "note" || (kind === "custom" && !r.label) ? null : label, c);
+    let sync = () => {};
+    const put = async (v) => { try { await r.set(v); } catch (x) { console.error(x); } refresh(); };
+    if (kind === "note") { e.replaceChildren(val(r.text)); sync = () => { e.textContent = val(r.text); }; }
+    else if (kind === "switch") {
+      const b = h("button.sw", { type: "button", role: "switch", "aria-label": val(r.label) });
+      b.addEventListener("click", () => put(b.getAttribute("aria-checked") !== "true"));
+      label.addEventListener("click", () => { if (!b.disabled) b.click(); });
+      c.append(b); sync = () => { b.setAttribute("aria-checked", String(!!r.get())); b.disabled = !!val(r.off); };
+    } else if (kind === "choice") {
+      const opts = val(r.options), short = !r.list && opts.length <= 4 && opts.reduce((n, o) => n + String(o[1]).length, 0) <= 38;
+      if (short) {
+        const seg = h("div.seg", { role: "group", "aria-label": val(r.label) }, opts.map(([v, words]) => { const b = h("button", { type: "button", text: words, on: { click: () => put(v) } }); b.v = v; return b; }));
+        c.append(seg); sync = () => { const now = r.get(); for (const b of seg.children) { b.setAttribute("aria-pressed", String(b.v === now)); b.disabled = !!val(r.off); } };
+      } else {
+        const s = h("select", { "aria-label": val(r.label) }, opts.map(([v, words], i) => h("option", { value: String(i), text: words })));
+        s.addEventListener("change", () => put(opts[Number(s.value)][0]));
+        c.append(s); sync = () => { s.value = String(opts.findIndex((o) => o[0] === r.get())); s.disabled = !!val(r.off); };
+      }
+    } else if (kind === "amount") {
+      const words = (v) => (r.show ? r.show(v) : v + (r.unit || "")), i = h("input", { type: "range", min: r.min, max: r.max, step: r.step || 1, "aria-label": val(r.label) }), o = h("output");
+      let mine = false;
+      i.addEventListener("input", () => { mine = true; o.textContent = words(Number(i.value)); if (r.live) r.set(Number(i.value)); });
+      i.addEventListener("change", () => { mine = false; put(Number(i.value)); });
+      c.append(h("div.am", null, i, o)); sync = () => { if (mine) return; i.value = r.get(); o.textContent = words(r.get()); i.disabled = !!val(r.off); };
+    } else if (kind === "pick") {
+      const t = h("span"), b = h("button.pk", { type: "button", on: { click: () => r.run(b) } }, t, icon("next", 18));
+      c.append(b); sync = () => { t.textContent = val(r.value) || "Choose…"; b.disabled = !!val(r.off); };
+    } else if (kind === "button") {
+      const b = h("button.b.small", { type: "button", text: val(r.text) || val(r.label) });
+      if (r.twice) twice(b, r.twice, () => { r.run(b); refresh(); }); else b.addEventListener("click", () => { r.run(b); refresh(); });
+      if (!r.text) label.querySelector("b").textContent = val(r.about) || "";
+      c.append(b); sync = () => { b.disabled = !!val(r.off); };
+    } else if (kind === "text") {
+      const i = h("input", { type: "text", "aria-label": val(r.label), placeholder: r.placeholder || "" });
+      i.addEventListener("change", () => put(i.value)); c.append(i); sync = () => { if (i.getRootNode().activeElement !== i) i.value = r.get() || ""; };
+    } else { const x = val(r.el); if (x) c.append(x); if (!r.label) c.style.flex = "1 1 100%"; if (r.sync) sync = r.sync; }
+    const all = () => { const help = val(r.help); small.textContent = help || ""; small.hidden = !help; e.hidden = r.when ? !r.when() : false; sync(); };
+    all();
+    drawn.push({ e, sync: all });
+    return e;
+  }
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function section(s) {
+    const rows = (val(s.rows) || []).filter(Boolean), e = h("section", { "data-part": s.title || "" }, s.title ? h("h3", { text: s.title }) : null, s.note ? h("p.sn", { text: s.note }) : null, rows.map(row));
+    const defs = rows.filter((r) => r.def !== undefined && r.set && r.get);
+    if (defs.length || s.reset) {
+      const b = h("button.b.small.norm", { type: "button", text: "Back to normal", on: { click: async () => { for (const r of defs) if (!same(r.get(), r.def)) await r.set(r.def); if (s.reset) await s.reset(); refresh(); } } });
+      e.append(b);
+      drawn.push({ e: b, sync: () => { b.hidden = !(s.changed ? s.changed() : defs.some((r) => (!r.when || r.when()) && !same(r.get(), r.def))); } });
+      drawn[drawn.length - 1].sync();
+    }
+    return e;
+  }
+  function lookPart() {
+    const rows = [];
+    if (O.light !== false && L()) rows.push({ kind: "choice", label: "Light or dark", options: [["auto", "Automatic"], ["light", "Light"], ["dark", "Dark"]], get: () => L().get().light, set: (v) => L().set({ light: v }), def: "auto" });
+    if (O.size && L()) rows.push({ kind: "amount", label: "Size of everything", min: L().SIZES[0], max: L().SIZES[1], step: 5, unit: "%", get: () => L().get().size, set: (v) => L().set({ size: v }), def: 100 });
+    const shared = rows.length;
+    rows.push(...(val(O.lookRows) || []));
+    return rows.length ? { title: "Look", note: shared ? (shared > 1 ? "Light or dark and the size count for all programs on this device." : "Light or dark counts for all programs on this device.") : "", rows } : null;
+  }
+  function debugPart() {
+    const facts = [["This program", `${O.name || doc.title} ${val(O.version) || (root.AppsKit && root.AppsKit.version ? root.AppsKit.version.own : "")}`.trim()], ["Apps kit", root.AppsKit ? root.AppsKit.VERSION : ""],
+      ["Signed in as", (() => { const a = account(); return a ? nameOf(a) + (KIND[a.kind] ? ` (${KIND[a.kind].toLowerCase()})` : "") : "nobody"; })()], ["State", state().words]].filter((f) => f[1]);
+    return { title: "Debug", rows: [h("dl", null, facts.map(([k, v]) => [h("dt", { text: k }), h("dd", { text: v })]))].concat(val(O.debug) || []) };
+  }
+  function body() {
+    drawn = [];
+    const own = (val(O.settings) || []).filter(Boolean), sound = O.sound ? (() => { const s = val(O.sound); return Array.isArray(s) ? { title: "Sound and voice", rows: s.filter((r) => !(r && r.advanced)), adv: s.filter((r) => r && r.advanced) } : s && s.rows ? Object.assign({ title: "Sound and voice" }, s) : null; })() : null;
+    const front = [lookPart(), sound, ...own.filter((s) => !s.advanced)].filter(Boolean), deep = [...(sound && sound.adv && sound.adv.length ? [{ title: "Sound and voice", rows: sound.adv }] : []), ...own.filter((s) => s.advanced), debugPart()];
+    return [front.map(section), h("details.adv", null, h("summary", null, icon("next", 18), "Advanced"), deep.map(section))];
+  }
+  function settings(part, anchor) {
+    if (win && win.isSettings && !part) { win.close(); return null; }
+    const a = anchor || gearOf(), w = openWindow("Settings", body(), { anchor: a });
+    w.isSettings = true;
+    if (part) { const e = [...w.el.querySelectorAll("[data-part]")].find((x) => x.dataset.part === part); if (e) { const d = e.closest("details"); if (d) d.open = true; e.scrollIntoView({ block: "start" }); } }
+    return w;
+  }
+  const gearOf = () => { for (const e of doc.querySelectorAll("shell-end")) if (e.offsetParent !== null || e.getClientRects().length) return e._gear; return null; };
+  function rowsElement(sections) {   // a page's own settings, in the page (the Settings program)
+    const host = h("div"), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + ROWS + ".s section:first-child{padding-top:0}" }), b);
+    b.append(...(Array.isArray(sections) && sections.length && (sections[0].rows || sections[0].title) ? sections : [{ rows: sections }]).map(section));
+    return host;
+  }
+
+  // ---- a second tap ----------------------------------------------------------------------------------------------------
+  function twice(btn, words, fn) {
+    const own = btn.textContent;
+    let until = 0, t = 0;
+    const calm = () => { until = 0; clearTimeout(t); btn.textContent = own; btn.classList.remove("armed"); };
+    btn.addEventListener("click", (e) => {
+      const now = Date.now();
+      if (now < until - 2500) return;   // (the second half of a double click)
+      if (now < until) { calm(); fn(e); return; }
+      until = now + 3000; btn.textContent = words; btn.classList.add("armed"); clearTimeout(t); t = setTimeout(calm, 3000);
+    });
+    return btn;
+  }
+
+  // ---- the PC is away, or may not be used -------------------------------------------------------------------------------
+  function away(where, o) {
+    o = o || {};
+    back(where);
+    const w = away.words(o), host = h("div", { class: "shell-away" }), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + AWAY }), b);
+    const btn = o.retry ? h("button.b" + (o.line ? ".small" : ""), { type: "button", text: "Try again", on: { click: async () => { btn.disabled = true; try { await o.retry(); } finally { btn.disabled = false; } } } }) : null;
+    // line: true = something is on the screen already and stays: one line above it
+    b.append(o.line ? h("div.line", { role: "status" }, h("i"), h("span", { text: w.head }), btn) : h("div.w", { role: "status" }, h("i"), h("h2", { text: w.head }), h("p", { text: w.text }), btn));
+    o.line ? where.prepend(host) : where.append(host);
+    return host;
+  }
+  // o: what relay-client answered ({ why, kind, info, status }), or nothing
+  away.words = (o) => {
+    o = o || {};
+    const pc = pcName(), self = o.retry === undefined && !o.waits ? "" : " Trying again by itself.";
+    if (o.kind === "offline" || root.navigator.onLine === false) return { head: "No internet here.", text: "This device is offline." + self };
+    if (o.kind === "off" && o.info && o.info.on === false) return { head: `PC Relay is switched off on ${pc}.`, text: "It is switched on at the computer." + self };
+    if (o.kind === "reload") return { head: "This page is out of date.", text: "Reload it." };
+    return { head: `Can't reach ${pc}.`, text: "It may be off or asleep, or there is no internet here." + self };
+  };
+  function back(where) { for (const e of [...where.children]) if (e.classList.contains("shell-away")) e.remove(); }
+  // need: "signin" (nobody is signed in), "right" (this person may not), "offer" (the PC does not offer it)
+  function gate(where, o) {
+    back(where);
+    const a = account(), what = o.program || O.name || "this", pc = pcName(), main = a && a.kind === "main";
+    const T = o.need === "signin" ? { head: `Sign in to use ${what}.`, text: "", btn: "Sign in" }
+      : o.need === "right" && !main ? { head: `${nameOf(a) || "You"} may not use ${what}.`, text: "Jon can allow it in Settings.", btn: "Switch user" }
+      : { head: `${what} is not running on ${pc}.`, text: main ? "It is not in PC Relay's list of programs, or it is switched off there (Settings, Programs)." : "Try again later.", btn: "" };
+    const host = h("div", { class: "shell-away" }), sr = host.attachShadow({ mode: "open" }), b = box();
+    sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + AWAY }), b);
+    b.append(h("div.w", { role: "status" }, h("h2", { text: T.head }), T.text ? h("p", { text: T.text }) : null, T.btn ? h("button.b.main", { type: "button", text: T.btn, on: { click: openAccount } }) : o.retry ? h("button.b", { type: "button", text: "Try again", on: { click: o.retry } }) : null));
+    where.append(host);
+    return host;
+  }
+
+  // ---- <shell-end> -----------------------------------------------------------------------------------------------------
+  const ends = new Set();
+  class End extends HTMLElement {
+    constructor() {
+      super();
+      const sr = this.attachShadow({ mode: "open" });
+      this._b = box("end"); this._b.keep = true;
+      this._more = h("button.ib.more", { type: "button", "aria-label": "More", title: "More", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => menu(this._more, O.more) } }, icon("more"));
+      this._gear = h("button.ib.gear", { type: "button", "aria-label": "Settings", title: "Settings", "aria-haspopup": "dialog", "aria-expanded": "false", on: { click: () => settings("", this._gear) } }, icon("gear"));
+      this._me = h("button.ib.me", { type: "button", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => whoCard(this._me) } });
+      this._b.append(this._more, this._gear, this._me);
+      sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + END }), this._b);
+      for (const t of ["keydown", "keypress", "keyup"]) sr.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
+    }
+    connectedCallback() { ends.add(this); this.draw(); }
+    disconnectedCallback() { ends.delete(this); }
+    draw() {
+      const a = account(), s = state(), items = O.more ? (typeof O.more === "function" ? null : O.more) : [];
+      this._more.hidden = !O.more || (items && !items.length);
+      this._gear.hidden = O.settings === false;
+      this._me.hidden = O.person === false;
+      const who = JSON.stringify([a, relay() && relay().base, (() => { try { return root.localStorage.getItem("relay-picture"); } catch (e) { return ""; } })()]);
+      if (who !== this._who) { this._who = who; for (const x of this._me.querySelectorAll(".av")) x.remove(); this._me.prepend(avatar(a)); }
+      let dot = this._me.querySelector(".dot");
+      if (!s.tone) { if (dot) dot.remove(); } else { if (!dot) this._me.append(dot = h("span.dot")); dot.className = "dot " + s.tone; }
+      const words = (a ? nameOf(a) : "Not signed in") + (s.words ? " · " + s.words : "");
+      this._me.title = words; this._me.setAttribute("aria-label", "You: " + words);
+    }
+  }
+
+  function refresh() {
+    paint();
+    for (const e of ends) e.draw();
+    drawn = drawn.filter((r) => r.e.isConnected || !r.e.parentNode);
+    for (const r of drawn) try { r.sync(); } catch (e) { console.error(e); }
+  }
+  function setup(o) {
+    O = Object.assign({}, O, o || {});
+    for (const off of relayOff) try { off(); } catch (e) {}
+    relayOff = [];
+    const R = relay();
+    if (R && R.on) relayOff.push(R.on("account", refresh), R.on("status", refresh));
+    if (O.cloud && O.cloud.on) { const off = O.cloud.on("state", refresh); if (typeof off === "function") relayOff.push(off); }
+    refresh();
+  }
+  root.addEventListener("storage", (e) => { if (e.key === "relay-picture" || e.key === "relay-account" || e.key === null) refresh(); });
+  if (L()) L().on(() => refresh());
+  root.addEventListener("online", refresh); root.addEventListener("offline", refresh);
+
+  const api = {
+    VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
+    account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+  };
+  const waiting = (stub && stub.q) || [];
+  root.Shell = stub ? Object.assign(stub, api) : api;
+  delete root.Shell.q;
+  if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
+  for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
+})(typeof window !== "undefined" ? window : globalThis);
+/* apps-button.js 1.66: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1383,8 +2045,13 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
    made to clash with any page, because it is the way out of this program into another. Then a plain divider (Jon,
    2026-11-07: only the button stands out): 1 px in the bar's own text colour, faint, so it blends with each app's bar.
    A click opens the Apps menu (the launcher, cool-tools/apps/) in a floating window (the window kit; a full-screen
-   sheet on a phone); a second click closes it. The menu marks the program named by app="...". When the menu cannot
-   load (this device offline, the site down), the window says so in plain words, with Try again.
+   sheet on a phone); a second click closes it, and so does a press beside it, which presses nothing under it (Jon's
+   rule for menus, 2026-11-12). The menu marks the program named by app="...". When the menu cannot load (this device
+   offline, the site down), the window says so in plain words, with Try again.
+
+   The version (2026-12-22, on the live site only): a page that shows no version line of its own gets one in its bar
+   from this button ("V1.0.29 · updated Dec 11, 2026, 2:05 PM · 12 minutes ago"), and every page is told when a newer
+   version was published while it stood open: the line becomes "New version ...: tap to reload" (never by itself).
 
    Attributes:
      app="<id>"         this program's id in app-kit\programs.json: the menu marks it "You are here"
@@ -1400,11 +2067,11 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
    Focus: when the menu closes, the focus goes back to the page, not to the button, so the page's own keys work at
    once (Space would press the button again); the button stays in the Tab order.
    Script: AppsKit.open({ app }), AppsKit.close(), AppsKit.window (the open menu's window, or null),
-   AppsKit.launcher (the menu's address), AppsKit.VERSION. */
+   AppsKit.launcher (the menu's address), AppsKit.VERSION, AppsKit.version (on the live site: .own, .look() asks now). */
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.52";
+  const VERSION = "1.66";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -1415,6 +2082,7 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
     const site = SITES.find((s) => href.startsWith(s)) || SITES[0];
     return site + "apps/";
   })();
+  const LIVE = (() => { try { return SITES.some((s) => root.location.href.startsWith(s)); } catch (e) { return false; } })();
   const W = 460, H = 780;        // the menu window's first size (less on a short screen); the window kit remembers
                                  // what the person makes it
   const NAME = "apps";           // its key in the window kit (localStorage wk-win:apps); the same in every program
@@ -1490,7 +2158,28 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
     if (btn) btn.setAttribute("aria-expanded", "true");
     current = watch(win, href);
     current.arm();
+    shield(win);
     return win;
+  }
+  // A press beside the menu only closes it: a see-through layer lies over the page, just under the window (the window
+  // kit's windows start at 2147482001). It stays until that press's click has come and been stopped, because a tap's
+  // click goes to whatever is under the finger when it lifts. While the account page is in the window (a name or a
+  // password may be half typed) the layer is away.
+  function shield(win) {
+    const el = document.createElement("div");
+    el.className = "apps-shield";
+    el.style.cssText = "position:fixed;inset:0;z-index:2147482000;background:transparent;margin:0;padding:0;border:0";
+    let pressed = false, t = 0;
+    const gone = () => { clearTimeout(t); el.remove(); };
+    const eat = (e) => { e.preventDefault(); e.stopPropagation(); };
+    el.addEventListener("pointerdown", (e) => { eat(e); if (pressed) return; pressed = true; win.close(); t = setTimeout(gone, 1500); });
+    el.addEventListener("pointerup", eat);
+    el.addEventListener("pointercancel", gone);
+    el.addEventListener("click", (e) => { eat(e); gone(); });
+    el.addEventListener("contextmenu", (e) => { eat(e); gone(); });
+    if (win.on) win.on("title", (m) => { el.style.display = m && m.text && m.text !== "Apps" ? "none" : ""; });
+    win.closed.then(() => { if (!pressed) gone(); });
+    document.body.appendChild(el);
   }
   function close() { if (current) current.win.close(); }
   // The window kit gives the focus back to what had it when the menu opened, which is this button (the click put it
@@ -1561,6 +2250,116 @@ p{margin:0;max-width:30em;color:#b8c4dc}p:empty{display:none}.f{font-size:13.5px
 button{all:unset;box-sizing:border-box;margin-top:8px;padding:10px 20px;border-radius:10px;background:#ffd23d;color:#05060c;font-weight:700;cursor:pointer}
 button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff;outline-offset:2px}`;
 
+  // ---- the version: the line for a page that has none, and "New version" for every page --------------------------------
+  // The page's own version is read from what its build wrote into it; the published one from version.json beside it.
+  const NUM = /(\d+)\.(\d+)(?:\.(\d+))?/;
+  const numbers = (s) => { const m = NUM.exec(String(s || "")); return m ? [+m[1], +m[2], +(m[3] || 0)] : null; };
+  const newer = (a, b) => { for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
+  function ownVersion() {
+    const attr = (sel, name) => { const e = document.querySelector(sel); return e ? e.getAttribute(name) : ""; };
+    const words = (sel) => { const e = document.querySelector(sel); return e && e.textContent.length < 120 ? e.textContent : ""; };
+    const from = [attr('meta[name="app-version"]', "content"), attr(".verbar[data-v]", "data-v"), attr("html[data-version]", "data-version"),
+      attr("body[data-version]", "data-version"), attr("[data-build]", "data-build"), words(".verbar .ver"), words("header .ver"), words("p.ver")];
+    for (const s of from) if (numbers(s)) return s;
+    // no mark of its own: the comment at the top of the page (Feel-o-Meter V1.0.5 (built ...) or its script
+    // (VERSION = "1.0.5": three numbers, so never a kit's own)
+    for (const n of [...document.childNodes, ...document.head.childNodes]) if (n.nodeType === 8) { const m = /\bV\d+\.\d+\.\d+/.exec(n.data.slice(0, 300)); if (m) return m[0]; }
+    for (const s of document.scripts) if (!s.src) { const m = /\bVERSION\s*=\s*"(V?\d+\.\d+\.\d+)"/.exec(s.textContent); if (m) return m[1]; }
+    return "";
+  }
+  // "2026-12-05 12:37 PM", the PC's clock, read as this device's (as versions.js does)
+  function builtAt(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2}) ([AP])M$/.exec(String(s || "").trim());
+    return m ? new Date(+m[1], +m[2] - 1, +m[3], (+m[4] % 12) + (m[6] === "P" ? 12 : 0), +m[5]).getTime() : 0;
+  }
+  function lineText(v, at, short) {
+    if (!at) return v;
+    const d = new Date(at), s = Math.max(0, Math.round((Date.now() - at) / 1000));
+    const [n, word, abbr] = s < 60 ? [s, "second", "s"] : s < 3600 ? [Math.floor(s / 60), "minute", "min"] : s < 86400 ? [Math.floor(s / 3600), "hour", "h"] : [Math.floor(s / 86400), "day", "d"];
+    const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), day = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    return short ? `${v} \u00b7 ${s < 86400 ? time : day} \u00b7 ${n} ${abbr} ago` : `${v} \u00b7 updated ${day}, ${time} \u00b7 ${n} ${word}${n === 1 ? "" : "s"} ago`;
+  }
+  const LINE_CSS = "flex:0 0 100%;order:99;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:0;border:0;font-size:11.5px;line-height:1.25;font-weight:400;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.72;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none";
+  const EVERY = 5 * 60000, SOON = 45000;
+  let verStarted = false;
+  function version(btn) {
+    if (verStarted || !LIVE || inFrame()) return;
+    verStarted = true;
+    const go = () => { try { versionStart(btn); } catch (e) { console.warn("apps-button: the version line: " + e); } };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  }
+  function versionStart(btn) {
+    let own = ownVersion(), line = document.querySelector(".verbar"), mine = null, small = null, at = 0, last = 0, note = null;
+    const shown = () => (/^\d/.test(own) ? "V" + own : (/V?\d+\.\d+(\.\d+)?/.exec(own) || [own])[0]);
+    const bar = btn.parentElement;
+    const wrap = () => { if (getComputedStyle(bar).display.includes("flex")) { bar.style.flexWrap = "wrap"; bar.style.height = "auto"; } };
+    function row() {   // a row of its own, the last thing in the bar
+      mine = document.createElement("div");
+      mine.className = "verbar apps-verbar";
+      mine.title = "This page's version, when it was made and how long ago";
+      mine.style.cssText = LINE_CSS;
+      mine.textContent = own ? shown() : "\u00a0";
+      wrap();
+      bar.append(mine);
+      line = mine;
+      root.dispatchEvent(new Event("resize"));   // a page that measured its bar measures it again
+    }
+    if (!line) {
+      // a bar that has its version as a word under the name (Thaw, Mayhem): that word grows into the line, when it fits
+      small = bar.querySelector(".ver");
+      if (small) line = small; else row();
+    }
+    const draw = () => {
+      if (!mine && !small) return;
+      const t = lineText(shown(), at, !!small || root.innerWidth <= 720 || bar.clientWidth < 480);
+      if (own && line.textContent !== t) line.textContent = t;
+      if (small && (document.documentElement.scrollWidth > root.innerWidth || bar.scrollWidth > bar.clientWidth + 1 || small.scrollWidth > small.clientWidth + 1)) {
+        small.style.setProperty("display", "none", "important");
+        small = null;
+        row();
+        draw();
+      }
+    };
+    const key = "apps-reloaded:" + location.pathname;
+    function tell(v) {
+      if (note) { note.dataset.v = v; return; }
+      note = document.createElement("div");
+      note.className = "apps-newver";
+      note.style.cssText = LINE_CSS + ";opacity:1;overflow:visible;padding:2px 0 3px";
+      note.innerHTML = `<button type="button" style="all:unset;box-sizing:border-box;position:relative;display:inline-block;max-width:100%;padding:3px 14px;border-radius:99px;background:#ffd23d;color:#05060c;font:700 13px/1.35 'Segoe UI',system-ui,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation"></button>`;
+      note.dataset.v = v;
+      const b = note.firstChild;
+      // (the reload just now brought the old page once more: the new one is still on its way through GitHub)
+      let was = "";
+      try { was = sessionStorage.getItem(key) || ""; } catch (e) {}
+      b.textContent = was === v ? "New version is on its way: tap to try again" : "New version: tap to reload";
+      b.title = `Version ${v} is out; this page is ${shown()}`;
+      b.addEventListener("click", () => { try { sessionStorage.setItem(key, note.dataset.v); } catch (e) {} b.textContent = "Loading the new version\u2026"; location.reload(); });
+      if (small) { wrap(); bar.append(note); } else line.after(note);   // (a word under the name has no room for it: a row of its own)
+      line.style.setProperty("display", "none", "important");
+    }
+    async function look() {
+      last = Date.now();
+      let j = null;
+      try { const r = await fetch(new URL("version.json", location.href.split("#")[0].split("?")[0]).href + "?t=" + last, { cache: "no-store" }); if (r.ok) j = await r.json(); } catch (e) {}
+      if (!j || !numbers(j.version)) return;
+      if (!numbers(own)) own = String(j.version);   // a page that does not know its version: what is published now
+      const a = numbers(own), b = numbers(j.version);
+      if (newer(b, a)) tell(String(j.version));
+      else if (!newer(a, b)) { at = builtAt(j.built); draw(); try { sessionStorage.removeItem(key); } catch (e) {} }
+    }
+    draw();
+    look();
+    let tick = 0;
+    const beat = () => { clearTimeout(tick); if (!document.hidden) draw(); tick = setTimeout(beat, at && Date.now() - at < 60000 ? 1000 : 15000); };
+    setTimeout(beat, 1500);
+    setInterval(() => { if (!document.hidden && Date.now() - last >= EVERY - 1000) look(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { draw(); if (Date.now() - last > SOON) look(); } });
+    root.addEventListener("pageshow", (e) => { if (e.persisted) look(); });
+    root.addEventListener("resize", draw);
+    api.version = { get own() { return shown(); }, look, get note() { return note; } };
+  }
+
   // ---- the element ------------------------------------------------------------------------------------------------
   class AppsButton extends HTMLElement {
     static get observedAttributes() { return ["stack"]; }
@@ -1579,7 +2378,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       for (const t of ["keydown", "keypress", "keyup"]) this._btn.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
       this._paint();
     }
-    connectedCallback() { if (inFrame() && !this.hasAttribute("in-frame")) this.style.display = "none"; }
+    connectedCallback() { if (inFrame() && !this.hasAttribute("in-frame")) this.style.display = "none"; version(this); }
     attributeChangedCallback() { this._paint(); }
     _paint() { this._style.textContent = CSS + stackCss(this.getAttribute("stack")); }
     focus(o) { this._btn.focus(o); }
@@ -1599,7 +2398,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   if (!href.startsWith(SITE) || !root.document || !root.customElements) { builtIn(); return; }
   try {
     const keep = root.document.createElement("style");
-    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}";
+    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}shell-end:not(:defined){display:inline-block;flex:none;margin-left:auto;width:128px;height:var(--shell-h,40px)}";
     (root.document.head || root.document.documentElement).appendChild(keep);
     const s = root.document.createElement("script");
     s.src = LIVE;
@@ -1776,7 +2575,9 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
   async function json(method, path, opts) {
     const r = await raw(method, path, opts);
-    const data = await r.json().catch(() => ({}));
+    let timer = 0;
+    const late = new Promise((_, no) => { timer = setTimeout(() => no(new ApiError("The PC's answer broke off.", { net: true })), 60000); });
+    const data = await Promise.race([r.json().catch(() => { if (r.ok && !(opts && opts.signal && opts.signal.aborted)) throw new ApiError("The PC's answer broke off.", { net: true }); return {}; }), late]).finally(() => clearTimeout(timer));
     if (!r.ok) throw errOf(r, data);
     return data;
   }
@@ -1859,9 +2660,10 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   // The events stream (changed folders, only ones this person may see), kept open while the page is; backoff
   // 1 s .. 30 s while it fails. restart(): again with the browser's present pass (after the account changed).
   function events(onEvent) {
-    let stopped = false, ac = null, fails = 0, timer = 0;
+    let stopped = false, ac = null, fails = 0, timer = 0, quick = false;
     async function run() {
       if (stopped) return;
+      quick = false;
       ac = new AbortController();
       try {
         const r = await c().fetch("files", "events", { signal: ac.signal, cache: "no-store" });
@@ -1886,10 +2688,10 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       if (stopped) return;
       fails++;
       onEvent({ type: "closed" });
-      timer = setTimeout(run, Math.min(30000, 1000 * 2 ** Math.min(fails, 5)));
+      timer = setTimeout(run, quick ? 0 : Math.min(30000, 1000 * 2 ** Math.min(fails, 5)));
     }
     run();
-    return { stop() { stopped = true; clearTimeout(timer); if (ac) ac.abort(); }, restart() { if (ac) ac.abort(); } };
+    return { stop() { stopped = true; clearTimeout(timer); if (ac) ac.abort(); }, restart() { quick = true; fails = 0; if (timer) { clearTimeout(timer); timer = 0; if (!ac || ac.signal.aborted) return void run(); } if (ac) ac.abort(); } };
   }
 
   FM.api = {
@@ -1907,7 +2709,6 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     search: (q, signal) => json("GET", "search?q=" + encodeURIComponent(q), { signal }),
     trash: () => json("GET", "trash"),
     apps: () => json("GET", "apps", { timeout: 15000 }),                                    // the one list of programs
-    recent: (app) => json("GET", `app/${encodeURIComponent(app)}/recent`, { timeout: 15000 }),   // a program's recent files
     storage: () => json("GET", "me/storage", { timeout: 15000 }),                           // { bytes, files, low, limit? }
     post: (path, body, opts) => json("POST", path, Object.assign({ json: body || {}, timeout: 120000 }, opts || {})),
     copy, blob, put, events, json, raw,
@@ -2390,7 +3191,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     x.addEventListener("click", close);
     el.append(x);
     box.append(el);
-    while (box.children.length > 4) box.firstChild.remove();
+    while (box.children.length > 5) (box.querySelector(".toast:not(.bad)") || box.firstChild).remove(); // an error stays the longest
     if (!o.bad || o.ms) timer = setTimeout(close, o.ms || (o.action ? 9000 : 5000));
     return { close };
   }
@@ -2407,7 +3208,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   const { h, icon } = FM;
   const list = [];
   const LIMIT = { up: 3, down: 2, copy: 1 };
-  let seq = 0, collapsed = false, raf = 0, idleTimer = 0;
+  const SHOWN = 40; // lines drawn at most: what runs, what failed, the newest; the rest is a number
+  let seq = 0, collapsed = false, raf = 0, idleTimer = 0, drawnAt = -1e9;
 
   function add(o) {
     const t = Object.assign({ id: ++seq, state: "queued", loaded: 0, total: 0, speed: 0, note: "", error: "", started: 0, samples: [] }, o);
@@ -2423,10 +3225,10 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     };
     t.say = (note) => { t.note = note || ""; paint(); };
     t.cancel = () => {
-      if (t.state === "queued") { t.state = "cancelled"; paint(); pump(); return; }
+      if (t.state === "queued") { t.state = "cancelled"; t.resolve(t); paint(); pump(); return; }
       if (t.state === "active" && t.ac) t.ac.abort();
     };
-    t.retry = () => { if (t.state === "error" || t.state === "cancelled") { t.state = "queued"; t.error = ""; t.note = ""; t.loaded = 0; t.samples = []; paint(); pump(); } };
+    t.retry = () => { if (t.state === "error" || t.state === "cancelled") { t.state = "queued"; t.again = true; t.error = ""; t.note = ""; t.loaded = 0; t.samples = []; paint(); pump(); } };
     t.done = new Promise((res) => { t.resolve = res; });
     list.push(t);
     collapsed = false;
@@ -2463,11 +3265,17 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     }
     if (t.state !== "handed") t.note = ""; // a hand-over keeps its note (where it went)
     t.resolve(t);
+    if (t.again && t.state === "done") FM.app.reload(); // its folder's own reload was long ago
     paint(); pump();
     if (list.every((x) => x.state !== "active" && x.state !== "queued")) {
       clearTimeout(idleTimer);
       idleTimer = setTimeout(() => { for (const x of [...list]) if (["done", "skipped", "handed"].includes(x.state)) list.splice(list.indexOf(x), 1); paint(); }, 8000);
     }
+  }
+  function cancelAll() {
+    for (const t of list) if (t.state === "queued") { t.state = "cancelled"; t.resolve(t); }
+    for (const t of list) if (t.state === "active" && t.ac) t.ac.abort();
+    paint();
   }
   function lineOf(t) {
     const of = t.total ? `${FM.size(t.loaded)} of ${FM.size(t.total)}` : FM.size(t.loaded);
@@ -2487,7 +3295,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
   let busySaid = "";
   function paint() {
-    if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); });
+    // drawn at most ten times a second, and also while the page is in the background (a frame never comes there)
+    if (!raf) raf = setTimeout(() => { raf = 0; render(); }, Math.max(0, 100 - (performance.now() - drawnAt)));
     // inside another page's window: say what is running, so closing the window asks first (window-kit.js)
     const act = list.filter((t) => t.state === "active" || t.state === "queued");
     const why = !act.length ? "" : `${FM.plural(act.length, act.every((t) => t.kind === "up") ? "upload" : act.every((t) => t.kind === "down") ? "download" : "transfer")} still running`;
@@ -2495,6 +3304,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
   function render() {
     const el = document.querySelector(".transfers");
+    drawnAt = performance.now();
     if (!list.length) { el.hidden = true; el.replaceChildren(); return; }
     el.hidden = false;
     el.classList.toggle("collapsed", collapsed);
@@ -2521,6 +3331,11 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       clr.addEventListener("click", (e) => { e.stopPropagation(); for (const t of [...list]) if (!["active", "queued"].includes(t.state)) list.splice(list.indexOf(t), 1); paint(); });
       head.append(clr);
     }
+    if (act.length > 1) {
+      const all = h("button.btn.small.ghost", { type: "button", text: "Cancel all" });
+      all.addEventListener("click", (e) => { e.stopPropagation(); cancelAll(); });
+      head.append(all);
+    }
     const chev = h("button.iconbtn", { type: "button", "aria-label": collapsed ? "Show" : "Hide" }, icon("chev"));
     chev.firstChild.style.transform = collapsed ? "rotate(-90deg)" : "rotate(90deg)";
     head.append(chev);
@@ -2529,7 +3344,9 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     head.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
     const bar = h("div.tr-total", null, h("i", { style: `width:${act.length ? pct : 100}%` }));
     const ul = h("div.tr-list");
-    for (const t of list.slice().reverse()) {
+    const rank = { active: 0, error: 1, queued: 2 }; // what runs, what failed, what waits, then the newest that ended
+    const lines = list.length <= SHOWN ? list.slice().reverse() : list.slice().sort((a, b) => (rank[a.state] ?? 3) - (rank[b.state] ?? 3) || (a.state === "queued" ? a.id - b.id : b.id - a.id)).slice(0, SHOWN);
+    for (const t of lines) {
       const row = h("div.tr-item." + t.state, { data: { id: String(t.id) } }, icon(t.kind === "up" ? "upload" : t.kind === "copy" ? "copy" : "download"), h("span.tr-name", { text: t.name, title: t.name }));
       const acts = h("div.tr-acts");
       const btn = (ic, label, fn) => { const b = h("button", { type: "button", title: label, "aria-label": label }, icon(ic)); b.addEventListener("click", fn); acts.append(b); };
@@ -2541,9 +3358,15 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       row.append(h("div.tr-bar", null, h("i", { style: `width:${Math.round(frac * 100)}%` })));
       ul.append(row);
     }
+    if (list.length > lines.length) {
+      const n = (s) => list.filter((t) => s.includes(t.state)).length, w = n(["queued"]), d = n(["done", "skipped", "handed"]), f = n(["error"]);
+      ul.append(h("div.tr-more", { text: [w ? `${w.toLocaleString("en-US")} waiting` : "", d ? `${d.toLocaleString("en-US")} done` : "", f ? `${f.toLocaleString("en-US")} failed` : ""].filter(Boolean).join(" · ") }));
+    }
+    const at = el.querySelector(".tr-list"), top = at ? at.scrollTop : 0;
     el.replaceChildren(head, bar, ul);
+    ul.scrollTop = top;
   }
-  FM.transfers = { add, get list() { return list; }, get busy() { return list.some((t) => t.state === "active" || t.state === "queued"); } };
+  FM.transfers = { add, cancelAll, get list() { return list; }, get busy() { return list.some((t) => t.state === "active" || t.state === "queued"); } };
   addEventListener("beforeunload", (e) => {
     if (FM.handingOff && Date.now() - FM.handingOff < 4000) return; // a link to a download, the page stays
     if (FM.transfers.busy) { e.preventDefault(); e.returnValue = ""; }
@@ -2670,21 +3493,17 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     writable: false,         // this person may change things in the folder shown (the PC's word)
     version: "", storage: null, trashBytes: 0,   // the files program's version; { bytes, low, limit }; the trash's size
     conn: { state: "wait", why: "Connecting…" },
-    pick: null, picking: null, recent: [], pickStart: "",   // a program is choosing (pick.js): its request, the hand-over, its recent files
+    pick: null, picking: null,   // a program is choosing (pick.js): its request, the hand-over
     loading: false, refreshing: false, error: null,
     notes: {},               // one-line notices by name: { text, bad }
     cache: new Map(),
   });
   const $ = (s) => document.querySelector(s);
   const key = (it) => it.id || it.tid;
-  const showRecent = () => !!(S.pick && S.view === "folder" && S.folder && S.folder.id === S.pickStart && S.recent.length);
-  const byId = (id) => S.items.find((i) => key(i) === id) || (showRecent() ? S.recent.find((i) => i.id === id) : undefined);
+  let index = null, indexOf = null; // the items by id (a folder of thousands is asked about on every click and key)
+  const byId = (id) => { if (indexOf !== S.items) { indexOf = S.items; index = new Map(S.items.map((i) => [key(i), i])); } return index.get(id); };
   FM.byId = byId;
-  FM.selected = () => {
-    const out = S.items.filter((i) => S.sel.has(key(i)));
-    if (showRecent()) for (const r of S.recent) if (S.sel.has(r.id) && !out.some((i) => i.id === r.id)) out.push(r);
-    return out;
-  };
+  FM.selected = () => (S.sel.size ? S.items.filter((i) => S.sel.has(key(i))) : []);
 
   // ---- where a thing is, and what this person may do with it ----------------------------------------------------------
   // The PC has the last word on every request; these only decide which buttons are worth showing.
@@ -2726,6 +3545,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (!it) return false;
     if (it.tid) return true;
     if (it.locked || it.kind === "shared" || it.kind === "users" || it.kind === "guests") return false;
+    if (S.pick && S.pick.save) return false; // saving: a click takes the name, there is nothing to tick
     if (S.pick) return it.dir ? !!S.pick.folder : fits(it);
     return true;
   };
@@ -2783,11 +3603,11 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   const parentPath = (it) => { const p = String(it.path || "").split("/"); p.pop(); return p.length ? p.join(" › ") : topName(); };
   FM.parentPath = parentPath;
   const fromText = (it) => it.from || topName();
-  function subLine(it, o) {
+  function subLine(it) {
     if (S.view === "trash") return `From ${fromText(it)} · ${FM.when(it.deleted)}${S.rights.everyone && it.by_name ? " · by " + it.by_name : ""}`;
     if (it.locked) return "Private";
     if (WAYS[it.kind]) return WAYS[it.kind];
-    if (o && o.recent) return `${parentPath(it)} · ${FM.when(it.at || it.mtime)}`;
+    if (it.unreadable) return "The PC cannot read this folder";
     const bits = it.dir ? [FM.plural(it.files || 0, "file"), FM.size(it.size)] : [FM.size(it.size), FM.when(it.mtime)];
     if (S.view === "search") bits.push(parentPath(it));
     return bits.join(" · ");
@@ -2833,42 +3653,41 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   // the sign in front of a name: a picture's small copy where the PC can make one (thumbs.js), else the plain icon
   const signFor = (it) => (FM.thumbs.can(it) && !FM.apps.owner(it.name) ? FM.thumbs.box(it, iconFor(it)) : iconFor(it));
   // In the gallery a row is a card: the picture, below it the name, below that the size, and "..." right of both.
-  function cardParts(it, o, check, name) {
+  function cardParts(it, check, name) {
     const way = WAYS[it.kind];
-    const line = way || it.locked || o.recent || S.view === "search" ? subLine(it, o) : it.dir ? `${FM.plural(it.files || 0, "file")} · ${FM.size(it.size)}` : FM.size(it.size);
+    const line = way || it.locked || it.unreadable || S.view === "search" ? subLine(it) : it.dir ? `${FM.plural(it.files || 0, "file")} · ${FM.size(it.size)}` : FM.size(it.size);
     const cap = h("div.cap", null, name, h("span.sub", { text: line, title: it.locked || way ? null : FM.when(it.mtime) }));
     if (!way && !it.locked) cap.append(h("button.more", { type: "button", "aria-label": `More for ${it.name}`, title: "More", tabindex: "-1", data: { act: "more" } }, icon("dots")));
     return [check, h("div.pic", null, signFor(it)), cap];
   }
 
-  function rowEl(it, o = {}) {
+  function rowEl(it) {
     const id = key(it);
     const way = !!WAYS[it.kind];
     const cls = ["row", it.dir ? "dir" : "file"];
     if (way) cls.push("way", "way-" + it.kind);
-    if (o.recent) cls.push("recent");
     if (S.sel.has(id)) cls.push("sel");
-    if (S.focus === id && !o.recent) cls.push("focus");
+    if (S.focus === id) cls.push("focus");
     if (it.locked) cls.push("locked");
     if (S.clip && S.clip.mode === "cut" && S.clip.items.some((c) => c.id === id)) cls.push("cut");
     if (S.pick && !it.dir && !fits(it)) cls.push("nomatch");
     // a link (not in the Tab order: the list holds the keyboard), or a plain row where there is nothing to open
-    const link = linkOf(it), drag = S.view === "folder" && !FM.isPhone() && !o.recent && FM.canChange(it);
+    const link = linkOf(it), drag = S.view === "folder" && !FM.isPhone() && FM.canChange(it);
     const el = h(link ? "a" : "div", { cls: cls.join(" "), role: "row", "aria-selected": String(S.sel.has(id)), data: { id }, href: link || null, tabindex: link ? "-1" : null, draggable: drag ? "true" : "false" });
     const check = FM.tickable(it)
       ? h("button.check", { type: "button", role: "checkbox", "aria-checked": String(S.sel.has(id)), "aria-label": `Select ${it.name}`, tabindex: "-1" }, icon("check"))
       : h("span.nocheck");
     const name = h("div.name", null, h("span.name-text", { text: it.name, title: it.path || it.name }), way ? h("span.way-text", { text: WAYS[it.kind] }) : privBadge(it));
-    if (gallery()) { el.append(...cardParts(it, o, check, name)); return el; }
-    el.append(check, signFor(it), name, h("span.sub", { text: subLine(it, o) }));
+    if (gallery()) { el.append(...cardParts(it, check, name)); return el; }
+    el.append(check, signFor(it), name, h("span.sub", { text: subLine(it) }));
     if (S.view === "trash") {
       const who = S.rights.everyone && it.by_name ? ` · by ${it.by_name}` : "";
       el.append(h("span.from", { text: fromText(it), title: fromText(it) }), h("span.size", { text: it.dir ? `${FM.plural(it.files || 0, "file")} · ${FM.size(it.size)}` : FM.size(it.size) }), h("span.when", { text: FM.when(it.deleted) + who }), h("span"));
       return el;
     }
-    if (S.view === "search" || o.recent) el.append(h("span.from", { text: parentPath(it), title: parentPath(it) }));
-    if (!o.recent) el.append(h("span.size", { text: it.locked ? "" : it.dir ? `${FM.plural(it.files || 0, "file")} · ${FM.size(it.size)}` : FM.size(it.size) }));
-    el.append(h("span.when", { text: it.locked || way ? "" : FM.when(o.recent ? it.at || it.mtime : it.mtime) }));
+    if (S.view === "search") el.append(h("span.from", { text: parentPath(it), title: parentPath(it) }));
+    el.append(h("span.size", { text: it.locked ? "" : it.unreadable ? "cannot be read" : it.dir ? `${FM.plural(it.files || 0, "file")} · ${FM.size(it.size)}` : FM.size(it.size) }));
+    el.append(h("span.when", { text: it.locked || way ? "" : FM.when(it.mtime) }));
     el.append(way || it.locked ? h("span") : h("button.more", { type: "button", "aria-label": `More for ${it.name}`, title: "More", tabindex: "-1", data: { act: "more" } }, icon("dots")));
     return el;
   }
@@ -2931,25 +3750,78 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     sizes();
     if (S.error) { list.replaceChildren(failEl()); return; }
     const frag = document.createDocumentFragment();
-    if (showRecent()) { // a program is choosing: its recent files first, in the folder the chooser opened in
-      frag.append(h("div.list-label", { text: "Recent" }));
-      const rec = gallery() ? h("div.grid") : frag;
-      for (const r of S.recent) rec.append(rowEl(r, { recent: true }));
-      if (rec !== frag) frag.append(rec);
-      frag.append(h("div.list-label", { text: S.crumbs.length > 1 ? S.folder.name : topName() }));
-    }
     if (!gallery()) frag.append(headEl());
     const items = sorted(S.items);
+    shown.items = items; shown.els = new Map(); shown.from = shown.to = 0; shown.pos = null;
     if (!items.length && !S.loading) frag.append(emptyEl());
     const rows = gallery() && items.length ? h("div.grid") : frag;
-    for (const it of items) rows.append(rowEl(it));
-    if (rows !== frag) frag.append(rows);
+    shown.box = null;
+    if (items.length > MANY) { // a long list: room for all of it, and the rows near the screen (drawRows)
+      shown.box = gallery() ? rows : h("div.rows");
+      shown.above = h("div.gap"); shown.below = h("div.gap");
+      shown.box.append(shown.above, shown.below);
+      frag.append(shown.box);
+    } else {
+      for (const it of items) rows.append(rowEl(it));
+      if (rows !== frag) frag.append(rows);
+    }
     // a new person's own files: only the ways in are there yet
     if (items.length && items.every((i) => WAYS[i.kind]) && S.view === "folder" && S.writable && !S.pick && !S.loading)
       frag.append(h("div.list-hint", { text: "Nothing of yours is here yet. Press Upload to add files." }));
     list.replaceChildren(frag);
-    list.scrollTop = top;
+    if (shown.box) { drawRows(top); list.scrollTop = top; drawRows(); }
+    else { list.scrollTop = top; FM.thumbs.attach(list); }
+  }
+
+  // ---- a long list: only the rows near the screen are there --------------------------------------------------------------
+  // Two empty blocks stand for the rows above and below, so the scroll bar and every place in the list are as long as
+  // the whole folder. Rows are all of one height (the gallery's lines too), measured once per drawing. A row that is being
+  // dragged stays, or the browser would lose the drag.
+  const MANY = 300, NEAR = 30;
+  const shown = { items: [], box: null, above: null, below: null, els: new Map(), from: 0, to: 0, lineH: 0, cols: 1 };
+  function measure() {
+    const g = gallery(), first = shown.els.values().next().value;
+    shown.cols = g ? across() : 1;
+    const gap = g ? GAP() : 0;
+    shown.lineH = first && first.offsetHeight ? first.offsetHeight + gap : g ? S.tile + 60 : rowNow();
+  }
+  function drawRows(at) {
+    if (!shown.box) return;
+    const list = $(".list"), n = shown.items.length, top = at === undefined ? list.scrollTop : at;
+    if (!shown.els.size) { // one row first: its height is every row's
+      const el = rowEl(shown.items[0]);
+      shown.els.set(key(shown.items[0]), el);
+      shown.above.after(el);
+      shown.from = 0; shown.to = 1;
+    }
+    measure();
+    const { lineH, cols } = shown, lines = Math.ceil(n / cols), before = NEAR / cols;
+    const a = Math.max(0, Math.floor(top / lineH - before)), b = Math.min(lines, Math.ceil((top + list.clientHeight) / lineH + before));
+    const from = Math.min(a, lines) * cols, to = Math.min(n, b * cols), els = new Map();
+    for (let i = from; i < to; i++) { const k = key(shown.items[i]); els.set(k, shown.els.get(k) || rowEl(shown.items[i])); }
+    let same = els.size === shown.els.size && from === shown.from && to === shown.to;
+    if (same) return;
+    for (const [k, el] of shown.els) if (!els.has(k) && el.classList.contains("dragging")) { el.style.display = "none"; els.set(k, el); }
+    shown.els = els; shown.from = from; shown.to = to;
+    const gapOf = (l) => Math.max(0, Math.round(l * lineH - (l && gallery() ? GAP() : 0))) + "px";
+    shown.above.style.height = gapOf(from / cols); shown.above.hidden = !from;
+    shown.below.style.height = gapOf(lines - Math.ceil(to / cols)); shown.below.hidden = to >= n;
+    shown.box.replaceChildren(shown.above, ...els.values(), shown.below);
     FM.thumbs.attach(list);
+  }
+  let scrolling = 0;
+  const onScroll = () => { if (shown.box && !scrolling) scrolling = requestAnimationFrame(() => { scrolling = 0; drawRows(); }); };
+  document.addEventListener("scroll", (e) => { if (e.target && e.target.classList && e.target.classList.contains("list")) onScroll(); }, { capture: true, passive: true });
+  // a row that is not drawn yet, brought to where it can be seen
+  function reach(id) {
+    if (!shown.box) return;
+    const i = shown.items.findIndex((x) => key(x) === id), list = $(".list");
+    if (i < 0) return;
+    measure();
+    const y = Math.floor(i / shown.cols) * shown.lineH, head = 40;
+    if (y < list.scrollTop + head) list.scrollTop = Math.max(0, y - head);
+    else if (y + shown.lineH > list.scrollTop + list.clientHeight - head) list.scrollTop = y + shown.lineH - list.clientHeight + head;
+    drawRows();
   }
 
   // ---- how big (the + and - buttons) ---------------------------------------------------------------------------------
@@ -2979,11 +3851,12 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       const max = Math.round(rowMax());
       S.rowh = Math.round(Math.max(34, Math.min(max, Math.min(rowNow(), max) * (d > 0 ? 1.25 : 0.8)))); FM.store.set("rowh", S.rowh);
     }
-    sizes(); renderViewbar();
-    if (first && list.scrollTop > 0) list.scrollTop += first.getBoundingClientRect().top - top - (gallery() ? 12 : 36); // what was at the top stays there
+    sizes(); redrawRows(); renderViewbar();
+    if (first && first.isConnected && list.scrollTop > 0) list.scrollTop += first.getBoundingClientRect().top - top - (gallery() ? 12 : 36); // what was at the top stays there
     FM.thumbs.resized();
   }
-  function resetSize() { S.tile = 170; S.rowh = null; FM.store.set("tile", 170); FM.store.set("rowh", null); sizes(); renderViewbar(); FM.thumbs.resized(); }
+  const redrawRows = () => { if (shown.box) { shown.to = -1; drawRows(); } }; // another height, or another number across
+  function resetSize() { S.tile = 170; S.rowh = null; FM.store.set("tile", 170); FM.store.set("rowh", null); sizes(); redrawRows(); renderViewbar(); FM.thumbs.resized(); }
   function setLayout(l) { S.layout = l; FM.store.set("layout", l); render(); if (S.focus) focusRow(S.focus); }
   function renderViewbar() {
     const bar = $(".viewbar");
@@ -2994,7 +3867,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     $('.vzoom [data-act="zoomout"]').disabled = gallery() ? S.tile <= 64 : rowNow() <= 34;
   }
   // a window made bigger or smaller, a phone turned
-  addEventListener("resize", () => { if (!$(".list") || !S.folder) return; sizes(); renderViewbar(); FM.thumbs.resized(); });
+  addEventListener("resize", () => { if (!$(".list") || !S.folder) return; sizes(); redrawRows(); renderViewbar(); FM.thumbs.resized(); });
 
   function crumbsEls() {
     const out = [];
@@ -3044,6 +3917,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     $(".brand-name").textContent = FM.isPhone() && !atRoot && cur ? cur : "Cloud File Manager";
     if (!S.pick) document.title = !atRoot && cur ? `${cur} · Cloud File Manager` : "Cloud File Manager";
     $(".app").classList.toggle("at-root", atRoot);
+    $(".app").classList.toggle("choosing", !!S.pick);              // in a program's window: only what choosing needs
+    $(".app").classList.toggle("saving", !!(S.pick && S.pick.save));
     $(".refresh-btn").classList.toggle("busy", !!S.refreshing);
     renderChip();
   }
@@ -3107,7 +3982,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
         if (!phone) kids.push(...tail());
       } else {
         const ch = FM.pickChoice();
-        kids.push(backBtn(), tb("use", "check", "Use selected", { primary: true, disabled: !ch.ok, title: ch.ok ? ch.label : ch.why }));
+        kids.push(backBtn(), tb("use", "check", "Open", { primary: true, disabled: !ch.ok, title: ch.ok ? ch.label : ch.why }));
         if (S.pick.keep) {
           const box = h("input", { type: "checkbox", checked: !!S.pick.keepOn });
           box.addEventListener("change", () => { S.pick.keepOn = box.checked; });
@@ -3152,7 +4027,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const kids = [icon(p.icon), h("span.whose-text", null, h("b", { text: p.title }), p.text ? ` · ${p.text}` : "")];
     if (p.mine && S.storage && !S.pick) { // the storage figure: what this person has stored (and the limit while the PC is low on space)
       const st = S.storage;
-      kids.push(h("span.whose-end", { text: st.low && st.limit ? `${FM.size(st.bytes)} of ${FM.size(st.limit)}` : `${FM.size(st.bytes)} stored`, title: st.low ? "The PC is low on space: for now each person has this much room" : "What you have stored" }));
+      kids.push(h("span.whose-end", { text: st.low && st.limit ? `${FM.size(st.bytes)} of ${FM.size(st.limit)}` : st.guest ? `${FM.size(st.bytes + st.trash)} of ${FM.size(st.guest)}` : `${FM.size(st.bytes)} stored`,
+        title: st.low ? "The PC is low on space: for now each person has this much room" : st.guest ? "What a guest may store, the trash included. With a name of your own there is no limit." : "What you have stored" }));
     }
     el.replaceChildren(...kids);
   }
@@ -3183,7 +4059,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const el = $(".notice");
     const list = [];
     if (S.clip && !S.pick) list.push({ text: `${S.clip.mode === "cut" ? "Moving" : "Copying"} ${FM.plural(S.clip.items.length, "item")}: go to the folder, then press Paste here.` });
-    for (const k of ["space", "apps", "privacy"]) if (S.notes[k]) list.push(S.notes[k]);
+    for (const k of ["look", "space", "apps", "privacy"]) if (S.notes[k]) list.push(S.notes[k]);
     el.hidden = !list.length;
     if (!list.length) return;
     el.className = "notice" + (list.some((x) => x.bad) ? " bad" : "");
@@ -3212,7 +4088,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     for (const r of document.querySelectorAll(".list .row")) {
       const id = r.dataset.id, on = S.sel.has(id);
       r.classList.toggle("sel", on);
-      r.classList.toggle("focus", S.focus === id && !r.classList.contains("recent"));
+      r.classList.toggle("focus", S.focus === id);
       r.setAttribute("aria-selected", String(on));
       const c = r.querySelector(".check"); if (c) c.setAttribute("aria-checked", String(on));
     }
@@ -3224,11 +4100,12 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     renderToolbar(); renderStatus();
   }
   function focusRow(id) {
-    const r = document.querySelector(`.list .row:not(.recent)[data-id="${CSS.escape(id)}"]`);
+    reach(id);
+    const r = document.querySelector(`.list .row[data-id="${CSS.escape(id)}"]`);
     if (r) r.scrollIntoView({ block: "nearest" });
   }
   function flash(ids) {
-    for (const id of ids) { const r = document.querySelector(`.list .row:not(.recent)[data-id="${CSS.escape(id)}"]`); if (r) { r.classList.add("flash"); setTimeout(() => r.classList.remove("flash"), 1500); } }
+    for (const id of ids) { const r = document.querySelector(`.list .row[data-id="${CSS.escape(id)}"]`); if (r) { r.classList.add("flash"); setTimeout(() => r.classList.remove("flash"), 1500); } }
   }
   FM.view = { zoom, resetSize, setLayout, across, render, sel, focusRow, flash, renderStatus, renderToolbar, renderNotes, rowEl };
 })();
@@ -3335,7 +4212,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     stage.addEventListener("click", (e) => { if (e.target === stage && !drag) close(); });
     el.addEventListener("contextmenu", (e) => {
       e.preventDefault();
-      FM.ui.menu([{ icon: "open", text: "Open in a new tab", act: openTab }, { icon: "download", text: "Download, full quality", act: save }, { icon: "link", text: "Get download link", act: () => FM.ops.copyLink(now()) }], { x: e.clientX, y: e.clientY });
+      FM.ui.menu([{ icon: "open", text: "Open in a new tab", act: openTab }, { icon: "download", text: "Download, full quality", act: save }, { icon: "link", text: "Copy link", act: () => FM.ops.copyLink(now()) }], { x: e.clientX, y: e.clientY });
     });
     stage.addEventListener("pointerdown", (e) => { drag = e.pointerType === "touch" && e.isPrimary ? { x: e.clientX, y: e.clientY } : null; });
     stage.addEventListener("pointerup", (e) => {
@@ -3430,15 +4307,19 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
 
   // ---- questions ------------------------------------------------------------------------------------------
-  async function askConflicts(conflicts, where) {
-    const n = conflicts.length;
-    const rows = conflicts.map((c) => FM.h("div", null, FM.h("b", { text: c.name || c.path }), FM.h("span.d-meta", { text: c.existing ? `  (there now: ${c.existing.dir ? "a folder" : FM.size(c.existing.size) + ", " + FM.when(c.existing.mtime)})` : "" })));
-    const r = await FM.ui.dialog({
-      title: n === 1 ? `“${conflicts[0].name || conflicts[0].path}” is already there` : `${n} of them are already there`,
-      body: [`${where ? `“${where}” has` : "That folder has"} ${n === 1 ? "something" : `${n} things`} with the same name. A replaced one goes to the trash.`],
-      list: n > 1 ? rows : null,
-      actions: [{ text: "Cancel", value: false }, { text: "Skip", value: "skip" }, { text: "Keep both", value: "keep" }, { text: "Replace", value: "replace", primary: true }],
-    });
+  async function askConflicts(conflicts, where, merge) {
+    const n = conflicts.length, both = (c) => !!(c.dir && c.existing && c.existing.dir), dirs = conflicts.filter(both).length;
+    const isNow = (c) => (c.existing ? (c.existing.dir ? "a folder" : `${FM.size(c.existing.size)}, ${FM.when(c.existing.mtime)}`) : "");
+    const rows = conflicts.map((c) => FM.h("div", null, FM.h("b", { text: c.name || c.path }), FM.h("span.d-meta", { text: c.existing ? `  (there now: ${isNow(c)})` : "" })));
+    const one = conflicts[0], can = !!merge && dirs > 0;
+    const body = n === 1
+      ? both(one) ? [`${where ? `“${where}” has` : "That folder has"} a folder with this name.`, can ? "Put together: everything of both in one folder; files of the same name are both kept. Replace: the whole folder there, with all that is in it, goes into the trash." : "Replace: the whole folder there, with all that is in it, goes into the trash."]
+        : [`${where ? `“${where}” has` : "That folder has"} ${one.existing && one.existing.dir ? "a folder" : "a file"} with this name${isNow(one) && !one.existing.dir ? ` (${isNow(one)})` : ""}. A replaced one goes into the trash.`]
+      : [`${where ? `“${where}” has` : "That folder has"} ${n} things with the same name. A replaced one goes into the trash${dirs ? ", a folder with all that is in it" : ""}.`];
+    const actions = [{ text: "Cancel", value: false }, { text: "Skip", value: "skip" }, { text: "Replace", value: "replace" }, { text: "Keep both", value: "keep" }];
+    if (can) actions.push({ text: n === 1 ? "Put together" : "Put folders together", value: "merge", title: n > 1 ? "Files of the same name are both kept" : null });
+    actions[actions.length - 1].primary = true; // the answer that loses nothing
+    const r = await FM.ui.dialog({ title: n === 1 ? `“${one.name || one.path}” is already there` : `${n} of them are already there`, body, list: n > 1 ? rows : null, actions });
     return r ? r.value : null;
   }
   const askPublic = (names, where) => FM.ui.confirm(`Let everyone see ${names.length === 1 ? "it" : "them"}?`,
@@ -3446,12 +4327,12 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     "Move anyway", { list: names, danger: true });
 
   // send(body) until the PC says yes or the user says stop; asks about conflicts and privacy on the way.
-  async function asking(send, body, where) {
+  async function asking(send, body, where, merge) {
     for (let round = 0; round < 4; round++) {
       try { return await send(body); }
       catch (e) {
         if (e.status === 409 && e.code === "exists" && e.data && e.data.conflicts) {
-          const pol = await askConflicts(e.data.conflicts, where);
+          const pol = await askConflicts(e.data.conflicts, where, merge);
           if (!pol) return null;
           body.conflict = pol; continue;
         }
@@ -3466,7 +4347,14 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
   function sayResults(results, verbDone, where) {
     const ok = results.filter((r) => r.ok && !r.skipped), skipped = results.filter((r) => r.skipped), bad = results.filter((r) => !r.ok);
-    for (const r of bad) toast(`“${r.name || "An item"}” was not ${verbDone}: ${r.error}`, { bad: true });
+    const line = (r) => `“${r.name || "An item"}” was not ${verbDone}: ${r.error}`;
+    if (bad.length <= 2) for (const r of bad) toast(line(r), { bad: true });
+    else { // one message for all of them, never a pile that pushes the first ones away
+      const why = new Map();
+      for (const r of bad) why.set(r.error, (why.get(r.error) || []).concat(r.name || "An item"));
+      const [e, names] = [...why].sort((a, b) => b[1].length - a[1].length)[0];
+      toast(`${bad.length} of ${results.length} were not ${verbDone}. ${names.length} of them: ${e}${/[.!?]$/.test(e) ? "" : "."}`, { bad: true, actionText: "Show all", action: () => FM.ui.dialog({ title: `${bad.length} were not ${verbDone}`, body: [], list: bad.map(line), actions: [{ text: "Close", value: true, primary: true }] }) });
+    }
     if (bad.length) FM.report(verbDone, `${bad.length} of ${results.length} not ${verbDone}`, { what: `the PC refused ${bad.length === 1 ? "one item" : bad.length + " items"}`, where, results: bad.slice(0, 50) });
     return { ok, skipped, bad };
   }
@@ -3503,8 +4391,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       const r = await FM.api.put(q, new Blob([]));
       const d = r.data || {};
       if (!r.ok || !d.done || !d.item) throw new FM.ApiError((d.kind || d.code) === "exists" ? `“${nm}” is already in this folder.` : d.why || d.error || `the PC answered ${r.status}`);
-      await reload({ select: [d.item.id], wait: true });          // an upload joins the PC's list at its next scan
-      if (!S.items.some((i) => i.id === d.item.id)) await reload({ select: [d.item.id], wait: true });
+      await reload({ select: [d.item.id] });
       // In the chooser the person made it to use it: ticked, so Use selected is ready (elsewhere only a person ticks rows).
       if (S.pick && S.items.some((i) => i.id === d.item.id)) { S.sel.clear(); S.sel.add(d.item.id); S.anchor = d.item.id; FM.view.render(); }
       toast(`Made the file “${nm}”.`);
@@ -3555,6 +4442,14 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (done) S.clip = null;
     FM.view.render();
   }
+  // what became of folders put together with one of the same name, and what stayed behind of a copy, in a sentence
+  function mergedText(ok) {
+    const n = (k) => ok.reduce((a, x) => a + (x[k] || 0), 0), out = [];
+    if (ok.some((x) => x.merged)) out.push(`Put together with the folder there${n("kept_both") ? `; ${FM.plural(n("kept_both"), "file")} of the same name got a number` : ""}${n("same") ? `; ${FM.plural(n("same"), "file")} ${n("same") === 1 ? "was" : "were"} there already` : ""}.`);
+    if (n("left_private")) out.push(`${FM.plural(n("left_private"), "private folder")} in it stayed behind: your account may not see ${n("left_private") === 1 ? "it" : "them"}.`);
+    if (n("left_out")) out.push(`${FM.plural(n("left_out"), "hidden or temporary file")} stayed behind.`);
+    return out.length ? " " + out.join(" ") : "";
+  }
   // items -> the folder `to` ({id, name}); returns true when something was done.
   async function moveTo(items, to, copy) {
     if (!items.length) return false;
@@ -3564,16 +4459,21 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (copy && items.some((i) => FM.parentOf(i) === to.id)) body.conflict = "keep"; // a copy into its own folder: "name (2)"
     if (!copy) {
       try {
-        const r = await asking((b) => FM.api.post("move", b), body, where);
+        const r = await asking((b) => FM.api.post("move", b), body, where, true);
         if (!r) return false;
         const { ok } = sayResults(r.results, "moved");
         await reload({ select: ok.map((x) => x.new_id) });
-        if (ok.length) {
-          const from = FM.S.clip ? FM.S.clip.from : null;
-          toast(`Moved ${named(ok, (x) => x.new_name || x.name)} to “${where}”.`, from ? { action: async () => {
-            try { const b = await asking((x) => FM.api.post("move", x), { ids: ok.map((x) => x.new_id), to: from }, "where they were"); if (b) await reload(); } catch (e) { fail(e, "They could not be moved back", { action: "move", items: ok.map((x) => ({ id: x.new_id, name: x.new_name || x.name })), to: from }); }
-          } } : {});
-        }
+        const back = ok.filter((x) => !x.merged && x.new_id); // what was put together with another folder cannot be told apart any more
+        const text = `Moved ${named(ok, (x) => x.new_name || x.name)} to “${where}”.${mergedText(ok)}`;
+        if (ok.length) toast(text, back.length ? { action: async () => {
+          const home = new Map(items.map((i) => [i.id, FM.parentOf(i)])), groups = new Map(); // each to the folder it came from, also when they came from several
+          for (const x of back) groups.set(home.get(x.id), (groups.get(home.get(x.id)) || []).concat(x));
+          for (const [to, xs] of groups) {
+            try { const b = await asking((x) => FM.api.post("move", x), { ids: xs.map((x) => x.new_id), to }, "where they were"); if (b) sayResults(b.results, "moved back"); }
+            catch (e) { fail(e, "They could not be moved back", { action: "move", items: xs.map((x) => ({ id: x.new_id, name: x.new_name || x.name })), to }); }
+          }
+          await reload();
+        } } : {});
         return true;
       } catch (e) { fail(e, "Nothing was moved", { action: "move", items, to: { id: to.id, name: to.name } }); return false; }
     }
@@ -3583,11 +4483,12 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const t = FM.transfers.add({
       kind: "copy", name: items.length === 1 ? items[0].name : `${items.length} items`, total, where,
       run: async (tr) => {
-        const res = await asking((b) => FM.api.copy(b, (p) => { tr.progress(p.bytes, p.total); if (p.total_files > 1) tr.say(`${FM.size(p.bytes)} of ${FM.size(p.total)} · ${p.files} of ${p.total_files} files`); }, tr.ac.signal), body, where);
+        const res = await asking((b) => FM.api.copy(b, (p) => { tr.progress(p.bytes, p.total); if (p.total_files > 1) tr.say(`${FM.size(p.bytes)} of ${FM.size(p.total)} · ${p.files} of ${p.total_files} files`); }, tr.ac.signal), body, where, true);
         if (!res) return { cancelled: true };
         const { ok } = sayResults(res.results, "copied");
         await reload({ select: ok.map((x) => x.new_id) });
-        if (ok.length) toast(`Copied ${named(ok, (x) => x.new_name || x.name)} to “${where}”.`, { action: () => delById(ok.map((x) => x.new_id)), actionText: "Undo" });
+        const back = ok.filter((x) => !x.merged && x.new_id);
+        if (ok.length) toast(`Copied ${named(ok, (x) => x.new_name || x.name)} to “${where}”.${mergedText(ok)}`, back.length ? { action: () => delById(back.map((x) => x.new_id)), actionText: "Undo" } : {});
         return {};
       },
     });
@@ -3775,8 +4676,9 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
 // folder picker, a drop (folders walked, their paths kept) or a paste. Only where this person may add files (the
 // folder shown says so, FM.S.writable; a row dropped on, FM.canWriteInto). Before anything is sent the PC checks the
 // names, the space and what is already there (POST /check); names the cloud hides are left out and said; an existing
-// name is asked about once for all. Then each file goes up in one piece (up to 16 MB) or in 8 MB chunks that resume
-// after a dropped connection (5 tries, waiting 1, 2, 4, 8, 16 s, said in the panel).
+// name is asked about once for all. Then each file goes up in one piece (up to 16 MB) or in 8 MB chunks. Without a
+// connection it waits, however long, and goes on from the byte the PC has; so does Try again, for a day (files 3.5.0). A
+// PC that says "too many at once" is waited for; one that fails is asked 6 times.
 "use strict";
 (function () {
   const S = FM.S;
@@ -3831,6 +4733,10 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       dirs = dirs.filter((d) => !bad.has(d));
     }
     const need = files.reduce((a, f) => a + f.file.size, 0);
+    if (check.low_space && check.space_why) { // no room for them: the PC says why (low on space, or a guest's limit), and what would help
+      FM.report("upload", "no room", { limit: check.limit, need, files: files.length, to: { id: to.id, name: to.name } });
+      return FM.ui.toast(`Nothing was uploaded. ${check.space_why}`, { bad: true });
+    }
     if (check.low_space) { // the PC is low on space: for now each person's own files have a limit, and these would go over it
       FM.report("upload", "over the low-space limit", { limit: check.limit, need, files: files.length, to: { id: to.id, name: to.name } });
       return FM.ui.toast(`The PC is low on space, so for now each person can store ${FM.size(check.limit)}. These files (${FM.size(need)}) would go over that. Nothing was uploaded.`, { bad: true });
@@ -3857,40 +4763,54 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (!ts.length) { FM.app.reload(); return; }
     const done = await Promise.all(ts.map((t) => t.done));
     const ok = done.filter((t) => t.state === "done");
-    await FM.app.reload({ select: ok.map((t) => t.result && t.result.item && t.result.item.id).filter(Boolean), wait: true });
+    await FM.app.reload({ select: ok.length > 200 ? [] : ok.map((t) => t.result && t.result.item && t.result.item.id).filter(Boolean) });
     if (ok.length) FM.ui.toast(`Uploaded ${ok.length === 1 ? `“${ok[0].name}”` : FM.plural(ok.length, "file")} to “${toName}”.`);
   }
 
   // One file: in one piece, or chunk by chunk with a resume after a dropped connection.
   async function one(t, file, to, path, policy, toName) {
-    let uid = FM.uid(), offset = 0, tries = 0, restarted = false;
-    const total = file.size;
+    let uid = (t.up && t.up.uid) || FM.uid(), offset = 0, tries = 0, waits = 0, restarted = false;
+    const total = file.size, again = !!t.up;
+    t.up = { uid };
+    if (again) { // Try again: on from what the PC has
+      try { const s = await FM.api.uploadStatus(uid); if (s.done && s.item) return { item: s.item }; offset = s.received || 0; }
+      catch (e) { uid = FM.uid(); t.up = { uid }; }
+    }
     const q = (off) => "upload?" + new URLSearchParams({ uid, to: to.id, path, offset: off, total, mtime: file.lastModified || 0, conflict: policy });
-    const wait = async (why) => {
+    // forever: nothing is wrong with the file, only the way there: no end to the waiting (Cancel is always there)
+    const wait = async (why, forever) => {
       t.trail = (t.trail || []).concat({ at: FM.clock(), offset, why }).slice(-10); // goes with a failure's report (transfers.js)
-      if (++tries > 5) throw new FM.ApiError(`The upload stopped: ${why} (tried 6 times).`);
-      for (let s = Math.min(16, 2 ** (tries - 1)); s > 0; s--) {
-        t.say(`${why}: trying again in ${s} s (try ${tries + 1} of 6)`);
+      if (forever) waits++; else if (++tries > 5) throw new FM.ApiError(`The upload stopped: ${why} (tried 6 times).`);
+      for (let s = Math.min(forever ? 20 : 16, 2 ** ((forever ? waits : tries) - 1)); s > 0; s--) {
+        t.say(`${why}: ${forever ? "goes on by itself" : "trying again"} in ${s} s${forever ? "" : ` (try ${tries + 1} of 6)`}`);
         await FM.sleep(1000);
         if (t.ac.signal.aborted) throw new FM.ApiError("Stopped.", { aborted: true });
+        if (forever && s > 2 && online) { online = false; break; } // the device is back on a network
       }
       t.say("");
-      try { offset = (await FM.api.uploadStatus(uid)).received; }
+      try { const x = await FM.api.uploadStatus(uid); if (x.done && x.item) return { item: x.item }; offset = x.received; }
       catch (e) { if (e.status === 404) offset = 0; }
+      return null;
     };
+    let online = false;
+    const on = () => { online = true; };
+    addEventListener("online", on);
+    try { return await send(); } finally { removeEventListener("online", on); }
+    async function send() {
     for (;;) {
       const end = total <= SINGLE ? total : Math.min(total, offset + CHUNK);
       let res;
       try {
         res = await FM.api.put(q(offset), file.slice(offset, end), { onProgress: (n) => t.progress(offset + n, total), signal: t.ac.signal });
       } catch (e) {
-        if (e.aborted) { FM.api.uploadCancel(uid); throw e; }
-        await wait("the connection broke");
+        if (e.aborted) { FM.api.uploadCancel(uid); t.up = null; throw e; }
+        const r = await wait("No connection", true);
+        if (r) return r;
         continue;
       }
       const d = res.data || {};
       if (res.ok) {
-        tries = 0;
+        tries = waits = 0;
         if (d.done) return d.skipped ? { skipped: true } : { item: d.item };
         offset = d.received;
         continue;
@@ -3906,13 +4826,15 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
         continue;
       }
       if (res.status === 409 && d.received != null) { offset = d.received; continue; } // the PC has more or less than we thought
-      if (res.status === 404 && d.restart && !restarted) { restarted = true; uid = FM.uid(); offset = 0; t.say("The PC forgot this upload (its files program restarted): starting it again"); continue; }
+      if (res.status === 429) { const r = await wait("The PC takes a breath", true); if (r) return r; continue; } // many small files: it is not refused, only too fast
+      if (res.status === 404 && d.restart && !restarted) { restarted = true; uid = FM.uid(); t.up = { uid }; offset = 0; t.say("The PC forgot this upload (its files program restarted): starting it again"); continue; }
       // 502: the relay cut the request before the files program answered (it stopped, or this browser's sign-in
       // changed on the way): not saved, so it is tried again
       const said = d.why || d.error || "";
-      if ((res.status === 500 || res.status === 502 || res.status === 503) && tries < 5) { await wait(said ? said.replace(/\.$/, "") : `the PC answered ${res.status}`); continue; }
-      if (res.status === 0) { await wait("no answer from the PC"); continue; }
+      if (res.status === 0 || res.status === 502 || res.status === 503) { const r = await wait(said ? said.replace(/\.$/, "") : "No answer from the PC", true); if (r) return r; continue; }
+      if (res.status === 500) { const r = await wait(said ? said.replace(/\.$/, "") : `the PC answered ${res.status}`); if (r) return r; continue; }
       throw new FM.ApiError(FM.sentence(said || RelayClient.httpWhy(res.status)), { status: res.status, code: d.kind || d.code || "", signin: res.status === 401 });
+    }
     }
   }
 
@@ -4134,10 +5056,10 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     // save: { name, fixed } (2026-11-13, the Text editor's Save): the chooser picks a folder and a name instead of files.
     const save = m.save && typeof m.save.name === "string" ? { base: m.save.name.trim().slice(0, 200) || "New file.txt", fixed: !!m.save.fixed } : null;
     if (save) { save.name = save.base; save.edited = save.fixed; }
-    S.pick = { app, name: String(m.host || "A program").slice(0, 80), accept: Array.isArray(m.accept) ? m.accept.map(String) : [], multiple: !!m.multiple, files: save ? false : m.files !== false,
+    S.pick = { app, name: String(m.host || "A program").slice(0, 80), accept: Array.isArray(m.accept) ? m.accept.map(String) : [], multiple: !!m.multiple, refs: !!m.refs && !save, files: save ? false : m.files !== false,
       folder: save ? false : m.folder === "files" || m.folder === "zip" ? m.folder : false, keep: !save && label ? { label } : null, keepOn: false,
       start: typeof m.start === "string" ? m.start.trim().slice(0, 400) : "", save, from };
-    S.picking = null; S.recent = []; S.pickStart = ""; S.clip = null;
+    S.picking = null; S.clip = null;
     S.sel.clear();
     title();
     FM.view.render();
@@ -4192,8 +5114,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     }
     const r = await FM.app.go(start || "root", { noTrail: true });
     if (my !== round || S.pick !== p) return;
+    p.ready = true; // it is where it starts
     FM.app.resetTrail(); // Back from here goes up, never to wherever the page was before the request
-    if (r && r.folder) { S.recent = []; S.pickStart = r.folder.id; }
     FM.view.render();
     if (missing && r && r.folder) {
       FM.report("pick", `the folder to start in is not there: ${p.start}`, { what: "the chooser opened somewhere else", host: p.name });
@@ -4219,6 +5141,12 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   async function use(list) {
     const ch = FM.pickChoice(list);
     if (!ch.ok || S.picking) return;
+    if (S.pick.refs) { // the program fetches what it wants itself (cloud kit 2): only what was chosen goes over, at once, however big
+      const item = (i) => ({ id: i.id, name: i.name, path: i.path || i.name, parent: i.parent || "", dir: !!i.dir, size: i.size || 0, mtime: i.mtime || 0, version: i.version || "" });
+      send({ type: "picked", kind: "refs", items: ch.folder ? [item(ch.folder)] : ch.items.map(item), keep: !!(S.pick.keep && S.pick.keepOn) }, true);
+      S.picking = { text: `Handed to ${S.pick.name}.`, frac: 1 };
+      return FM.view.render();
+    }
     const total = ch.folder ? ch.folder.size || 0 : ch.items.reduce((a, i) => a + (i.size || 0), 0);
     if (total > 1.5e9 && !(await FM.ui.confirm("This is big", [`${FM.size(total)} must be held in this page's memory to hand it over. A phone may run out of memory.`], "Go ahead"))) return;
     ac = new AbortController();
@@ -4323,6 +5251,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   const S = FM.S;
   const $ = (s) => document.querySelector(s);
   let events = null, live = false, seq = 0, retryTimer = 0, retryWait = 2000, searchAc = null, reloadTimer = 0;
+  let gen = null;        // how often the PC's files had changed when this list was read (its own count)
   let rootId = "";       // the real id of this person's top folder ("root" is the PC's word for "mine", whoever asks)
   let relaunch = null;   // a file link's tab (openLink): how to try again, as whoever the browser is now
   FM.embedded = WindowKit.child.inWindow;
@@ -4355,6 +5284,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       const changedFolder = !S.folder || S.folder.id !== r.folder.id || S.view !== "folder";
       S.view = "folder"; S.folder = r.folder; S.crumbs = r.crumbs; S.items = r.items; S.writable = !!r.writable; S.error = null; S.loading = false;
       S.cache.set(r.folder.id, r);
+      gen = r.gen;
       if (!id || id === "root") rootId = r.folder.id;
       if (changedFolder) { S.sel.clear(); S.focus = null; S.anchor = null; }
       else for (const k of [...S.sel]) if (!FM.byId(k)) S.sel.delete(k);
@@ -4375,7 +5305,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       const top = !id || id === "root";
       // a folder this person may not open, or one that is not there (any more): said, and the page stays where it
       // was (or goes to the top when it was nowhere yet)
-      if (!top && (e.code === "private" || e.status === 404)) {
+      if (!top && (e.code === "private" || e.code === "unreadable" || e.status === 404)) {
         const name = (S.items.find((i) => i.id === id) || {}).name || "That folder";
         if (e.code === "private") sayPrivate(name); else FM.ui.toast(e.message, { bad: true, ms: 7000 });
         if (!S.folder || S.folder.id === id) return load("root");
@@ -4461,7 +5391,6 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     clearTimeout(infoTimer); infoTimer = setTimeout(info, 1200);
     if (S.view === "trash") return showTrash(true);
     if (S.view === "search") return runSearch(S.q);
-    if (o.wait) await FM.sleep(450); // uploads join the PC's list at its next scan (about 300 ms)
     return load(S.folder ? S.folder.id : "root", Object.assign({ quiet: true }, o));
   }
   // Refresh (its button, R): this folder's listing again from the PC, not the page. The place in the list, the cursor
@@ -4477,7 +5406,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
   function noteApps() {
     const was = !!S.notes.apps;
-    S.notes.apps = FM.apps.failed && !S.error ? { text: "The list of programs could not be read, so every file opens in the browser for now.", bad: true } : null;
+    S.notes.apps = FM.apps.failed && !S.error && S.folder && S.conn.state === "on" ? { text: "The list of programs could not be read, so every file opens in the browser for now.", bad: true } : null;
     if (was !== !!S.notes.apps || FM.apps.loaded) FM.view.render(); // rows of files a program owns get its icon and its link
   }
   // What the PC says about this person and itself: the rights that decide the buttons, the trash's size, what they
@@ -4491,8 +5420,9 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       S.version = i.version || "";
       S.trashBytes = i.trash ? i.trash.bytes : 0;
       S.rights = { shared: !!i.shared_writable, private: can.includes("files.private"), everyone: can.includes("files.everyone") };
-      S.storage = st && typeof st.bytes === "number" ? { bytes: st.bytes, low: !!st.low, limit: st.limit || 0 } : null;
+      S.storage = st && typeof st.bytes === "number" ? { bytes: st.bytes, low: !!st.low, limit: st.limit || 0, guest: st.guest_limit || 0, trash: st.trash || 0 } : null;
       S.notes.space = S.storage && S.storage.low && S.storage.limit ? { text: `The PC is low on space: for now each person can store ${FM.size(S.storage.limit)}.` } : null;
+      S.notes.look = i.look_only_why ? { text: i.look_only_why } : null; // a guest, or no password on a network the PC does not know: why nothing can be added
       S.notes.privacy = i.privacy_error ? { text: "The Shared Folder cannot be changed for now: the PC's list of private folders is damaged.", bad: true } : null;
       FM.view.render();
     } catch (e) { /* the listing says what is wrong */ }
@@ -4514,8 +5444,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   async function applyAccount() {
     S.me.account = FM.api.account();
     S.cache.clear(); rootId = ""; trail.length = 0;
-    S.clip = null; S.sel.clear(); S.focus = null; S.anchor = null; S.error = null; S.storage = null; S.recent = []; S.pickStart = "";
-    S.rights = { shared: false, private: false, everyone: false }; S.notes.space = null;
+    S.clip = null; S.sel.clear(); S.focus = null; S.anchor = null; S.error = null; S.storage = null;
+    S.rights = { shared: false, private: false, everyone: false }; S.notes.space = S.notes.look = null;
     FM.ui.closeMenu();
     if (relaunch) return relaunch();
     if (S.view === "search") closeSearch(true);
@@ -4665,7 +5595,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     }
     if (n > 1 && a.open) items.push({ icon: "open", text: `Open ${n} in new tabs`, key: "Enter", act: () => FM.ops.openTabs(sel) });
     if (a.download) items.push({ icon: "download", text: n > 1 || (one && one.dir) ? "Download as a zip" : "Download", key: "D", act: () => FM.ops.download(sel) });
-    if (a.download && one && !one.dir) items.push({ icon: "link", text: "Get download link", act: () => FM.ops.copyLink(one) });
+    if (a.download && one && !one.dir) items.push({ icon: "link", text: "Copy link", act: () => FM.ops.copyLink(one) });
     if (S.view === "search" && one) items.push({ icon: "folder", text: "Show in its folder", act: () => reveal(one) });
     const ch = changeItems(sel, a);
     if (ch.length) items.push("-", ...ch);
@@ -4760,7 +5690,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   const QUIET = 400, LONG = 500;
   function wireList() {
     const list = $(".list");
-    let openedAt = -1e9, touchAt = 0, menuAt = 0, pressTimer = 0, pressAt = null;
+    let pickedId = "", pickedAt = -1e9, openedAt = -1e9, touchAt = 0, menuAt = 0, pressTimer = 0, pressAt = null;
     const rowOf = (e) => e.target.closest && e.target.closest(".row");
     const linkRow = (r) => r && r.tagName === "A";
     list.addEventListener("click", (e) => {
@@ -4772,6 +5702,13 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       const onBox = !!e.target.closest(".check"), onMore = !!actBtn && actBtn.dataset.act === "more";
       if (!onBox && !onMore && linkRow(r) && (e.ctrlKey || e.metaKey || e.shiftKey)) return; // the browser's: a new tab or window
       e.preventDefault(); // anything else is this page's: the row's link never takes this tab away
+      const file = S.pick && !S.pick.save && !onBox && !onMore ? FM.byId(r.dataset.id) : null; // a program is choosing: a second click on a file takes it
+      if (file && !file.dir && FM.tickable(file) && pickedId === file.id && (e.detail === 2 || performance.now() - pickedAt < 500)) { // the browser's own double-click, or two quick taps
+        pickedId = "";
+        if (!S.sel.has(file.id)) tick(file.id);
+        const ch = FM.pickChoice();
+        return ch.ok ? FM.pick.use() : undefined;
+      }
       if (performance.now() - openedAt < QUIET || (e.pointerType === "mouse" && e.detail > 1)) return;
       if (e.pointerType === "touch" && touchAt && (menuAt > touchAt || performance.now() - touchAt >= LONG)) return; // the lift of a long press
       const id = r.dataset.id, it = FM.byId(id);
@@ -4782,7 +5719,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
         if (document.activeElement !== list && list.contains(document.activeElement)) list.focus({ preventScroll: true }); // keys stay the list's
         return;
       }
-      if (S.pick && !it.dir && !it.locked) return activate(it); // a tick, not an open: no quiet time after it
+      if (S.pick && !it.dir && !it.locked) { pickedId = it.id; pickedAt = performance.now(); return activate(it); } // a tick, not an open: no quiet time after it
       openedAt = performance.now();
       if (S.view === "trash") return itemMenu({ x: e.clientX, y: e.clientY }, forRow(id));
       activate(it);
@@ -4838,8 +5775,9 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       e.dataTransfer.setData(MIME, JSON.stringify(dragIds));
       e.dataTransfer.setData("text/plain", items.map((i) => i.name).join("\n"));
       e.dataTransfer.effectAllowed = "copyMove";
+      r.classList.add("dragging"); // it stays in the list while the list scrolls under it (view.js drawRows)
     });
-    list.addEventListener("dragend", () => { dragIds = null; for (const x of document.querySelectorAll(".drop-on")) x.classList.remove("drop-on"); });
+    list.addEventListener("dragend", () => { dragIds = null; for (const x of document.querySelectorAll(".dragging")) x.classList.remove("dragging"); for (const x of document.querySelectorAll(".drop-on")) x.classList.remove("drop-on"); });
     const dropTarget = (e) => {
       if (!e.dataTransfer || ![...e.dataTransfer.types].includes(MIME)) return null;
       const crumb = e.target.closest && e.target.closest(".crumb[data-crumb]");
@@ -4917,7 +5855,12 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     events = FM.api.events((m) => {
       if (m.type === "open") { live = true; if (S.conn.state !== "on" && !S.error) setConn("on", "Connected"); return; }
       if (m.type === "closed") { live = false; return; }
+      if (m.type === "hello") { // the live updates are back: what changed while they were away (a phone that slept) was never told
+        if (gen !== null && m.gen !== gen && S.folder) { S.cache.clear(); reload(); }
+        return;
+      }
       if (m.type !== "changed") return;
+      if (m.gen) gen = m.gen;
       const f = m.folders || [];
       for (const id of f) S.cache.delete(id);
       const mine = S.view === "folder" && S.folder && (f.includes(S.folder.id) || S.items.some((i) => f.includes(i.id)));
