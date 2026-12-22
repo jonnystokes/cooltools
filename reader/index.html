@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1145 and 2026-12-22 11:40 AM appear. -->
+     Book reader V1.0.1160 and 2026-12-22 1:35 PM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1145</title>
+<title>Book reader V1.0.1160</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1145";
-  window.APP_BUILT = "2026-12-22 11:40 AM";
-  window.APP_NOTE = "A story to try the voices with one press; Showtime from here; the narrator acts too; how much of the chapter is left; an Update can be undone";
+  window.APP_VERSION = "Book reader V1.0.1160";
+  window.APP_BUILT = "2026-12-22 1:35 PM";
+  window.APP_NOTE = "Tell the director in your own words; Text looks wrong?; better at who speaks, also in Chinese books; lines that only wait are no longer given up";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -334,6 +334,8 @@ html.bigbar .top { position: relative; }
    frame by the device's theme, while the page inside already follows the reader's (the frame inherits color-scheme). */
 html .wk-win { background: var(--bg); color: var(--fg); border-color: var(--line); }
 .libempty, .libfoot { color: var(--muted); }
+.libsample { padding: 0.5em 0.7em; border-left: 3px solid var(--accent); overflow-wrap: anywhere; }
+.libset { min-height: var(--tap); }
 .shcard { display: flex; flex-direction: column; gap: 0.45em; padding: 0.8em; border: 1px solid var(--line); border-radius: 10px; }
 .shtitle { font-weight: 700; }
 .shgo { align-self: flex-start; border-color: var(--accent); font-weight: 600; }
@@ -1158,6 +1160,9 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 .cfield > input[type="text"], .cfield > select, .cfield > input[type="range"], .cfind { flex: 1 1 11em; min-width: 0; min-height: var(--tap); padding: 0 0.6em; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; }
 .cfield > input[type="range"] { padding: 0; border: 0; accent-color: var(--accent); }
 .cfind { width: 100%; }
+.ctell { display: flex; flex-direction: column; gap: 0.4em; align-items: flex-start; margin: 0.8em 0.2em 0.4em; }
+.ctell > textarea { width: 100%; box-sizing: border-box; padding: 0.5em 0.6em; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; resize: vertical; }
+.ctell .libact:disabled { opacity: 0.5; }
 .clist { display: flex; flex-direction: column; gap: 0.35em; }
 .scastnote { color: var(--fg); }
 
@@ -1222,7 +1227,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 @media (prefers-reduced-motion: reduce) { .stai > i.now { animation: none; } }
 </style>
 
-<script>/* app-kit look.js 1.78 */
+<script>/* app-kit look.js 1.91 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -1341,7 +1346,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <button class="icon find" id="find" type="button" title="Search the book (Ctrl+F)" aria-label="Search the book"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
-  <div class="verbar" data-v="Book reader V1.0.1145" data-at="1797968412756" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1160" data-at="1797975340654" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -4513,22 +4518,26 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   const ROLE_G = /\b[Tt]he (\p{Ll}{3,})\b/gu, ROLE_A = new RegExp(`\\b[Tt]he (?:\\p{Ll}+ )?(\\p{Ll}{3,}) (?:\\p{Ll}+ly )?${SAY2}\\b`, "gu"), ROLE_B = new RegExp(`\\b${SAY2} the (?:\\p{Ll}+ )?(\\p{Ll}{3,})\\b`, "gu");
   const HE = /\b(he|his|him|himself|she|her|hers|herself)\b/, HE_NEXT = /^[^.!?]{0,60}[.!?]\s+(He|She|His|Her)\b/, HE_SAYS = new RegExp(`^\\s*[,-]?\\s*(he|she) ${SAY2}\\b`), man = (w) => /^(?:he|his|him|himself)$/i.test(w);
   const ZH_SAY = "(?:说道|說道|问道|問道|笑道|答道|喊道|叫道|怒道|叹道|冷声道|低声道|轻声道|大声道|开口道|回答道|说|說|问|問|喊|道)";
-  const ZH_NOT = /^(?:他|她|它|我|你|您|咱|这|那|有|大家|众人|对方|于是|然后|接着|忽然|突然|连忙|立刻|只是|不过|但是|如果|因为|所以|自己|心中|心里|一个|两人|三人|老人|男人|女人|少年|少女|男子|女子)/;
+// No name begins with these, and none holds one of the small words of grammar (ZH_GRAM).
+  const ZH_NOT = /^(?:大家|众人|对方|于是|然后|接着|忽然|突然|连忙|立刻|如果|因为|所以|自己|心中|心里|一个|两人|三人|老人|男人|女人|少年|少女|男子|女子|虽然|毕竟|现在|淡淡|即便|旁边|一旁|按照|按理|之前|一道|此刻|此时|随着|随后|随即|开口|当即|当下|喃喃|低声|轻声|大声|高声|沉声|冷声|厉声|甚至|毫不|再次|继续|面对|否则|如今|其中|同时|难道|本来|原来|刚才|方才|直接|可以|缓缓|慢慢|微微|轻轻|有人|至于|对于|关于|与此|紧接|片刻|良久|终于|似乎|仿佛|显然|当然|果然|竟然|居然|依旧|仍然|依然|虽说|要知|早知|哪怕|无论|不过|只是|但是|见状|闻言|听到|看到|想到|说完|话音|笑着|点头|摇头|皱眉|抬头|转头|回头|冷笑|微笑|苦笑|大笑|有些|有点|今天|今日|明天|昨天|时间|时候|这时|那时|若是|倘若|假如|除了|除非|通过|根据|作为|身为|身后|身旁|身边|面前|眼前|前方|后方|远处|四周|周围|下方|上方|空中|最后|最终|首先|其次|另外|此外|总之|反正|好在|幸好|可惜|也许|或许|恐怕|大概|应该|必须|需要|无奈|激动|恭敬|颤声|怒吼|声音|急忙|暗自|低沉|如实|惊讶|惊恐|惊怒|幽幽|下意识|语气|为首|认真|欣喜|淡笑|淡然|淡定|抱拳|咬牙|凝重|谨慎|安慰|随口|小心|紧张|好奇|惊声|诧异|解释|冷漠|冷静|平静|平淡|高兴|高呼|疑惑|愤怒|温和|温柔|严肃|郑重|满意|满脸|赶忙|赶紧|主动|故意|继而|纷纷|齐声|一脸|一边|一声)/, ZH_GRAM = /[的了是不也都而且但或这那他她它我你您们着过还很更最又再只被把让给没会能有在与和及其之]/;
+  // The family names most Chinese people have, and what stands at the end of a title: somebody without either must speak often to be a person.
+  const ZH_FAMILY = new Set("王李张張刘劉陈陳杨楊黄黃赵趙吴吳周徐孙孫马馬朱胡郭何高林罗羅郑鄭梁谢謝宋唐许許韩韓冯馮邓鄧曹彭曾肖萧蕭田董袁潘于蒋蔣蔡余杜叶葉程苏蘇魏吕呂丁任沈姚卢盧姜崔钟鍾谭譚陆陸汪范金石廖贾賈夏韦韋付方白邹鄒孟熊秦邱江尹薛闫阎段雷侯龙龍史陶黎贺賀顾顧毛郝龚邵万萬钱錢严嚴覃武戴莫孔向汤湯楚墨慕凌洛柳宫穆纪纪柯尤巫燕冷云雲风風花欧歐司上皇诸諸令独獨南东東西北玄青紫黑红紅蓝赤小老阿".split("")), ZH_TITLE = /(?:子|人|者|老|祖|帝|皇|王|主|君|尊|圣|仙|神|魔|师|兄|弟|姐|妹|哥|叔|伯|爷|婆|娘|母|父|爹|妈|爸|长|官|将|军|士|兽|龙|熊|狐|狼)$/;
+  const ZH_LEAD = /^(?:但|而|却|只见|见|听|当|就|于是|此时|这时|此刻|随后|随即|一旁的?|旁边的?|身旁的?|前方的?)+(?=[\p{sc=Han}]{2})/u;
   function scan(f, paras, c) {
     const nth = f.chapters++;
     const see = (n) => { let r = f.names.get(n); if (!r) f.names.set(n, r = { n: 0, said: 0, he: 0, she: 0, first: c }); return r; };
     const role = (n) => { let r = f.roles.get(n); if (!r) f.roles.set(n, r = { n: 0, said: 0, he: 0, she: 0, first: c }); return r; };
     const S = segments(paras);
     S.forEach((s, i) => {                  // where this book puts the names: beside the speech, or in the paragraph after it (style())
-      if (s.kind) { const b = S[i + 1]; if (b && !b.kind && b.p === s.p + 1 && !(S[i - 1] && S[i - 1].p === s.p && !S[i - 1].kind) && LATER.test(String(paras[b.p]).slice(b.from, b.to).split(/(?<=[.!?…])\s/)[0])) f.behind++; }
-      else if (((S[i - 1] && S[i - 1].kind && S[i - 1].p === s.p) || (S[i + 1] && S[i + 1].kind && S[i + 1].p === s.p)) && SAID.test(String(paras[s.p]).slice(s.from, s.to))) f.inside++;
+      if (s.kind) { const b = S[i + 1]; if (b && !b.kind && b.p === s.p + 1 && !(S[i - 1] && S[i - 1].p === s.p && !S[i - 1].kind) && (HAN.test(paras[b.p]) ? /^[^。！？]{0,30}?(?:道(?=[，。：:！]|$)|说|问|喊|开口)/.test(String(paras[b.p]).slice(b.from, b.to)) : LATER.test(String(paras[b.p]).slice(b.from, b.to).split(/(?<=[.!?…])\s/)[0]))) f.behind++; }
+      else if (((S[i - 1] && S[i - 1].kind && S[i - 1].p === s.p) || (S[i + 1] && S[i + 1].kind && S[i + 1].p === s.p)) && (HAN.test(paras[s.p]) ? ZH_BEFORE.test(String(paras[s.p]).slice(s.from, s.to)) || ZH_AFTER.test(String(paras[s.p]).slice(s.from, s.to)) : SAID.test(String(paras[s.p]).slice(s.from, s.to)))) f.inside++;
     });
     let end = null, endP = -9;             // who ended a paragraph: The moon giggled. / "Stop!" HE gurgled.
     let last = null, lastP = -1;           // who spoke in this paragraph: "I dream," said Mimi. "It sings," SHE added.
     for (const s of S) {
       if (s.kind) continue;
       const t = String(paras[s.p]).slice(s.from, s.to);
-      if (HAN.test(t)) { scanZh(f, paras, s, t, c); continue; }
+      if (HAN.test(t)) { const i = S.indexOf(s), a = S[i - 1], b = S[i + 1]; scanZh(f, paras, s, t, c, (a && a.kind && s.p - a.p <= 1) || (b && b.kind && b.p - s.p <= 1)); zhSex(f, t, nth); continue; }
       if (s.p !== lastP) { last = null; lastP = s.p; }
       const again = last && HE_SAYS.exec(t);
       if (again) { if (again[1] === "he") last.he += 2; else last.she += 2; }
@@ -4554,10 +4563,31 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     }
     return f;
   }
-  function scanZh(f, paras, s, t, c) {
-    const m = new RegExp(`(?:^|[，。！？；\\s])([\\p{sc=Han}]{2,12}?)${ZH_SAY}[：:，,]?\\s*$`, "u").exec(t) || new RegExp(`^[，,]?\\s*([\\p{sc=Han}]{2,12}?)${ZH_SAY}`, "u").exec(t);
-    if (!m || ZH_NOT.test(m[1])) return;
-    for (const k of [2, 3, 4]) if (m[1].length >= k) { const n = m[1].slice(0, k); let r = f.zh.get(n); if (!r) f.zh.set(n, r = { n: 0, said: 0, he: 0, she: 0, first: c, exact: 0 }); r.n++; r.said++; if (m[1].length === k) r.exact++; const g = /[他她]/.exec(String(paras[s.p]).slice(s.from + m.index + m[0].length).replace(/[“「][^”」]*[”」]?/g, "")); if (g) { if (g[0] === "他") r.he++; else r.she++; } }
+  // A name in Chinese: what stands before a word of saying, beside a speech or in the paragraph before or behind one. The word alone
+  // (道, 说) also ends 知道, 难道, 或者说 ...: those are no speaking.
+  const ZH_SAY1 = "(?:[\\p{sc=Han}]{0,4}?(?:说道|說道|问道|問道|(?<![知难難味通街频頻轨軌管隧霸])道|开口|喊|叫|喝|吼)|说|說|问|問)";
+  const ZH_S1 = new RegExp(`(?:^|[，。！？；\\s])([\\p{sc=Han}]{2,4}?)${ZH_SAY1}[：:，,。]?\\s*$`, "u"), ZH_S2 = new RegExp(`^[，,]?\\s*([\\p{sc=Han}]{2,4}?)${ZH_SAY1}(?=[：:，,。！]|$)`, "u");
+  const ZH_S3 = new RegExp(`^\\s*[\\p{sc=Han}]{2,4}[^。！？]{0,30}?(?:${ZH_SAY1})(?=[：:，,。！]|$)`, "u");                                      // 陈小鱼抬起头，轻轻说道。
+  function scanZh(f, paras, s, t, c, beside) {
+    if (!beside) return;
+    let m = ZH_S1.exec(t) || ZH_S2.exec(t);
+    if (!m && ZH_FAMILY.has(t.trimStart()[0])) m = ZH_S3.exec(t);
+    if (!m) return;
+    const whole = m[0].replace(/^[，。！？；,\s]+/, "").replace(ZH_LEAD, "");
+    for (const k of [2, 3, 4]) { const n = whole.slice(0, k); if (n.length < k || !/^\p{sc=Han}+$/u.test(n) || ZH_NOT.test(n) || ZH_GRAM.test(n) || /[道说說笑问問喊叫吼声聲抬点點摇搖看走站转轉皱皺淡低沉缓緩拿伸望盯咬握拍坐起回听聽见見想跑]$/.test(n)) break;
+      let r = f.zh.get(n); if (!r) f.zh.set(n, r = { n: 0, said: 0, he: 0, she: 0, first: c, exact: 0 }); r.n++; r.said++; if (new RegExp(`^${ZH_SAY1}(?:[：:，,。！]|\\s*$)`, "u").test(whole.slice(k)) && /^(?:说|說|问|問|道|笑|开口|喊|叫|喝|吼)/.test(whole.slice(k))) r.exact++;
+      const g = /[他她]/.exec(String(paras[s.p]).slice(s.from + m.index + m[0].length).replace(/[“「][^”」]*[”」]?/g, "").slice(0, 40)); if (g) { if (g[0] === "他") r.he++; else r.she++; } }
+  }
+  // He or she, in Chinese: the first 他 or 她 behind a name that is known already, in the same sentence or at the start of the next.
+  function zhSex(f, t, nth) {
+    if (!f.zhRe || nth >= f.zhRe.at + 12) { const l = Array.from(f.zh).filter(([n, x]) => x.said >= 3 && ZH_FAMILY.has(n[0])).map(([n]) => n).sort((a, b) => b.length - a.length).slice(0, 400); f.zhRe = { at: nth, re: l.length ? new RegExp(l.join("|"), "gu") : null }; }
+    if (!f.zhRe.re) return;
+    for (const m of t.matchAll(f.zhRe.re)) {
+      const rest = t.slice(m.index + m[0].length, m.index + m[0].length + 50), one = rest.split(/[。！？]/), g = /[他她](?!们)/.exec(one[0]) || /^[他她](?!们)/.exec(one[1] || "");
+      if (!g) continue;
+      const other = f.zhRe.re.source && rest.slice(0, g.index).match(f.zhRe.re); if (other) continue;                   // (somebody else is named in between)
+      const r = f.zh.get(m[0]); if (g[0] === "他") r.he++; else r.she++;
+    }
   }
   const sexOf = (r, name) => { const t = TITLE[String(name).split(" ")[0].toLowerCase()]; const few = r.n <= 12 ? 1 : 2; return t || (r.he >= few && r.he > 2 * r.she ? "man" : r.she >= few && r.she > 2 * r.he ? "woman" : ""); };
   // min: how often a name must have spoken to be a person (2; 1 for a single chapter, before the whole book was looked at).
@@ -4573,7 +4603,10 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     for (const [name, r] of f.zh) {
       if (r.said < (min || 3)) continue;
       const longer = Array.from(f.zh).some(([o, x]) => o !== name && o.startsWith(name) && x.said >= 0.7 * r.said);      // "王小" is the start of "王小明"
-      if (longer || (name.length > 2 && r.exact < 0.3 * r.said && (f.zh.get(name.slice(0, -1)) || { said: 0 }).said > 1.3 * r.said)) continue;
+      if (longer) continue;
+      if (!min && f.chapters > 8 && !ZH_FAMILY.has(name[0]) && r.said < (ZH_TITLE.test(name) ? 4 : 15)) continue;
+      if (name.length > 2 && (f.zh.get(name.slice(0, 2)) || { said: 0 }).said > 3 * r.said) continue;
+      if (name.length > 2 && [2, 3].some((k) => k < name.length && (f.zh.get(name.slice(0, k)) || { said: 0 }).said > 1.3 * r.said) && r.exact < 0.3 * r.said) continue;      // "陈寒淡淡" is 陈寒, who speaks calmly
       ok.push(Object.assign({ name, zh: true }, r));
     }
     // People without a name: in a story of a few chapters two lines are enough, in a long book (where "the fox" may be many
@@ -4648,7 +4681,18 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   const TAG_1 = new RegExp(`(?:^|[.!?,;:]\\s*|\\b)(${NAME}|[Hh]e|[Ss]he)\\b(?:['’]s)?(?:,? [\\p{Ll}'’-]+){0,3}? (${SAY2})\\b`, "u"), TAG_2 = new RegExp(`^\\s*[,-]?\\s*(${SAY2}) (?:the |old |young )?(${NAME}|he|she)\\b`, "u");
   const HIS_VOICE = new RegExp(`(${NAME})['’]s (?:\\p{Ll}+ )?(?:voice|words|answer|reply|shout|laugh)`, "u");
   const TAG_3 = new RegExp(`^\\s*(${NAME}|[Hh]e|[Ss]he) (?:\\p{Ll}+ ){0,3}?${SAY2}\\b`, "u");
+  // "he turned toward Mimi and asked": Mimi stands behind such a word, so somebody else is asking: whoever the sentence began with.
+  const TOWARD = /\b(?:toward|towards|at|to|with|for|of|from|by|behind|beside|near|on|upon|over|about|before|past|after|against|facing|beckoned|patted|asked|told|let|made|saw|watched)\s+$/i, WHOM = new RegExp(`(?:^|[^\\p{L}])(${NAME}|[Hh]e|[Ss]he)(?![\\p{L}])`, "u");
+  // The paragraph behind a speech may tell who spoke ("As soon as Bolt spoke, Mimi ...") or only who heard it ("Hearing this, Mimi ...").
+  const SPOKE_1 = new RegExp(`^(?:As soon as|The moment|The instant|When|Once|After|Just as|No sooner had) (${NAME}|[Hh]e|[Ss]he)(?:['’]s (?:words|voice|question|answer))?(?: had| has)?(?: just| finally)? (?:spoke|spoken|said|finished|asked|fell|ended|stopped|uttered|opened)\\b`, "u"), HEARD = new RegExp(`^(?:Upon |On |After )?[Hh]earing (?:(${NAME})['’]s|(?:this|that|these|those|the|his|her|it|what)\\b)`, "u");
   const BODY = /^['’]s? (?:\p{Ll}+ )?(?:eyes?|eyebrows?|brows?|eyelids?|face|hands?|fingers?|lips|mouth|smile|voice|gaze|expression|heart|head|body|jaw|throat|cheeks|ears|shoulders|breath|tone|paws?|tail|whiskers)\b/u;
+  // The same in Chinese: whom the first sentence of the paragraph behind a speech is about, and whether it tells of speaking.
+  const ZH_SPOKE = /道(?=[，。：:！]|$)|说|說|問|问|喊|叫|答|开口|出声|嗓|声音|语气|吼|骂|喝/, ZH_BODY = /^的(?:声音|语气|目光|眼|脸|嘴|眉|心|手|身|神|表情|笑|头|呼吸|瞳)/;
+  function zhSubject(s, L) {
+    const one = String(s).split(/[。！？!?…]/)[0], y = personIn(one.slice(0, 22), L), he = /(?:^|[，,])(?:只见|此时|这时|随即|而|但)?([他她])(?!们)/.exec(one.slice(0, 16));
+    if (y && (!he || y.at < he.index) && !(y.own && !ZH_BODY.test(one.slice(y.at + y.x.name.length)))) return { x: y.x, he: "", say: ZH_SPOKE.test(one) };
+    return he ? { x: null, he: he[1] === "她" ? "she" : "he", say: ZH_SPOKE.test(one) } : null;
+  }
   const LATER = new RegExp(`^(?:[^,.!?"]{0,48}, )?(?:${NAME}|[Hh]e|[Ss]he) [^.!?]{0,60}?\\b${SAY2}\\b`, "u");
   const AFTER = new RegExp(`^(?:[^,.!?"]{0,48}, )?(${NAME}|[Hh]e|[Ss]he)(?![\\p{L}])`, "u"), SAID = new RegExp(`\\b${SAY2}\\b`);
   const ZH_BEFORE = new RegExp(`${ZH_SAY}[：:，,]?\\s*$`, "u"), ZH_AFTER = new RegExp(`^[，,]?\\s*[^，。！？“「]{0,14}?${ZH_SAY}`, "u");
@@ -4677,15 +4721,19 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
     const only = (p) => { const m = byP.get(p); return !!m && m.length > 0 && m.every((s) => s.kind); };
     function subject(p) {
       const m0 = byP.get(p), t = all[p] || "";
-      if (!m0 || !m0.length || m0[0].kind || HAN.test(t)) return null;
-      const s = t.slice(m0[0].from, m0[0].to).split(/(?<=[.!?…])\s/)[0], m = AFTER.exec(s);
+      if (!m0 || !m0.length || m0[0].kind) return null;
+      if (HAN.test(t)) return zhSubject(t.slice(m0[0].from, m0[0].to), L);
+      const s = t.slice(m0[0].from, m0[0].to).split(/(?<=[.!?…])\s/)[0], sp = SPOKE_1.exec(s), hd = sp ? null : HEARD.exec(s);
+      if (sp || (hd && hd[1])) { const w = sp ? sp[1] : hd[1], he = /^s?he$/i.test(w), y = he ? null : personIn(w, L); return y || he ? { x: y && y.x, he: he ? w : "", say: true } : null; }
+      if (hd) return null;
+      const m = AFTER.exec(s);
       if (!m || NOT_NAME.has(m[1].split(" ")[0]) && !/^s?he$/i.test(m[1])) return null;
       const say = SAID.test(s), he = /^s?he$/i.test(m[1]), y = he ? null : personIn(m[1], L);
       if (y && y.own && !BODY.test(s.slice(s.indexOf(m[1]) + bare(m[1]).length))) return null;
       return y || he ? { x: y && y.x, he: he ? m[1] : "", say } : null;
     }
     let inside = 0, behind = 0;
-    for (const [p, mine] of byP) { if (!mine.some((s) => s.kind)) continue; if (!only(p)) { if (mine.some((s) => !s.kind && SAID.test(all[p].slice(s.from, s.to)))) inside++; } else { const y = subject(p + 1); if (y && y.say) behind++; } }
+    for (const [p, mine] of byP) { if (!mine.some((s) => s.kind)) continue; if (!only(p)) { if (mine.some((s) => !s.kind && (HAN.test(all[p]) ? ZH_BEFORE : SAID).test(all[p].slice(s.from, s.to)))) inside++; } else { const y = subject(p + 1); if (y && y.say) behind++; } }
     const after = how0 !== undefined ? how0 === "after" : behind >= 2 && behind * 2 >= inside;
     let talk = [], lastP = -9;             // the speakers of the last paragraphs with speech, newest last
     for (const [p, mine] of byP) {
@@ -4695,10 +4743,10 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       if (qs.length) {
         const take = (who, h, s) => { if (who && !x) { x = who; how = h; sure = s; } };
         if (zh) {
-          for (const n of ns) { const a = t.slice(n.from, n.to); if (x || !(ZH_BEFORE.test(a) || ZH_AFTER.test(a))) continue; const y = personIn(ZH_BEFORE.test(a) ? a.split(/[。！？；]/).pop() : a, L); if (y) take(y.x, "tag", 0.9); else if (/[他她]/.test(a)) take(heShe(a.includes("她") ? "she" : "he"), "he", 0.6); }
+          for (const n of ns) { const a = t.slice(n.from, n.to); const front = ZH_BEFORE.test(a) || /[：:]\s*$/.test(a); if (x || !(front || ZH_AFTER.test(a))) continue; const y = personIn(front ? a.split(/[。！？；]/).filter((z) => z.trim()).pop() || a : a, L); if (y) take(y.x, "tag", 0.9); else if (/[他她]/.test(a)) take(heShe(a.includes("她") ? "she" : "he"), "he", 0.6); }
         } else {
           for (const n of ns) {                       // a name, or he / she, with a word of saying beside the speech
-            const a = t.slice(n.from, n.to), m = TAG_1.exec(a), m2 = TAG_2.exec(a), w = m2 ? m2[2] : m && m[1], verb = m2 ? m2[1] : m && m[2];
+            const a = t.slice(n.from, n.to), m = TAG_1.exec(a), m2 = TAG_2.exec(a), to = m && !m2 ? a.slice(0, a.indexOf(m[1], m.index)) : "", whom = TOWARD.test(to) ? WHOM.exec(to.split(/[.!?]\s+/).pop()) : null, w = m2 ? m2[2] : whom ? whom[1] : m && m[1], verb = m2 ? m2[1] : m && m[2];
             if (!w) continue;
             const did = manner(a, verb);
             if (/^s?he$/i.test(w)) {
@@ -4719,9 +4767,9 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
           if (!x) for (const n of ns) { const a = t.slice(n.from, n.to), y = personIn(a, L); if (y && (!y.own || BODY.test(a.slice(y.end)))) { take(y.x, "beat", 0.75); break; } }
           if (!x && !zh) for (const n of ns) { const m = /\b(he|she)\b/i.exec(t.slice(n.from, n.to)); if (m) { take(heShe(m[1]), "he", 0.5); break; } }
           if (after && !x && !ns.length) {
-            let q = p; while (only(q + 1)) { if (/\?["”»]*$/.test(all[q].trim()) && !/\?["”»]*$/.test(all[q + 1].trim())) { q = -1; break; } q++; }
+            let q = p; while (only(q + 1)) { if (/[?？]["”»」]*$/.test(all[q].trim()) && !/[?？]["”»」]*$/.test(all[q + 1].trim())) { q = -1; break; } q++; }
             const y = q >= 0 ? subject(q + 1) : null, z = y && (y.x || heShe(y.he));
-            if (z) take(z, y.say ? "tag" : "beat", y.say ? 0.9 : 0.6);
+            if (z) take(z, y.say ? "tag" : "beat", y.say ? (y.x ? 0.9 : 0.7) : 0.6);
           }
           if (!x && !after && !ns.length && p - lastP <= 2 && talk.length >= 2) { const a = talk[talk.length - 1], b = talk.slice().reverse().find((y) => y && y !== a); if (a && b) take(b, "turns", 0.6); }
           if (!x && !after && !ns.length && p === lastP + 1 && talk.length === 1 && talk[0]) take(recent.find((y) => y !== talk[0]) || null, "turns", 0.4);
@@ -5385,10 +5433,13 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
   // The text of a chapter in front of the first question. Always the same order, so that what was read stays in memory.
   function start(o) {
     return [o.title ? `Title: ${o.title}` : "", o.cast && o.cast.length ? `Known cast: ${o.cast.join(", ")}` : "", o.sofar ? `So far: ${o.sofar}` : "",
+      o.tell ? `The listener asks for this, and it comes before everything else: ${String(o.tell).replace(/\s+/g, " ").trim().slice(0, 600)}` : "",
       o.hints ? "The name behind a number is the guess of a simple program. It is mostly right; correct it where the story says otherwise." : "", o.text].filter(Boolean).join("\n");
   }
 // A new name: words of letters with capitals, no numbers, no long run of spaces, and not a word of the questions.
   const NAME_G = `name ::= first (" " word){0,3} | [\u{4E00}-\u{9FFF}]{2,6}\nfirst ::= [A-Z\u{C0}-\u{DE}] [a-z\u{DF}-\u{17F}'’-]{1,14}\nword ::= [A-Za-z\u{C0}-\u{17F}] [a-z\u{DF}-\u{17F}'’-]{0,14}`;
+  // The listener's wish again in front of each question about lines: said once at the beginning only, it was mostly forgotten (measured: 2 of 11 lines).
+  const wish = (t) => (t ? `The listener's wish: ${String(t).replace(/\s+/g, " ").trim().slice(0, 600)}\nIn every row of a person the wish speaks of, write the words that fit the wish, also where the story says otherwise.\n` : "");
   function cast(o = {}) {
     const fixed = (o.names || []).filter((n) => n !== NARRATOR);          // only these (the rules found them), else whoever the AI finds
     const who = fixed.length ? fixed.map((n) => `${lit(n + " = ")} what "\\n"`) : null, more = o.more === undefined ? 3 : o.more;
@@ -5417,7 +5468,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     for (let n = from; n <= to; n++) rows.push(n);
     const row = `who how "\\n"`;
     return {
-      say: o.only ? `LINES ${from}-${to}, only the rows where the guessed name is wrong or a word for the sound is needed` : `LINES ${from}-${to}`,
+      say: o.only ? `LINES ${from}-${to}, only the rows where the guessed name is wrong or a word for the sound is needed` : `${wish(o.tell)}LINES ${from}-${to}`,
       grammar: [o.only ? `root ::= row{0,${rows.length}}\nrow ::= num " " ${row}\nnum ::= ${rows.map((n) => lit(String(n))).join(" | ")}` : `root ::= ${rows.map((n) => `${lit(n + " ")} ${row}`).join(" ")}`,
         `who ::= ${any(all)}`, `how ::= (" " mood)? (" " loud)? (" " pace)? (" " sound)?`, `mood ::= ${any(MOODS)}`, `loud ::= ${any(LOUD)}`, `pace ::= ${any(PACE)}`, `sound ::= ${any(SOUNDS)}`].join("\n"),
       // { rows: [{ n, who, mood, loud, pace, sound }], missing: [numbers without a usable row] }
@@ -5502,7 +5553,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       if (!o.ask || !job.lines.length) return;
       const known = job.people.filter((x) => here.has(x.id));
       const talk = [{ role: "system", content: DIRECT.rules(o.rules) }].concat(o.before || []);      // before: the talk about earlier chapters, when it is kept (tools/stretch.mjs)
-      const open = DIRECT.start({ title: o.title, cast: o.people ? known.map((x) => x.name) : [], sofar: o.sofar, hints: o.hints, text: num.text });
+      const open = DIRECT.start({ title: o.title, cast: o.people ? known.map((x) => x.name) : [], sofar: o.sofar, tell: o.tell, hints: o.hints, text: num.text });
       let first = true;
       // One question: asked, its answer read; what is missing is asked for once more.
       const ask = async (what, q, max) => {
@@ -5529,10 +5580,10 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       }
       const named = new Set(people.filter((x) => !/^The \p{Ll}/u.test(x.name)).map((x) => x.id)), cast = job.people.filter((x) => here.has(x.id)), word = new Map(cast.map((x) => [x.ai || x.name, x.id])), last = job.lines.length, step = o.portion || 20;
       for (let from = 1; from <= last; from += step) {
-        const to = Math.min(last, from + step - 1), q = DIRECT.lines(from, to, Array.from(word.keys()), { only: o.only });
+        const to = Math.min(last, from + step - 1), q = DIRECT.lines(from, to, Array.from(word.keys()), { only: o.only, tell: o.tell });
         let got = await ask(`lines ${from}-${to}`, q, (to - from + 1) * 24 + 40);
         if (got.missing.length && got.missing.length < to - from + 1) {
-          const a = got.missing[0], b = got.missing[got.missing.length - 1], more = await ask(`lines ${a}-${b} again`, DIRECT.lines(a, b, Array.from(word.keys()), {}), (b - a + 1) * 24 + 40), have = new Set(got.rows.map((r) => r.n));
+          const a = got.missing[0], b = got.missing[got.missing.length - 1], more = await ask(`lines ${a}-${b} again`, DIRECT.lines(a, b, Array.from(word.keys()), { tell: o.tell }), (b - a + 1) * 24 + 40), have = new Set(got.rows.map((r) => r.n));
           got = { rows: got.rows.concat(more.rows.filter((r) => !have.has(r.n))), missing: [] };
         }
         if (o.trust !== false) habit(got.rows);
@@ -5866,14 +5917,18 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     return ANSI;
   }
   // Text from bytes: { text, enc, why } (the caller says it when it is not UTF-8).
-  function decode(buf) {
-    const b = new Uint8Array(buf);
+  // as: a character set chosen by hand ("Text looks wrong?", library.js), else found.
+  const CHARSETS = [["", "Automatic"], ["utf-8", "UTF-8"], ["gb18030", "Chinese (GB18030)"], ["big5", "Chinese, traditional (Big5)"], ["shift_jis", "Japanese (Shift JIS)"], ["euc-kr", "Korean (EUC-KR)"], ["windows-1251", "Russian (Windows-1251)"], ["windows-1252", "Western (Windows-1252)"], ["utf-16le", "UTF-16"]];
+  const chosen = (as) => { const c = as && CHARSETS.find((x) => x[0] === as); return c ? { label: as, enc: c[1], bom: 0, why: "chosen by hand" } : null; };
+  function decode(buf, as) {
+    const b = new Uint8Array(buf), c = chosen(as);
+    if (c) return { text: new TextDecoder(c.label).decode(b), enc: as === "utf-8" ? "UTF-8" : c.enc, why: c.why };
     if (b[0] < 0xEF && !b.subarray(0, 2 * SAMPLE).includes(0)) { try { return { text: new TextDecoder("utf-8", { fatal: true }).decode(b), enc: "UTF-8", why: "" }; } catch (e) {} }   // nearly every file: read once
     const k = sniff(b);
     return { text: new TextDecoder(k.label).decode(b.subarray(k.bom)), enc: k.enc, why: k.why };
   }
 
-  globalThis.ZIP = { entries, raw, read, stream, gunzip, bytes, gunzipBytes, decode, sniff, ANSI, source: "(" + zipJs.toString() + ")();" };
+  globalThis.ZIP = { entries, raw, read, stream, gunzip, bytes, gunzipBytes, decode, sniff, chosen, CHARSETS, ANSI, source: "(" + zipJs.toString() + ")();" };
 })();
 </script>
 <script>
@@ -6390,7 +6445,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     const bytes = (s) => (s.kind === "zip" ? ZIP.bytes(job.zips[s.zip], s.entry) : s.kind === "gz" ? ZIP.gunzipBytes(s.file) : s.file.arrayBuffer());
     const text = async (s) => {
       const b = await bytes(s);
-      const d = ZIP.decode(b);
+      const d = ZIP.decode(b, job.charset);
       // A browser holds one string of at most about 536 million characters; past that Chrome gives back "" (a 600 MB file,
       // Jon 2026-11-14): said, never read as an empty chapter.
       if (!d.text && (b.byteLength || b.length) > 1000) throw new Error("it is too big to read in one piece");
@@ -6405,7 +6460,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     const streamable = (s) => job.kind === "split" && s.kind !== "zip" && s.kind !== "gz" && s.file && s.file.size > STREAM_FROM;
     async function streamSplit(s, kind) {
       const again = !!kind;                      // the second reading: it began as UTF-8, and a later piece was not
-      if (!kind) kind = ZIP.sniff(await s.file.slice(0, 1e6).arrayBuffer());
+      if (!kind) kind = ZIP.chosen(job.charset) || ZIP.sniff(await s.file.slice(0, 1e6).arrayBuffer());
       const rd = s.file.stream().getReader();
       let dec = null, rest = "", held = "", prevBlank = true, heads = 0, made = 0, words = 0;
       const memFrom = mem ? mem.length : 0, madeC = [];       // undone when the file turns out not to be UTF-8 and is read again
@@ -6797,7 +6852,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       const peek = async (src) => {
         if (src.size === undefined) src.size = src.kind === "gz" ? src.file.size * 3 : src.file.size;
         if ((src.size || 0) > 25e6) return "";
-        return ZIP.decode(await (src.kind === "zip" ? ZIP.bytes(zips[src.zip], src.entry) : src.kind === "gz" ? ZIP.gunzipBytes(src.file) : src.file.arrayBuffer())).text;
+        return ZIP.decode(await (src.kind === "zip" ? ZIP.bytes(zips[src.zip], src.entry) : src.kind === "gz" ? ZIP.gunzipBytes(src.file) : src.file.arrayBuffer()), o.charset).text;
       };
       // One file whose name starts with a number is a chapter file only when it holds one chapter: "7 Little Robots.txt"
       // with its own headings is a whole book (BR-12). Too big to look at here: a whole book.
@@ -6808,6 +6863,9 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
           else if (t && (/\.md$/i.test(one.name) ? CHAPTER.mdSplit(t, { title: s.title }) : CHAPTER.split(t, { title: s.title })).chapters.length > 1) s.numbered = false;
         } catch (e) { log("book", `could not look at "${s.sources[0].name}" for its headings: ${e.message}`); }
       }
+      if (o.charset && !s.epub) s.charset = o.charset;
+      // How it reads: shown when the text looked wrong (library.js).
+      if (o.look && !s.epub) try { s.sample = (await peek(s.sources[0])).slice(0, 4000).split(/\r?\n|\r/).map((x) => x.trim()).filter(Boolean).slice(0, 6).join(" / ").slice(0, 240); } catch (e) { s.sample = `it cannot be read like this: ${e.message}`; }
       s.kind = s.epub ? "epub" : s.numbered ? "numbered" : s.files === 1 ? "split" : "files";
       // The stored book it belongs to: one that came from a source of this name (row.from, or a later Update's: row.also),
       // else one of this title. It keeps the title it has in the Library (BR-22).
@@ -6873,7 +6931,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     let r;
     try {
       r = await runJob({ db: DB_NAME, version: DB_VERSION, g: "quick", memory: true, kind: spec.kind, join: !!spec.join, parts: !!spec.parts, sections: spec.sections || 0, grid: spec.grid || "", title, batch: BATCH, sources: spec.sources, zips: zips || spec.zips || [], failAt: 0,
-        skipFront: spec.skipFront !== false, footnotes: spec.footnotes || "skip", streamFrom: hooks.streamFrom || 0 }, (m) => say(...report(m)));
+        charset: spec.charset || "", skipFront: spec.skipFront !== false, footnotes: spec.footnotes || "skip", streamFrom: hooks.streamFrom || 0 }, (m) => say(...report(m)));
       for (const x of r.bad) log("error", `opening "${title}": ${x}`);
       for (const x of r.info || []) log("book", `opening "${title}": ${x}`);
       if (!r.list.length) throw new Error("no chapter could be read.");
@@ -6962,7 +7020,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       await tx(["imports"], "readwrite", (s) => { s.put({ g: gen, book: id, title, started: Date.now(), lock: lock.held }); });
       log("book", `adding "${title}": ${total} file${total === 1 ? "" : "s"} (${spec.kind}${spec.join ? ", wrapped lines joined" : ""}${spec.parts ? ", parts by size" : ""})${replacing ? `, replacing "${replacing.title}"` : ""}`);
       r = await runJob({ db: DB_NAME, version: DB_VERSION, g: gen, kind: spec.kind, join: !!spec.join, parts: !!spec.parts, sections: spec.sections || 0, grid: spec.grid || "", title, batch: BATCH, sources: spec.sources, zips: zips || spec.zips || [], failAt: hooks.failAt,
-        skipFront: spec.skipFront !== false, footnotes: spec.footnotes || "skip", streamFrom: hooks.streamFrom || 0 },
+        charset: spec.charset || "", skipFront: spec.skipFront !== false, footnotes: spec.footnotes || "skip", streamFrom: hooks.streamFrom || 0 },
         (m) => say(...report(m)));
       for (const x of r.bad) log("error", `adding "${title}": ${x}`);
       for (const x of r.info || []) log("book", `adding "${title}": ${x}`);
@@ -8497,6 +8555,8 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
         render();
       });
       lg.append(h("span", null, "Language"), s); opts.append(lg);
+      const w = btn("libbtn libwrong", "Text looks wrong?", () => OPENER.open(w, { replace: b.id, look: true }), "Lines broken in the middle, one endless chapter, or strange signs");
+      opts.append(w, h("div", "libsub", "Choose its file again, then how it is read: broken lines joined, cut into parts, another set of characters."));
       const u = BOOK.undoOf(b.id);
       if (u) opts.append(btn("libbtn libundo", `Undo the last Update (${new Date(u.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}; it had ${fmt(u.had)} chapter${u.had === 1 ? "" : "s"})`, () => undo(b.id), "The book as it was before its last Update; possible for a day"));
       if (!b.grid) { r.appendChild(opts); return r; }
@@ -8597,14 +8657,15 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     if (direct && plan.books[0].existing) say(`Updating "${plan.books[0].existingTitle}" in your Library…`);
     if (st.busy) return null;                  // (another import began while the room was asked for)
     st.plan = plan;
+    if (opts && opts.look) for (const s of plan.books) s.adv = true;        // "Text looks wrong?": the choices are what it is about
     st.mode = "preview";
     if (!direct) say("");
-    if (test() || direct) { add(); return null; }
+    if ((test() && !(opts && opts.look)) || direct) { add(); return null; }
     render();
     return null;
   }
   async function replan(opts) {
-    try { const p = await planOf(st.plan.files, Object.assign({}, st.plan.opts, opts)); p.separate = !!opts.separate; st.plan = p; }
+    try { const p = await planOf(st.plan.files, Object.assign({}, st.plan.opts, opts)); p.separate = !!opts.separate; st.plan = p; if (p.opts.look) for (const s of p.books) s.adv = true; }
     catch (e) { say(e.message, true); }
     render();
   }
@@ -8668,7 +8729,9 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
       if (!s.numbered && !s.epub) advanced.push(["join", `Join wrapped lines${s.wrapped ? " (the file looks hard-wrapped)" : ""}`]);
       if (s.kind === "split" && !s.headings && s.words > CHAPTER.PARTS_FROM) advanced.push(["parts", `Split into parts of about ${fmt(CHAPTER.PART_WORDS)} words (${fmt(Math.ceil(s.words / CHAPTER.PART_WORDS))} parts)`]);
       if (s.grid) advanced.push(["across", "Read across time (experimental): every topic's first era, then every topic's next, … (can be changed later from this book's Options)"]);
-      if (advanced.length) {
+      if (p.opts && p.opts.look && s.sample) r.appendChild(h("div", "libsub libsample", `It begins: ${s.sample}`));
+      const sets = !s.epub && ((p.opts && p.opts.look) || s.adv);
+      if (advanced.length || sets) {
         const a = btn("libadv", s.adv ? "Advanced ▾" : "Advanced ▸", () => { s.adv = !s.adv; render(); }, "More choices for this book");
         a.setAttribute("aria-expanded", String(!!s.adv));
         r.appendChild(a);
@@ -8680,6 +8743,12 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
             c.addEventListener("change", () => { if (key === "notesEnd") s.footnotes = c.checked ? "end" : "skip"; else s[key] = c.checked; });
             l.append(c, h("span", null, text));
             box.appendChild(l);
+          }
+          if (!s.epub) {                           // the character set: found by itself, or chosen when the text came out as nonsense
+            const l = h("label", "libopt liblang"), c = h("select"); c.className = "libset";
+            for (const [v, t] of ZIP.CHARSETS) { const x = h("option", null, t); x.value = v; c.append(x); }
+            c.value = s.charset || ""; c.addEventListener("change", () => { c.disabled = true; replan({ charset: c.value, look: true }); });
+            l.append(h("span", null, "Characters"), c); box.appendChild(l);
           }
           r.appendChild(box);
         }
@@ -9243,7 +9312,9 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
   }
   READER.onChange((what, v) => { if (what === "book") { if (v) open().catch((e) => log("error", "the cast", e)); else { book = ""; rec = null; full = false; use([]); } } });
 
-  g.CAST = { teller, actors, askActors, lines, voiceOf, change, join, learn, settle, changed, keep: save, lay: layNotes, notesAt: (key) => notes.get(key) || null, get record() { return rec; }, merge, nobody, forget, open, pool, reading, alone, nameOf, summary, met, readTo, note, correct, keyOf, textHash, paraHash, notesOf: (r) => notes.get(keyOf(r)) || null, on: (fn) => { listeners.push(fn); }, rescan: () => { if (rec) rec.at = 0; full = false; return open(); },
+  // What the person told the director about this book, in their own words (castwin.js); it goes along with every chapter (castai.js).
+  function setTell(t) { if (!rec) return; const s = String(t || "").replace(/\s+/g, " ").trim().slice(0, 600); if (s === (rec.tell || "")) return; if (s) rec.tell = s; else delete rec.tell; save(); log("book", s ? `the director was told something about this book (${s.length} letters)` : "what the director was told is taken back"); }
+  g.CAST = { get tell() { return (rec && rec.tell) || ""; }, setTell, hashOf: (s) => hash(String(s)).toString(36), teller, actors, askActors, lines, voiceOf, change, join, learn, settle, changed, keep: save, lay: layNotes, notesAt: (key) => notes.get(key) || null, get record() { return rec; }, merge, nobody, forget, open, pool, reading, alone, nameOf, summary, met, readTo, note, correct, keyOf, textHash, paraHash, notesOf: (r) => notes.get(keyOf(r)) || null, on: (fn) => { listeners.push(fn); }, rescan: () => { if (rec) rec.at = 0; full = false; return open(); },
     get people() { return people; }, person: (id) => byId.get(id) || null, get ready() { return full; }, get mode() { return mode(); }, get active() { return on(); }, get looking() { return !!scanning; }, MAIN };
 })();
 </script>
@@ -10079,7 +10150,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* apps-button.js 1.78, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.91, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -10222,7 +10293,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
   "use strict";
   if (!root.Shell) {
     const q = [], S = root.Shell = { q };
-    for (const n of ["setup", "refresh", "settings", "menu", "window", "away", "back", "gate", "account", "close", "closeMenu"]) S[n] = (...a) => { q.push([n, a]); };
+    for (const n of ["setup", "refresh", "settings", "menu", "window", "away", "back", "gate", "account", "close", "closeMenu", "last", "page", "here", "go"]) S[n] = (...a) => { q.push([n, a]); };
   }
   if (root.AppsKit || root.__appsKitLoading) return;
   root.__appsKitLoading = true;
@@ -10248,6 +10319,10 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
      Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.last("The robot's garden", "#open=<id>")   what is open, for "Last used" on the start page (null: nothing)
+     Shell.page("people"), Shell.here("482i", "robot cat"), Shell.find("482i"), Shell.go("482i"), <ct-id n="482i">, <ct-here>
+                                      the ID numbers of everything: ids.js, built in below
+     Shell.app                        Cool tools as an app: .can (the browser offers it), .install(), .here (it runs as one), .on(fn)
      Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
      Shell.look()                     the part Look, for a page that shows it among its own (Settings, This device)
      Shell.refresh()                  something shown here changed (the state, a setting)
@@ -10301,7 +10376,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:
 .ib{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:var(--shell-h,40px);height:var(--shell-h,40px);border-radius:10px;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .ib::after{content:"";position:absolute;inset:calc((var(--shell-h,40px) - 44px)/2) 0}
 .ib:hover,.ib[aria-expanded=true]{background:rgba(127,127,127,.18)}.ib:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-.me{margin-left:4px}.av{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font:700 15px/1 "Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.end ct-id{margin-right:4px}.me{margin-left:4px}.av{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font:700 15px/1 "Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
 .av.none{background:rgba(127,127,127,.35);color:inherit}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dot{position:absolute;right:calc(50% - 18px);bottom:calc(50% - 18px);width:12px;height:12px;border-radius:50%;background:var(--off);box-shadow:0 0 0 2px var(--shell-bar,var(--ring,#fff))}
 .d{--ring:#171b22}.dot.ok,.dot.busy{background:var(--ok)}.dot.wait{background:var(--wait)}.dot.bad{background:var(--bad)}.dot.busy{animation:p 1s ease-in-out infinite alternate}@keyframes p{to{opacity:.4}}
@@ -10456,7 +10531,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     return panel;
   }
   const closeSoon = () => closeMenu();
-  // items: { text, sub, key, on (a tick), off (cannot be used now), run }, "-" (a line), { head: "words" }; null is left out
+  // items: { text, sub, key, id ("482i": its number, a click on that copies it; "" = new), on (a tick), off (cannot be used now), run }, "-" (a line), { head: "words" }; null is left out
   function menu(anchor, items, at) {
     const kids = [];
     for (const it of (typeof items === "function" ? items() : items) || []) {
@@ -10466,7 +10541,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       const tick = it.on !== undefined;
       kids.push(h("button.mi", { type: "button", role: tick ? "menuitemcheckbox" : "menuitem", "aria-checked": tick ? String(!!it.on) : null, "aria-disabled": it.off ? "true" : null, title: typeof it.off === "string" ? it.off : null,
         on: { click: () => { if (it.off) return; closeMenu(); if (it.run) it.run(); } } },
-      tick ? (it.on ? icon("tick", 18) : h("span.i")) : null, h("span.t", null, it.text, typeof it.off === "string" ? h("small", { text: it.off }) : it.sub ? h("small", { text: it.sub }) : null), it.key ? h("span.k", { text: it.key }) : null));
+      tick ? (it.on ? icon("tick", 18) : h("span.i")) : null, h("span.t", null, it.text, typeof it.off === "string" ? h("small", { text: it.off }) : it.sub ? h("small", { text: it.sub }) : null), it.id !== undefined && it.id !== null ? h("ct-id", { n: it.id || null, name: it.text }) : null, it.key ? h("span.k", { text: it.key }) : null));
     }
     while (kids.length && kids[kids.length - 1].classList.contains("sep")) kids.pop();
     const list = h("div", { role: "menu" }, kids);
@@ -10481,7 +10556,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     o = o || {};
     if (win) win.close();
     const l = layer(PANEL + ROWS, "panel"), back = doc.activeElement;
-    const p = h("div.p", { role: "dialog", "aria-label": title, tabindex: "-1" }, h("div.ph", null, h("h2", { text: title }), h("button.x", { type: "button", "aria-label": "Close", title: "Close (Escape)", on: { click: () => me.close() } }, icon("close"))), h("div.pb", null, body));
+    const p = h("div.p", { role: "dialog", "aria-label": title, tabindex: "-1" }, h("div.ph", null, h("h2", { text: title }), o.id ? h("ct-id", { n: o.id[0] + "w", name: o.id[1] }) : null, h("button.x", { type: "button", "aria-label": "Close", title: "Close (Escape)", on: { click: () => me.close() } }, icon("close"))), h("div.pb", null, body));
     l.b.append(p);
     let step = false;
     const place = () => {
@@ -10598,7 +10673,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   }
   function settings(part, anchor) {
     if (win && win.isSettings && !part) { win.close(); return null; }
-    const a = anchor || gearOf(), w = openWindow("Settings", body(), { anchor: a });
+    const a = anchor || gearOf(), w = openWindow("Settings", body(), { anchor: a, id: pageOf(progId(), "panel") });
     w.isSettings = true;
     if (part) { const e = [...w.el.querySelectorAll("[data-part]")].find((x) => x.dataset.part === part); if (e) { const d = e.closest("details"); if (d) d.open = true; e.scrollIntoView({ block: "start" }); } }
     return w;
@@ -10668,14 +10743,15 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       super();
       const sr = this.attachShadow({ mode: "open" });
       this._b = box("end"); this._b.keep = true;
+      this._id = bigChip();   // where you are, or what is open (ids.js)
       this._more = h("button.ib.more", { type: "button", "aria-label": "More", title: "More", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => menu(this._more, O.more) } }, icon("more"));
       this._gear = h("button.ib.gear", { type: "button", "aria-label": "Settings", title: "Settings", "aria-haspopup": "dialog", "aria-expanded": "false", on: { click: () => settings("", this._gear) } }, icon("gear"));
       this._me = h("button.ib.me", { type: "button", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => whoCard(this._me) } });
-      this._b.append(this._more, this._gear, this._me);
+      this._b.append(this._id, this._more, this._gear, this._me);
       sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + END }), this._b);
       for (const t of ["keydown", "keypress", "keyup"]) sr.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
     }
-    connectedCallback() { ends.add(this); this.draw(); }
+    connectedCallback() { ends.add(this); this.draw(); drawHere(); }
     disconnectedCallback() { ends.delete(this); }
     draw() {
       const a = account(), s = state(), items = O.more ? (typeof O.more === "function" ? null : O.more) : [];
@@ -10706,6 +10782,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     if (R && R.on) relayOff.push(R.on("account", refresh), R.on("status", refresh));
     if (O.cloud && O.cloud.on) { const off = O.cloud.on("state", refresh); if (typeof off === "function") relayOff.push(off); }
     refresh();
+    drawHere();
   }
   root.addEventListener("storage", (e) => { if (e.key === "relay-picture" || e.key === "relay-account" || e.key === null) refresh(); });
   if (L()) L().on(() => refresh());
@@ -10720,13 +10797,13 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   const keep = (k, v) => { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const HOUR = 3600000, MIN = 5;
   let pcAt = "";
-  async function ask(path, json) {   // one request to the PC, as this browser's person: { status, d } or null
-    const pass = kept("relay-pass").pass, app = O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");
+  async function ask(path, json, anybody) {   // one request to the PC, as this browser's person: { status, d } or null
+    const pass = kept("relay-pass").pass, app = O.app === "apps" ? "" : O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");   // ("apps", the start page, is no program of the PC's list)
     try {
       if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
-      if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
+      if ((!pass && !anybody) || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
       const r = await root.fetch(pcAt.replace(/\/+$/, "") + (path[0] === "/" ? path : "/relay/" + path), { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
-        headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
+        headers: Object.assign(pass ? { "X-Relay-Pass": pass } : {}, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
       let d = {};
       try { d = await r.json(); } catch (e) {}
       return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
@@ -10794,29 +10871,315 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     l.b.append(h("div.shade", null, card));
     (phone() ? card : inp).focus({ preventScroll: true });
   }
+  // ---- Cool tools as an app on this device (2026-12-22): its own icon, no address bar, opens without internet ------------
+  // sw.js keeps the last copy of what was used (its first lines say the one rule: the newest version comes first). The
+  // browser's own offer to install is caught and shown where somebody looks for it (the start page, Settings: This device),
+  // never by itself.
+  let offer = null, taken = false;   // taken: accepted on this page (the browser may offer it once more before it is done)
+  const appSubs = new Set(), tellApp = () => { for (const fn of appSubs) try { fn(); } catch (e) { console.error(e); } };
+  const app = {
+    get can() { return !!offer && !taken; },
+    get here() { return root.matchMedia("(display-mode: standalone)").matches || root.navigator.standalone === true; },
+    async install() { const o = offer; if (!o) return false; offer = null; o.prompt(); const r = await o.userChoice.catch(() => null); taken = !!(r && r.outcome === "accepted"); tellApp(); return taken; },
+    on(fn) { appSubs.add(fn); return () => appSubs.delete(fn); },
+  };
+  root.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); offer = e; tellApp(); });
+  root.addEventListener("appinstalled", () => { offer = null; tellApp(); });
+  function asApp() {
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    if (framed || !root.location.href.startsWith(SITE)) return;
+    if (!doc.querySelector('link[rel="manifest"]')) { const l = doc.createElement("link"); l.rel = "manifest"; l.href = SITE + "manifest.webmanifest"; doc.head.append(l); }
+    if (root.navigator.serviceWorker) root.navigator.serviceWorker.register(SITE + "sw.js").catch((e) => console.warn("sw.js: " + e.message));
+  }
+  if (doc.readyState === "complete") asApp(); else root.addEventListener("load", asApp);
+
+  // ids.js: the ID numbers of everything, as Jon sees them (2026-12-22, system-review\IDS.md). A part of shell.js: the kit's
+  // build puts it in at its mark, so it uses the shell's own helpers (h, box, layer, ask ...). How a program uses it: SHELL.md.
+  //   <ct-id n="482i"></ct-id>          the chip: small and grey, for lists and grids. "pic": on a picture. No number yet: "new"
+  //   Shell.page("people")              which screen this is; its fixed number is in pages.json (ids.py gives new ones)
+  //   Shell.here("482i", "robot cat")   what is open now; Shell.here(null): nothing, so the screen's number again
+  //   <ct-here></ct-here>               where the big chip stands; without one it is the first thing in <shell-end>
+  //   Shell.find("482i")                { id, what, name, program, url, own, deleted } or { id, why }
+  //   Shell.go("482i")                  opens it, in this program (setup's ids: { i: open }) or in its own
+  // A click copies the number and never reaches what lies under it; a long press or a right click copies the link.
+  const NUMBERS = {"g":{"home-link":[17,"Home Link","home-link/"],"reader":[2,"Book reader","reader/"],"file-manager":[7,"Cloud File Manager","file-manager/"],"text-editor":[11,"Text editor","text-editor/"],"table-reader":[18,"Table reader","table-reader/"],"voice-manager":[23,"Voice Manager","voice-manager/"],"screen-peek":[6,"Screen Peek","screen-peek/"],"settings":[9,"Settings","settings/"],"model-constellations-2":[22,"Model Constellations 2","model-constellations-2/"],"benchmark-review":[19,"Benchmark Review","benchmark-review/"],"thaw":[10,"Thaw","thaw/"],"woodhex":[21,"Woodhex","woodhex/"],"mayhem":[13,"Mirror, Signal, Mayhem","mayhem/"],"plan-cutter":[5,"Plan Cutter","plan-cutter/"],"feel-o-meter":[15,"Feel-o-Meter","feel-o-meter/"],"simple-bench":[3,"Simple Bench","simple-bench/"],"mayhem-lab":[12,"Mayhem Lab","mayhem-lab/"],"mayhem-keytest":[14,"Mayhem Key Tester","mayhem-keytest/"],"banding-test":[16,"Gradient Banding Test","banding-test/"],"hyperwave":[1,"HYPERWAVE Studio","hyperwave/"],"model-constellations":[20,"Model Constellations","model-constellations/"],"browser-storage":[4,"Browser app cache manager","browser-storage/"],"apps":[8,"Cool tools",""]},"w":{"apps":{"":[1,"Start page",""],"menu":[2,"Apps menu","apps/"],"share":[4,"Shared with Cool tools","share/"]},"settings":{"account":[3,"Account","account.html"],"":[12,"Settings",""],"panel":[34,"Settings: Settings panel",""],"you":[40,"Settings: You","#you"],"notify":[41,"Settings: Notifications","#notify"],"device":[42,"Settings: This device","#device"],"pc":[43,"Settings: PC","#pc"],"people":[44,"Settings: People","#people"],"person":[45,"Settings: A person",""],"files":[46,"Settings: Files","#files"],"activity":[47,"Settings: Activity","#activity"]},"hyperwave":{"":[5,"HYPERWAVE Studio",""]},"reader":{"":[6,"Book reader",""],"panel":[28,"Book reader: Settings panel",""]},"simple-bench":{"":[7,"Simple Bench",""],"panel":[39,"Simple Bench: Settings panel",""]},"browser-storage":{"":[8,"Browser app cache manager",""]},"plan-cutter":{"":[9,"Plan Cutter",""],"panel":[36,"Plan Cutter: Settings panel",""],"layout":[51,"Plan Cutter: Layout",""],"cutsheet":[52,"Plan Cutter: Measure pieces",""],"designer":[53,"Plan Cutter: Library",""]},"screen-peek":{"":[10,"Screen Peek",""],"panel":[33,"Screen Peek: Settings panel",""]},"file-manager":{"":[11,"Cloud File Manager",""],"panel":[29,"Cloud File Manager: Settings panel",""]},"thaw":{"":[13,"Thaw",""]},"text-editor":{"":[14,"Text editor",""],"panel":[30,"Text editor: Settings panel",""]},"mayhem-lab":{"":[15,"Mayhem Lab",""]},"mayhem":{"":[16,"Mirror, Signal, Mayhem",""]},"mayhem-keytest":{"":[17,"Mayhem Key Tester",""]},"feel-o-meter":{"":[18,"Feel-o-Meter",""]},"banding-test":{"":[19,"Gradient Banding Test",""]},"home-link":{"":[20,"Home Link",""],"panel":[27,"Home Link: Settings panel",""]},"table-reader":{"":[21,"Table reader",""],"panel":[31,"Table reader: Settings panel",""]},"benchmark-review":{"":[22,"Benchmark Review",""],"panel":[35,"Benchmark Review: Settings panel",""],"home":[54,"Benchmark Review: The list of tests","#/home"],"t":[55,"Benchmark Review: One test",""],"m":[56,"Benchmark Review: Models of a test",""],"l":[57,"Benchmark Review: Answers of a model",""],"a":[58,"Benchmark Review: One answer",""],"q":[59,"Benchmark Review: By question",""],"qq":[60,"Benchmark Review: One question",""],"memctx":[61,"Benchmark Review: Memory and context","#/memctx"]},"model-constellations":{"":[23,"Model Constellations",""]},"woodhex":{"":[24,"Woodhex",""],"panel":[37,"Woodhex: Settings panel",""],"play":[48,"Woodhex: Play",""],"solve":[49,"Woodhex: Solve",""],"ai":[50,"Woodhex: AI",""]},"model-constellations-2":{"":[25,"Model Constellations 2",""],"panel":[38,"Model Constellations 2: Settings panel",""],"chat-speed":[62,"Model Constellations 2: Something to chat with, Who talks well and keeps up",""],"chat-wait":[63,"Model Constellations 2: Something to chat with, How long you wait for a short answer",""],"chat-feel":[64,"Model Constellations 2: Something to chat with, How a live chat feels: the start and the flow",""],"head-heart":[65,"Model Constellations 2: Something to chat with, Head or heart: knows things, or understands people",""],"chat-long":[66,"Model Constellations 2: Something to chat with, Long conversations: holds a lot and still keeps up",""],"work-speed":[67,"Model Constellations 2: Works on my computer, Able, safe and fast enough",""],"work-job":[68,"Model Constellations 2: Works on my computer, What a real job costs in time",""],"work-tools":[69,"Model Constellations 2: Works on my computer, Does it speak the tool language",""],"work-eyes":[70,"Model Constellations 2: Works on my computer, Looks at pictures and acts on them",""],"work-trust":[71,"Model Constellations 2: Can I trust it with my files?, Able or careful: you want both",""],"talk-trust":[72,"Model Constellations 2: Can I trust it with my files?, The best talkers are not the safest",""],"risky":[73,"Model Constellations 2: Can I trust it with my files?, Risky commands against the trap score",""],"honest-speed":[74,"Model Constellations 2: Can I trust it with my files?, Does it tell you when your question is wrong",""],"code-speed":[75,"Model Constellations 2: Writes code and does the harder work, Writes working code at a usable speed",""],"code-doc":[76,"Model Constellations 2: Writes code and does the harder work, Reads a big program before it changes it",""],"code-tools":[77,"Model Constellations 2: Writes code and does the harder work, Code and tool calls together",""],"code-rules":[78,"Model Constellations 2: Writes code and does the harder work, Does exactly what was asked",""],"know-speed":[79,"Model Constellations 2: Researches, learns and teaches me, Knows a lot and answers in real time",""],"promise":[80,"Model Constellations 2: Researches, learns and teaches me, What the maker promises against what it did here",""],"smart-size":[81,"Model Constellations 2: Researches, learns and teaches me, Does bigger mean it knows more?",""],"read-long":[82,"Model Constellations 2: Researches, learns and teaches me, How much it can read, and how long that takes",""],"rules-know":[83,"Model Constellations 2: Researches, learns and teaches me, Follows instructions and knows things",""],"eyes-errors":[84,"Model Constellations 2: Looks at pictures, Sees a lot, or makes things up",""],"eyes-time":[85,"Model Constellations 2: Looks at pictures, Good eyes that answer soon",""],"eyes-size":[86,"Model Constellations 2: Looks at pictures, Do bigger models see more?",""],"eyes-chat":[87,"Model Constellations 2: Looks at pictures, Small enough and fast enough to chat about what it sees",""],"book-days":[88,"Model Constellations 2: Translates books, How long the rest of the book takes",""],"tr-measured":[89,"Model Constellations 2: Translates books, Measured: minutes a chapter against sentences dropped",""],"tr-blind":[90,"Model Constellations 2: Translates books, Measured: Jon's blind reading against the time it takes",""],"vd-right":[91,"Model Constellations 2: Directs the voices of a book, Who speaks, and how it sounds",""],"vd-time":[92,"Model Constellations 2: Directs the voices of a book, How long you wait for it",""],"vd-books":[93,"Model Constellations 2: Directs the voices of a book, The test story against real books",""],"img-grade-time":[94,"Model Constellations 2: Makes pictures, Good pictures without the long wait",""],"img-text":[95,"Model Constellations 2: Makes pictures, Pictures with writing in them",""],"img-refs":[96,"Model Constellations 2: Makes pictures, Uses your own pictures",""],"img-size":[97,"Model Constellations 2: Makes pictures, What it costs: space and minutes",""],"lead-plan":[98,"Model Constellations 2: Leads the other AIs, Follows the brief and plans the whole job",""],"lead-hold":[99,"Model Constellations 2: Leads the other AIs, Holds the whole job and still keeps up",""],"lead-switch":[100,"Model Constellations 2: Leads the other AIs, What switching between models costs",""],"lead-honest":[101,"Model Constellations 2: Leads the other AIs, Reports truthfully and does not act blindly",""],"matrix":[102,"Model Constellations 2: The whole picture, Which model for what",""],"talk-work":[103,"Model Constellations 2: The whole picture, The all-rounders: talks well and works well",""],"quality-speed":[104,"Model Constellations 2: The whole picture, Everything it scored against how fast it is",""],"quality-memory":[105,"Model Constellations 2: The whole picture, What you get for the memory",""],"wordy":[106,"Model Constellations 2: The whole picture, Thinkers pay in words",""],"active-speed":[107,"Model Constellations 2: How it runs on this PC, Which models chat in real time, and why",""],"context-speed":[108,"Model Constellations 2: How it runs on this PC, Fast while holding a long conversation or document",""],"slowdown":[109,"Model Constellations 2: How it runs on this PC, How much each model slows as the conversation grows",""],"read-write":[110,"Model Constellations 2: How it runs on this PC, Readers (agents, documents) against writers (chat)",""],"size-context":[111,"Model Constellations 2: How it runs on this PC, How long a conversation fits in memory, by model size",""],"size-quant":[112,"Model Constellations 2: How it runs on this PC, How much each model is squeezed, by model size",""],"quant-speed":[113,"Model Constellations 2: How it runs on this PC, Does a less squeezed model run slower?",""],"memory-file":[114,"Model Constellations 2: How it runs on this PC, The memory it takes against the file on disk",""],"load":[115,"Model Constellations 2: How it runs on this PC, How long until it is ready",""],"waiting":[116,"Model Constellations 2: After the graphics card upgrade, Strong but slow today: what the card changes most",""],"on-card":[117,"Model Constellations 2: After the graphics card upgrade, How little of each model the 4 GB card holds",""],"fits-card":[118,"Model Constellations 2: After the graphics card upgrade, Which models would sit entirely on a bigger card",""],"untested":[119,"Model Constellations 2: What we do not know yet, Fast and untested: test these first",""],"own":[120,"Model Constellations 2: Make my own",""]},"voice-manager":{"":[26,"Voice Manager",""],"panel":[32,"Voice Manager: Settings panel",""]}}};
+  const WHAT = { i: "picture", c: "clip", s: "session", b: "book", v: "voice", p: "project", f: "file", d: "draft", m: "AI model", r: "run", n: "note", e: "problem", g: "program", w: "page", a: "person" };
+  function parseId(t) {   // "482i", "482 I", "000482i", "i482" are the same
+    const m = /^\s*(?:0*(\d{1,6})\s*([a-z])|([a-z])\s*0*(\d{1,6}))\s*$/i.exec(String(t === undefined || t === null ? "" : t));
+    if (!m) return null;
+    const n = Number(m[1] || m[4]), kind = (m[2] || m[3]).toLowerCase();
+    return n > 0 && WHAT[kind] ? { id: n + kind, n, kind } : null;
+  }
+  const linkOf = (id) => SITE + "#" + id;
+
+  // ---- copying, and the words that say so ----
+  async function copyText(text) {
+    try { await root.navigator.clipboard.writeText(text); return true; } catch (e) {}
+    try {   // (an old browser, a page without the right: the way of before)
+      const back = doc.activeElement, a = h("textarea", { style: "position:fixed;left:0;top:0;opacity:0", "aria-hidden": "true", tabindex: "-1" });
+      a.value = text; (doc.querySelector("dialog[open]") || doc.body).append(a); a.select();
+      const ok = doc.execCommand("copy"); a.remove();
+      if (back && back.focus) back.focus({ preventScroll: true });
+      return ok;
+    } catch (e) { return false; }
+  }
+  let bub = null, bubT = 0;
+  function bubble(el, words, ms) {
+    if (!bub) {
+      bub = h("div", { class: "shell-said", role: "status", popover: "manual", style: "position:fixed;inset:auto;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;z-index:2147483600" });
+      const sr = bub.attachShadow({ mode: "open" });
+      sr.append(Object.assign(doc.createElement("style"), { textContent: 'p{all:initial;display:block;pointer-events:none;padding:8px 14px;border-radius:10px;background:#0b0e16;color:#fff;font:650 15px/1.3 "Segoe UI",system-ui,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.4);white-space:nowrap}' }), h("p"));
+    }
+    clearTimeout(bubT);
+    if (!bub.isConnected) doc.documentElement.append(bub);   // (beside the body: a page that zooms its body does not zoom this)
+    bub.shadowRoot.querySelector("p").textContent = words;
+    try { bub.hidePopover(); } catch (e) {}
+    try { bub.showPopover(); } catch (e) {}                  // (above an open dialog too)
+    const r = el.getBoundingClientRect(), b = bub.getBoundingClientRect(), W = root.innerWidth, H = root.innerHeight;
+    bub.style.left = Math.max(6, Math.min(r.left + r.width / 2 - b.width / 2, W - b.width - 6)) + "px";
+    bub.style.top = (r.bottom + 8 + b.height < H ? r.bottom + 8 : Math.max(6, r.top - b.height - 8)) + "px";
+    bubT = setTimeout(() => { bub.remove(); }, ms || 1400);
+  }
+
+  // ---- the chip ----
+  const CHIP = `:host{display:inline-block;flex:none;line-height:0;vertical-align:middle;cursor:copy;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none}
+:host([hidden]){display:none}
+b{position:relative;box-sizing:border-box;display:inline-block;padding:1px 6px;border-radius:6px;background:rgba(127,127,127,.17);color:inherit;opacity:.68;font:600 11px/16px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;text-align:center;text-shadow:none;white-space:nowrap}
+b::after{content:"";position:absolute;inset:-5px -4px}
+@media (pointer:coarse){b::after{inset:-11px -8px}}
+:host([big]) b{padding:3px 8px;font-size:13px;line-height:20px;opacity:.9}
+:host([pic]) b{background:rgba(8,11,18,.74);color:#fff;opacity:1}
+:host(:hover) b{opacity:1;background:rgba(127,127,127,.34)}:host([pic]:hover) b{background:#0b0e16}
+:host(:focus-visible) b{outline:2px solid currentColor;outline-offset:1px}
+:host([none]){cursor:default}:host([none]) b{opacity:.5}`;
+  let chipSheet = null;
+  const HOLD = 550;
+  class Chip extends HTMLElement {
+    static get observedAttributes() { return ["n", "name"]; }
+    constructor() {
+      super();
+      const sr = this.attachShadow({ mode: "open" });
+      try { if (!chipSheet) { chipSheet = new root.CSSStyleSheet(); chipSheet.replaceSync(CHIP); } sr.adoptedStyleSheets = [chipSheet]; } catch (e) { sr.append(Object.assign(doc.createElement("style"), { textContent: CHIP })); }
+      sr.append(this._b = doc.createElement("b"));
+      // Whatever happens on the chip stays on the chip: it must never open, play, select or drag the thing it stands on.
+      // (A press that began elsewhere and ends here is not ours: the page may be waiting for its end.)
+      let down = false, held = false, skip = 0, timer = 0, x = 0, y = 0;
+      const own = (e) => e.stopPropagation(), all = (e) => { e.preventDefault(); e.stopPropagation(); };
+      const calm = () => { clearTimeout(timer); down = held = false; };
+      const hold = () => { held = true; bubble(this, "Let go: copies the link", 4000); };
+      this.addEventListener("pointerdown", (e) => {
+        own(e);
+        if (e.button > 0) return;
+        clearTimeout(timer); down = true; held = false; x = e.clientX; y = e.clientY;
+        if (parseId(this.getAttribute("n"))) timer = setTimeout(hold, HOLD);
+      });
+      this.addEventListener("pointermove", (e) => { if (down && Math.hypot(e.clientX - x, e.clientY - y) > 12) { if (held && bub) bub.remove(); calm(); } });
+      this.addEventListener("pointercancel", () => { if (held && bub) bub.remove(); calm(); });
+      this.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { if (held && bub) bub.remove(); calm(); } });
+      this.addEventListener("pointerup", (e) => { if (!down) return; own(e); const link = held; calm(); if (link) { skip = Date.now() + 800; this.copy(true); } });
+      this.addEventListener("mousedown", all);                          // (all: the caret stays where somebody was typing)
+      this.addEventListener("touchstart", own, { passive: true });
+      for (const t of ["mouseup", "touchend"]) this.addEventListener(t, own);
+      this.addEventListener("click", (e) => { all(e); if (Date.now() < skip) return; this.copy(false); });
+      for (const t of ["dblclick", "auxclick", "dragstart"]) this.addEventListener(t, all);
+      this.addEventListener("contextmenu", (e) => { all(e); if (down || e.pointerType === "touch") { if (!held && parseId(this.getAttribute("n"))) { clearTimeout(timer); hold(); } } else this.copy(true); });
+      this.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { all(e); if (!e.repeat) this.copy(e.shiftKey); } });
+      for (const t of ["keypress", "keyup"]) this.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") own(e); });
+    }
+    connectedCallback() {
+      if (!this.hasAttribute("role")) this.setAttribute("role", "button");
+      if (this.hasAttribute("big") && !this.hasAttribute("tabindex")) this.tabIndex = 0;   // (in a list of hundreds Tab does not stop at each)
+      this.draw();
+    }
+    attributeChangedCallback() { this.draw(); }
+    draw() {
+      const p = parseId(this.getAttribute("n")), name = this.getAttribute("name") || "";
+      if (this._b.textContent !== (p ? p.id : "new")) this._b.textContent = p ? p.id : "new";
+      if (this.hasAttribute("none") === !!p) this.toggleAttribute("none", !p);
+      const words = p ? `${p.id}, ${WHAT[p.kind]}${name ? ": " + name : ""}. A click copies the number, a long press the link.` : "It gets its number when the PC is there.";
+      if (this.title !== words) { this.title = words; this.setAttribute("aria-label", p ? `${p.id}: copy` : words); }
+    }
+    async copy(link) {
+      const p = parseId(this.getAttribute("n"));
+      if (!p) { bubble(this, "It gets its number when the PC is there", 2200); return; }
+      const ok = await copyText(link ? linkOf(p.id) : p.id);
+      bubble(this, !ok ? `This browser does not let me copy: ${p.id}` : link ? `Copied the link of ${p.id}` : `Copied ${p.id}`, ok ? 1400 : 3500);
+    }
+  }
+
+  // ---- where you are: the page's number, or what is open ----
+  let hereId = "", hereName = "", pageKey = "", asked = false;
+  const heres = new Set();   // <ct-here>
+  const progId = () => O.app || (doc.querySelector("apps-button[app]") || { getAttribute: () => "" }).getAttribute("app") || "";
+  const pageOf = (app, key) => (NUMBERS.w[app] || {})[key || ""];
+  function now() {
+    if (hereId) return { id: hereId === "new" ? "" : hereId, name: hereName };
+    const p = pageOf(progId(), pageKey) || pageOf(progId(), "");
+    return p ? { id: p[0] + "w", name: p[1] } : null;
+  }
+  function put(chip, w) { chip.hidden = !w; if (w) { if (chip.getAttribute("n") !== w.id) chip.setAttribute("n", w.id); if (chip.getAttribute("name") !== w.name) chip.setAttribute("name", w.name || ""); } }
+  function drawHere() {
+    const w = now(), some = [...heres].some((e) => e.isConnected);
+    for (const e of heres) put(e._chip, w);
+    for (const e of ends) put(e._id, some ? null : w);
+  }
+  const bigChip = () => h("ct-id", { big: true, hidden: true });
+  class Here extends HTMLElement {
+    constructor() { super(); this._chip = bigChip(); this.attachShadow({ mode: "open" }).append(Object.assign(doc.createElement("style"), { textContent: ":host{display:inline-flex;flex:none;align-items:center;vertical-align:middle}" }), this._chip); }
+    connectedCallback() { heres.add(this); drawHere(); }
+    disconnectedCallback() { heres.delete(this); drawHere(); }
+  }
+  async function morePages() {   // a screen that is newer than this kit: the published list has it (ids.py)
+    if (asked || !SITE.startsWith(root.location.origin)) return;
+    asked = true;
+    try { const d = await (await root.fetch(SITE + "apps/pages.json", { cache: "no-store" })).json(); for (const p of d.pages || []) if (!p.gone) (NUMBERS.w[p.app] = NUMBERS.w[p.app] || {})[p.key] = [p.n, p.name, p.at || ""]; } catch (e) {}
+    drawHere();
+    if (pageKey && !pageOf(progId(), pageKey)) console.warn(`Shell.page("${pageKey}"): ${progId()} has no such screen in app-kit\\pages.json (python app-kit\\ids.py page ...)`);
+  }
+  function page(key) { pageKey = String(key || ""); hereId = hereName = ""; if (pageKey && progId() && !pageOf(progId(), pageKey)) morePages(); drawHere(); }
+  function here(id, name) { const p = parseId(id); hereId = id === null || id === undefined || id === false ? "" : p ? p.id : "new"; hereName = hereId ? String(name || "") : ""; drawHere(); }
+  // a page without the shell's end in its bar (the games, the test pages): the chip stands beside the Apps button
+  function lonely() {
+    if (ends.size || heres.size || !now()) return;
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    const b = doc.querySelector("apps-button[app]");
+    if (!framed && b && b.getClientRects().length) b.after(h("ct-here", { style: "margin:0 6px" }));
+  }
+
+  // ---- finding a number ----
+  async function askId(id) {
+    const R = relay(), at = R && R.base;
+    // (PC Relay's own window has no pass: the door itself knows who sits there)
+    if (at && at === root.location.origin) try { const r = await root.fetch(at + "/relay/id/" + id, { cache: "no-store" }); return { ok: r.ok, status: r.status, d: await r.json().catch(() => ({})) }; } catch (e) { return null; }
+    return ask("id/" + id, undefined, true);
+  }
+  async function find(text) {
+    const p = parseId(text);
+    if (!p) return null;
+    const base = { id: p.id, kind: p.kind, what: WHAT[p.kind], own: !!(O.ids && O.ids[p.kind]) }, none = Object.assign({}, base, { why: `There is no ${p.id} that you may see.` });
+    const prog = (id) => NUMBERS.g[id] || [0, id, id + "/"];
+    if (p.kind === "g") { for (const [id, g] of Object.entries(NUMBERS.g)) if (g[0] === p.n) return Object.assign(base, { name: g[1], program: g[1], url: SITE + g[2] }); return none; }
+    if (p.kind === "w") {
+      const look = () => { for (const [app, keys] of Object.entries(NUMBERS.w)) for (const v of Object.values(keys)) if (v[0] === p.n) return Object.assign(base, { name: v[1], program: prog(app)[1], url: SITE + prog(app)[2] + (v[2] || "") }); return null; };
+      return look() || (await morePages(), look()) || none;
+    }
+    const r = await askId(p.id);
+    if (!r || r.status >= 500) return Object.assign(base, { why: `${pcName()} does not answer, so I cannot look up ${p.id}.`, away: true });
+    if (!r.ok) return r.status === 404 && r.d.why ? Object.assign(base, { why: r.d.why }) : none;
+    const g = prog(r.d.program), at = r.d.at === undefined ? "#" + p.id : String(r.d.at);
+    return Object.assign(base, { what: r.d.what || base.what, name: r.d.name || "", program: g[1], url: SITE + g[2] + (/^[#?]/.test(at) || !at ? at : "#" + at), deleted: !!r.d.deleted, gone: r.d.gone || "", by: r.d.gone_by || "" });
+  }
+  function leaveTo(url) {
+    if (!root.location.href.startsWith(SITE)) { root.open(url, "_blank", "noopener"); return; }   // (PC Relay's own window stays where it is)
+    let w = root; try { if (root.self !== root.top && root.top.location.href.startsWith(SITE)) w = root.top; } catch (e) {}   // (the Apps menu stands in a frame)
+    const same = url.split("#")[0] === w.location.href.split("#")[0];
+    w.location.assign(url);
+    if (same) w.location.reload();
+  }
+  async function own(p) { if (!p || !O.ids || !O.ids[p.kind]) return false; try { return (await O.ids[p.kind](p.id, p.n)) !== false; } catch (e) { console.error(e); return false; } }
+  async function go(text) {
+    const p = parseId(text);
+    if (await own(p)) return { id: p.id, own: true };
+    const f = await find(text);
+    if (!f || !f.url || f.deleted) return f;
+    leaveTo(f.url);
+    return f;
+  }
+
+  // ---- a number typed into any search field of any program ----
+  // The program looks in its own way as always; beside that a small card under the field says what the number is, and opens it
+  // (its button, or Enter). A field counts when it is type="search", or its words say search or find, or it has data-ids;
+  // data-ids="off": never.
+  const FIND = `
+:host{position:fixed;inset:0;z-index:2147481550;pointer-events:none}
+.f{position:fixed;pointer-events:auto;display:flex;align-items:center;gap:10px;width:min(380px,calc(100vw / var(--z,1) - 16px));padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 10px 32px rgba(0,0,0,.35)}
+.f .t{flex:1;min-width:0}.f .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f .t small{display:block;color:var(--mut);font-size:.87em}`;
+  let card = null;   // { l, field, id, info }
+  const isSearch = (i) => !!i && i.tagName === "INPUT" && i.dataset.ids !== "off" && (i.type === "search" || i.dataset.ids !== undefined || i.getAttribute("role") === "searchbox" || (/^(text|)$/.test(i.type) && /\b(search|find)\b/i.test(`${i.placeholder} ${i.getAttribute("aria-label") || ""} ${i.id}`)));
+  function cardAway() { if (!card) return; const c = card; card = null; c.stop(); c.l.host.remove(); }
+  function openFound() { if (!card || !card.info || !card.info.url || card.info.deleted) return; const p = parseId(card.id), url = card.info.url; cardAway(); own(p).then((did) => { if (!did) leaveTo(url); }); }
+  async function showCard(field, p) {
+    if (card && card.field === field && card.id === p.id) return;
+    cardAway();
+    const l = layer(FIND, "find"), t = h("div.t", null, h("b", { text: `Looking for ${p.id}…` })), f = h("div.f", { role: "status" }, h("ct-id", { n: p.id }), t), me = card = { l, field, id: p.id, info: null, stop() {} };
+    const place = () => { if (!field.isConnected || !field.getClientRects().length) { cardAway(); return; } const z = zoomAt(l.host), r = field.getBoundingClientRect(), W = root.innerWidth / z, H = root.innerHeight / z, w = f.offsetWidth, hh = f.offsetHeight; f.style.left = Math.max(8, Math.min(r.left / z, W - w - 8)) + "px"; f.style.top = (r.bottom / z + 6 + hh < H ? r.bottom / z + 6 : Math.max(8, r.top / z - hh - 6)) + "px"; };
+    const away2 = (e) => { if (card === me && !e.composedPath().includes(l.host) && !e.composedPath().includes(field)) cardAway(); };
+    root.addEventListener("resize", place); root.addEventListener("scroll", place, true); root.addEventListener("pointerdown", away2, true);
+    me.stop = () => { root.removeEventListener("resize", place); root.removeEventListener("scroll", place, true); root.removeEventListener("pointerdown", away2, true); };
+    l.b.append(f); place();
+    const i = await find(p.id);
+    if (card !== me) return;
+    me.info = i;
+    const head = i.why || (i.name ? `${i.name}` : i.what), sub = i.why ? "" : [i.what, i.program, i.deleted ? "deleted" + (i.gone ? " " + new Date(i.gone).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "") + (i.by ? " by " + i.by : "") : ""].filter(Boolean).join(" · ");
+    t.replaceChildren(h("b", { text: head, title: head, style: i.why ? "white-space:normal;font-weight:400" : null }), sub ? h("small", { text: sub }) : "");
+    if (i.url && !i.deleted) f.append(h("button.b.main.small", { type: "button", text: "Open", on: { click: openFound } }));
+    place();
+  }
+  const typed = (e) => { const i = e.composedPath()[0]; if (!isSearch(i)) { cardAway(); return; } const p = parseId(i.value); if (p) { clearTimeout(typed.t); typed.t = setTimeout(() => { const q = parseId(i.value); if (q && i.isConnected) showCard(i, q); }, 250); } else if (card && card.field === i) cardAway(); };
+  root.addEventListener("input", typed, true);
+  root.addEventListener("keydown", (e) => {
+    if (!card || e.composedPath()[0] !== card.field) return;
+    if (e.key === "Escape") { cardAway(); }
+    else if (e.key === "Enter" && card.info && card.info.url && !card.info.deleted) { e.preventDefault(); e.stopPropagation(); openFound(); }
+  }, true);
+
+  // ---- the link of a thing: <start page>#482i leads to it; <program>#482i opens it there (setup's ids) ----
+  async function fromLink() {
+    const m = /^#(\d{1,6}[a-z])$/i.exec(root.location.hash), p = m && parseId(m[1]);
+    if (!p) return;
+    if (new URL(SITE).pathname !== root.location.pathname.replace(/index\.html$/, "") || !root.location.href.startsWith(SITE)) { await own(p); return; }
+    const say = h("p", { text: `Looking for ${p.id}…`, style: "margin:14px 0" }), again = h("button.b.main", { type: "button", text: "Try again", hidden: true, on: { click: () => look() } });
+    let w = null;
+    const look = async () => {
+      again.hidden = true; say.textContent = `Looking for ${p.id}…`;
+      const i = await find(p.id);
+      if (i.url && !i.deleted) { root.location.replace(i.url); return; }
+      if (!w) w = openWindow(p.id, [say, again]);
+      say.textContent = i.why || `${i.name || "It"} (${i.what}, ${i.program}) was deleted${i.gone ? " on " + new Date(i.gone).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : ""}${i.by ? " by " + i.by : ""}.`;
+      again.hidden = !i.away;
+    };
+    await look();
+  }
+  const program = (id) => (NUMBERS.g[id] ? NUMBERS.g[id][0] + "g" : "");   // the number of a program: "6g"
+  function idsStart() {
+    for (const [n, c] of [["ct-id", Chip], ["ct-here", Here]]) if (!root.customElements.get(n)) root.customElements.define(n, c);
+    const later = () => { drawHere(); setTimeout(lonely, 1200); fromLink(); };
+    if (doc.readyState === "complete") later(); else root.addEventListener("load", later);
+    root.addEventListener("hashchange", fromLink);
+  }
   // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
   function used() {
     let framed = true; try { framed = root.self !== root.top; } catch (e) {}
     const b = doc.querySelector("apps-button[app]"), id = O.app || (b && b.getAttribute("app")) || "";
-    if (framed || !id || !root.location.href.startsWith(SITE)) return;
+    if (framed || !id || id === "apps" || !root.location.href.startsWith(SITE)) return;
     const all = kept("ct-used");
     all[id] = Date.now();
     keep("ct-used", Object.fromEntries(Object.entries(all).filter(([, t]) => Number(t) > 0).sort((a, b) => b[1] - a[1]).slice(0, 40)));
   }
   if (root.location && root.location.href.startsWith(SITE)) { if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", used); else used(); }
+  // "Continue" (Jon's list): a program says what is open in it, in a few words, and the start page shows them under its picture
+  // in "Last used". Kept in this browser with the person's id: the next person who signs in here never sees them.
+  // at: what the program's address needs to open just that ("#open=<id>"); without it the program opens as it does by itself.
+  function last(words, at) {
+    const id = O.app; if (!id || !root.location.href.startsWith(SITE)) return;
+    const all = kept("ct-last"), who = String((kept("relay-account") || {}).id || "");
+    if (!words) delete all[id]; else all[id] = { t: String(words).slice(0, 80), a: /^[#?]/.test(at || "") ? String(at).slice(0, 300) : "", w: who };
+    keep("ct-last", all);
+  }
   if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
 
   const api = {
     VERSION, look: lookPart, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
-    account: openAccount, quiet, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+    account: openAccount, quiet, app, last, page, here, find, go, program, copy: copyText, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
   root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
   delete root.Shell.q;
+  idsStart();
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.78: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.91: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -10853,7 +11216,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.78";
+  const VERSION = "1.91";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -11182,7 +11545,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   if (!href.startsWith(SITE) || !root.document || !root.customElements) { builtIn(); return; }
   try {
     const keep = root.document.createElement("style");
-    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}shell-end:not(:defined){display:inline-block;flex:none;margin-left:auto;width:128px;height:var(--shell-h,40px)}";
+    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}shell-end:not(:defined){display:inline-block;flex:none;margin-left:auto;width:182px;height:var(--shell-h,40px)}";
     (root.document.head || root.document.documentElement).appendChild(keep);
     const s = root.document.createElement("script");
     s.src = LIVE;
@@ -13288,7 +13651,7 @@ button.m{background:#2563eb;border-color:#2563eb;color:#fff}button.m:hover{backg
     const keep = !cloud || !!doc.keep || !!replace;
     const src = cloud && doc.id ? { id: String(doc.id), name: folder ? doc.name : (doc.file && doc.file.name) || doc.name || "", folder } : null;   // where its pictures are (mdview.js)
     log("book", `open: ${what} from ${cloud ? "the Cloud File Manager" : "this device"} (${folder ? `${files.length} file${files.length === 1 ? "" : "s"}` : MB(files[0].size)}): ${keep ? (cloud ? `"${KEEP}" ticked` : "kept: the preview asks") : "a quick read"}${note ? "; " + note : ""}`);
-    if (keep) { await LIBRARY.pick(files, Object.assign(cloud || replace ? { direct: true } : {}, replace ? { replace } : {}, note ? { note } : {}, src ? { cloud: src } : {})); return true; }   // an import as ever; the cloud's ticked box is not asked a second time
+    if (keep) { await LIBRARY.pick(files, Object.assign(opts && opts.look ? { look: true } : cloud || replace ? { direct: true } : {}, replace ? { replace } : {}, note ? { note } : {}, src ? { cloud: src } : {})); return true; }   // an import as ever; the cloud's ticked box is not asked a second time
     return quick(files, { key, what, note, cloud: src }, "window");
   }
   // The Open window's one button. Resolves when the chooser closed, or what was chosen is on its way.
@@ -19271,6 +19634,18 @@ function zhG2PLib() {
     return e;
   }
 
+  // The sound from this piece on is taken out again: it has not been heard, and other sound comes in its place (player.js recast). False: it is too near, or not there.
+  async function cutAt(id) {
+    const e = S.entries.find((x) => x.id === id && x.run === S.run); if (!S.open || !e || e === S.cur) return false;
+    if (S.mode === "stream") {
+      const sb = S.sb; if (!sb || e.start < audio.currentTime + 0.4) return false;
+      while (sb.updating) { await new Promise((r) => sb.addEventListener("updateend", r, { once: true })); if (S.sb !== sb) return false; }
+      try { sb.appendWindowEnd = Infinity; sb.appendWindowStart = 0; } catch (x) {}
+      await new Promise((r) => { sb.addEventListener("updateend", r, { once: true }); try { sb.remove(e.start, Infinity); } catch (x) { r(); } }); if (S.sb !== sb) return false;
+    }
+    const at = S.entries.indexOf(e); S.entries = S.entries.filter((x, i) => i < at || x.run !== S.run); S.finished = false; return true;
+  }
+
   // The windows are not kept to here: from now on as before (every piece with the encoder's silence, its lead taken off the word times).
   function cutsOff(sb, why) {
     S.cuts = false;
@@ -19510,7 +19885,7 @@ function zhG2PLib() {
   }
 
   globalThis.STREAM = {
-    KEEP_BEHIND_SEC, LEAD, CUT, hooks, get cuts() { return S.cuts !== false; }, noStream, supported, use, open, append, play, pause, seek, forget, park, finish, close, apply, on, time, entryAt, ahead, wav, tickGap, wantFrames,
+    KEEP_BEHIND_SEC, LEAD, CUT, hooks, get cuts() { return S.cuts !== false; }, noStream, supported, use, open, append, play, pause, seek, forget, cutAt, park, finish, close, apply, on, time, entryAt, ahead, wav, tickGap, wantFrames,
     get clock() { return clock; }, get busy() { return S.busy || ""; },
     get frames() { return T.frames; }, get framesOn() { return T.want; }, get looping() { return !!T.raf; }, get timerOn() { return !!T.timer; },   // job 3: frame callbacks this reading, the C1 switch, the loop running now, the 100 ms timer
     get mode() { return S.mode; }, get isOpen() { return S.open; }, get parked() { return S.parked; }, get playing() { return S.playing; },
@@ -22168,14 +22543,49 @@ function zhG2PLib() {
     const clips = STREAM.mode && STREAM.mode !== "stream";
     if (clips ? !r.url : !r.chunks.every((c) => c.mp3)) return null;
     const m = { piece: p, chunks: r.chunks.map((c) => Object.assign({}, c)), spans: r.spans, done: r.chunks.length, dur: r.dur, chars: p.speech.length, ms: 0, t0: performance.now(),
-      complete: true, appended: 0, want: STREAM.run, stored: true, route: routeP(p) };
+      complete: true, appended: 0, want: STREAM.run, stored: true, route: routeP(p), sig: sigOf(p) };
     if (clips) { m.url = r.url; m.offs = r.offs; }
     made.set(p.id, m);
     M().made(p, m.chunks.map(() => true), m.spans);
     pstate(p, "sound ready", { ms: 0, sec: m.dur, stored: true });
     return m;
   }
-  const madeOrStored = (p) => made.get(p.id) || restore(p);
+  // ---- Other marks or voices while it reads (the AI has understood the next lines; a voice was changed by hand) ----------------
+  // How a line sounds, in one string: who says it with which voice, how, and what.
+  const sigOf = (p) => { if (!p || p.pause) return ""; const v = personOf(p); return [v ? moodVoice(p, v) : p.lang || "", actKey(actOf(p)), p.speech, p.end || ""].join("|"); };
+  // The new list of the chapter being read (its pieces know their place in the text: from, to). What is heard now and in the next seconds stays; of the rest only the lines that really sound
+  // different are made anew, and the reading never stops for it. Gives the list that is read from now on, or null when it cannot be done gently (then settingsChanged(["cast"]) starts it anew).
+  let recasting = false, recasts = 0;       // (recasts: part of each order's name since then, so a line that was on its way when it was called off is not taken for the new one)
+  async function recast(fresh) {
+    if (state === "stopped" || live || !playhead || !STREAM.isOpen || recasting || !fresh.length || !fresh.every((p) => p.from >= 0)) return null;
+    const ch = playhead.ch, myGen = gen, old = lists.get(ch), cur = old ? QUEUE.indexOf(old, playhead.id) : -1; if (cur < 0) return null;
+    recasting = true;
+    try {
+      while (feeding) { await new Promise((r) => setTimeout(r, 10)); if (gen !== myGen || state === "stopped") return null; }
+      feeding = true;                                      // (nothing goes into the stream meanwhile)
+      const now = STREAM.time(), entry = new Map(STREAM.entries.filter((e) => e.run === STREAM.run).map((e) => [e.id, e])), was = new Map(old.map((p) => [p.id, p])), rate = Number(get("speed")) || 1;
+      const over = (c) => old.find((p) => p.to > c) || old[old.length - 1], soon = (p) => { const e = entry.get(p.id); return !!e && (e.start - now) / rate < 2 + (globalThis.OUTLOOK ? 1.5 * OUTLOOK.guess(laneOf(routeP(p)), estimateSec(p)) : 3); };
+      const other = (p) => { const m = made.get(p.id); return !was.has(p.id) || (!!m && m.sig != null && m.sig !== sigOf(p)); };
+      let keep = old[cur].to; for (const p of fresh) if (p.to > keep && other(p)) { const o = was.get(p.id) || over(p.from); if (soon(o)) keep = Math.max(keep, o.to); }
+      for (let again = true; again;) { again = false; const x = fresh.find((p) => p.from < keep && p.to > keep); if (x) { const o = over(x.to - 1); if (o.to > keep) { keep = o.to; again = true; } } }
+      const list = old.filter((p) => p.to <= keep).concat(fresh.filter((p) => p.from >= keep)).map((p, i) => (p.i === i ? p : Object.assign({}, p, { i, parts: p.parts.map((x) => Object.assign({}, x, { para: i })) })));
+      const first = list.findIndex((p) => p.from >= keep), stay = new Set(list.map((p) => p.id)), gone = [], cancel = [];
+      if (first >= 0) for (const p of list.slice(first)) if (other(p) && made.has(p.id)) gone.push(p.id);
+      for (const p of old) if (p.from >= keep && !stay.has(p.id) && made.has(p.id)) gone.push(p.id);
+      const drop = new Set(gone); let k = first < 0 ? list.length : first; while (k < list.length && entry.has(list[k].id) && !drop.has(list[k].id)) k++;      // k: the first one that has to go into the stream (again)
+      const out = STREAM.entries.find((e) => e.run === STREAM.run && e.start > now && (drop.has(e.id) || QUEUE.indexOf(list, e.id) >= k));
+      if (out && !(await STREAM.cutAt(out.id))) return null; if (gen !== myGen || state === "stopped") return null;
+      for (const id of gone) { const rec = making.get(id); if (rec) { for (const j of rec.jobs.values()) { clearTimeout(j.timer); cancel.push(j.id); } making.delete(id); } letGo(id, made.get(id)); }
+      for (const p of list.slice(k)) { const m = made.get(p.id); if (m) { m.run = -1; m.appended = 0; } }
+      recasts++; if (cancel.length && engine && engine.drop) engine.drop(cancel);
+      lists.set(ch, list); if (!head || head.ch === ch) head = { ch, k };
+      log("playback", `the next lines have other voices or moods: ${gone.length} made anew, from ${out ? sec((out.start - now) * 1000) + " s ahead" : "where nothing was made yet"}; the reading goes on`);
+      return list;
+    } finally { recasting = false; feeding = false; if (gen === myGen && state !== "stopped") { pump(); feed(); } }
+  }
+  // Sound made for the one stream cannot be used as clips, nor the other way round (Background playback was switched between two readings of the same text): it is made or fetched again.
+  const fits = (m) => !m.complete || !STREAM.mode || (STREAM.mode === "stream" ? m.chunks.every((c) => c.audio || c.mp3) : !!m.url || m.chunks.every((c) => c.audio));
+  const madeOrStored = (p) => { const m = made.get(p.id); if (m && !fits(m)) { letGo(p.id, m); return restore(p); } return m || restore(p); };
   // Its sound is on hand (made, or in the store): such a joined piece is never split (QUEUE.move, place, start2).
   const keepWhole = (p) => { const m = made.get(p.id); return !!(m && m.complete && !m.hold) || (!!soundKey && !live && kept(p) && SOUNDSTORE.has(soundKey, D().id, sp(p))); };
   // A piece all in the stream (its MP3 chunks, or its clip) goes into the store (not a placeholder: the device's or skipped).
@@ -22734,7 +23144,7 @@ function zhG2PLib() {
       made.set(x.piece.id, m);
       trimMade();
     }
-    m.route = x.route;
+    m.route = x.route; m.sig = sigOf(x.piece);
     const rec = { piece: x.piece, ch: x.ch, k: x.k, name: nameOf(x.ch, x.k), t0: performance.now(), m, jobs: new Map(), route: x.route, E: x.E };
     making.set(x.piece.id, rec);
     return { rec, i: m.chunks.findIndex((c) => c.dur == null) };
@@ -22846,11 +23256,14 @@ function zhG2PLib() {
   function startJob(rec, i) {
     const m = rec.m, c = m.chunks[i], myGen = gen, E = rec.E || engine, route = rec.route || MAIN;
     const limit = hooks.watchdogMs || QUEUE.watchdogLimit(stats, c.chars);
+    // A voice makes one line after another, also when twenty were asked for at once: a line is stuck only when its voice has given NOTHING for that long, or when so many others came
+    // before it that it must have been lost. A voice of the PC that has to be loaded first gets that time too. (2026-12-22: the acting voice was restarted twice in 70 s for nothing.)
+    const lane = laneOf(route), n0 = answers.get(lane) || 0, before = [...making.values()].reduce((n, r) => n + (laneOf(r.route || MAIN) === lane ? r.jobs.size : 0), 0), cold = !hooks.watchdogMs && /^pc /.test(lane) && globalThis.OUTLOOK && performance.now() - (gave.get(lane) || -1e9) > 60000 ? OUTLOOK.wake(lane) * 1500 : 0;
     const job = { t0: performance.now(), timer: 0 };
     rec.jobs.set(i, job);
     if (!rec.told) { rec.told = true; pstate(rec.piece, "making sound", { route: route.kind, voice: route.kind === "main" ? "" : route.name || "" }); }
     const mine = () => gen === myGen && making.get(rec.piece.id) === rec && rec.jobs.get(i) === job;
-    const part = { id: `${rec.piece.id}#${i}`, chapter: rec.piece.chapter, parts: rec.piece.parts, speech: route.kind === "main" || route.cast ? forMain(c.text, route) : c.text, mood: rec.piece.mood || "", chunk: i, chunks: m.chunks.length, title: rec.piece.title };
+    const part = { id: job.id = `${rec.piece.id}#${i}${recasts ? "~" + recasts : ""}`, chapter: rec.piece.chapter, parts: rec.piece.parts, speech: route.kind === "main" || route.cast ? forMain(c.text, route) : c.text, mood: rec.piece.mood || "", chunk: i, chunks: m.chunks.length, title: rec.piece.title };
     // Through the card gate (listener.js): with a card listener beside a card voice, one card job at a
     // time, the voice first; the watchdog starts when the chunk really starts.
     const run = () => {
@@ -22858,8 +23271,10 @@ function zhG2PLib() {
       job.t0 = performance.now();
       // Use my PC: while the connection is being tried again (engines/cloud.js), the chunk is not stuck: the
       // watchdog starts over (the chunk is sent again when the PC is back).
-      const arm = () => { job.timer = setTimeout(() => { if (!mine()) return; if (E && E.waiting) { arm(); return; } failed(rec, i, Object.assign(new Error(`no answer from the voice in ${Math.round(limit / 1000)} s`), { timeout: true })); }, limit); };
-      arm();
+      const arm = (ms) => { job.timer = setTimeout(() => { if (!mine()) return; if (E && E.waiting) { arm(limit); return; }
+        const quiet = performance.now() - Math.max(job.t0 + ((answers.get(lane) || 0) > n0 ? 0 : cold), gave.get(lane) || 0); if (quiet < limit && (answers.get(lane) || 0) - n0 <= before + 8) { arm(Math.max(250, limit - quiet)); return; }
+        failed(rec, i, Object.assign(new Error(`no answer from the voice in ${Math.round(limit / 1000)} s`), { timeout: true })); }, ms); };
+      arm(limit + cold);
       return E.synth(part, optsOf(route, actOf(rec.piece)));
     };
     const p = route.kind === "alt" ? Promise.resolve().then(run) : LIS().gate("voice", run);   // this device's Chinese voice runs on the processor: no card turns
@@ -22897,7 +23312,7 @@ function zhG2PLib() {
     if (r.peak != null && !(m.peak >= r.peak)) m.peak = r.peak;
     if (r.seed != null) m.seed = r.seed;
     stats.chunks++; stats.chars += c.chars; stats.synthMs += ms; stats.sound += dur;
-    if (globalThis.OUTLOOK) { const E = m.route && m.route.kind === "alt" ? m.route.alt.engine : engine; const lane = laneOf(m.route || MAIN); gave.set(lane, performance.now()); OUTLOOK.learn(lane, dur, r.pc && r.pc.gen > 0 ? r.pc.gen / 1000 : ms / 1000 / Math.max(1, jobsOn(E))); }
+    if (globalThis.OUTLOOK) { const E = m.route && m.route.kind === "alt" ? m.route.alt.engine : engine; const lane = laneOf(m.route || MAIN); gave.set(lane, performance.now()); answers.set(lane, (answers.get(lane) || 0) + 1); OUTLOOK.learn(lane, dur, r.pc && r.pc.gen > 0 ? r.pc.gen / 1000 : ms / 1000 / Math.max(1, jobsOn(E))); }
     speedLog.push({ a: job.t0, b: job.t0 + ms, dur });
     stats.spans.push([job.t0, job.t0 + ms]);
     if (r.pc) {                                    // Use my PC: where this piece's time went
@@ -23011,7 +23426,7 @@ function zhG2PLib() {
     return Object.assign(OUTLOOK.sum(lines, { rate, played, slack: OUTLOOK.slack() }), { curtain: !!curtain, playing: state === "playing" && !curtain });
   }
   // The host hears of every change, at most four times a second; a closed curtain opens by itself when nothing can run dry any more.
-  let outT = 0, curtain = null; const gave = new Map();        // (gave: when a lane last gave a line)
+  let outT = 0, curtain = null; const gave = new Map(), answers = new Map();        // (gave: when a lane last gave a line; answers: how many it gave)
   function tellOutlook() { if (outT || !(H && (H.outlook || curtain))) return; outT = setTimeout(() => { outT = 0; const x = outlook(); if (!x) return; if (curtain && !curtain.first) curtain.first = { at: performance.now(), wait: x.wait_s }; if (curtain && state === "playing" && x.wait_s <= 0 && STREAM.ahead() > 0.5) raise("everything is ready"); else if (H && H.outlook) hostCall("outlook", x); }, 240); }
   function raise(why) {
     if (!curtain) return; const c = curtain; curtain = null; if (c.first && !c.early) OUTLOOK.judge(c.first.wait, (performance.now() - c.first.at) / 1000);
@@ -24334,7 +24749,7 @@ function zhG2PLib() {
     // until nothing can run dry any more (Showtime); curtain(false): start now.
     hold(on) { on = !!on; if (on === onHold) return onHold; onHold = on; log("pieces", on ? "no new sound is asked for now (held by the page)" : "sound is asked for again"); if (!on && state !== "stopped") { pump(true); feed(); } tellOutlook(); return onHold; }, get onHold() { return onHold; },
     outlook, curtain(on) { if (on) { curtain = { first: null, early: false }; return true; } if (curtain) { curtain.early = true; raise("started by hand"); } return false; },
-    get curtainDown() { return !!curtain; },
+    get curtainDown() { return !!curtain; }, recast,
   };
 })();
 </script>
@@ -26061,6 +26476,19 @@ function zhG2PLib() {
     box.append(acts);
     return box;
   }
+  // "Tell the director": a wish in his own words; the AI reads the chapters again with it, from the one on the page on.
+  let draft = null, typing = false;
+  function tellBox() {
+    const box = h("div", "ctell"), t = h("textarea"), id = BOOK.current, now = draft && draft.id === id ? draft.text : CAST.tell, was = typing && document.activeElement && document.activeElement.closest(".ctell") ? document.activeElement : null, at = was && was.selectionStart;
+    t.rows = 3; t.maxLength = 600; t.value = now; t.placeholder = "For example: The robot never shows a feeling. The captain is an old woman. Fewer shouts."; t.setAttribute("aria-label", "Tell the director");
+    const go = btn("libact", "Read again with this", () => { CAST.setTell(t.value); draft = null; typing = false; CASTAI.stop(); CASTAI.want(); render(); });
+    const look = () => { go.disabled = t.value.replace(/\s+/g, " ").trim() === CAST.tell; };
+    t.addEventListener("input", () => { draft = { id, text: t.value }; look(); }); t.addEventListener("focus", () => { typing = true; }); t.addEventListener("blur", () => { if (t.isConnected) typing = false; });
+    look();
+    box.append(h("span", "clab", "Tell the director"), t, h("div", "csub", "In your own words: how somebody should sound, or what to watch for. It stays with this book."), go);
+    if (was) setTimeout(() => { if (t.isConnected) { t.focus({ preventScroll: true }); t.setSelectionRange(at, at); } }, 0);
+    return box;
+  }
   function render() {
     if (!st.win) return;
     const body = st.win.body, keep = body.scrollTop, box = h("div", "ccast"), R = CAST.reading(), all = CAST.met();
@@ -26082,6 +26510,7 @@ function zhG2PLib() {
     }
     const ul = h("div", "clist");
     box.append(ul);
+    if (CASTAI.offered() && SETTINGS.get("castAI") && CAST.mode !== "off" && CAST.record) box.append(tellBox());
     const list = () => { const q = st.find.trim().toLowerCase(), hit = all.filter((x) => !q || [x.name, ...(x.also || [])].some((n) => n.toLowerCase().includes(q))); ul.replaceChildren(...hit.slice(0, 200).map(person)); };
     list();
     body.replaceChildren(box);
@@ -26258,9 +26687,9 @@ function zhG2PLib() {
   // ---- The notes of a chapter -------------------------------------------------------------------------------------------
   const nameOf = (key) => String(key).replace(/[^\w.-]+/g, "_").slice(0, 80);
   const WORDS = ["who", "mood", "loud", "pace", "sound"];
-  const write = (n) => [`# ${n.hash || "-"} ${n.by || "AI"} ${n.at || Date.now()} ${n.read || 0}`].concat(Object.entries(n.lines).map(([k, y]) => [k, ...WORDS.map((w) => { const v = w !== "who" && y.by === "me" ? (y.ai || {})[w] : y[w]; return v === undefined ? "?" : v || "-"; }), y.by || "AI", y.at || 0].join(" | "))).join("\n") + "\n";
+  const write = (n) => [`# ${n.hash || "-"} ${n.by || "AI"} ${n.at || Date.now()} ${n.read || 0}${n.tell ? " " + n.tell : ""}`].concat(Object.entries(n.lines).map(([k, y]) => [k, ...WORDS.map((w) => { const v = w !== "who" && y.by === "me" ? (y.ai || {})[w] : y[w]; return v === undefined ? "?" : v || "-"; }), y.by || "AI", y.at || 0].join(" | "))).join("\n") + "\n";
   function read(text) {
-    const rows = String(text || "").split("\n"), m = /^# (\S*) (\S+) (\d+)(?: (\d+))?/.exec(rows[0] || ""), out = { hash: m && m[1] !== "-" ? m[1] : "", read: m ? Number(m[4]) || 0 : 0, by: m ? m[2] : "AI", at: m ? Number(m[3]) : 0, lines: {} };
+    const rows = String(text || "").split("\n"), m = /^# (\S*) (\S+) (\d+)(?: (\d+)(?: (\w+))?)?/.exec(rows[0] || ""), out = { tell: (m && m[5]) || "", hash: m && m[1] !== "-" ? m[1] : "", read: m ? Number(m[4]) || 0 : 0, by: m ? m[2] : "AI", at: m ? Number(m[3]) : 0, lines: {} };
     for (const r of rows.slice(1)) { const c = r.split(" | "); if (c.length < 6) continue; const y = { by: c[6] || out.by, at: Number(c[7]) || out.at }; WORDS.forEach((w, i) => { if (c[i + 1] === "?") return; const v = c[i + 1] === "-" ? "" : c[i + 1]; if (w !== "who" && y.by === "me") (y.ai = y.ai || {})[w] = v; else y[w] = v; }); out.lines[c[0]] = y; }
     return out;
   }
@@ -26329,7 +26758,7 @@ function zhG2PLib() {
   const shared = () => hooks.card !== undefined ? hooks.card : !!SETTINGS.get("useMyPC");       // the PC makes the voice too: its card is wanted by both
   const speaking = () => !!g.PLAYER && PLAYER.state === "playing";
   // Has the AI read this chapter, as it is now, with the present rule book?
-  const fresh = (rec) => { const n = CAST.notesOf(rec); return !!(n && n.read === DIRECT.VERSION && n.hash === CAST.textHash(rec)); };
+  const fresh = (rec) => { const n = CAST.notesOf(rec); const t = CAST.tell; return !!(n && n.read === DIRECT.VERSION && n.hash === CAST.textHash(rec) && (!t || n.tell === CAST.hashOf(t))); };      // (read before a new wish: once more)
   const send = async (body, signal) => { if (hooks.send) return hooks.send(body, signal); return R().fetch("home-link", "api/ask", { method: "POST", signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ busy: "now" }, body)) }); };
   const START = 30;                        // seconds of sound that should be ready before the AI is loaded beside a voice at work
   // Home Link's list of running AIs: what it does, in plain words (never waited for).
@@ -26371,12 +26800,12 @@ function zhG2PLib() {
   async function chapter(i, model) {
     const rec = await BOOK.chapter(i);
     if (!rec || fresh(rec) || !rec.text.length) return true;
-    const t0 = st.t0 = performance.now(), before = CAST.record && CAST.record.sofar, sofar = before && before.i === i - 1 ? before.text : "", ctl = st.ctl = new AbortController(), id = BOOK.current;
+    const t0 = st.t0 = performance.now(), before = CAST.record && CAST.record.sofar, sofar = before && before.i === i - 1 ? before.text : "", ctl = st.ctl = new AbortController(), id = BOOK.current, told = CAST.tell;
     let loaded = 0, first = 0, lines0 = 0;
     Object.assign(st, { ch: i, doing: "waking", done: 0, of: 0, why: "", wait: "", model, lines: null }); tell();
     const mine = () => BOOK.current === id && !ctl.signal.aborted, secs = () => (performance.now() - t0) / 1000;
     const ask = DIRECTOR.router({ model, title: `Voice director: ${BOOK.title}`, extra: { chat_template_kwargs: { enable_thinking: false } }, signal: ctl.signal, send: (b) => send(shared() ? Object.assign(b, { card: st.card }) : b, ctl.signal), on: (what) => { if (what === "reading" && !loaded) { loaded = secs(); if (loaded > 4) learn("load", loaded); st.doing = "reading"; tell(); } } });
-    const job = DIRECTOR.run({ paras: rec.text.map(String), title: `${BOOK.title}, ${BOOK.label(i)}: ${rec.title}`, chapter: rec.c, people: CAST.people.filter((x) => !x.not), sofar, style: CAST.record && CAST.record.style, ask, signal: ctl.signal, story: !st.showtime,       // (behind the curtain everybody waits: no notes for the next chapter then)
+    const job = DIRECTOR.run({ paras: rec.text.map(String), title: `${BOOK.title}, ${BOOK.label(i)}: ${rec.title}`, chapter: rec.c, people: CAST.people.filter((x) => !x.not), sofar, tell: told, style: CAST.record && CAST.record.style, ask, signal: ctl.signal, story: !st.showtime,       // (behind the curtain everybody waits: no notes for the next chapter then)
       on(what, j) {
         if (!mine()) { ctl.abort(); return; }
         st.of = j.lines.length; st.lines = j.lines;
@@ -26389,7 +26818,7 @@ function zhG2PLib() {
     await job.done;
     if (!mine()) return false;
     if (job.error) { st.why = job.error; log("voice", `the reading AI stopped at ${BOOK.label(i)}: ${job.error}`); tell(); return false; }
-    CAST.note(rec, job.lines.filter((l) => l.by === "AI").map((l) => ({ p: l.p, k: l.k, who: l.who, mood: l.mood, loud: l.loud, pace: l.pace, sound: l.sound })), "AI", { read: DIRECT.VERSION });
+    CAST.note(rec, job.lines.filter((l) => l.by === "AI").map((l) => ({ p: l.p, k: l.k, who: l.who, mood: l.mood, loud: l.loud, pace: l.pace, sound: l.sound })), "AI", { read: DIRECT.VERSION, tell: told ? CAST.hashOf(told) : "" });
     if (CAST.record && job.sofar && job.sofar !== sofar) { CAST.record.sofar = { i, c: rec.c, text: job.sofar }; CAST.keep(); }
     const s = job.stats;
     log("voice", `the reading AI (${NAMES[model] || model}) read ${BOOK.label(i)} in ${Math.round(s.s)} s: ${job.lines.length} spoken lines, ${job.people.filter((x) => x.by === "AI").length} new people; ${s.read} tokens read, ${s.kept} from memory, ${s.wrote} written`);
@@ -26931,7 +27360,10 @@ function zhG2PLib() {
       if (PLAYER.state !== "stopped") PLAYER.stop();
       if (!everyone()) SETTINGS.update({ castMode: "all" });
       await Promise.race([CAST.askActors(), new Promise((r) => setTimeout(r, 4000))]);
-      if (!(await until(() => CAST.ready, 20000))) log("book", "Showtime: the people of the book are not found yet; it begins with those known");
+      const slow = setTimeout(() => { if (!CAST.ready) READER.say("Looking for the people in this book…", 20000); }, 400);      // (a long book on a phone: some seconds, once)
+      const found = await until(() => CAST.ready, 20000);
+      clearTimeout(slow); READER.say("");
+      if (!found) log("book", "Showtime: the people of the book are not found yet; it begins with those known");
       FLOAT.close("status"); FLOAT.close("library");
       STAGE.once();
       PLAYER.play();
