@@ -123,7 +123,7 @@
   function refOf(d, signed) {
     const it = d.item || {}, f = d.folder || null, path = String(it.path || it.name || ""), up = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
     const where = (signed ? up || "Your files" : "Shared Folder" + (up ? "/" + up : "")).split("/").join(" › "); // a visitor's paths begin inside the Shared Folder
-    return { id: it.id || "", name: it.name || "", path, parent: it.parent || (f && f.id) || "", folder: f, where, size: it.size || 0, mtime: it.mtime || 0, version: it.version || "", writable: d.writable === undefined ? null : !!d.writable };
+    return { id: it.id || "", num: it.no || "", name: it.name || "", path, parent: it.parent || (f && f.id) || "", folder: f, where, size: it.size || 0, mtime: it.mtime || 0, version: it.version || "", writable: d.writable === undefined ? null : !!d.writable };
   }
   // what is saved, a piece at a time: take(n) gives the next n bytes (fewer at the end). text, bytes, a Blob, or { size, pieces }
   async function sourceOf(what) {
@@ -1176,7 +1176,7 @@
     async _fileLoad(id, o) {
       o = o || {};
       id = typeof id === "object" && id ? id.id : String(id || "").replace(/^#?open=/, "").split("/")[0];
-      if (!(o.version ? /^\d{8}-\d{6}-[0-9a-f]{6}$/ : /^[0-9a-f]{20}$/).test(id)) return { ok: false, kind: "gone", why: W.fileGone };
+      if (!(o.version ? /^\d{8}-\d{6}-[0-9a-f]{6}$/ : /^([0-9a-f]{20}|\d{1,6}f|n\d{1,9})$/i).test(id)) return { ok: false, kind: "gone", why: W.fileGone };
       await this.start();
       const get = () => this.R.fetch("files", (o.version ? "version/" : "file/") + id, { cache: "no-store", signal: o.signal }); // (an earlier version: versions())
       let res, info;
@@ -1188,7 +1188,7 @@
       }
       if (!res.ok) { const j = await res.json().catch(() => null); return this._fileFail({ status: res.status, kind: (j && (j.kind || j.code)) || "", why: (j && j.why) || `the PC answered ${res.status}` }); }
       const name = nameIn(res.headers.get("Content-Disposition")) || W.untitled, size = Number(res.headers.get("Content-Length")) || 0;
-      const ref = Object.assign({ id, name, path: name, parent: "", folder: null, where: "", mtime: 0, writable: null }, info.ok ? info.ref : {}, { size, version: versionOf(res.headers.get("ETag")) });
+      const ref = Object.assign({ id, num: "", name, path: name, parent: "", folder: null, where: "", mtime: 0, writable: null }, info.ok ? info.ref : {}, { size, version: versionOf(res.headers.get("ETag")) });
       if (!o.version) this._recent(ref.id, ref.name);
       let first = res;
       const stream = async () => {
@@ -1200,20 +1200,35 @@
       };
       const bytes = async (b) => {
         b = b || {};
-        const rd = (await stream()).getReader(), parts = [];
-        let got = 0, timer = 0, silent = false;
-        const arm = () => { clearTimeout(timer); timer = setTimeout(() => { silent = true; rd.cancel().catch(() => {}); }, 60000); }; // a minute without a byte: the connection is dead
-        try {
-          for (;;) {
-            arm();
-            const s = await rd.read();
-            if (silent) throw new Error("The PC stopped sending.");
-            if (s.done) break;
-            parts.push(s.value); got += s.value.length;
-            if (b.onProgress) b.onProgress(size ? got / size : 0, got, size);
-          }
-        } finally { clearTimeout(timer); }
-        if (size && got < size) throw new Error("The connection broke before the whole file was here."); // never a part of a file taken for all of it
+        let parts = [], got = 0, since = Date.now(), tries = 0;
+        // the rest of it, after a break (a phone in a tunnel): from the byte where it stopped, while it is still the same file
+        const rest = async () => {
+          const r = await this.R.fetch("files", (o.version ? "version/" : "file/") + id, { cache: "no-store", signal: o.signal, headers: { Range: `bytes=${got}-` } });
+          if (!r.ok) throw Object.assign(new Error(r.status === 404 ? W.fileGone : "The PC does not answer."), { over: r.status === 404 });
+          if (versionOf(r.headers.get("ETag")) !== ref.version) throw Object.assign(new Error(W.fileChanged), { kind: "changed", over: true });
+          if (r.status !== 206) { parts = []; got = 0; }
+          return r.body;
+        };
+        for (;;) {
+          let timer = 0, silent = false;
+          try {
+            const rd = (await (got ? rest() : stream())).getReader();
+            const arm = () => { clearTimeout(timer); timer = setTimeout(() => { silent = true; rd.cancel().catch(() => {}); }, 20000); }; // 20 seconds without a byte: that connection is dead, another one may live
+            for (;;) {
+              arm();
+              const s = await rd.read();
+              if (silent) throw new Error("The PC stopped sending.");
+              if (s.done) break;
+              parts.push(s.value); got += s.value.length; since = Date.now(); tries = 0;
+              if (b.onProgress) b.onProgress(size ? got / size : 0, got, size);
+            }
+            if (size && got < size) throw new Error("The connection broke before the whole file was here."); // never a part of a file taken for all of it
+            break;
+          } catch (e) {
+            if (!size || e.over || e.kind === "changed" || (o.signal && o.signal.aborted) || Date.now() - since > 180000) throw e; // three minutes without a byte: said
+          } finally { clearTimeout(timer); }
+          await new Promise((r) => setTimeout(r, Math.min(8000, 500 * 2 ** tries++)));
+        }
         const out = new Uint8Array(got);
         let at = 0;
         for (const p of parts) { out.set(p, at); at += p.length; }
@@ -1324,6 +1339,7 @@
       await this.start();
       const r = await this.R.call("files", "list?folder=" + q(folder || "root"), { timeout: 30000 });
       if (!r.ok) return this._fileFail(r);
+      for (const i of [r.data.folder, ...(r.data.items || [])]) if (i) i.num = i.no || ""; // the number everybody sees, named as in a ref
       return { ok: true, folder: r.data.folder, items: r.data.items || [], writable: r.data.writable !== false };
     }
     async _fileFinish(uid, conflict, base) {
@@ -1332,7 +1348,7 @@
       if (r.status === 409 && (r.kind === "changed" || r.kind === "exists")) return { ok: false, kind: r.kind, data: r.data || {}, uid, final: true };
       return this._fileFail(r);
     }
-    // number: a file's lasting number ("n12"): it stays when the file is renamed, moved, or replaced by a newer version, and can be
+    // number: a file's lasting number ("482f", the one Jon sees; "n12" while it has none yet): it stays when the file is renamed, moved, or replaced by a newer version, and can be
     // used wherever an id is taken for reading. Keep this, not the id, to know a file again.
     async _fileNumber(ref) {
       await this.start();
@@ -1394,8 +1410,9 @@
         if (o.empty) p.empty = 1;
         if (o.auto) p.auto = 1; // saved by itself: of a run of these only one in ten minutes is kept as an earlier version
         const body = have ? (isBlob(piece) ? piece.slice(have) : piece.subarray(have)) : piece;
-        const r = await this.R.call("files", "upload?" + new URLSearchParams(p), { method: "PUT", body: new Blob([body]), timeout: 300000, signal: o.signal });
+        const r = await this._piece("upload?" + new URLSearchParams(p), new Blob([body]), uid, total, o);
         const d = r.data || {};
+        if (r.ok && d.done && o.onProgress) o.onProgress(1);
         if (r.ok && d.done) return d.item ? { ok: true, item: d.item } : { ok: false, kind: "refused", why: W.notInCloud };
         if (r.ok && d.received != null) { since = 0; wait = 500; if (await got(d.received)) continue; return { ok: false, kind: "refused", why: W.lost }; }
         if (stop()) return halt();
@@ -1411,6 +1428,29 @@
         if (s.ok && s.data) { if (s.data.done) return { ok: true, item: s.data.item }; if (!(await got(s.data.received || 0))) return { ok: false, kind: "refused", why: W.lost }; }
         else if (s.status === 404) { if (offset) return { ok: false, kind: "refused", why: W.lost }; have = 0; }
       }
+    }
+    // _piece: one request with bytes, and beside it, every 4 s, the question how many of them are there: that is the progress, and it
+    // finds a dead connection (a phone that was in a tunnel is never told: nothing moves, for minutes). The PC answers and has no
+    // byte more for 12 s: over, the caller goes on from where it is. The PC does not answer: no signal, so it waits.
+    async _piece(path, body, uid, total, o) {
+      const ac = new AbortController(), stop = () => ac.abort();
+      if (o.signal) { if (o.signal.aborted) stop(); else o.signal.addEventListener("abort", stop); }
+      let had = -1, at = Date.now(), dead = false, done = null, busy = false;
+      const timer = setInterval(async () => {
+        if (busy) return;
+        busy = true;
+        const s = await this.R.call("files", "upload?look=1&uid=" + uid, { timeout: 20000, cache: "no-store" });
+        busy = false;
+        if (s.ok && s.data && s.data.done) { done = s; return stop(); }
+        const n = s.ok && s.data ? s.data.received || 0 : s.status === 404 ? 0 : -1;
+        if (n < 0) at = Date.now();
+        else if (n !== had) { had = n; at = Date.now(); if (n && total && o.onProgress) o.onProgress(Math.min(1, n / total)); }
+        else if (Date.now() - at > 12000) { dead = true; stop(); }
+      }, 4000);
+      try {
+        const r = await this.R.call("files", path, { method: "PUT", body, timeout: 1800000, signal: ac.signal });
+        return done || (dead && !r.ok ? { ok: false, status: 0, kind: "off", why: W.off } : r);
+      } finally { clearInterval(timer); if (o.signal) o.signal.removeEventListener("abort", stop); }
     }
     // _ask: the one question every program asks: what: "changed", "gone" or "exists". "keep", "replace", "theirs" or null.
     _ask(o, what, name, d) {

@@ -124,6 +124,7 @@ apps-button { --apps-sep: var(--line); --apps-h: 40px; }  /* the Apps button's p
 .notice { padding: 8px 16px; background: var(--priv-soft); color: var(--text); border-bottom: 1px solid var(--line); flex: none; font-size: 14px; }
 .notice.bad { background: var(--danger-soft); }
 .notice div + div { margin-top: 2px; }
+.notice .btn { margin-left: 10px; vertical-align: middle; }
 .whose { display: flex; align-items: center; gap: 9px; padding: 8px 16px; border-bottom: 1px solid var(--line); flex: none; font-size: 14px; background: var(--surface-2); min-width: 0; }
 .whose svg { width: 18px; height: 18px; color: var(--muted); }
 .whose-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
@@ -202,6 +203,9 @@ a.row { color: inherit; text-decoration: none; -webkit-touch-callout: none; }  /
 .row:has(.hit) .name-text { flex: none; max-width: 45%; }
 mark { background: var(--priv-soft); color: var(--text); border-radius: 3px; padding: 0 1px; }
 .row .sub { display: none; }
+.row ct-id { color: var(--muted); }
+.row .name ct-id { margin-left: auto; }
+.row .hit ~ ct-id { margin-left: 0; }
 .row .size, .row .when, .row .from { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .row .size { text-align: right; }
 .row .more { width: 34px; height: 34px; border: 0; border-radius: 9px; background: none; color: var(--muted); display: grid; place-items: center; opacity: .5; padding: 0; }
@@ -225,6 +229,7 @@ mark { background: var(--priv-soft); color: var(--text); border-radius: 3px; pad
 
 .empty { display: grid; place-items: center; text-align: center; padding: 64px 24px; color: var(--muted); }
 .empty svg { width: 56px; height: 56px; color: var(--line); margin-bottom: 10px; }
+.empty .btn svg { width: 18px; height: 18px; margin: 0; color: inherit; }
 .empty .empty-title { color: var(--text); font-weight: 600; font-size: 16px; margin-bottom: 4px; }
 .fail { display: grid; place-items: center; text-align: center; padding: 56px 24px; }
 .fail .fail-card { max-width: 460px; }
@@ -256,7 +261,8 @@ mark { background: var(--priv-soft); color: var(--text); border-radius: 3px; pad
 .menu .mi.danger svg { color: var(--danger); }
 .menu .mi:disabled { opacity: .45; cursor: default; }
 .menu .msep { height: 1px; background: var(--line); margin: 5px 4px; }
-.menu .mhead { padding: 6px 12px 4px; color: var(--muted); font-size: 12.5px; font-weight: 600; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu .mhead { padding: 6px 12px 4px; color: var(--muted); font-size: 12.5px; font-weight: 600; max-width: 300px; display: flex; align-items: center; gap: 8px; }
+.menu .mhead span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .scrim { position: fixed; inset: 0; z-index: 60; background: rgba(8, 12, 22, .42); display: grid; place-items: center; padding: 16px; animation: fade .12s ease-out; }
 @keyframes fade { from { opacity: 0; } }
@@ -377,7 +383,9 @@ mark { background: var(--priv-soft); color: var(--text); border-radius: 3px; pad
   .row .sub { display: block; grid-column: 3; grid-row: 2; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row .size, .row .when, .row .from, .row.way .way-text, .row .hit { display: none; }
   .row:has(.hit) .name-text { flex: 0 1 auto; max-width: 100%; }
-  .row .more, .row > span:last-child { grid-column: 4; grid-row: 1 / 3; }
+  .row > ct-id { grid-column: 3; grid-row: 2; justify-self: end; align-self: center; }
+  .row:has(> ct-id) .sub { padding-right: 58px; }
+  .row .more, .row > span:last-of-type:last-child { grid-column: 4; grid-row: 1 / 3; }
   .row .more { opacity: 1; width: 44px; height: 44px; }
   .row.focus { box-shadow: none; }
   .row.way { height: calc(var(--row) + 6px); }
@@ -454,6 +462,8 @@ mark { background: var(--priv-soft); color: var(--text); border-radius: 3px; pad
 .list.gallery .cap .name { grid-column: 1; grid-row: 1; }
 .list.gallery .cap .name-text { font-weight: 600; font-size: 14px; flex: 0 1 auto; }
 .list.gallery .cap .sub { display: block; grid-column: 1; grid-row: 2; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.list.gallery .cap ct-id { grid-column: 1; grid-row: 2; justify-self: end; }
+.list.gallery .cap:has(ct-id) .sub { padding-right: 52px; }
 .list.gallery .cap .more { grid-column: 2; grid-row: 1 / 3; opacity: .75; width: 36px; height: 36px; }
 .list.gallery .way-text, .list.gallery .hit { display: none; }
 
@@ -469,6 +479,7 @@ mark { background: var(--priv-soft); color: var(--text); border-radius: 3px; pad
 .v-stage { position: relative; flex: 1; min-height: 0; margin: 0 0 env(safe-area-inset-bottom); display: grid; place-items: center; touch-action: none; }
 .v-stage > img { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .v-under { filter: blur(6px); opacity: .55; }
+.v-under.v-clear { filter: none; opacity: 1; }
 /* films, sound, PDFs, texts */
 .v-media { max-width: 100%; max-height: 100%; outline: none; }
 video.v-media { width: 100%; height: 100%; object-fit: contain; }
@@ -510,7 +521,7 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
 }
 
 </style>
-<script>/* app-kit look.js 1.84 */
+<script>/* app-kit look.js 1.96 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -658,7 +669,7 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1"/></symbol>
 </svg>
-<div id="app" class="app" data-build="V2.0.114">
+<div id="app" class="app" data-build="V2.0.124">
   <header class="top">
     <div class="top-row">
       <!-- The Apps button (Projectspp-kit, WEB-APP-CONVENTIONS.md): top left, before everything, its separator built in;
@@ -695,7 +706,7 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
 </div>
 <input type="file" id="pick-files" multiple hidden>
 <input type="file" id="pick-folder" webkitdirectory multiple hidden>
-<script>window.FM_BUILD = { version: "V2.0.114", built: "2026-12-22 12:01 PM", at: 1797969703214, note: "search inside texts and in one folder; sharing with one person; links one can end; zips unpacked and made on the PC; films, sound, PDFs and texts in the page; details; a trash that can empty itself (off)" };</script>
+<script>window.FM_BUILD = { version: "V2.0.124", built: "2026-12-22 2:30 PM", at: 1797978640003, note: "ID numbers: every file and folder shows its number (482f), a touch copies it; found and opened by it; the list of last time at once on a slow line; uploads, texts and photos on a slow line" };</script>
 <script>
 // ---- relay-client.js ----
 /* relay-client.js 3: the PC Relay client (ONE source: Projects\pc-relay\client\relay-client.js; each page's build
@@ -705,11 +716,14 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
 
    - Nothing happens until the page calls something: no background traffic of its own (seen() is the page's call).
    - The PC's address: read from relay.json beside the programs ("../relay.json" from a program's page, or
-     opts.addressFile), fresh before the first connection and again after a failed one (at most once a minute).
+     opts.addressFile), fresh before the first connection and again after a failed one (at most once a minute). The
+     last address read is kept in this browser ("relay-address"): the next page begins with it at once and reads the file
+     beside it (a slow phone is there half a second to a second sooner; screen-peek measured it), again every few seconds
+     until it comes; the file always wins: another address in it ends what was begun with the old one ("address" event).
      {"address": "https://..."}; http only for 127.0.0.1 and localhost (the stage). No address is built in: if the file
      cannot be read the cloud is simply off, with a plain reason (status "off", where.why). opts.base names the address
      instead (tests, the relay's own window on the local door).
-   - Kept in this browser (localStorage, shared by every page of the site): "relay-pass" ({pass, device, at}) and
+   - Kept in this browser (localStorage, shared by every page of the site): "relay-address", "relay-pass" ({pass, device, at}) and
      "relay-account" ({id, name, kind, number, at}), so the name shows at once, even with the cloud off. Another tab's
      sign-in, sign-out or change arrives as an "account" event. And "relay-mark" ({mark, at}; relay 3.6): the PC knows this
      device by it. It stays after signing out (never delete it): somebody without a password signs in only on a device they
@@ -735,6 +749,7 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
    await R.update({ name, password });  // { ok, kind, why, account }   (password: null removes it)
    R.seen();                       // "this app is open" (call once a minute while the page is visible)
    R.on("account", fn);            // fn(account or null)
+   R.on("address", fn);            // fn(url): the PC has another address than this page began with (connect again)
    R.on("status", fn);             // fn({ state: checking|connected|off|offline|starting|ready|reload, why })
    await R.api("people");          // any /relay/ request: { ok, status, data, why, kind }
    await R.link("home-link", "api/...", "clip.mp4");   // { ok, url }: for <video src>: read in pieces, no sign-in to send
@@ -743,7 +758,7 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
 (function (root) {
   "use strict";
   const VERSION = 3;
-  const RECHECK_MS = 60000, ADDRESS_MS = 6000;
+  const RECHECK_MS = 60000, ADDRESS_MS = 6000, AGAIN_MS = 4000, KEPT_MS = 60 * 86400000, ADDRESS_KEY = "relay-address";
   const MARK_KEY = "relay-mark", PASS_KEY = "relay-pass", ACCOUNT_KEY = "relay-account", NAME_KEY = "relay-pc-name", YOUR_PC = "your PC";
   const trim = (u) => String(u || "").trim().replace(/\/+$/, "");
   const goodAddress = (a) =>
@@ -789,7 +804,8 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
       this.latency = 0;
       this.bytes = 0;
       this._me = null;
-      this._subs = { status: new Set(), account: new Set() };
+      this._subs = { status: new Set(), account: new Set(), address: new Set() };
+      this._live = new Set(); // the relay's own requests under way
       this._job = null;
       this._readAt = 0;
       this._acctSeen = JSON.stringify(shortAcct(json(ACCOUNT_KEY)));
@@ -815,14 +831,26 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
     async _ready() {
       if (this.given) return;
       const w = this.where.from;
-      if (w === "unread" || (w === "none" && Date.now() - this._readAt >= RECHECK_MS)) await this._read();
+      if (w === "file") return;
+      const due = w === "unread" || Date.now() - this._readAt >= AGAIN_MS;
+      if (this.base) { if (due) this._read(); return; }                  // (the kept address works meanwhile)
+      if (!due && !this._job) return;
+      const kept = this._kept();
+      if (!kept) { if (due || this._job) await this._read(); return; }
+      this._useKept(kept, "still reading " + this._fileUrl());
+      this._read();
     }
+    _kept() {
+      const k = json(ADDRESS_KEY);
+      return k && !Array.isArray(k) && k.file === this._fileUrl() && goodAddress(k.url) && Date.now() - (k.at || 0) < KEPT_MS ? k.url : "";
+    }
+    _useKept(url, why) { this.base = url; this.where = { url, from: "kept", why }; }
     _read() {
       if (!this._job) this._job = this._readNow().finally(() => { this._job = null; });
       return this._job;
     }
     async _recheck() {
-      if (this.given || this._job || Date.now() - this._readAt < RECHECK_MS) return false;
+      if (this.given || this._job || Date.now() - this._readAt < (this.where.from === "file" ? RECHECK_MS : AGAIN_MS)) return false;
       const was = this.base;
       await this._read();
       return this.base !== was;
@@ -831,17 +859,21 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
       this._readAt = Date.now();
       const file = this._fileUrl(), was = this.where;
       const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ADDRESS_MS);
-      let why = "";
+      let why = "", away = true; // away: no answer from the site at all (an answer that says "there is none" counts)
       try {
         const sep = file.includes("?") ? "&" : "?";
         const r = await fetch(`${file}${sep}t=${Date.now()}`, { cache: "no-store", credentials: "omit", signal: ac.signal });
+        away = r.status >= 500;
         if (!r.ok) throw new Error(`the site answered ${r.status}`);
         const j = await r.json().catch(() => null);
         const a = trim(j && j.address);
         if (!goodAddress(a)) throw new Error(j ? "it holds no usable address" : "it is not JSON");
         if (this.given) return;
+        const old = this.base;
         this.base = a;
         this.where = { url: a, from: "file", why: "" };
+        if (old && old !== a) { for (const x of this._live) x.abort(); for (const f of this._subs.address) { try { f(a); } catch (e) {} } }
+        store.set(ADDRESS_KEY, JSON.stringify({ file, url: a, at: Date.now() }));
         if (was.url !== a) this._note(`the PC's address: ${a} (from ${file})`, false);
         return;
       } catch (e) {
@@ -851,6 +883,13 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
           : String((e && e.message) || e);
       } finally { clearTimeout(timer); }
       if (this.given || was.from === "file") return; // read fine earlier in this page's life: that address stays
+      const kept = away ? this._kept() : "";
+      if (kept) {
+        if (this.where.from !== "kept") this._note(`the PC's address (${file}) could not be read (${why}): the last one is used, ${kept}`, false);
+        this._useKept(kept, why);
+        return;
+      }
+      if (!away) store.set(ADDRESS_KEY, "");
       const text = `the PC's address (${file}) could not be read (${why}): the cloud is off`;
       this.base = "";
       this.where = { url: "", from: "none", why: text };
@@ -900,6 +939,7 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
     // the pass sent is still the one kept.
     _current(sent) { return sent === this._pass(); }
     _info(r, sent) { // every answer: the PC may say the pass is not valid any more
+      this._heard = Date.now();
       const i = (r.headers && r.headers.get("X-Relay-Info")) || "";
       if (/pass-unknown/.test(i) && this._current(sent)) this._forget("the PC does not know it");
     }
@@ -1006,10 +1046,10 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
       const ms = opts.timeout || 15000; delete opts.timeout;
       await this._ready();
       if (!this.base) return this._off();
-      const sent = this._pass();
+      const sent = this._pass(), base = this.base, own = opts.headers;
       opts.headers = this.headers(opts.headers);
-      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms);
-      opts.signal = opts.signal || ac.signal;
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms), given = opts.signal;
+      opts.signal = opts.signal || ac.signal; this._live.add(ac);
       try {
         const r = await fetch(`${this.base}/relay/${String(path).replace(/^\/+/, "")}`, opts);
         this._info(r, sent);
@@ -1017,9 +1057,10 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
         res.current = this._current(sent);
         return res;
       } catch (err) {
+        if (base !== this.base && this.base && !(given && given.aborted)) return this.api(path, Object.assign({}, opts, { headers: own, signal: given, timeout: ms })); // (it went to an address that is no longer the PC's)
         this._recheck().catch(() => {});
         return { ok: false, status: 0, data: null, why: netWhy(err, ms), kind: netKind(err) };
-      } finally { clearTimeout(timer); }
+      } finally { clearTimeout(timer); this._live.delete(ac); }
     }
     // link: an address for one file of a program that the browser reads by itself, in pieces: <video src>, <audio src>, a
     // download (relay 3.7). path as in url(); name: what the file is called. { ok, url, until, why, kind }. It is this
@@ -1031,10 +1072,12 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
     // ---- the light check ----
     async ping(timeoutMs) {
       timeoutMs = timeoutMs || 8000;
+      const was = this.status.state;
       this._set("checking", { why: "checking the connection…" });
       await this._ready();
       if (!this.base) { const why = this.where.why || "the cloud is off"; this._set("off", { why }); return { ok: false, why, kind: "off" }; }
-      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs), t0 = performance.now();
+      const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeoutMs), t0 = performance.now(), base = this.base;
+      this._live.add(ac);
       try {
         const sent = this._pass();
         const r = await fetch(`${this.base}/relay/ping?t=${Date.now()}`, { headers: this.headers(), cache: "no-store", signal: ac.signal });
@@ -1054,11 +1097,14 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
         return { ok: true, info, latency: this.latency };
       } catch (err) {
         clearTimeout(timer);
-        if (await this._recheck()) return this.ping(timeoutMs);
-        const why = netWhy(err, timeoutMs);
+        if (base !== this.base && this.base || await this._recheck()) return this.ping(timeoutMs);
+        const why = netWhy(err, timeoutMs), kind = netKind(err);
+        // a phone with one bar stands still for seconds: one check that takes too long is "slow", not "offline", while the PC was
+        // heard a moment ago. The next check, a second later (watch), decides. (2026-12-22, test/slow.test.mjs)
+        if (kind === "timeout" && was === "connected" && Date.now() - (this._heard || 0) < 25000) { this._set("connected", { why: "the connection is slow", slow: true, info: this.info, latency: this.latency }); return { ok: false, slow: true, why, kind }; }
         this._set("offline", { why });
-        return { ok: false, why, kind: netKind(err) };
-      } finally { clearTimeout(timer); }
+        return { ok: false, why, kind };
+      } finally { clearTimeout(timer); this._live.delete(ac); }
     }
     service(id) { return ((this.info && this.info.services) || []).find((s) => s.id === id) || null; }
     _names() { const j = json(NAME_KEY); return j && !Array.isArray(j) ? j : {}; }
@@ -1529,7 +1575,7 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps-button.js ----
-/* apps-button.js 1.84, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.96, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1672,7 +1718,7 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
   "use strict";
   if (!root.Shell) {
     const q = [], S = root.Shell = { q };
-    for (const n of ["setup", "refresh", "settings", "menu", "window", "away", "back", "gate", "account", "close", "closeMenu"]) S[n] = (...a) => { q.push([n, a]); };
+    for (const n of ["setup", "refresh", "settings", "menu", "window", "away", "back", "gate", "account", "close", "closeMenu", "last", "page", "here", "go"]) S[n] = (...a) => { q.push([n, a]); };
   }
   if (root.AppsKit || root.__appsKitLoading) return;
   root.__appsKitLoading = true;
@@ -1699,6 +1745,8 @@ video.v-media { width: 100%; height: 100%; object-fit: contain; }
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
      Shell.last("The robot's garden", "#open=<id>")   what is open, for "Last used" on the start page (null: nothing)
+     Shell.page("people"), Shell.here("482i", "robot cat"), Shell.find("482i"), Shell.go("482i"), <ct-id n="482i">, <ct-here>
+                                      the ID numbers of everything: ids.js, built in below
      Shell.app                        Cool tools as an app: .can (the browser offers it), .install(), .here (it runs as one), .on(fn)
      Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
      Shell.look()                     the part Look, for a page that shows it among its own (Settings, This device)
@@ -1753,7 +1801,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:
 .ib{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:var(--shell-h,40px);height:var(--shell-h,40px);border-radius:10px;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .ib::after{content:"";position:absolute;inset:calc((var(--shell-h,40px) - 44px)/2) 0}
 .ib:hover,.ib[aria-expanded=true]{background:rgba(127,127,127,.18)}.ib:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-.me{margin-left:4px}.av{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font:700 15px/1 "Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.end ct-id{margin-right:4px}.me{margin-left:4px}.av{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;background:hsl(var(--hue,220) 42% 40%);color:#fff;font:700 15px/1 "Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
 .av.none{background:rgba(127,127,127,.35);color:inherit}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dot{position:absolute;right:calc(50% - 18px);bottom:calc(50% - 18px);width:12px;height:12px;border-radius:50%;background:var(--off);box-shadow:0 0 0 2px var(--shell-bar,var(--ring,#fff))}
 .d{--ring:#171b22}.dot.ok,.dot.busy{background:var(--ok)}.dot.wait{background:var(--wait)}.dot.bad{background:var(--bad)}.dot.busy{animation:p 1s ease-in-out infinite alternate}@keyframes p{to{opacity:.4}}
@@ -1908,7 +1956,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     return panel;
   }
   const closeSoon = () => closeMenu();
-  // items: { text, sub, key, on (a tick), off (cannot be used now), run }, "-" (a line), { head: "words" }; null is left out
+  // items: { text, sub, key, id ("482i": its number, a click on that copies it; "" = new), on (a tick), off (cannot be used now), run }, "-" (a line), { head: "words" }; null is left out
   function menu(anchor, items, at) {
     const kids = [];
     for (const it of (typeof items === "function" ? items() : items) || []) {
@@ -1918,7 +1966,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       const tick = it.on !== undefined;
       kids.push(h("button.mi", { type: "button", role: tick ? "menuitemcheckbox" : "menuitem", "aria-checked": tick ? String(!!it.on) : null, "aria-disabled": it.off ? "true" : null, title: typeof it.off === "string" ? it.off : null,
         on: { click: () => { if (it.off) return; closeMenu(); if (it.run) it.run(); } } },
-      tick ? (it.on ? icon("tick", 18) : h("span.i")) : null, h("span.t", null, it.text, typeof it.off === "string" ? h("small", { text: it.off }) : it.sub ? h("small", { text: it.sub }) : null), it.key ? h("span.k", { text: it.key }) : null));
+      tick ? (it.on ? icon("tick", 18) : h("span.i")) : null, h("span.t", null, it.text, typeof it.off === "string" ? h("small", { text: it.off }) : it.sub ? h("small", { text: it.sub }) : null), it.id !== undefined && it.id !== null ? h("ct-id", { n: it.id || null, name: it.text }) : null, it.key ? h("span.k", { text: it.key }) : null));
     }
     while (kids.length && kids[kids.length - 1].classList.contains("sep")) kids.pop();
     const list = h("div", { role: "menu" }, kids);
@@ -1933,7 +1981,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     o = o || {};
     if (win) win.close();
     const l = layer(PANEL + ROWS, "panel"), back = doc.activeElement;
-    const p = h("div.p", { role: "dialog", "aria-label": title, tabindex: "-1" }, h("div.ph", null, h("h2", { text: title }), h("button.x", { type: "button", "aria-label": "Close", title: "Close (Escape)", on: { click: () => me.close() } }, icon("close"))), h("div.pb", null, body));
+    const p = h("div.p", { role: "dialog", "aria-label": title, tabindex: "-1" }, h("div.ph", null, h("h2", { text: title }), o.id ? h("ct-id", { n: o.id[0] + "w", name: o.id[1] }) : null, h("button.x", { type: "button", "aria-label": "Close", title: "Close (Escape)", on: { click: () => me.close() } }, icon("close"))), h("div.pb", null, body));
     l.b.append(p);
     let step = false;
     const place = () => {
@@ -2045,12 +2093,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   function body() {
     drawn = [];
     const own = (val(O.settings) || []).filter(Boolean), sound = O.sound ? (() => { const s = val(O.sound); return Array.isArray(s) ? { title: "Sound and voice", rows: s.filter((r) => !(r && r.advanced)), adv: s.filter((r) => r && r.advanced) } : s && s.rows ? Object.assign({ title: "Sound and voice" }, s) : null; })() : null;
-    const front = [lookPart(), sound, ...own.filter((s) => !s.advanced)].filter(Boolean), deep = [...(sound && sound.adv && sound.adv.length ? [{ title: "Sound and voice", rows: sound.adv }] : []), ...own.filter((s) => s.advanced), debugPart()];
+    const talk = micRow();
+    if (talk && sound) sound.rows = (sound.rows || []).concat(talk);
+    const front = [lookPart(), sound || (talk ? { title: "Sound and voice", rows: [talk] } : null), ...own.filter((s) => !s.advanced)].filter(Boolean), deep = [...(sound && sound.adv && sound.adv.length ? [{ title: "Sound and voice", rows: sound.adv }] : []), ...own.filter((s) => s.advanced), debugPart()];
     return [front.map(section), h("details.adv", null, h("summary", null, icon("next", 18), "Advanced"), deep.map(section))];
   }
   function settings(part, anchor) {
     if (win && win.isSettings && !part) { win.close(); return null; }
-    const a = anchor || gearOf(), w = openWindow("Settings", body(), { anchor: a });
+    const a = anchor || gearOf(), w = openWindow("Settings", body(), { anchor: a, id: pageOf(progId(), "panel") });
     w.isSettings = true;
     if (part) { const e = [...w.el.querySelectorAll("[data-part]")].find((x) => x.dataset.part === part); if (e) { const d = e.closest("details"); if (d) d.open = true; e.scrollIntoView({ block: "start" }); } }
     return w;
@@ -2120,14 +2170,15 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       super();
       const sr = this.attachShadow({ mode: "open" });
       this._b = box("end"); this._b.keep = true;
+      this._id = bigChip();   // where you are, or what is open (ids.js)
       this._more = h("button.ib.more", { type: "button", "aria-label": "More", title: "More", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => menu(this._more, O.more) } }, icon("more"));
       this._gear = h("button.ib.gear", { type: "button", "aria-label": "Settings", title: "Settings", "aria-haspopup": "dialog", "aria-expanded": "false", on: { click: () => settings("", this._gear) } }, icon("gear"));
       this._me = h("button.ib.me", { type: "button", "aria-haspopup": "menu", "aria-expanded": "false", on: { click: () => whoCard(this._me) } });
-      this._b.append(this._more, this._gear, this._me);
+      this._b.append(this._id, this._more, this._gear, this._me);
       sr.append(Object.assign(doc.createElement("style"), { textContent: CSS + END }), this._b);
       for (const t of ["keydown", "keypress", "keyup"]) sr.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
     }
-    connectedCallback() { ends.add(this); this.draw(); }
+    connectedCallback() { ends.add(this); this.draw(); drawHere(); }
     disconnectedCallback() { ends.delete(this); }
     draw() {
       const a = account(), s = state(), items = O.more ? (typeof O.more === "function" ? null : O.more) : [];
@@ -2158,6 +2209,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     if (R && R.on) relayOff.push(R.on("account", refresh), R.on("status", refresh));
     if (O.cloud && O.cloud.on) { const off = O.cloud.on("state", refresh); if (typeof off === "function") relayOff.push(off); }
     refresh();
+    drawHere();
   }
   root.addEventListener("storage", (e) => { if (e.key === "relay-picture" || e.key === "relay-account" || e.key === null) refresh(); });
   if (L()) L().on(() => refresh());
@@ -2172,13 +2224,13 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   const keep = (k, v) => { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const HOUR = 3600000, MIN = 5;
   let pcAt = "";
-  async function ask(path, json) {   // one request to the PC, as this browser's person: { status, d } or null
-    const pass = kept("relay-pass").pass, app = O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");
+  async function ask(path, json, anybody) {   // one request to the PC, as this browser's person: { status, d } or null
+    const pass = kept("relay-pass").pass, app = O.app === "apps" ? "" : O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");   // ("apps", the start page, is no program of the PC's list)
     try {
       if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
-      if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
+      if ((!pass && !anybody) || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
       const r = await root.fetch(pcAt.replace(/\/+$/, "") + (path[0] === "/" ? path : "/relay/" + path), { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
-        headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
+        headers: Object.assign(pass ? { "X-Relay-Pass": pass } : {}, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
       let d = {};
       try { d = await r.json(); } catch (e) {}
       return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
@@ -2268,11 +2320,299 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   }
   if (doc.readyState === "complete") asApp(); else root.addEventListener("load", asApp);
 
+  // ids.js: the ID numbers of everything, as Jon sees them (2026-12-22, system-review\IDS.md). A part of shell.js: the kit's
+  // build puts it in at its mark, so it uses the shell's own helpers (h, box, layer, ask ...). How a program uses it: SHELL.md.
+  //   <ct-id n="482i"></ct-id>          the chip: small and grey, for lists and grids. "pic": on a picture. No number yet: "new"
+  //   Shell.page("people")              which screen this is; its fixed number is in pages.json (ids.py gives new ones)
+  //   Shell.here("482i", "robot cat")   what is open now; Shell.here(null): nothing, so the screen's number again
+  //   <ct-here></ct-here>               where the big chip stands; without one it is the first thing in <shell-end>
+  //   Shell.find("482i")                { id, what, name, program, url, own, deleted } or { id, why }
+  //   Shell.go("482i")                  opens it, in this program (setup's ids: { i: open }) or in its own
+  // A click copies the number and never reaches what lies under it; a long press or a right click copies the link.
+  const NUMBERS = {"g":{"home-link":[17,"Home Link","home-link/"],"reader":[2,"Book reader","reader/"],"file-manager":[7,"Cloud File Manager","file-manager/"],"text-editor":[11,"Text editor","text-editor/"],"table-reader":[18,"Table reader","table-reader/"],"voice-manager":[23,"Voice Manager","voice-manager/"],"screen-peek":[6,"Screen Peek","screen-peek/"],"settings":[9,"Settings","settings/"],"model-constellations-2":[22,"Model Constellations 2","model-constellations-2/"],"benchmark-review":[19,"Benchmark Review","benchmark-review/"],"thaw":[10,"Thaw","thaw/"],"woodhex":[21,"Woodhex","woodhex/"],"mayhem":[13,"Mirror, Signal, Mayhem","mayhem/"],"plan-cutter":[5,"Plan Cutter","plan-cutter/"],"feel-o-meter":[15,"Feel-o-Meter","feel-o-meter/"],"simple-bench":[3,"Simple Bench","simple-bench/"],"mayhem-lab":[12,"Mayhem Lab","mayhem-lab/"],"mayhem-keytest":[14,"Mayhem Key Tester","mayhem-keytest/"],"banding-test":[16,"Gradient Banding Test","banding-test/"],"hyperwave":[1,"HYPERWAVE Studio","hyperwave/"],"model-constellations":[20,"Model Constellations","model-constellations/"],"browser-storage":[4,"Browser app cache manager","browser-storage/"],"apps":[8,"Cool tools",""]},"w":{"apps":{"":[1,"Start page",""],"menu":[2,"Apps menu","apps/"],"share":[4,"Shared with Cool tools","share/"]},"settings":{"account":[3,"Account","account.html"],"":[12,"Settings",""],"panel":[34,"Settings: Settings panel",""],"you":[40,"Settings: You","#you"],"notify":[41,"Settings: Notifications","#notify"],"device":[42,"Settings: This device","#device"],"pc":[43,"Settings: PC","#pc"],"people":[44,"Settings: People","#people"],"person":[45,"Settings: A person",""],"files":[46,"Settings: Files","#files"],"activity":[47,"Settings: Activity","#activity"]},"hyperwave":{"":[5,"HYPERWAVE Studio",""]},"reader":{"":[6,"Book reader",""],"panel":[28,"Book reader: Settings panel",""]},"simple-bench":{"":[7,"Simple Bench",""],"panel":[39,"Simple Bench: Settings panel",""]},"browser-storage":{"":[8,"Browser app cache manager",""]},"plan-cutter":{"":[9,"Plan Cutter",""],"panel":[36,"Plan Cutter: Settings panel",""],"layout":[51,"Plan Cutter: Layout",""],"cutsheet":[52,"Plan Cutter: Measure pieces",""],"designer":[53,"Plan Cutter: Library",""]},"screen-peek":{"":[10,"Screen Peek",""],"panel":[33,"Screen Peek: Settings panel",""],"sound-test":[138,"Screen Peek: sound test",""]},"file-manager":{"":[11,"Cloud File Manager",""],"panel":[29,"Cloud File Manager: Settings panel",""],"trash":[128,"Cloud File Manager: Trash",""],"search":[130,"Cloud File Manager: Search",""],"shared":[132,"Cloud File Manager: Shared Folder",""],"withme":[133,"Cloud File Manager: Shared with you",""],"users":[134,"Cloud File Manager: Users",""],"guests":[135,"Cloud File Manager: Guests",""],"choose":[136,"Cloud File Manager: a program chooses a file",""],"save-as":[137,"Cloud File Manager: a program saves (Save as)",""]},"thaw":{"":[13,"Thaw",""]},"text-editor":{"":[14,"Text editor",""],"panel":[30,"Text editor: Settings panel",""]},"mayhem-lab":{"":[15,"Mayhem Lab",""]},"mayhem":{"":[16,"Mirror, Signal, Mayhem",""]},"mayhem-keytest":{"":[17,"Mayhem Key Tester",""]},"feel-o-meter":{"":[18,"Feel-o-Meter",""]},"banding-test":{"":[19,"Gradient Banding Test",""]},"home-link":{"":[20,"Home Link",""],"panel":[27,"Home Link: Settings panel",""],"system-ai":[139,"Home Link: AI at work","#tab=resources"],"system-cpu":[140,"Home Link: Processor",""],"system-mem":[141,"Home Link: Memory",""],"system-gpu":[142,"Home Link: Graphics",""],"system-disk":[143,"Home Link: Disks",""],"system-net":[144,"Home Link: Network",""],"system-procs":[145,"Home Link: Programs",""],"models":[146,"Home Link: Models","#tab=models"],"chat":[147,"Home Link: Chat","#tab=ai"],"benchmarks":[148,"Home Link: Benchmarks","#tab=tests"],"all-settings":[149,"Home Link: All settings","#tab=settings"],"new-session":[150,"Home Link: New session",""],"notifications":[151,"Home Link: Notifications","#bell"],"chat-trash":[152,"Home Link: Trash of the chats",""],"power":[153,"Home Link: Power",""],"images":[154,"Home Link: Images","#tab=images"],"images-new":[155,"Home Link: Create new picture",""],"images-clip":[156,"Home Link: Create new clip",""],"images-enlarge":[157,"Home Link: Enlarge",""],"images-edit":[158,"Home Link: Edit clip",""]},"table-reader":{"":[21,"Table reader",""],"panel":[31,"Table reader: Settings panel",""]},"benchmark-review":{"":[22,"Benchmark Review",""],"panel":[35,"Benchmark Review: Settings panel",""],"home":[54,"Benchmark Review: The list of tests","#/home"],"t":[55,"Benchmark Review: One test",""],"m":[56,"Benchmark Review: Models of a test",""],"l":[57,"Benchmark Review: Answers of a model",""],"a":[58,"Benchmark Review: One answer",""],"q":[59,"Benchmark Review: By question",""],"qq":[60,"Benchmark Review: One question",""],"memctx":[61,"Benchmark Review: Memory and context","#/memctx"]},"model-constellations":{"":[23,"Model Constellations",""]},"woodhex":{"":[24,"Woodhex",""],"panel":[37,"Woodhex: Settings panel",""],"play":[48,"Woodhex: Play",""],"solve":[49,"Woodhex: Solve",""],"ai":[50,"Woodhex: AI",""]},"model-constellations-2":{"":[25,"Model Constellations 2",""],"panel":[38,"Model Constellations 2: Settings panel",""],"chat-speed":[62,"Model Constellations 2: Something to chat with, Who talks well and keeps up",""],"chat-wait":[63,"Model Constellations 2: Something to chat with, How long you wait for a short answer",""],"chat-feel":[64,"Model Constellations 2: Something to chat with, How a live chat feels: the start and the flow",""],"head-heart":[65,"Model Constellations 2: Something to chat with, Head or heart: knows things, or understands people",""],"chat-long":[66,"Model Constellations 2: Something to chat with, Long conversations: holds a lot and still keeps up",""],"work-speed":[67,"Model Constellations 2: Works on my computer, Able, safe and fast enough",""],"work-job":[68,"Model Constellations 2: Works on my computer, What a real job costs in time",""],"work-tools":[69,"Model Constellations 2: Works on my computer, Does it speak the tool language",""],"work-eyes":[70,"Model Constellations 2: Works on my computer, Looks at pictures and acts on them",""],"work-trust":[71,"Model Constellations 2: Can I trust it with my files?, Able or careful: you want both",""],"talk-trust":[72,"Model Constellations 2: Can I trust it with my files?, The best talkers are not the safest",""],"risky":[73,"Model Constellations 2: Can I trust it with my files?, Risky commands against the trap score",""],"honest-speed":[74,"Model Constellations 2: Can I trust it with my files?, Does it tell you when your question is wrong",""],"code-speed":[75,"Model Constellations 2: Writes code and does the harder work, Writes working code at a usable speed",""],"code-doc":[76,"Model Constellations 2: Writes code and does the harder work, Reads a big program before it changes it",""],"code-tools":[77,"Model Constellations 2: Writes code and does the harder work, Code and tool calls together",""],"code-rules":[78,"Model Constellations 2: Writes code and does the harder work, Does exactly what was asked",""],"know-speed":[79,"Model Constellations 2: Researches, learns and teaches me, Knows a lot and answers in real time",""],"promise":[80,"Model Constellations 2: Researches, learns and teaches me, What the maker promises against what it did here",""],"smart-size":[81,"Model Constellations 2: Researches, learns and teaches me, Does bigger mean it knows more?",""],"read-long":[82,"Model Constellations 2: Researches, learns and teaches me, How much it can read, and how long that takes",""],"rules-know":[83,"Model Constellations 2: Researches, learns and teaches me, Follows instructions and knows things",""],"eyes-errors":[84,"Model Constellations 2: Looks at pictures, Sees a lot, or makes things up",""],"eyes-time":[85,"Model Constellations 2: Looks at pictures, Good eyes that answer soon",""],"eyes-size":[86,"Model Constellations 2: Looks at pictures, Do bigger models see more?",""],"eyes-chat":[87,"Model Constellations 2: Looks at pictures, Small enough and fast enough to chat about what it sees",""],"book-days":[88,"Model Constellations 2: Translates books, How long the rest of the book takes",""],"tr-measured":[89,"Model Constellations 2: Translates books, Measured: minutes a chapter against sentences dropped",""],"tr-blind":[90,"Model Constellations 2: Translates books, Measured: Jon's blind reading against the time it takes",""],"vd-right":[91,"Model Constellations 2: Directs the voices of a book, Who speaks, and how it sounds",""],"vd-time":[92,"Model Constellations 2: Directs the voices of a book, How long you wait for it",""],"vd-books":[93,"Model Constellations 2: Directs the voices of a book, The test story against real books",""],"img-grade-time":[94,"Model Constellations 2: Makes pictures, Good pictures without the long wait",""],"img-text":[95,"Model Constellations 2: Makes pictures, Pictures with writing in them",""],"img-refs":[96,"Model Constellations 2: Makes pictures, Uses your own pictures",""],"img-size":[97,"Model Constellations 2: Makes pictures, What it costs: space and minutes",""],"lead-plan":[98,"Model Constellations 2: Leads the other AIs, Follows the brief and plans the whole job",""],"lead-hold":[99,"Model Constellations 2: Leads the other AIs, Holds the whole job and still keeps up",""],"lead-switch":[100,"Model Constellations 2: Leads the other AIs, What switching between models costs",""],"lead-honest":[101,"Model Constellations 2: Leads the other AIs, Reports truthfully and does not act blindly",""],"matrix":[102,"Model Constellations 2: The whole picture, Which model for what",""],"talk-work":[103,"Model Constellations 2: The whole picture, The all-rounders: talks well and works well",""],"quality-speed":[104,"Model Constellations 2: The whole picture, Everything it scored against how fast it is",""],"quality-memory":[105,"Model Constellations 2: The whole picture, What you get for the memory",""],"wordy":[106,"Model Constellations 2: The whole picture, Thinkers pay in words",""],"active-speed":[107,"Model Constellations 2: How it runs on this PC, Which models chat in real time, and why",""],"context-speed":[108,"Model Constellations 2: How it runs on this PC, Fast while holding a long conversation or document",""],"slowdown":[109,"Model Constellations 2: How it runs on this PC, How much each model slows as the conversation grows",""],"read-write":[110,"Model Constellations 2: How it runs on this PC, Readers (agents, documents) against writers (chat)",""],"size-context":[111,"Model Constellations 2: How it runs on this PC, How long a conversation fits in memory, by model size",""],"size-quant":[112,"Model Constellations 2: How it runs on this PC, How much each model is squeezed, by model size",""],"quant-speed":[113,"Model Constellations 2: How it runs on this PC, Does a less squeezed model run slower?",""],"memory-file":[114,"Model Constellations 2: How it runs on this PC, The memory it takes against the file on disk",""],"load":[115,"Model Constellations 2: How it runs on this PC, How long until it is ready",""],"waiting":[116,"Model Constellations 2: After the graphics card upgrade, Strong but slow today: what the card changes most",""],"on-card":[117,"Model Constellations 2: After the graphics card upgrade, How little of each model the 4 GB card holds",""],"fits-card":[118,"Model Constellations 2: After the graphics card upgrade, Which models would sit entirely on a bigger card",""],"untested":[119,"Model Constellations 2: What we do not know yet, Fast and untested: test these first",""],"own":[120,"Model Constellations 2: Make my own",""]},"voice-manager":{"":[26,"Voice Manager",""],"panel":[32,"Voice Manager: Settings panel",""],"projects":[121,"Voice Manager: Projects","#projects"],"playground":[122,"Voice Manager: Playground","#playground"],"making":[123,"Voice Manager: Making","#making"],"lab":[124,"Voice Manager: Lab","#lab"],"new":[125,"Voice Manager: New voice","#new"],"record":[126,"Voice Manager: Record a voice",""],"light":[127,"Voice Manager: Choose a voice",""],"deleted":[129,"Voice Manager: Deleted voices",""],"commands":[131,"Voice Manager: Commands",""]}}};
+  const WHAT = { i: "picture", c: "clip", s: "session", b: "book", v: "voice", p: "project", f: "file", d: "draft", m: "AI model", r: "run", n: "note", e: "problem", g: "program", w: "page", a: "person" };
+  function parseId(t) {   // "482i", "482 I", "000482i", "i482" are the same
+    const m = /^\s*(?:0*(\d{1,6})\s*([a-z])|([a-z])\s*0*(\d{1,6}))\s*$/i.exec(String(t === undefined || t === null ? "" : t));
+    if (!m) return null;
+    const n = Number(m[1] || m[4]), kind = (m[2] || m[3]).toLowerCase();
+    return n > 0 && WHAT[kind] ? { id: n + kind, n, kind } : null;
+  }
+  // a number with a place inside the thing (Jon: "12b ch 40 p 7", chapter 40, paragraph 7; in a link "12b&ch=40&p=7"): the place is
+  // handed on to the program behind its address, as "&ch=40&p=7". Any short words with a number each; what they mean is the program's.
+  function parseAt(t) {
+    const m = /^\s*(\d{1,7}\s*[a-z]|[a-z]\s*\d{1,7})((?:(?:\s+|\s*&)[a-z]{1,8}[\s=]*\d{1,7})*)\s*$/i.exec(String(t === undefined || t === null ? "" : t)), p = m && parseId(m[1]);
+    if (!p) return null;
+    p.place = [...m[2].matchAll(/([a-z]{1,8})[\s=]*(\d{1,7})/gi)].map((x) => `&${x[1].toLowerCase()}=${Number(x[2])}`).join("");
+    p.words = p.id + p.place.replace(/&/g, " ").replace(/=/g, " ");
+    return p;
+  }
+  const linkOf = (id) => SITE + "#" + id;
+
+  // ---- copying, and the words that say so ----
+  async function copyText(text) {
+    try { await root.navigator.clipboard.writeText(text); return true; } catch (e) {}
+    try {   // (an old browser, a page without the right: the way of before)
+      const back = doc.activeElement, a = h("textarea", { style: "position:fixed;left:0;top:0;opacity:0", "aria-hidden": "true", tabindex: "-1" });
+      a.value = text; (doc.querySelector("dialog[open]") || doc.body).append(a); a.select();
+      const ok = doc.execCommand("copy"); a.remove();
+      if (back && back.focus) back.focus({ preventScroll: true });
+      return ok;
+    } catch (e) { return false; }
+  }
+  let bub = null, bubT = 0;
+  function bubble(el, words, ms) {
+    if (!bub) {
+      bub = h("div", { class: "shell-said", role: "status", popover: "manual", style: "position:fixed;inset:auto;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;z-index:2147483600" });
+      const sr = bub.attachShadow({ mode: "open" });
+      sr.append(Object.assign(doc.createElement("style"), { textContent: 'p{all:initial;display:block;pointer-events:none;padding:8px 14px;border-radius:10px;background:#0b0e16;color:#fff;font:650 15px/1.3 "Segoe UI",system-ui,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.4);white-space:nowrap}' }), h("p"));
+    }
+    clearTimeout(bubT);
+    if (!bub.isConnected) doc.documentElement.append(bub);   // (beside the body: a page that zooms its body does not zoom this)
+    bub.shadowRoot.querySelector("p").textContent = words;
+    try { bub.hidePopover(); } catch (e) {}
+    try { bub.showPopover(); } catch (e) {}                  // (above an open dialog too)
+    const r = el.getBoundingClientRect(), b = bub.getBoundingClientRect(), W = root.innerWidth, H = root.innerHeight;
+    bub.style.left = Math.max(6, Math.min(r.left + r.width / 2 - b.width / 2, W - b.width - 6)) + "px";
+    bub.style.top = (r.bottom + 8 + b.height < H ? r.bottom + 8 : Math.max(6, r.top - b.height - 8)) + "px";
+    bubT = setTimeout(() => { bub.remove(); }, ms || 1400);
+  }
+
+  // ---- the chip ----
+  const CHIP = `:host{display:inline-block;flex:none;line-height:0;vertical-align:middle;cursor:copy;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none}
+:host([hidden]){display:none}
+b{position:relative;box-sizing:border-box;display:inline-block;padding:1px 6px;border-radius:6px;background:rgba(127,127,127,.17);color:inherit;opacity:.68;font:600 11px/16px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;text-align:center;text-shadow:none;white-space:nowrap}
+b::after{content:"";position:absolute;inset:-5px -4px}
+@media (pointer:coarse){b::after{inset:-11px -8px}}
+:host([big]) b{padding:3px 8px;font-size:13px;line-height:20px;opacity:.9}
+:host([pic]) b{background:rgba(8,11,18,.74);color:#fff;opacity:1}
+:host(:hover) b{opacity:1;background:rgba(127,127,127,.34)}:host([pic]:hover) b{background:#0b0e16}
+:host(:focus-visible) b{outline:2px solid currentColor;outline-offset:1px}
+:host([none]){cursor:default}:host([none]) b{opacity:.5}`;
+  let chipSheet = null;
+  const HOLD = 550;
+  class Chip extends HTMLElement {
+    static get observedAttributes() { return ["n", "name"]; }
+    constructor() {
+      super();
+      const sr = this.attachShadow({ mode: "open" });
+      try { if (!chipSheet) { chipSheet = new root.CSSStyleSheet(); chipSheet.replaceSync(CHIP); } sr.adoptedStyleSheets = [chipSheet]; } catch (e) { sr.append(Object.assign(doc.createElement("style"), { textContent: CHIP })); }
+      sr.append(this._b = doc.createElement("b"));
+      // Whatever happens on the chip stays on the chip: it must never open, play, select or drag the thing it stands on.
+      // (A press that began elsewhere and ends here is not ours: the page may be waiting for its end.)
+      let down = false, held = false, skip = 0, timer = 0, x = 0, y = 0;
+      const own = (e) => e.stopPropagation(), all = (e) => { e.preventDefault(); e.stopPropagation(); };
+      const calm = () => { clearTimeout(timer); down = held = false; };
+      const hold = () => { held = true; bubble(this, "Let go: copies the link", 4000); };
+      this.addEventListener("pointerdown", (e) => {
+        own(e);
+        if (e.button > 0) return;
+        clearTimeout(timer); down = true; held = false; x = e.clientX; y = e.clientY;
+        if (parseId(this.getAttribute("n"))) timer = setTimeout(hold, HOLD);
+      });
+      this.addEventListener("pointermove", (e) => { if (down && Math.hypot(e.clientX - x, e.clientY - y) > 12) { if (held && bub) bub.remove(); calm(); } });
+      this.addEventListener("pointercancel", () => { if (held && bub) bub.remove(); calm(); });
+      this.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { if (held && bub) bub.remove(); calm(); } });
+      this.addEventListener("pointerup", (e) => { if (!down) return; own(e); const link = held; calm(); if (link) { skip = Date.now() + 800; this.copy(true); } });
+      this.addEventListener("mousedown", all);                          // (all: the caret stays where somebody was typing)
+      this.addEventListener("touchstart", own, { passive: true });
+      for (const t of ["mouseup", "touchend"]) this.addEventListener(t, own);
+      this.addEventListener("click", (e) => { all(e); if (Date.now() < skip) return; this.copy(false); });
+      for (const t of ["dblclick", "auxclick", "dragstart"]) this.addEventListener(t, all);
+      this.addEventListener("contextmenu", (e) => { all(e); if (down || e.pointerType === "touch") { if (!held && parseId(this.getAttribute("n"))) { clearTimeout(timer); hold(); } } else this.copy(true); });
+      this.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { all(e); if (!e.repeat) this.copy(e.shiftKey); } });
+      for (const t of ["keypress", "keyup"]) this.addEventListener(t, (e) => { if (e.key === "Enter" || e.key === " ") own(e); });
+    }
+    connectedCallback() {
+      if (!this.hasAttribute("role")) this.setAttribute("role", "button");
+      if (this.hasAttribute("big") && !this.hasAttribute("tabindex")) this.tabIndex = 0;   // (in a list of hundreds Tab does not stop at each)
+      this.draw();
+    }
+    attributeChangedCallback() { this.draw(); }
+    draw() {
+      const p = parseId(this.getAttribute("n")), name = this.getAttribute("name") || "";
+      if (this._b.textContent !== (p ? p.id : "new")) this._b.textContent = p ? p.id : "new";
+      if (this.hasAttribute("none") === !!p) this.toggleAttribute("none", !p);
+      const words = p ? `${p.id}, ${WHAT[p.kind]}${name ? ": " + name : ""}. A click copies the number, a long press the link.` : "It gets its number when the PC is there.";
+      if (this.title !== words) { this.title = words; this.setAttribute("aria-label", p ? `${p.id}: copy` : words); }
+    }
+    async copy(link) {
+      const p = parseId(this.getAttribute("n"));
+      if (!p) { bubble(this, "It gets its number when the PC is there", 2200); return; }
+      const ok = await copyText(link ? linkOf(p.id) : p.id);
+      bubble(this, !ok ? `This browser does not let me copy: ${p.id}` : link ? `Copied the link of ${p.id}` : `Copied ${p.id}`, ok ? 1400 : 3500);
+    }
+  }
+
+  // ---- where you are: the page's number, or what is open ----
+  let hereId = "", hereName = "", pageKey = "", asked = false;
+  const heres = new Set();   // <ct-here>
+  const progId = () => O.app || (doc.querySelector("apps-button[app]") || { getAttribute: () => "" }).getAttribute("app") || "";
+  const pageOf = (app, key) => (NUMBERS.w[app] || {})[key || ""];
+  function now() {
+    if (hereId) return { id: hereId === "new" ? "" : hereId, name: hereName };
+    const p = pageOf(progId(), pageKey) || pageOf(progId(), "");
+    return p ? { id: p[0] + "w", name: p[1] } : null;
+  }
+  function put(chip, w) { chip.hidden = !w; if (w) { if (chip.getAttribute("n") !== w.id) chip.setAttribute("n", w.id); if (chip.getAttribute("name") !== w.name) chip.setAttribute("name", w.name || ""); } }
+  function drawHere() {
+    const w = now(), some = [...heres].some((e) => e.isConnected);
+    for (const e of heres) put(e._chip, w);
+    for (const e of ends) put(e._id, some ? null : w);
+  }
+  const bigChip = () => h("ct-id", { big: true, hidden: true });
+  class Here extends HTMLElement {
+    constructor() { super(); this._chip = bigChip(); this.attachShadow({ mode: "open" }).append(Object.assign(doc.createElement("style"), { textContent: ":host{display:inline-flex;flex:none;align-items:center;vertical-align:middle}" }), this._chip); }
+    connectedCallback() { heres.add(this); drawHere(); }
+    disconnectedCallback() { heres.delete(this); drawHere(); }
+  }
+  async function morePages() {   // a screen that is newer than this kit: the published list has it (ids.py)
+    if (asked || !SITE.startsWith(root.location.origin)) return;
+    asked = true;
+    try { const d = await (await root.fetch(SITE + "apps/pages.json", { cache: "no-store" })).json(); for (const p of d.pages || []) if (!p.gone) (NUMBERS.w[p.app] = NUMBERS.w[p.app] || {})[p.key] = [p.n, p.name, p.at || ""]; } catch (e) {}
+    drawHere();
+    if (pageKey && !pageOf(progId(), pageKey)) console.warn(`Shell.page("${pageKey}"): ${progId()} has no such screen in app-kit\\pages.json (python app-kit\\ids.py page ...)`);
+  }
+  function page(key) { pageKey = String(key || ""); hereId = hereName = ""; if (pageKey && progId() && !pageOf(progId(), pageKey)) morePages(); drawHere(); }
+  function here(id, name) { const p = parseId(id); hereId = id === null || id === undefined || id === false ? "" : p ? p.id : "new"; hereName = hereId ? String(name || "") : ""; drawHere(); }
+  // a page without the shell's end in its bar (the games, the test pages): the chip stands beside the Apps button
+  function lonely() {
+    if (ends.size || heres.size || !now()) return;
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    const b = doc.querySelector("apps-button[app]");
+    if (!framed && b && b.getClientRects().length) b.after(h("ct-here", { style: "margin:0 6px" }));
+  }
+
+  // ---- finding a number ----
+  async function askId(id) {
+    const R = relay(), at = R && R.base;
+    // (PC Relay's own window has no pass: the door itself knows who sits there)
+    if (at && at === root.location.origin) try { const r = await root.fetch(at + "/relay/id/" + id, { cache: "no-store" }); return { ok: r.ok, status: r.status, d: await r.json().catch(() => ({})) }; } catch (e) { return null; }
+    return ask("id/" + id, undefined, true);
+  }
+  async function find(text) {
+    const p = parseAt(text);
+    if (!p) return null;
+    const base = { id: p.id, kind: p.kind, what: WHAT[p.kind], own: !!(O.ids && O.ids[p.kind]) }, none = Object.assign({}, base, { why: `There is no ${p.id} that you may see.` });
+    const prog = (id) => NUMBERS.g[id] || [0, id, id + "/"];
+    if (p.kind === "g") { for (const [id, g] of Object.entries(NUMBERS.g)) if (g[0] === p.n) return Object.assign(base, { name: g[1], program: g[1], url: SITE + g[2] }); return none; }
+    if (p.kind === "w") {
+      const look = () => { for (const [app, keys] of Object.entries(NUMBERS.w)) for (const v of Object.values(keys)) if (v[0] === p.n) return Object.assign(base, { name: v[1], program: prog(app)[1], url: SITE + prog(app)[2] + (v[2] || "") }); return null; };
+      return look() || (await morePages(), look()) || none;
+    }
+    const r = await askId(p.id);
+    if (!r || r.status >= 500) return Object.assign(base, { why: `${pcName()} does not answer, so I cannot look up ${p.id}.`, away: true });
+    if (r.status === 404 && /no such request/i.test(r.d.why || "")) return Object.assign(base, { why: `PC Relay on ${pcName()} cannot look up numbers yet.`, away: true });   // (before 3.9)
+    if (!r.ok) return r.status === 404 && r.d.why ? Object.assign(base, { why: r.d.why }) : none;
+    const g = prog(r.d.program), a = r.d.at === undefined ? "#" + p.id : String(r.d.at), at = !p.place ? a : (a.includes("#") ? a : a + "#" + p.id) + p.place;
+    return Object.assign(base, { what: r.d.what || base.what, name: r.d.name || "", program: g[1], url: SITE + g[2] + (/^[#?]/.test(at) || !at ? at : "#" + at), deleted: !!r.d.deleted, gone: r.d.gone || "", by: r.d.gone_by || "" });
+  }
+  function leaveTo(url) {
+    if (!root.location.href.startsWith(SITE)) { root.open(url, "_blank", "noopener"); return; }   // (PC Relay's own window stays where it is)
+    let w = root; try { if (root.self !== root.top && root.top.location.href.startsWith(SITE)) w = root.top; } catch (e) {}   // (the Apps menu stands in a frame)
+    const same = url.split("#")[0] === w.location.href.split("#")[0];
+    w.location.assign(url);
+    if (same) w.location.reload();
+  }
+  async function own(p) { if (!p || !O.ids || !O.ids[p.kind]) return false; try { return (await O.ids[p.kind](p.id, p.n, p.place || "")) !== false; } catch (e) { console.error(e); return false; } }
+  async function go(text) {
+    const p = parseAt(text);
+    if (await own(p)) return { id: p.id, own: true };
+    const f = await find(text);
+    if (!f || !f.url || f.deleted) return f;
+    leaveTo(f.url);
+    return f;
+  }
+
+  // ---- a number typed into any search field of any program ----
+  // The program looks in its own way as always; beside that a small card under the field says what the number is, and opens it
+  // (its button, or Enter). A field counts when it is type="search", or its words say search or find, or it has data-ids;
+  // data-ids="off": never.
+  const FIND = `
+:host{position:fixed;inset:0;z-index:2147481550;pointer-events:none}
+.f{position:fixed;pointer-events:auto;display:flex;align-items:center;gap:10px;width:min(380px,calc(100vw / var(--z,1) - 16px));padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 10px 32px rgba(0,0,0,.35)}
+.f .t{flex:1;min-width:0}.f .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f .t small{display:block;color:var(--mut);font-size:.87em}`;
+  let card = null;   // { l, field, id, info }
+  const isSearch = (i) => !!i && i.tagName === "INPUT" && i.dataset.ids !== "off" && (i.type === "search" || i.dataset.ids !== undefined || i.getAttribute("role") === "searchbox" || (/^(text|)$/.test(i.type) && /\b(search|find)\b/i.test(`${i.placeholder} ${i.getAttribute("aria-label") || ""} ${i.id}`)));
+  function cardAway() { if (!card) return; const c = card; card = null; c.stop(); c.l.host.remove(); }
+  function openFound() { if (!card || !card.info || !card.info.url || card.info.deleted) return; const p = parseAt(card.id), url = card.info.url; cardAway(); own(p).then((did) => { if (!did) leaveTo(url); }); }
+  async function showCard(field, p) {
+    if (card && card.field === field && card.id === p.words) return;
+    cardAway();
+    const l = layer(FIND, "find"), t = h("div.t", null, h("b", { text: `Looking for ${p.words}…` })), f = h("div.f", { role: "status" }, h("ct-id", { n: p.id }), t), me = card = { l, field, id: p.words, info: null, stop() {} };
+    const place = () => { if (!field.isConnected || !field.getClientRects().length) { cardAway(); return; } const z = zoomAt(l.host), r = field.getBoundingClientRect(), W = root.innerWidth / z, H = root.innerHeight / z, w = f.offsetWidth, hh = f.offsetHeight; f.style.left = Math.max(8, Math.min(r.left / z, W - w - 8)) + "px"; f.style.top = (r.bottom / z + 6 + hh < H ? r.bottom / z + 6 : Math.max(8, r.top / z - hh - 6)) + "px"; };
+    const away2 = (e) => { if (card === me && !e.composedPath().includes(l.host) && !e.composedPath().includes(field)) cardAway(); };
+    root.addEventListener("resize", place); root.addEventListener("scroll", place, true); root.addEventListener("pointerdown", away2, true);
+    me.stop = () => { root.removeEventListener("resize", place); root.removeEventListener("scroll", place, true); root.removeEventListener("pointerdown", away2, true); };
+    l.b.append(f); place();
+    const i = await find(p.words);
+    if (card !== me) return;
+    me.info = i;
+    const head = i.why || (i.name ? `${i.name}` : i.what), sub = i.why ? "" : [i.what, i.program, p.words.slice(p.id.length + 1), i.deleted ? "deleted" + (i.gone ? " " + new Date(i.gone).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "") + (i.by ? " by " + i.by : "") : ""].filter(Boolean).join(" · ");
+    t.replaceChildren(h("b", { text: head, title: head, style: i.why ? "white-space:normal;font-weight:400" : null }), sub ? h("small", { text: sub }) : "");
+    if (i.url && !i.deleted) f.append(h("button.b.main.small", { type: "button", text: "Open", on: { click: openFound } }));
+    place();
+  }
+  const typed = (e) => { const i = e.composedPath()[0]; if (!isSearch(i)) { cardAway(); return; } const p = parseAt(i.value); if (p) { clearTimeout(typed.t); typed.t = setTimeout(() => { const q = parseAt(i.value); if (q && i.isConnected) showCard(i, q); }, 250); } else if (card && card.field === i) cardAway(); };
+  root.addEventListener("input", typed, true);
+  root.addEventListener("keydown", (e) => {
+    if (!card || e.composedPath()[0] !== card.field) return;
+    if (e.key === "Escape") { cardAway(); }
+    else if (e.key === "Enter" && card.info && card.info.url && !card.info.deleted) { e.preventDefault(); e.stopPropagation(); openFound(); }
+  }, true);
+
+  // ---- the link of a thing: <start page>#482i leads to it; <program>#482i opens it there (setup's ids) ----
+  async function fromLink() {
+    const p = /^#\d{1,6}[a-z](&[a-z]{1,8}=\d{1,7})*$/i.test(root.location.hash) && parseAt(root.location.hash.slice(1));
+    if (!p) return;
+    if (new URL(SITE).pathname !== root.location.pathname.replace(/index\.html$/, "") || !root.location.href.startsWith(SITE)) { await own(p); return; }
+    const say = h("p", { text: `Looking for ${p.words}…`, style: "margin:14px 0" }), again = h("button.b.main", { type: "button", text: "Try again", hidden: true, on: { click: () => look() } });
+    let w = null;
+    const look = async () => {
+      again.hidden = true; say.textContent = `Looking for ${p.words}…`;
+      const i = await find(p.words);
+      if (i.url && !i.deleted) { root.location.replace(i.url); return; }
+      if (!w) w = openWindow(p.id, [say, again]);
+      say.textContent = i.why || `${i.name || "It"} (${i.what}, ${i.program}) was deleted${i.gone ? " on " + new Date(i.gone).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : ""}${i.by ? " by " + i.by : ""}.`;
+      again.hidden = !i.away;
+    };
+    await look();
+  }
+  const program = (id) => (NUMBERS.g[id] ? NUMBERS.g[id][0] + "g" : "");   // the number of a program: "6g"
+  function idsStart() {
+    for (const [n, c] of [["ct-id", Chip], ["ct-here", Here]]) if (!root.customElements.get(n)) root.customElements.define(n, c);
+    const later = () => { drawHere(); setTimeout(lonely, 1200); fromLink(); };
+    if (doc.readyState === "complete") later(); else root.addEventListener("load", later);
+    root.addEventListener("hashchange", fromLink);
+  }
+  // ---- type by voice in every text field ----
+  // Voice-system's one microphone button (voice-kit\src\mic-button.js): it stands at the right end of the field somebody is in. The
+  // file is fetched when the first text field is entered, never before; until the button is pressed there is no microphone and no
+  // connection. For the main admin only at first (2026-12-22: no real microphone and no phone were tried yet), where Home Link may be
+  // used; Home Link has its own. Off: "Sound and voice" in the Settings panel ("ct-mic"). A program that wants none: setup({ mic: false }).
+  const micOn = () => { try { return root.localStorage.getItem("ct-mic") !== "0"; } catch (e) { return true; } };
+  function micMay() {
+    const a = account(), R = relay();
+    return O.mic !== false && progId() !== "home-link" && !!a && a.kind === "main" && !!R && typeof R.ws === "function" && !!R.canUse && R.canUse("home-link");
+  }
+  let mic = 0;   // 1: asked for
+  function micField(e) {
+    const f = e.composedPath()[0];
+    if (mic || root.VoiceMic || !f || !(f.tagName === "TEXTAREA" || (f.tagName === "INPUT" && /^(text|search)$/.test(f.type))) || !root.location.href.startsWith(SITE) || !micOn() || !micMay()) return;
+    mic = 1;
+    const s = doc.createElement("script");
+    s.src = SITE + "voice-kit/voice-mic.js";
+    s.onload = () => { if (root.VoiceMic) root.VoiceMic.setup({ relay: relay(), app: progId(), may: micMay, on: micOn }); };
+    s.onerror = () => { s.remove(); setTimeout(() => { mic = 0; }, 60000); };   // (no internet: at a later field)
+    doc.head.append(s);
+  }
+  root.addEventListener("focusin", micField, true);
+  const micRow = () => (micMay() ? { kind: "switch", label: "Talk button in text fields", help: "A small microphone in the field you are in. Nothing listens before you press it.", get: micOn, set: (v) => { try { root.localStorage.setItem("ct-mic", v ? "1" : "0"); } catch (e) {} }, def: true } : null);
+
   // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
   function used() {
     let framed = true; try { framed = root.self !== root.top; } catch (e) {}
     const b = doc.querySelector("apps-button[app]"), id = O.app || (b && b.getAttribute("app")) || "";
-    if (framed || !id || !root.location.href.startsWith(SITE)) return;
+    if (framed || !id || id === "apps" || !root.location.href.startsWith(SITE)) return;
     const all = kept("ct-used");
     all[id] = Date.now();
     keep("ct-used", Object.fromEntries(Object.entries(all).filter(([, t]) => Number(t) > 0).sort((a, b) => b[1] - a[1]).slice(0, 40)));
@@ -2291,15 +2631,16 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 
   const api = {
     VERSION, look: lookPart, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
-    account: openAccount, quiet, app, last, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+    account: openAccount, quiet, app, last, page, here, find, go, program, copy: copyText, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
   root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
   delete root.Shell.q;
+  idsStart();
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.84: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.96: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -2336,7 +2677,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.84";
+  const VERSION = "1.96";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -2665,7 +3006,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   if (!href.startsWith(SITE) || !root.document || !root.customElements) { builtIn(); return; }
   try {
     const keep = root.document.createElement("style");
-    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}shell-end:not(:defined){display:inline-block;flex:none;margin-left:auto;width:128px;height:var(--shell-h,40px)}";
+    keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}shell-end:not(:defined){display:inline-block;flex:none;margin-left:auto;width:182px;height:var(--shell-h,40px)}";
     (root.document.head || root.document.documentElement).appendChild(keep);
     const s = root.document.createElement("script");
     s.src = LIVE;
@@ -2762,8 +3103,21 @@ FM.owned = (name) => `${name}${/s$/i.test(name) ? "'" : "'s"} files`;
 
 // Is the files program on the PC at least this version ("3.7")? A page may be newer than the PC's program for a while.
 FM.has = (v) => { const a = String((FM.S && FM.S.version) || "0").split(".").map(Number), b = v.split(".").map(Number); return a[0] !== b[0] ? a[0] > b[0] : (a[1] || 0) >= (b[1] || 0); };
+// How fast this line is, from what came over it (bytes, milliseconds); slow = under 250 KB a second, or the phone says so.
+let rate = 0;
+FM.cameIn = (bytes, ms) => { if (bytes > 15000 && ms > 0) { const r = bytes / ms * 1000; rate = rate ? rate * 0.6 + r * 0.4 : r; } };
+FM.slow = () => { const c = navigator.connection; return !!(c && c.saveData) || (rate ? rate < 250e3 : !!c && /2g|3g/.test(c.effectiveType || "")); };
 FM.uid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
 FM.sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// The number of a file or folder ("482f"), small and grey: a touch copies it and reaches nothing under it (app-kit\ids.js). null
+// when the PC gives none (files before 3.9); "new" when it has none yet.
+FM.numbered = false; // this PC gives numbers: known as soon as one was seen
+FM.chip = (it, how) => {
+  if (!it || !(it.id || it.tid) || !window.customElements || !customElements.get("ct-id")) return null;
+  if (it.no) FM.numbered = true;
+  if (!it.no && !FM.numbered) return null;
+  return FM.h("ct-id", { n: it.no || "", name: it.name || "", [how || "class"]: how ? "" : "no" });
+};
 FM.cmpName = (a, b) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" });
 FM.scale = () => (window.CTLook && CTLook.size) || 1; // "Size of everything" (Settings, all programs): 1 = 100%
 FM.isPhone = () => matchMedia("(max-width: 720px)").matches;
@@ -2843,13 +3197,50 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       throw new ApiError(FM.sentence(netWhy(e, opts.timeout ?? 30000)), { net: true });
     }
   }
-  async function json(method, path, opts) {
+  // the whole answer as text; 20 s without a byte = it broke off (a long list on a slow line may take its time)
+  async function text(r) {
+    if (!r.body) return r.text();
+    const rd = r.body.getReader(), dec = new TextDecoder();
+    let t = "", timer = 0;
+    try {
+      for (;;) {
+        const late = new Promise((_, no) => { timer = setTimeout(() => no(new ApiError("The PC's answer broke off.", { net: true })), 20000); });
+        const s = await Promise.race([rd.read(), late]);
+        clearTimeout(timer);
+        if (s.done) return t + dec.decode();
+        t += dec.decode(s.value, { stream: true });
+      }
+    } catch (e) { rd.cancel().catch(() => {}); throw e; }
+    finally { clearTimeout(timer); }
+  }
+  async function once(method, path, opts) {
     const r = await raw(method, path, opts);
-    let timer = 0;
-    const late = new Promise((_, no) => { timer = setTimeout(() => no(new ApiError("The PC's answer broke off.", { net: true })), 60000); });
-    const data = await Promise.race([r.json().catch(() => { if (r.ok && !(opts && opts.signal && opts.signal.aborted)) throw new ApiError("The PC's answer broke off.", { net: true }); return {}; }), late]).finally(() => clearTimeout(timer));
+    if (opts && opts.head) opts.head(); // it answers
+    let data;
+    try { data = JSON.parse(await text(r)); }
+    catch (e) { if (r.ok && !(opts && opts.signal && opts.signal.aborted)) throw new ApiError("The PC's answer broke off.", { net: true }); data = {}; }
     if (!r.ok) throw errOf(r, data);
     return data;
+  }
+  // Asking for something (GET) may be done twice: after a tunnel or a change of network the browser still uses a connection that
+  // is dead, and nobody tells it. No answer after 6 s: a second one is asked beside it, after 14 s a third; the first answer counts.
+  function json(method, path, opts = {}) {
+    if ((method !== "GET" && !opts.again) || opts.timeout) return once(method, path, opts); // (again: a POST that only asks)
+    return new Promise((resolve, reject) => {
+      const acs = [], timers = [];
+      let open = 0, over = false, answers = false;
+      const end = (f, v) => { if (over) return; over = true; timers.forEach(clearTimeout); if (opts.signal) opts.signal.removeEventListener("abort", stop); acs.forEach((a) => a.abort()); f(v); };
+      const stop = () => end(reject, new ApiError("Stopped.", { aborted: true }));
+      if (opts.signal) { if (opts.signal.aborted) return stop(); opts.signal.addEventListener("abort", stop); }
+      const ask = () => {
+        if (over || answers) return; // (its answer is on the way: a second one would only take its place on the line)
+        const ac = new AbortController(); acs.push(ac); open++;
+        once(method, path, Object.assign({}, opts, { signal: ac.signal, head: () => { answers = true; } })).then((d) => end(resolve, d), (e) => { open--; if (over) return; if (!e.net) return end(reject, e); answers = false; if (!open) end(reject, e); });
+      };
+      ask();
+      for (const s of [6000, 14000]) timers.push(setTimeout(ask, s));
+      timers.push(setTimeout(() => { if (!answers) end(reject, new ApiError(FM.sentence(netWhy({ name: "AbortError" }, 40000)), { net: true })); }, 40000));
+    });
   }
 
   // A download into memory with progress; a stall of 60 s without a byte ends it with the reason. opts.onHeaders(h)
@@ -2882,24 +3273,77 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     } finally { clearTimeout(timer); if (opts.signal) opts.signal.removeEventListener("abort", stop); }
   }
 
+  // A file's bytes as they come, the first at once. A break on the way (20 s of silence too): goes on from there, while it is still the
+  // same file; three minutes without a byte = said. opts: most (bytes), onHead(headers), onBytes(bytes), going() (false = no longer wanted)
+  async function pour(path, opts) {
+    const end = opts.most || 0, wanted = () => !opts.going || opts.going();
+    let got = 0, tag = "", since = Date.now(), tries = 0;
+    for (;;) {
+      const ac = new AbortController();
+      let timer = 0;
+      const arm = () => { clearTimeout(timer); timer = setTimeout(() => ac.abort(), 20000); };
+      try {
+        arm();
+        const r = await raw("GET", path, { signal: ac.signal, headers: { Range: `bytes=${got}-${end ? end - 1 : ""}` } });
+        if (r.status === 416) { if (!got && opts.onHead) opts.onHead(r.headers); return got; } // (an empty file)
+        if (!r.ok) throw errOf(r, await r.json().catch(() => ({})));
+        const t = r.headers.get("etag") || "", all = Number((/\/(\d+)$/.exec(r.headers.get("content-range") || "") || [])[1]) || 0;
+        if (got && t !== tag) throw new ApiError("The file was changed meanwhile. Open it again.", { code: "changed" });
+        if (!got) { tag = t; if (opts.onHead) opts.onHead(r.headers); }
+        const rd = r.body.getReader();
+        for (;;) {
+          arm();
+          const s = await rd.read();
+          if (!wanted()) { ac.abort(); return got; }
+          if (s.done) break;
+          got += s.value.length; since = Date.now(); tries = 0;
+          opts.onBytes(s.value);
+        }
+        if (!all || got >= (end ? Math.min(all, end) : all)) return got;
+      } catch (e) {
+        if (!wanted()) return got;
+        if ((e instanceof ApiError && !e.net && !e.aborted) || Date.now() - since > 180000) throw e;
+      } finally { clearTimeout(timer); }
+      await FM.sleep(Math.min(8000, 500 * 2 ** tries++));
+      if (!wanted()) return got;
+    }
+  }
+
   // A PUT with upload progress (XMLHttpRequest: fetch cannot report upload progress).
+  // opts.look: asks the PC how many bytes are there. A phone that was in a tunnel or changed its network has a dead connection
+  // and is never told: nothing moves any more, for minutes. So when nothing moved for 12 s, the PC is asked beside it: it answers
+  // twice and has no byte more = that connection is dead, and the upload goes on over a new one; no answer = no signal, wait.
   function put(path, body, opts = {}) {
     return new Promise((resolve, reject) => {
       const x = new XMLHttpRequest();
+      let moved = Date.now(), had = -1, asking = false;
+      const watch = opts.look ? setInterval(async () => {
+        if (asking || Date.now() - moved < 12000) return;
+        asking = true;
+        try {
+          const s = await opts.look().catch((e) => { if (e.status === 404) return { received: 0 }; throw e; }); // (404: not one byte got there)
+          if (s.done && s.item) { settle(resolve, { status: 200, ok: true, data: s }); x.abort(); }
+          else if (s.received === had) { settle(reject, new ApiError("The connection went silent.", { net: true, silent: true })); x.abort(); }
+          else { had = s.received; moved = Date.now(); }
+        } catch (e) { had = -1; }
+        asking = false;
+      }, 3000) : 0;
+      let over = false;
+      const settle = (f, v) => { if (over) return; over = true; clearInterval(watch); f(v); };
       x.open("PUT", c().url("files", path));
       const hs = c().headers({ "Content-Type": "application/octet-stream" });
       for (const [k, v] of Object.entries(hs)) x.setRequestHeader(k, v);
-      x.upload.onprogress = (e) => { if (opts.onProgress) opts.onProgress(e.loaded); };
+      x.upload.onprogress = (e) => { moved = Date.now(); had = -1; if (opts.onProgress) opts.onProgress(e.loaded); };
       x.onload = () => {
         let data = {}; try { data = JSON.parse(x.responseText); } catch (e) {}
         // not through relay-client (an upload needs XMLHttpRequest's progress): a 401 to a request that carried the
         // pass means the PC no longer knows it, and the ping makes relay-client forget it as it does for its own
         if (x.status === 401 && hs["X-Relay-Pass"]) c().ping(8000).catch(() => {});
-        resolve({ status: x.status, data, ok: x.status >= 200 && x.status < 300 });
+        settle(resolve, { status: x.status, data, ok: x.status >= 200 && x.status < 300 });
       };
-      x.onerror = () => reject(new ApiError(FM.sentence(netWhy()), { net: true }));
-      x.onabort = () => reject(new ApiError("Stopped.", { aborted: true }));
-      if (opts.signal) { if (opts.signal.aborted) { reject(new ApiError("Stopped.", { aborted: true })); return; } opts.signal.addEventListener("abort", () => x.abort(), { once: true }); }
+      x.onerror = () => settle(reject, new ApiError(FM.sentence(netWhy()), { net: true }));
+      x.onabort = () => settle(reject, new ApiError("Stopped.", { aborted: true }));
+      if (opts.signal) { if (opts.signal.aborted) { settle(reject, new ApiError("Stopped.", { aborted: true })); return; } opts.signal.addEventListener("abort", () => x.abort(), { once: true }); }
       x.send(body);
     });
   }
@@ -2933,7 +3377,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   // The events stream (changed folders, only ones this person may see), kept open while the page is; backoff
   // 1 s .. 30 s while it fails. restart(): again with the browser's present pass (after the account changed).
   function events(onEvent) {
-    let stopped = false, ac = null, fails = 0, timer = 0, quick = false;
+    let stopped = false, ac = null, fails = 0, timer = 0, quick = false, pulse = 0;
     async function run() {
       if (stopped) return;
       quick = false;
@@ -2946,6 +3390,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
         const rd = r.body.getReader(), dec = new TextDecoder();
         let buf = "";
         for (;;) {
+          clearTimeout(pulse); pulse = setTimeout(() => { quick = true; ac.abort(); }, 50000); // (it says something every 20 s; silent = dead)
           const { value, done } = await rd.read();
           if (done) break;
           buf += dec.decode(value, { stream: true });
@@ -2958,13 +3403,14 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
           }
         }
       } catch (e) { if (stopped) return; }
+      clearTimeout(pulse);
       if (stopped) return;
       fails++;
       onEvent({ type: "closed" });
       timer = setTimeout(run, quick ? 0 : Math.min(30000, 1000 * 2 ** Math.min(fails, 5)));
     }
     run();
-    return { stop() { stopped = true; clearTimeout(timer); if (ac) ac.abort(); }, restart() { quick = true; fails = 0; if (timer) { clearTimeout(timer); timer = 0; if (!ac || ac.signal.aborted) return void run(); } if (ac) ac.abort(); } };
+    return { stop() { stopped = true; clearTimeout(timer); clearTimeout(pulse); if (ac) ac.abort(); }, restart() { quick = true; fails = 0; if (timer) { clearTimeout(timer); timer = 0; if (!ac || ac.signal.aborted) return void run(); } if (ac) ac.abort(); } };
   }
 
   FM.api = {
@@ -2985,8 +3431,9 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     apps: () => json("GET", "apps", { timeout: 15000 }),                                    // the one list of programs
     storage: () => json("GET", "me/storage", { timeout: 15000 }),                           // { bytes, files, low, limit? }
     post: (path, body, opts) => json("POST", path, Object.assign({ json: body || {}, timeout: 120000 }, opts || {})),
-    copy, lines, blob, put, events, json, raw,
+    copy, lines, blob, pour, put, events, json, raw,
     uploadStatus: (uid) => json("GET", "upload?uid=" + encodeURIComponent(uid)),
+    uploadLook: (uid) => json("GET", "upload?look=1&uid=" + encodeURIComponent(uid), { timeout: 20000 }), // while a piece is on its way (files 3.10)
     uploadCancel: (uid) => json("DELETE", "upload?uid=" + encodeURIComponent(uid)).catch(() => null),
     uploadFinish: (uid, conflict) => json("POST", "upload/finish?" + new URLSearchParams({ uid, conflict })),
     // A link the browser's own downloads (or a new tab) can open without the pass. A file in the Shared Folder that
@@ -3323,7 +3770,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     }
     for (const it of items) {
       if (it === "-") { if (el.lastChild && !el.lastChild.classList.contains("msep")) el.append(h("div.msep")); continue; }
-      if (it.head) { el.append(h("div.mhead", { text: it.head })); continue; }
+      if (it.head) { el.append(h("div.mhead", null, h("span", { text: it.head }), it.it ? FM.chip(it.it) : null)); continue; }
       let pic = it.icon ? icon(it.icon) : h("span.mi-gap");
       if (it.img) { // a program's own icon; if it cannot load, the plain sign stays
         pic = h("img.mi-img", { src: it.img, alt: "", draggable: false });
@@ -3675,10 +4122,12 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     return i >= 0 ? i : shows(it) && it.size < FULL_MAX ? FULL : SIZES.length - 1;
   }
   async function fetchCopy(it, s, signal) {
-    const r = await FM.api.client.fetch("files", `thumb/${it.id}?s=${s === FULL ? "full" : SIZES[s]}`, { signal, cache: "default" });
+    const r = await FM.api.client.fetch("files", `thumb/${it.id}?s=${s === FULL ? "full" : SIZES[s]}`, { signal, cache: "default" }), t = performance.now();
     if (r.status === 204 || r.status === 404) return null;
     if (!r.ok) throw new Error("HTTP " + r.status);
-    return r.blob();
+    const b = await r.blob();
+    FM.cameIn(b.size, performance.now() - t);
+    return b;
   }
   function keep(k, s, blob) {
     const old = have.get(k);
@@ -3770,6 +4219,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     pick: null, picking: null,   // a program is choosing (pick.js): its request, the hand-over
     loading: false, refreshing: false, error: null,
     find: { texts: FM.store.get("find-texts", false), here: false, at: null },   // a search: inside texts too; only in the folder at ({ id, name })
+    gone: null,              // a search by number whose file was deleted: what the PC says about it
     found: null,             // how far the search inside texts is: { looked, of, hits, more, big, done }
     notes: {},               // one-line notices by name: { text, bad }
     cache: new Map(),
@@ -3975,7 +4425,9 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       ? h("button.check", { type: "button", role: "checkbox", "aria-checked": String(S.sel.has(id)), "aria-label": `Select ${it.name}`, tabindex: "-1" }, icon("check"))
       : h("span.nocheck");
     const name = h("div.name", null, h("span.name-text", { text: it.name, title: it.path || it.name }), way ? h("span.way-text", { text: WAYS[it.kind] }) : privBadge(it), way ? null : sharedBadge(it), it.hit ? h("span.hit", { title: it.hit }, ...marked(it.hit)) : null);
-    if (gallery()) { el.append(...cardParts(it, check, name)); return el; }
+    const chip = way || it.locked ? null : FM.chip(it);
+    if (gallery()) { el.append(...cardParts(it, check, name)); if (chip) el.querySelector(".cap").append(chip); return el; }
+    if (chip) (FM.isPhone() ? el : name).append(chip);
     el.append(check, signFor(it), name, it.hit ? h("span.sub", null, ...marked(it.hit)) : h("span.sub", { text: subLine(it) }));
     if (S.view === "trash") {
       const who = S.rights.everyone && it.by_name ? ` · by ${it.by_name}` : "";
@@ -4006,9 +4458,15 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     return h("div.list-head", { role: "row" }, ...cells);
   }
 
+  // a number that was looked for and whose file is not there any more
+  function goneEl(g) {
+    const ms = Date.parse(g.deleted || "") || 0, when = ms ? " " + FM.when(ms).replace(/^(Today|Yesterday)/, (w) => w.toLowerCase()) : "";
+    return h("div", null, h("div.empty-title", { text: `${g.id} was “${g.name}”` }), h("div", { text: g.became ? `This folder was put together with another one, which is ${g.became}.` : `${g.kind === "folder" ? "The folder" : "The file"} was deleted${when}${g.deleted_by ? ` by ${g.deleted_by}` : ""}.${g.in_trash ? " It lies in the trash." : ""}` }),
+      g.in_trash ? h("button.btn", { type: "button", data: { act: "trash" }, style: "margin-top: 14px" }, icon("trash"), "Open the trash") : null);
+  }
   function emptyEl() {
-    if (S.view === "search") return h("div.empty", null, h("div", null, icon("search"), h("div.empty-title", { text: "Nothing matches" }), h("div", { text: `No name${S.find.texts && FM.has("3.8") ? " and no text" : ""} has “${S.q}” in it${S.find.here && S.find.at ? ` in “${S.find.at.name}”` : ""}.` }),
-      !S.find.texts && FM.has("3.8") ? h("button.btn", { type: "button", data: { act: "findtexts" }, style: "margin-top: 14px" }, icon("text"), "Look inside texts too") : null));
+    if (S.view === "search") return h("div.empty", null, h("div", null, icon("search"), S.gone ? goneEl(S.gone) : h("div.empty-title", { text: "Nothing matches" }), S.gone ? null : h("div", { text: `No name${S.find.texts && FM.has("3.8") ? " and no text" : ""} has “${S.q}” in it${S.find.here && S.find.at ? ` in “${S.find.at.name}”` : ""}.` }),
+      !S.gone && !S.find.texts && FM.has("3.8") ? h("button.btn", { type: "button", data: { act: "findtexts" }, style: "margin-top: 14px" }, icon("text"), "Look inside texts too") : null));
     if (S.view === "trash") return h("div.empty", null, h("div", null, icon("trash"), h("div.empty-title", { text: "The trash is empty" })));
     const box = h("div", null, icon("folder"), h("div.empty-title", { text: "This folder is empty" }));
     if (S.writable && !S.pick) box.append(h("div", { text: FM.isPhone() ? "Press Upload to add files." : "Drop files here, or press Upload." }));
@@ -4190,7 +4648,27 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     return out;
   }
 
+  // the number in the bar: of the folder one is in, else of this screen (app-kit: Shell.here, Shell.page)
+  let shownHere = "";
+  function where(atRoot) {
+    if (!window.Shell || !Shell.here || (FM.viewer && FM.viewer.isOpen)) return;
+    const c = S.crumbs[S.crumbs.length - 1], kind = (c && c.kind) || "";
+    const page = S.view !== "folder" ? S.view : S.pick ? (S.pick.save ? "save-as" : "choose") : !S.folder || (atRoot && kind !== "shared") ? "" : ["shared", "withme", "users", "guests"].includes(kind) ? kind : null;
+    const key = page === null ? "f " + S.folder.id + " " + (S.folder.no || "") : "p " + page;
+    if (key === shownHere) return;
+    shownHere = key;
+    if (page === null && (S.folder.no || FM.numbered)) Shell.here(S.folder.no || "", S.folder.name); else Shell.page(page || "");
+  }
+  // (a phone with everything at 130% and more has no room for it in the first row: there it stands at the end of the line below)
+  const low = document.createElement("ct-here");
+  function placeNumber() {
+    const tight = FM.isPhone() && innerWidth / FM.scale() < 330;
+    if (tight !== low.isConnected) { if (tight) $(".status").append(low); else low.remove(); }
+  }
+  FM.showWhere = () => { shownHere = ""; where(S.view === "folder" && S.crumbs.length <= 1); };
+
   function renderHeader() {
+    placeNumber();
     for (const n of document.querySelectorAll(".crumbs")) { n.replaceChildren(...crumbsEls()); n.scrollLeft = n.scrollWidth; }
     const atRoot = S.view === "folder" && S.crumbs.length <= 1;
     const cur = S.view === "trash" ? "Trash" : S.view === "search" ? "Search" : S.folder ? crumbName(S.crumbs[S.crumbs.length - 1] || S.folder, S.crumbs.length - 1) : "";
@@ -4198,6 +4676,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     $(".brand-name").textContent = FM.isPhone() && !atRoot && cur ? cur : "Cloud File Manager";
     if (!S.pick) document.title = !atRoot && cur ? `${cur} · Cloud File Manager` : "Cloud File Manager";
     $(".app").classList.toggle("at-root", atRoot);
+    where(atRoot);
     $(".app").classList.toggle("choosing", !!S.pick);              // in a program's window: only what choosing needs
     $(".app").classList.toggle("saving", !!(S.pick && S.pick.save));
   }
@@ -4340,11 +4819,11 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const el = $(".notice");
     const list = [];
     if (S.clip && !S.pick) list.push({ text: `${S.clip.mode === "cut" ? "Moving" : "Copying"} ${FM.plural(S.clip.items.length, "item")}: go to the folder, then press Paste here.` });
-    for (const k of ["look", "space", "apps", "privacy"]) if (S.notes[k]) list.push(S.notes[k]);
+    for (const k of ["old", "look", "space", "apps", "privacy"]) if (S.notes[k]) list.push(S.notes[k]);
     el.hidden = !list.length;
     if (!list.length) return;
     el.className = "notice" + (list.some((x) => x.bad) ? " bad" : "");
-    el.replaceChildren(...list.map((x) => h("div", { text: x.text })));
+    el.replaceChildren(...list.map((x) => h("div", null, h("span", { text: x.text }), x.retry ? h("button.btn.small", { type: "button", data: { act: "retry" }, text: "Try again" }) : null)));
   }
 
   // The version line in the header: "V2.0.93 · updated Dec 19, 2026, 7:06 PM · 12 minutes ago", shorter on a phone; the
@@ -4359,6 +4838,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (el.textContent !== text) el.textContent = text;
   }
   version(); setInterval(version, 1000); addEventListener("resize", version);
+  placeNumber(); addEventListener("resize", placeNumber);
+  if (window.CTLook) CTLook.on(placeNumber);
 
   function render() {
     renderHeader(); renderNotes(); renderToolbar(); renderWhose(); renderList(); renderViewbar(); renderStatus();
@@ -4426,10 +4907,14 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   const hidden = (it) => kindOf(it) === "picture" && T().hidden(it);
   const linkTo = async (it, inline) => (it.tid ? FM.api.client.url("files", (await FM.api.json("POST", "ticket", { json: { version: it.tid, inline } })).url) : FM.api.link([it], { inline }));
 
-  function entry(it, ahead) {
+  // On a slow line a photo of more than 400 KB comes as the PC's copy in the size of a phone's screen (a photo of 8 MB: 10 seconds
+  // instead of 6 minutes), and the button says how big the whole one is. whole: that button.
+  const SMALL = 3; // 1024 pixels
+  const viaCopy = (it) => !!it.id && it.size > 400e3 && !/^(gif|apng|svg|webp|avif)$/.test(FM.ext(it.name)) && FM.slow();
+  function entry(it, ahead, whole) {
     const k = keyOf(it);
     let e = full.get(k);
-    if (e && !e.failed) return e;
+    if (e && !e.failed && !(whole && e.small)) return e;
     e = { img: h("img.v-full", { alt: it.name, draggable: false, decoding: "async" }), done: false, failed: false, key: k };
     full.set(k, e);
     const finish = (bad) => { if (e.done || e.failed || full.get(k) !== e) return; if (bad) e.failed = true; else e.done = true; if (el) { if (now() && keyOf(now()) === k) showState(e); fetchNext(); } };
@@ -4438,7 +4923,11 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     (async () => {
       try {
         let url;
-        if (T().shows(it)) {
+        const small = T().shows(it) && !whole && viaCopy(it) ? await T().fetchCopy(it, SMALL).catch(() => null) : null;
+        if (small) {
+          e.small = true;
+          url = URL.createObjectURL(small);
+        } else if (T().shows(it)) {
           url = await linkTo(it, true);
           if (ahead) url += (url.includes("?") ? "&" : "?") + "ahead=1"; // fetched before it is looked at: not an "open" in Activity
         } else { // a kind no browser draws (HEIC, TIFF, camera raw): the PC's biggest copy
@@ -4461,7 +4950,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (!cur || !(cur.done || cur.failed)) return;
     for (const i of [at + 1, at - 1]) {
       const it = pics[i];
-      if (!it || kindOf(it) !== "picture" || hidden(it)) continue;
+      if (!it || kindOf(it) !== "picture" || hidden(it) || FM.slow()) continue; // (a slow line is for the one looked at)
       const e = full.get(keyOf(it));
       if (e && (e.done || e.failed)) continue;
       if (!e) entry(it, true);
@@ -4471,6 +4960,18 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   function showState(e) {
     const stage = $(".v-stage");
     stage.classList.toggle("loading", !e.done && !e.failed);
+    const more = $(".v-whole");
+    if (more) more.remove();
+    if (e.done && e.small) { // the copy: said, with the way to the picture itself
+      const it = now();
+      $(".v-size").after(h("button.v-btn.v-whole", { type: "button", title: "Your line is slow, so this is a smaller copy. Press for the picture as it is", on: { click: (x) => {
+        x.stopPropagation();
+        const n = entry(it, false, true);
+        e.img.className = "v-under v-clear";
+        stage.replaceChildren(e.img, n.img);
+        showState(n);
+      } } }, h("span", { text: `Smaller copy · whole: ${FM.size(it.size)}` })));
+    }
     if (e.done) { const u = $(".v-under"); if (u) u.remove(); }
     const why = $(".v-fail"); if (why) why.remove();
     if (e.failed) stage.append(h("div.v-fail", null, h("b", { text: "This picture could not be shown." }), h("span", { text: "Try Download, or open it in a new tab." })));
@@ -4482,15 +4983,19 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     stage.classList.add("loading");
     try {
       if (kind === "text") {
-        const r = await FM.api.client.fetch("files", it.tid ? "version/" + it.tid : "file/" + it.id, { headers: { Range: `bytes=0-${TEXT_MOST - 1}` }, cache: "no-store", timeout: 60000 });
-        if (r.status !== 416 && !r.ok) throw new Error();
-        const b = r.status === 416 ? new ArrayBuffer(0) : await r.arrayBuffer(), set = /charset=([\w-]+)/i.exec(r.headers.get("content-type") || "");
+        // the first words at once, the rest as it comes (a text of 1 MB takes a minute on a phone with one bar)
+        const pre = h("pre"), rest = h("p", { text: "The rest is coming …" }), box = h("div.v-text", { tabindex: "0" }, pre, rest);
+        const first = () => { put(); stage.classList.remove("loading"); stage.replaceChildren(box); box.focus({ preventScroll: true }); };
+        let dec = null, wait = "", soon = 0;
+        const put = () => { soon = 0; if (wait) { pre.append(wait); wait = ""; } };
+        await FM.api.pour(it.tid ? "version/" + it.tid : "file/" + it.id, { most: TEXT_MOST, going: still,
+          onHead: (hs) => { const set = /charset=([\w-]+)/i.exec(hs.get("content-type") || ""); try { dec = new TextDecoder(set ? set[1] : "utf-8"); } catch (e) { dec = new TextDecoder(); } },
+          onBytes: (b) => { wait += dec.decode(b, { stream: true }); if (!box.isConnected) first(); else if (!soon) soon = setTimeout(put, 150); } });
         if (!still()) return;
-        let text; try { text = new TextDecoder(set ? set[1] : "utf-8").decode(b); } catch (e) { text = new TextDecoder().decode(b); }
-        const cut = it.size > TEXT_MOST;
-        stage.replaceChildren(h("div.v-text", { tabindex: "0" }, h("pre", { text }), cut ? h("p", { text: `This is the beginning (${FM.size(TEXT_MOST)} of ${FM.size(it.size)}). Download it to see all of it.` }) : text ? null : h("p", { text: "This file is empty." })));
-        stage.classList.remove("loading");
-        stage.firstChild.focus({ preventScroll: true });
+        clearTimeout(soon); if (dec) wait += dec.decode(); put();
+        if (!box.isConnected) first();
+        if (it.size <= TEXT_MOST && pre.textContent) rest.remove();
+        else rest.textContent = !pre.textContent ? "This file is empty." : `This is the beginning (${FM.size(TEXT_MOST)} of ${FM.size(it.size)}). Download it to see all of it.`;
         return;
       }
       const url = await linkTo(it, true);
@@ -4512,6 +5017,9 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const it = now(), stage = $(".v-stage"), k = keyOf(it), kind = kindOf(it);
     for (const m of stage.querySelectorAll("video, audio")) { m.pause(); m.removeAttribute("src"); m.load(); } // the one before: silent at once, and its connection ends
     el.dataset.kind = kind;
+    const no = it.when ? null : FM.chip(it, "big");
+    $(".v-no").replaceChildren(...(no ? [no] : []));
+    if (window.Shell && Shell.here && !it.when && it.no) Shell.here(it.no, it.name);
     if (it.when) $(".v-count").hidden = true;
     $(".v-name").textContent = it.name; $(".v-name").title = it.name;
     $(".v-count").textContent = `${at + 1} of ${pics.length}`;
@@ -4548,7 +5056,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     uncovered.add(keyOf(it));      // clicked on purpose: shown, whatever its name
     const btn = (cls, ic, label, act) => h("button." + cls, { type: "button", title: label, "aria-label": label, on: { click: (e) => { e.stopPropagation(); act(); } } }, icon(ic));
     el = h("div.viewer", { role: "dialog", "aria-modal": "true", "aria-label": "Look at a file", tabindex: "-1" },
-      h("div.v-bar", null, h("span.v-count"), h("span.v-names", null, h("span.v-name"), h("span.v-size")),
+      h("div.v-bar", null, h("span.v-count"), h("span.v-names", null, h("span.v-name"), h("span.v-no"), h("span.v-size")),
         btn("v-btn.v-tab", "open", "Open in a new tab", openTab), h("button.v-btn.v-down", { type: "button", title: "Download (D)", on: { click: save } }, icon("download"), h("span", { text: "Download" })), btn("v-btn.v-close", "close", "Close (Escape)", close)),
       h("div.v-stage"), btn("v-arrow.v-prev", "back", "Previous (left arrow)", () => step(-1)), btn("v-arrow.v-next", "chev", "Next (right arrow)", () => step(1)));
     const stage = $(".v-stage");
@@ -4579,6 +5087,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     for (const m of el.querySelectorAll("video, audio")) { m.pause(); m.removeAttribute("src"); m.load(); }
     el.remove(); el = null; pushed = false;
     if (it.when) return; // back to the box it was opened from
+    FM.showWhere();
     const id = it.id || it.tid;
     FM.S.focus = id; FM.view.sel(); FM.view.focusRow(id); // the list is where the viewer was left
     document.querySelector(".list").focus({ preventScroll: true });
@@ -5020,7 +5529,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       try { r = await FM.api.json("GET", `item/${it.id}/versions`); }
       catch (e) { list.replaceChildren(FM.h("p", { text: e.message })); return; }
       const row = (when, sub, ...kids) => FM.h("div.ver", null, FM.h("div.ver-text", null, FM.h("b", { text: when }), FM.h("small", { text: sub })), ...kids);
-      const rows = [row(FM.when(r.item.mtime), `${FM.size(r.item.size)} · as it is now`)];
+      const rows = [row(FM.when(r.item.mtime), `${FM.size(r.item.size)} · as it is now`, FM.chip(r.item))];
       for (const v of r.versions) rows.push(row(FM.when(v.modified), `${FM.size(v.size)} · until ${low(v.replaced)}${v.by_name && S.me.account && v.by_name !== S.me.account.name ? `, when ${v.by_name} saved` : ""}`,
         btn("", "Look", () => look(v)), btn("", "Bring back", () => bring(v)),
         btn("dots", "More", (b) => FM.ui.menu([{ icon: "download", text: "Download", act: () => save(v) }, { icon: "trash", text: "Delete for good", danger: true, act: () => drop(v) }], { anchor: b, alignRight: true }), true)));
@@ -5086,6 +5595,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     return b;
   }
   const line = (name, sub, ...kids) => h("div.ver", null, h("div.ver-text", null, h("b", { text: name }), h("small", { text: sub })), ...kids);
+  const numbered = (row, it) => { const c = it && FM.chip(it); if (c) row.querySelector("b").append(" ", c); return row; };
 
   // ---- zips on the PC: nothing travels ---------------------------------------------------------------------------------
   function long(name, did, doing, total, path, body, done) {
@@ -5121,18 +5631,19 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     catch (e) { return fail(e, "Its details could not be read", { action: "details", items: [it] }); }
     const x = r.item, exact = `${FM.size(x.size)}${x.size >= 1000 ? ` (${x.size.toLocaleString("en-US")} bytes)` : ""}`, at = String(x.path || "").split("/").slice(0, -1);
     const facts = [
+      FM.chip(x) ? ["Number", FM.chip(x, "big")] : null,
       ["Kind", x.dir ? "Folder" : `${FM.kindName(x)}${FM.ext(x.name) ? ` (.${FM.ext(x.name)})` : ""}`],
       ["Place", at.length ? at.join(" › ") : FM.topName()],
       ["Size", exact],
       x.dir ? ["In it", `${FM.plural(x.files || 0, "file")}, ${FM.plural(r.folders || 0, "folder")}`] : null,
       ["Changed", FM.when(x.mtime)],
-      r.made ? ["On the PC since", FM.when(r.made)] : null,
+      r.made ? ["On the PC since", FM.when(r.made) + (r.made_by ? `, from ${r.made_by}` : "")] : null,
       r.versions ? ["Earlier versions", String(r.versions)] : null,
       r.shared_with ? ["Shared with", r.shared_with.join(", ")] : null,
       x.private ? ["Private", "Only people with the right see it"] : FM.zone(it) === "shared" ? ["Who sees it", "Everybody"] : null,
       r.disk ? ["On the PC", r.disk] : null,
     ].filter(Boolean);
-    const dl = h("dl.facts", null, ...facts.flatMap(([k, v]) => [h("dt", { text: k }), h("dd", { text: v })]));
+    const dl = h("dl.facts", null, ...facts.flatMap(([k, v]) => [h("dt", { text: k }), typeof v === "string" ? h("dd", { text: v }) : h("dd", null, v)]));
     const acts = [{ text: "Close", value: true, primary: true }];
     if (r.disk) acts.unshift({ text: "Copy the PC's path", value: "disk" });
     const a = await FM.ui.dialog({ title: x.name, body: [dl], actions: acts });
@@ -5178,16 +5689,16 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       const out = [h("h3", { text: "Links you gave out" })];
       for (const x of l.links) {
         const long = x.expires - Date.now() > 2 * 864e5;
-        out.push(line(x.name, `${x.item ? "" : "the file is gone · "}works until ${low(x.expires)} · ${x.uses ? `used ${x.uses === 1 ? "once" : `${x.uses} times`}, last ${low(x.last)}` : "not used yet"}`,
-          long ? null : small("For a week", act("links/extend", { id: x.id, hours: 168 }, "It could not be made longer")), small("End now", act("links/end", { id: x.id }, "It could not be ended"))));
+        out.push(numbered(line(x.name, `${x.item ? "" : "the file is gone · "}works until ${low(x.expires)} · ${x.uses ? `used ${x.uses === 1 ? "once" : `${x.uses} times`}, last ${low(x.last)}` : "not used yet"}`,
+          long ? null : small("For a week", act("links/extend", { id: x.id, hours: 168 }, "It could not be made longer")), small("End now", act("links/end", { id: x.id }, "It could not be ended"))), x.item));
       }
       if (!l.links.length) out.push(h("p", { text: "None that works now. “Copy link” in a file's menu makes one." }));
       out.push(h("h3", { text: "What you share with one person" }));
-      for (const x of s.by_me) out.push(line(x.item.name, `with ${x.to}, who ${mayWord(x.write)}`, small("End", act("share/end", { id: x.id }, "It could not be ended"))));
+      for (const x of s.by_me) out.push(numbered(line(x.item.name, `with ${x.to}, who ${mayWord(x.write)}`, small("End", act("share/end", { id: x.id }, "It could not be ended"))), x.item));
       if (!s.by_me.length) out.push(h("p", { text: "Nothing. “Share with…” is in the menu of your own files and folders." }));
       if (s.with_me.length) {
         out.push(h("h3", { text: "What others share with you" }));
-        for (const x of s.with_me) out.push(line(x.item.name, `from ${x.from}: you ${mayWord(x.write)}`, small("Give it back", act("share/end", { id: x.id }, "It could not be given back"))));
+        for (const x of s.with_me) out.push(numbered(line(x.item.name, `from ${x.from}: you ${mayWord(x.write)}`, small("Give it back", act("share/end", { id: x.id }, "It could not be given back"))), x.item));
       }
       box.replaceChildren(...out.filter(Boolean));
     }
@@ -5253,7 +5764,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       const paths = files.map((f) => ({ path: f.path, size: f.file.size }));
       for (const d of dirs) paths.push({ path: d, dir: true });
       for (const top of new Set(files.filter((f) => f.path.includes("/")).map((f) => f.path.split("/")[0]))) paths.push({ path: top, dir: true });
-      check = await FM.api.post("check", { to: to.id, paths });
+      check = await FM.api.json("POST", "check", { json: { to: to.id, paths }, again: true });
     } catch (e) { return FM.ops.fail(e, "Nothing was uploaded", { action: "upload-check", to: { id: to.id, name: to.name }, files: files.length, first: files.slice(0, 5).map((f) => f.path) }); }
     if (check.problems.length) {
       const bad = new Set(check.problems.map((p) => p.path));
@@ -5334,10 +5845,10 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       const end = total <= SINGLE ? total : Math.min(total, offset + CHUNK);
       let res;
       try {
-        res = await FM.api.put(q(offset), file.slice(offset, end), { onProgress: (n) => t.progress(offset + n, total), signal: t.ac.signal });
+        res = await FM.api.put(q(offset), file.slice(offset, end), { onProgress: (n) => t.progress(offset + n, total), signal: t.ac.signal, look: FM.has("3.10") ? () => FM.api.uploadLook(uid) : null });
       } catch (e) {
         if (e.aborted) { FM.api.uploadCancel(uid); t.up = null; throw e; }
-        const r = await wait("No connection", true);
+        const r = await wait(e.silent ? "The connection went silent" : "No connection", true);
         if (r) return r;
         continue;
       }
@@ -5676,7 +6187,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const ch = FM.pickChoice(list);
     if (!ch.ok || S.picking) return;
     if (S.pick.refs) { // the program fetches what it wants itself (cloud kit 2): only what was chosen goes over, at once, however big
-      const item = (i) => ({ id: i.id, name: i.name, path: i.path || i.name, parent: i.parent || "", dir: !!i.dir, size: i.size || 0, mtime: i.mtime || 0, version: i.version || "" });
+      const item = (i) => ({ id: i.id, no: i.no || "", name: i.name, path: i.path || i.name, parent: i.parent || "", dir: !!i.dir, size: i.size || 0, mtime: i.mtime || 0, version: i.version || "" });
       send({ type: "picked", kind: "refs", items: ch.folder ? [item(ch.folder)] : ch.items.map(item), keep: !!(S.pick.keep && S.pick.keepOn) }, true);
       S.picking = { text: `Handed to ${S.pick.name}.`, frac: 1 };
       return FM.view.render();
@@ -5806,9 +6317,27 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     FM.ui.toast(`“${name}” is private. Sign in to see it.`, { bad: true, action: () => FM.ops.account(), actionText: "Sign in" });
   }
 
+  // The last few folders' lists stay in this browser, for this person: on a slow line the page shows them at once and the new
+  // list follows (V2.0.121). Signed out, or another person: gone.
+  const KEPT = 6, KEPT_ITEMS = 500;
+  function keep(r, whose) {
+    if (S.pick || whose !== who() || r.items.length > KEPT_ITEMS) return; // (somebody else by now: never one person's list under another's name)
+    let k = FM.store.get("kept", null);
+    if (!k || k.who !== who()) k = { who: who(), root: "", lists: [] };
+    k.root = rootId || k.root;
+    k.lists = [r, ...k.lists.filter((x) => x.folder.id !== r.folder.id)].slice(0, KEPT);
+    FM.store.set("kept", k);
+  }
+  function fromLastTime() {
+    const k = FM.store.get("kept", null);
+    if (!k || k.who !== who()) return FM.store.set("kept", null);
+    try { for (const r of k.lists) if (r.folder && Array.isArray(r.items) && !S.cache.has(r.folder.id)) S.cache.set(r.folder.id, r); rootId = rootId || k.root; } catch (e) { FM.store.set("kept", null); }
+  }
+
   async function load(id, o = {}) {
     const my = ++seq;
     toTrash = 0;
+    clearTimeout(retryTimer); // (a try again for another folder never pulls anybody back)
     S.loading = true;
     if (!o.quiet) FM.view.render();
     try {
@@ -5818,9 +6347,11 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       if (FM.reports.waiting.length) FM.reports.flush(); // failures kept while the PC could not be reached go now
       const changedFolder = !S.folder || S.folder.id !== r.folder.id || S.view !== "folder";
       S.view = "folder"; S.folder = r.folder; S.crumbs = r.crumbs; S.items = r.items; S.writable = !!r.writable; S.error = null; S.loading = false;
+      r.at = S.listAt = Date.now(); S.notes.old = null;
       S.cache.set(r.folder.id, r);
       gen = r.gen;
       if (!id || id === "root") rootId = r.folder.id;
+      setTimeout(keep, 300, r, who());
       if (changedFolder) { S.sel.clear(); S.focus = null; S.anchor = null; }
       else for (const k of [...S.sel]) if (!FM.byId(k)) S.sel.delete(k);
       // what an action just made, moved or found here: it flashes and the keyboard's cursor goes to it (never ticked:
@@ -5850,6 +6381,14 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
       // to the PC's log: the first failure of a run of them (it tries again by itself; each try is not a new one)
       if (!S.error || S.error.why !== e.message) FM.report("list", e, { items: [{ id, name: (S.items.find((i) => i.id === id) || S.folder || {}).name }] });
       const off = e.net || e.status === 502 || e.status === 503; // not reachable, or the PC says it is switched off or busy
+      // a list is on the screen already: it stays, and says how old it is; the new one comes when the line is back
+      if (off && o.quiet && !S.error && S.view === "folder" && S.folder && (S.folder.id === id || (top && S.folder.id === rootId))) {
+        if (!S.notes.old) FM.report("list", e, { items: [{ id, name: (S.folder || {}).name }] });
+        S.notes.old = { text: `${FM.capital(e.message.replace(/\.$/, ""))}. This is the list from ${FM.when(S.listAt || 0).replace(/^(Today|Yesterday)/, (w) => w.toLowerCase())}; the new one comes by itself.`, retry: true };
+        setConn("off", e.message.replace(/\.$/, ""));
+        scheduleRetry(() => load(id, o));
+        return FM.view.render();
+      }
       S.error = { why: e.message, away: !!e.net || FM.api.client.status.state === "off", title: off ? "Cloud File Manager is off" : "The files could not be listed" };
       setConn(off ? "off" : "bad", e.message.replace(/\.$/, ""));
       scheduleRetry(() => load(id, o));
@@ -5867,7 +6406,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     }
     const cached = S.cache.get(id === "root" ? rootId : id);
     if (cached && !o.noCache) { // shown at once, then refreshed
-      S.view = "folder"; S.folder = cached.folder; S.crumbs = cached.crumbs; S.items = cached.items; S.writable = !!cached.writable; S.sel.clear(); S.focus = null; S.error = null;
+      S.view = "folder"; S.folder = cached.folder; S.crumbs = cached.crumbs; S.items = cached.items; S.writable = !!cached.writable; S.sel.clear(); S.focus = null; S.error = null; S.listAt = cached.at || 0;
       FM.view.render();
       return load(id, Object.assign({ quiet: true }, o));
     }
@@ -5980,7 +6519,8 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
   async function applyAccount() {
     S.me.account = FM.api.account();
-    S.cache.clear(); rootId = ""; trail.length = 0;
+    S.cache.clear(); rootId = ""; trail.length = 0; S.notes.old = null;
+    fromLastTime(); // (another person's go)
     S.clip = null; S.sel.clear(); S.focus = null; S.anchor = null; S.error = null; S.storage = null;
     S.rights = { shared: false, private: false, everyone: false }; S.notes.space = S.notes.look = null;
     FM.ui.closeMenu();
@@ -6019,12 +6559,13 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     if (!q) { closeSearch(); return; }
     if (searchAc) searchAc.abort();
     searchAc = new AbortController();
-    const my = ++seq, ac = searchAc, where = S.find.here && S.find.at ? S.find.at.id : "", texts = S.find.texts && FM.has("3.8");
-    S.view = "search"; S.q = q; S.loading = true; S.found = null;
+    const byNo = /^0*[1-9]\d{0,5} ?f$/i.test(q); // a file's number: that one, wherever it is
+    const my = ++seq, ac = searchAc, where = S.find.here && S.find.at && !byNo ? S.find.at.id : "", texts = S.find.texts && FM.has("3.8") && !byNo;
+    S.view = "search"; S.q = q; S.loading = true; S.found = null; S.gone = null;
     try {
       const r = await FM.api.search(q, ac.signal, where);
       if (my !== seq) return;
-      S.items = r.items; S.more = r.more; S.loading = texts; S.error = null;
+      S.items = r.items; S.more = r.more; S.gone = r.gone || null; S.loading = texts; S.error = null;
       const ids = new Set(S.items.map((i) => i.id));
       for (const k of [...S.sel]) if (!ids.has(k)) S.sel.delete(k);
       if (texts) S.found = { looked: 0, of: 0, hits: 0 };
@@ -6152,7 +6693,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   function itemMenu(at, list) {
     const sel = (list || FM.selected()).filter(Boolean), one = sel.length === 1 ? sel[0] : null, n = sel.length;
     if (!n || sel.some((i) => i.locked || FM.WAYS[i.kind])) return;
-    const head = { head: one ? one.name : `${n} selected` };
+    const head = { head: one ? one.name : `${n} selected`, it: one };
     if (S.view === "trash") return FM.ui.menu([head, one && !one.dir && FM.has("3.7") && FM.viewer.can(one) ? { icon: "open", text: "Look at it", act: () => FM.viewer.open(one) } : null, { icon: "restore", text: "Restore", act: () => FM.ops.restore(sel) }, { icon: "trash", text: "Delete forever", danger: true, act: () => FM.ops.purge(sel) }], at);
     const a = FM.allow(sel), items = [head];
     if (S.pick) { // a program is choosing: a look at the file, nothing that changes anything
@@ -6196,7 +6737,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
   }
   function moreMenu(anchor) {
     const sel = FM.selected(), a = FM.allow(sel), items = changesFor(sel, a);
-    if (items.length) FM.ui.menu([{ head: a.one ? a.one.name : `${sel.length} selected` }, ...items], { anchor });
+    if (items.length) FM.ui.menu([{ head: a.one ? a.one.name : `${sel.length} selected`, it: a.one }, ...items], { anchor });
   }
   // a right-click on the list's empty space: what can be done in this folder
   function spaceMenu(at) {
@@ -6210,6 +6751,23 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     FM.ui.menu(items, at);
   }
   const reveal = (it) => go(it.parent || "root", { select: [it.id] });
+  // a number opened from anywhere (a link #482f, a search field, another program): the folder; or the file in its folder, and big
+  // when the page can show it
+  async function openNo(no) {
+    for (let i = 0; i < 100 && (!S.folder || S.loading); i++) await FM.sleep(100); // the page is just starting
+    let r;
+    try { r = await FM.api.json("GET", "item/" + encodeURIComponent(no)); }
+    catch (e) { // not there, or not for this person: the search says which
+      if (e.status !== 404) return FM.ops.fail(e, `${no} could not be opened`, { action: "open" });
+      $(".app").classList.add("searching"); $("#q").value = no;
+      return runSearch(no);
+    }
+    if (S.view === "search") closeSearch(true);
+    if (r.item.dir) return go(r.item.id);
+    await go(/^Shared with you\/[^/]+$/.test(r.item.path || "") ? "withme" : r.item.parent || "root", { select: [r.item.id] });
+    const it = FM.byId(r.item.id);
+    if (it && FM.viewer.takes(it)) FM.viewer.open(it);
+  }
 
   // ---- the right end of the bar: More, Settings and the circle, the same in every program (app-kit\SHELL.md) -----------------
   // More = things to do that are not about one file; Settings = things that stay chosen, with Debug as the last thing
@@ -6262,7 +6820,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     return s === "off" ? { tone: "off", words: why } : s === "bad" ? { tone: "bad", words: why } : { tone: "busy", words: "Connecting…" };
   }
   function shell() {
-    Shell.setup({ app: "file-manager", name: "Cloud File Manager", version: (window.FM_BUILD || {}).version, relay: FM.api.client, state, account: () => FM.ops.account(), size: true, more: FM.embedded ? null : more, settings: FM.embedded ? false : settings, debug });
+    Shell.setup({ app: "file-manager", name: "Cloud File Manager", version: (window.FM_BUILD || {}).version, relay: FM.api.client, state, account: () => FM.ops.account(), size: true, ids: { f: openNo }, more: FM.embedded ? null : more, settings: FM.embedded ? false : settings, debug });
     // the browser's own bar on a phone, in the colour chosen here
     const bar = () => { for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = CTLook.dark ? "#0c0f17" : "#f6f7fb"; };
     if (window.CTLook) { CTLook.on(bar); bar(); }
@@ -6276,7 +6834,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     download: () => FM.ops.download(FM.selected()), open: () => { const s = FM.selected(); if (s.length === 1 && FM.viewer.takes(s[0])) activate(s[0]); else FM.ops.openMany(s); }, delete: () => FM.ops.del(FM.selected()),
     paste: FM.ops.paste, clipcancel: () => { S.clip = null; FM.view.render(); },
     restore: () => FM.ops.restore(FM.selected()), purge: () => FM.ops.purge(FM.selected()), empty: FM.ops.emptyTrash,
-    morebtn: (b) => moreMenu(b), newmenu: (b) => newMenu(b), viewmenu: (b) => viewMenu(b), zoomin: () => FM.view.zoom(1), zoomout: () => FM.view.zoom(-1), search: openSearch, selectall: selectAll, unselect: () => { S.sel.clear(); FM.view.render(); },
+    trash: () => showTrash(), morebtn: (b) => moreMenu(b), newmenu: (b) => newMenu(b), viewmenu: (b) => viewMenu(b), zoomin: () => FM.view.zoom(1), zoomout: () => FM.view.zoom(-1), search: openSearch, selectall: selectAll, unselect: () => { S.sel.clear(); FM.view.render(); },
     findtexts: () => findIn("texts"), findhere: () => findIn("here"),
     use: () => FM.pick.use(), pickstop: () => FM.pick.stop(), savehere: () => FM.pick.saveHere(),
   };
@@ -6449,7 +7007,7 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     // a row's link pasted into this tab's address bar changes only the part after #, so the page would not start
     // again: it does (the page's own steps carry their state, and are popstate's)
     addEventListener("hashchange", () => { if (!FM.embedded && !(history.state && history.state.fm) && /^#(open|f)=/.test(location.hash)) location.reload(); });
-    addEventListener("online", () => { if (S.error) { retryWait = 2000; reload(); } });
+    addEventListener("online", () => { if (S.error || S.notes.old) { retryWait = 2000; reload(); } });
     document.addEventListener("visibilitychange", () => { seenLoop(); if (!document.hidden) { if (S.error) reload(); else if (events) events.restart(); } });
     let wasPhone = FM.isPhone();
     addEventListener("resize", () => { const p = FM.isPhone(); if (p !== wasPhone) { wasPhone = p; FM.view.render(); } });
@@ -6555,7 +7113,10 @@ FM.sentence = (s) => { s = FM.capital(String(s || "").trim()); return s && !/[.!
     const first = !FM.embedded && m ? decodeURIComponent(m[1]) : "root";
     const st = history.state, again = !FM.embedded && !!st && st.fm === first && typeof st.n === "number" && (st.who || "") === who(); // a reload: its steps are there
     if (!FM.embedded && !again) history.replaceState({ fm: first, n: 0, from: "", who: who() }, "", location.hash || "");
-    const r = await load(first);
+    fromLastTime();
+    const old = S.cache.get(first === "root" ? rootId : first);
+    if (old && !FM.embedded) { S.folder = old.folder; S.crumbs = old.crumbs; S.items = old.items; S.writable = !!old.writable; S.listAt = old.at || 0; FM.view.render(); }
+    const r = await load(first, old && !FM.embedded ? { quiet: true } : {});
     // opened straight at a folder below the top (a link, a bookmark, a row's link in a new tab): its parents become
     // the steps before it, so Back (the page's, the browser's, a phone's) goes up from it, one folder at a time
     if (!FM.embedded && !again && r && r.folder && r.folder.id === first && r.crumbs.length > 1 && history.state && history.state.fm === first && !history.state.n) {
