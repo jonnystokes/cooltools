@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05060c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cool tools">
 <title>Cool tools</title>
 <link rel="icon" type="image/png" sizes="16x16" href="apps/icons/apps-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="apps/icons/apps-32.png">
 <link rel="apple-touch-icon" href="apps/icons/apps-180.png">
-<!-- The start page of Cool tools and the Apps menu, one page (Jon's go of 2026-12-22; 1.79, built 2026-12-22 11:40 AM). Written by
+<!-- The start page of Cool tools and the Apps menu, one page (Jon's go of 2026-12-22; 1.86, built 2026-12-22 12:04 PM). Written by
      Projects\app-kit\build.py from launcher.html and programs.json: edit those, never this file. It is built twice: as the
      site's index.html (the start page: with the bell for new versions) and as apps/index.html (the menu every program's Apps
      button opens in a floating window; ?app=<id> marks the program it came from). A tap goes to a program in the same tab
@@ -44,6 +46,7 @@
   .last a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px 8px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 15px; background: rgba(22, 26, 46, .92); color: inherit; text-decoration: none; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
   .last a img { width: 56px; height: 56px; border-radius: 13px; }
   .last a span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .last a small { font-size: 11px; font-weight: 400; color: #aab6d0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
   .last a:hover { border-color: rgba(255, 210, 61, .85); } .last a:focus-visible { outline: 2px solid #ffd23d; }
   /* a group in its colour (--accent is r, g, b); two of a program beside each other on a phone, more where there is room */
   .group { --accent: 61, 252, 255; margin: 0 0 14px; }
@@ -133,7 +136,7 @@
     <a class="app" data-id="model-constellations" data-ver=".t" data-short href="model-constellations/" target="_top"><img src="apps/icons/model-constellations-48.png" srcset="apps/icons/model-constellations-96.png 2x, apps/icons/model-constellations-144.png 3x" width="48" height="48" alt=""><span class="t"><b>Model Constellations</b><span class="d">The first charts of the AI models</span><span class="a">Interactive bubble charts of Jon's local AI models: live speed, size, context and reading vs writing, to help pick the right model.</span><span class="ver"></span></span></a>
     </div>
   </details>
-  <p class="foot"><button type="button" id="what" aria-pressed="false">What is what?</button><span>Apps 1.79</span></p>
+  <p class="foot"><button type="button" id="what" aria-pressed="false">What is what?</button><span>Apps 1.86</span></p>
 </main>
 <script>
 (function () {
@@ -168,7 +171,11 @@
     const list = Object.entries(used).filter(([id, t]) => id !== here && Number(t) > 0).sort((a, b) => b[1] - a[1]).map(([id]) => links.find((a) => a.dataset.id === id)).filter(Boolean).slice(0, 4);
     const box = document.getElementById("last4");
     document.getElementById("last").hidden = !list.length;
-    const key = list.map((a) => a.dataset.id).join();
+    // what was open in each (Shell.last), only for the person it belongs to
+    let open = {}, who = "";
+    try { open = JSON.parse(localStorage.getItem("ct-last") || "{}") || {}; who = String((JSON.parse(localStorage.getItem("relay-account") || "{}") || {}).id || ""); } catch (e) {}
+    const at = (a) => { const o = open[a.dataset.id]; return o && typeof o.t === "string" && o.w === who ? o : null; };
+    const key = JSON.stringify(list.map((a) => [a.dataset.id, at(a)]));
     if (box.dataset.key === key) return;
     box.dataset.key = key;
     box.replaceChildren(...list.map((a) => {
@@ -177,11 +184,13 @@
       i.width = i.height = 56;
       s.textContent = a.querySelector("b").textContent;
       l.append(i, s);
+      const o = at(a);
+      if (o) { const d = document.createElement("small"); d.textContent = o.t; l.append(d); l.title = `Go on with: ${o.t}`; if (/^[#?]/.test(o.a || "")) l.href = a.href + o.a; }
       return l;
     }));
   }
   last();
-  window.addEventListener("storage", (e) => { if (e.key === "ct-used") last(); });
+  window.addEventListener("storage", (e) => { if (/^(ct-used|ct-last|relay-account)$/.test(e.key || "")) last(); });
   window.addEventListener("pageshow", (e) => { if (e.persisted) last(); });
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a.app.current");
@@ -241,7 +250,7 @@
     start();
     window.addEventListener("focus", () => setTimeout(start, 0), { once: true });
   }
-  window.APPS_MENU = { version: "1.79", here, framed, front, last };
+  window.APPS_MENU = { version: "1.86", here, framed, front, last };
   // Back from the account page (it goes back in this frame's history): the window's title is the menu's again.
   if (framed) post({ type: "title", text: "Apps" });
 })();
@@ -820,7 +829,7 @@
 })();
 </script>
 <script>
-/* versions.js 1.79: each program's version, the date it was last built and how long ago that was, under its line
+/* versions.js 1.86: each program's version, the date it was last built and how long ago that was, under its line
    on the Cool tools front page and in the Apps menu. ONE source: Projects\app-kit\versions.js (built into the menu;
    published as https://jonnystokes.github.io/cooltools/apps/versions.js, which the front page loads).
 
@@ -1008,6 +1017,20 @@
      background tab keeps checking every 10 s (browsers slow a hidden page's own timers to once a minute).
      A browser lets a page play sound only after one click on it: the bell button (bottom right) turns the bell on. -->
 <script src="apps/button.js" async></script>
+<script>
+// "Put on this device": only when the browser offers it (then Cool tools gets an icon of its own and opens without the
+// address bar; Shell.app, app-kit\\shell.js). On an iPhone the way is Share, then Add to Home Screen: said in Settings.
+(function () {
+  "use strict";
+  const b = document.createElement("button"), what = document.getElementById("what");
+  b.type = "button"; b.id = "install"; b.hidden = true; b.textContent = "Put on this device";
+  what.after(b);
+  const show = () => { b.hidden = !(window.Shell && Shell.app && Shell.app.can && !Shell.app.here); };
+  b.addEventListener("click", async () => { await Shell.app.install(); show(); });
+  const wait = setInterval(() => { if (window.Shell && Shell.app) { clearInterval(wait); Shell.app.on(show); show(); } }, 300);
+  setTimeout(() => clearInterval(wait), 20000);
+})();
+</script>
 <button id="bell" type="button" title="Turn the bell for new versions on or off (a browser needs one click before a page may play sound)">bell off</button>
 <script>
 (function () {

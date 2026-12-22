@@ -1,0 +1,126 @@
+{
+ "name": "Cool tools",
+ "short_name": "Cool tools",
+ "description": "Jon's programs",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "icons": [
+  {
+   "src": "apps/icons/apps-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "apps/icons/apps-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "apps/icons/apps-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "share_target": {
+  "action": "./share/",
+  "method": "POST",
+  "enctype": "multipart/form-data",
+  "params": {
+   "title": "title",
+   "text": "text",
+   "url": "url",
+   "files": [
+    {
+     "name": "files",
+     "accept": [
+      "image/*",
+      "application/pdf",
+      "text/*",
+      "audio/*",
+      "video/*",
+      "application/epub+zip",
+      "application/zip",
+      ".epub",
+      ".md",
+      ".csv",
+      ".xlsx",
+      ".docx",
+      ".pdf",
+      ".zip"
+     ]
+    }
+   ]
+  }
+ },
+ "shortcuts": [
+  {
+   "name": "Home Link",
+   "url": "home-link/",
+   "icons": [
+    {
+     "src": "apps/icons/home-link-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    },
+    {
+     "src": "apps/icons/home-link-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Book reader",
+   "url": "reader/",
+   "icons": [
+    {
+     "src": "apps/icons/reader-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    },
+    {
+     "src": "apps/icons/reader-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Cloud File Manager",
+   "url": "file-manager/",
+   "icons": [
+    {
+     "src": "apps/icons/file-manager-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    },
+    {
+     "src": "apps/icons/file-manager-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Text editor",
+   "url": "text-editor/",
+   "icons": [
+    {
+     "src": "apps/icons/text-editor-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    },
+    {
+     "src": "apps/icons/text-editor-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

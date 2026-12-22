@@ -148,7 +148,9 @@
    "short": "Make voices, give them to your books",
    "about": "Make a voice from your own words, change it, hear it at once, and let several voices play a small scene. The people of your books get their voices here.",
    "source": "Projects\\voice-manager",
-   "extensions": [],
+   "extensions": [
+    ".voice"
+   ],
    "opens": []
   },
   {

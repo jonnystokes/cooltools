@@ -571,7 +571,7 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
 .rawrow summary { cursor: pointer; }
 
 </style>
-<script>/* app-kit look.js 1.79 */
+<script>/* app-kit look.js 1.86 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -678,7 +678,7 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
   <apps-button app="settings" stack="560"></apps-button>
   <h1 id="title">Settings</h1>
   <shell-end></shell-end>
-  <div class="verbar" data-v="V2.0.71" data-at="1797968446687" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="V2.0.74" data-at="1797969887052" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1208,7 +1208,7 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
 })(typeof window !== "undefined" ? window : globalThis);
 
 // ---- apps.js ----
-/* apps.js 1.79 (built 2026-12-22 11:40 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.86 (built 2026-12-22 12:04 PM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -1538,7 +1538,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.79, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.86, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1707,6 +1707,8 @@ if (!window.WindowKit) {
      Shell.gate(box, { need, ... })   sign in, no right, not offered: the three different texts
      Shell.twice(button, words, fn)   a second tap before something that cannot be taken back
      Shell.rows(rows)                 the rows of a settings part as an element (a page of its own, such as Settings)
+     Shell.last("The robot's garden", "#open=<id>")   what is open, for "Last used" on the start page (null: nothing)
+     Shell.app                        Cool tools as an app: .can (the browser offers it), .install(), .here (it runs as one), .on(fn)
      Shell.quiet()                    (a promise) has he muted notifications here or everywhere? For a page that rings by itself
      Shell.look()                     the part Look, for a page that shows it among its own (Settings, This device)
      Shell.refresh()                  something shown here changed (the state, a setting)
@@ -2253,6 +2255,28 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     l.b.append(h("div.shade", null, card));
     (phone() ? card : inp).focus({ preventScroll: true });
   }
+  // ---- Cool tools as an app on this device (2026-12-22): its own icon, no address bar, opens without internet ------------
+  // sw.js keeps the last copy of what was used (its first lines say the one rule: the newest version comes first). The
+  // browser's own offer to install is caught and shown where somebody looks for it (the start page, Settings: This device),
+  // never by itself.
+  let offer = null, taken = false;   // taken: accepted on this page (the browser may offer it once more before it is done)
+  const appSubs = new Set(), tellApp = () => { for (const fn of appSubs) try { fn(); } catch (e) { console.error(e); } };
+  const app = {
+    get can() { return !!offer && !taken; },
+    get here() { return root.matchMedia("(display-mode: standalone)").matches || root.navigator.standalone === true; },
+    async install() { const o = offer; if (!o) return false; offer = null; o.prompt(); const r = await o.userChoice.catch(() => null); taken = !!(r && r.outcome === "accepted"); tellApp(); return taken; },
+    on(fn) { appSubs.add(fn); return () => appSubs.delete(fn); },
+  };
+  root.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); offer = e; tellApp(); });
+  root.addEventListener("appinstalled", () => { offer = null; tellApp(); });
+  function asApp() {
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    if (framed || !root.location.href.startsWith(SITE)) return;
+    if (!doc.querySelector('link[rel="manifest"]')) { const l = doc.createElement("link"); l.rel = "manifest"; l.href = SITE + "manifest.webmanifest"; doc.head.append(l); }
+    if (root.navigator.serviceWorker) root.navigator.serviceWorker.register(SITE + "sw.js").catch((e) => console.warn("sw.js: " + e.message));
+  }
+  if (doc.readyState === "complete") asApp(); else root.addEventListener("load", asApp);
+
   // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
   function used() {
     let framed = true; try { framed = root.self !== root.top; } catch (e) {}
@@ -2263,11 +2287,20 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     keep("ct-used", Object.fromEntries(Object.entries(all).filter(([, t]) => Number(t) > 0).sort((a, b) => b[1] - a[1]).slice(0, 40)));
   }
   if (root.location && root.location.href.startsWith(SITE)) { if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", used); else used(); }
+  // "Continue" (Jon's list): a program says what is open in it, in a few words, and the start page shows them under its picture
+  // in "Last used". Kept in this browser with the person's id: the next person who signs in here never sees them.
+  // at: what the program's address needs to open just that ("#open=<id>"); without it the program opens as it does by itself.
+  function last(words, at) {
+    const id = O.app; if (!id || !root.location.href.startsWith(SITE)) return;
+    const all = kept("ct-last"), who = String((kept("relay-account") || {}).id || "");
+    if (!words) delete all[id]; else all[id] = { t: String(words).slice(0, 80), a: /^[#?]/.test(at || "") ? String(at).slice(0, 300) : "", w: who };
+    keep("ct-last", all);
+  }
   if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
 
   const api = {
     VERSION, look: lookPart, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
-    account: openAccount, quiet, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
+    account: openAccount, quiet, app, last, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
   };
   const waiting = (stub && stub.q) || [];
   root.Shell = stub ? Object.defineProperties(stub, Object.getOwnPropertyDescriptors(api)) : api;   // (not Object.assign: that would freeze the getter "open")
@@ -2275,7 +2308,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.79: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.86: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -2312,7 +2345,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.79";
+  const VERSION = "1.86";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -4527,9 +4560,9 @@ const NotifyPanel = {
   // Whose data is it? A guess from the name; the first match wins: [name, whose, program's id in the Apps kit's list].
   const OWNERS = [
     [/^relay-(pass|account)$/, "Your sign-in (deleting it signs this browser out)", "settings"], [/^relay-mark$/, "How the PC knows this device", "settings"], [/^relay-/, "Your sign-in", "settings"],
-    [/^cloud-kit/, "Work kept here until the PC has it", "file-manager"], [/^wk-win:|^apps-/, "Where windows stand", ""], [/^ct-/, "Look and small notes of all programs", ""],
+    [/^cloud-kit/, "Work kept here until the PC has it", "file-manager"], [/^wk-win:|^apps-/, "Where windows stand", ""], [/^ct-(?!app$)/, "Look and small notes of all programs", ""],
     [/^fm-|^reports$|^show-private-images$/, "Cloud File Manager", "file-manager"], [/^settings-/, "Settings", "settings"], [/^plancutter/i, "Plan Cutter", "plan-cutter"], [/^peek-/, "Screen Peek", "screen-peek"],
-    [/^hyperwave/i, "HYPERWAVE Studio", "hyperwave"], [/^br1-models$/, "Voices and the code that speaks", ""], [/^vk-baked$/, "Chapters made ahead", "reader"], [/-sound$/, "Sound that was made lately", ""],
+    [/^hyperwave/i, "HYPERWAVE Studio", "hyperwave"], [/^ct-share$/, "Shared from this phone, not on the PC yet", ""], [/^ct-app$/, "The programs themselves, to open without internet", ""], [/^br1-models$/, "Voices and the code that speaks", ""], [/^vk-baked$/, "Chapters made ahead", "reader"], [/-sound$/, "Sound that was made lately", ""],
     [/^br1[-_]/i, "Book reader", "reader"], [/^one-window:/, "Which tab has the program", ""],
     [/^text-editor$/, "Text editor: your open texts", "text-editor"], [/^te-/, "Text editor", "text-editor"], [/^table-reader$/, "Table reader: your open tables", "table-reader"], [/^tr-/, "Table reader", "table-reader"],
     [/^hl-|^home-link/, "Home Link", "home-link"], [/^vm-/, "Voice Manager", "voice-manager"], [/^voice-kit|^vk-/, "Read aloud: the voice settings", ""],
@@ -4680,6 +4713,10 @@ const NotifyPanel = {
     if (baked.length) add({ id: "baked", app: "reader", name: "Chapters made ahead", lines: [plural(Math.ceil(baked[0].count / 2), "chapter") + " to listen to without the PC"], care: "chapters made ahead go too", targets: baked });
     const voices = take(/-models$|^wow-files$|transformers-cache|kokoro-voices|tts-models/, ["cache"]);
     if (voices.length) add({ id: "voices", app: "voice-manager", name: "Voices", lines: ["The voices that speak on this device. They come again when you use them."], free: true, targets: voices });
+    const phone = take(/^ct-share$/, ["cache"]);   // "Share, Cool tools": kept here until the PC has it
+    if (phone.length && phone[0].count !== 0) add({ id: "phone", app: "file-manager", name: "Shared from this phone, not on the PC yet", lines: ["Open the page \"Shared with Cool tools\" (share/) to send it to your files."], care: "it is lost then", targets: phone, warn: true });
+    const progs = take(/^ct-app$/, ["cache"]);
+    if (progs.length) add({ id: "programs", app: "", name: "The programs themselves", lines: ["What you have used opens without internet too. They come again when you open them."], free: true, targets: progs });
     const sound = take(/-sound$/);
     if (sound.length) add({ id: "sound", app: "", name: "Sound made lately", lines: ["It is made again when you listen again."], free: true, targets: sound });
     const logs = take(/-logs?$/);
@@ -4759,6 +4796,18 @@ const NotifyPanel = {
         load(ok ? "Protected." : ""); if (!ok) S.say(say, "The browser said no. It says yes after you have used Cool tools here for a while, or put it on the home screen.", "");
       } } }));
       safe.id = "devsafe"; safe.hidden = true;
+      // Cool tools as an app (Shell.app): offered here, never by itself
+      const inst = S.row("As an app", "", h("button.small#devinstall", { type: "button", text: "Put on this device", on: { click: async () => { const ok = await Shell.app.install(); S.say(say, ok ? "Cool tools has its own icon now." : "", "ok"); drawApp(); } } }));
+      inst.id = "devapp";
+      const drawApp = () => {
+        const a = window.Shell && Shell.app, ios = /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+        inst.hidden = !a;
+        if (!a) return;
+        inst.querySelector("button").hidden = !a.can || a.here;
+        S.setHelp(inst, a.here ? "You are using it as an app." : a.can ? "Its own icon, no address bar; what you used before opens without internet." : ios ? "Tap Share, then Add to Home Screen." : "It is on this device already, or this browser's own menu has \"Install\" or \"Add to Home screen\".");
+      };
+      this.drawApp = drawApp;
+      if (window.Shell && Shell.app) Shell.app.on(drawApp);
       const wipe = S.twice(h("button#devwipe", { type: "button", text: "Delete everything here" }), "Tap again: everything goes, open texts and work not on the PC yet too", async () => {
         let bad = "";
         for (const x of all) { try { await S.raw.del(x); } catch (e) { bad = e.message; } }
@@ -4772,10 +4821,10 @@ const NotifyPanel = {
       const look = Shell.look && Shell.look();
       clear(root, h("h2.sh", { text: "This device" }),
         look ? h("div.card#devlook", Shell.rows([look])) : null,
-        h("div.card#devkept", h("div.cardhead", h("h3#devused", { text: "What the programs keep here" }), free), h("div.rows.devlist#devlist"), h("div.rows", safe), say),
+        h("div.card#devkept", h("div.cardhead", h("h3#devused", { text: "What the programs keep here" }), free), h("div.rows.devlist#devlist"), h("div.rows", safe, inst), say),
         h("div.card", adv));
     },
-    show() { load(); },
+    show() { this.drawApp(); setTimeout(this.drawApp, 1500); load(); },
   });
 })();
 
@@ -6779,7 +6828,7 @@ const NotifyPanel = {
 
 </script>
 <script>
-S.VERSION = "2.0.71"; S.BUILT = "2026-12-22 11:40 AM";
+S.VERSION = "2.0.74"; S.BUILT = "2026-12-22 12:04 PM";
 S.app.start();
 </script>
 </body>
