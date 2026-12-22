@@ -1,4 +1,4 @@
-/* voice-kit.js 2.6.2: read aloud for the Cool tools programs (Projects\voice-kit\README.md). One source: that folder's
+/* voice-kit.js 2.6.3: read aloud for the Cool tools programs (Projects\voice-kit\README.md). One source: that folder's
    src\ , built by its build.py; a program's build copies this file in. Never edit a copy. */
 /* ==== src/core.js ==== */
 // core.js: the kit's small shared parts. Voice Kit 1.0 (README.md).
@@ -5651,7 +5651,7 @@ function zhG2PLib() {
   const level = () => { const v = H && H.actingLevel ? Number(hostCall("actingLevel")) : 1; return v >= 0 && v <= 1 ? v : 1; };
   // A voice of the Voice Manager ("mine:12") is another voice with its own pitch, speed, effects and moods: VOICES.resolve says which (null: not known here).
   const known = (v) => { if (!/^mine:/.test(v.voice)) return v; const r = globalThis.VOICES && VOICES.resolve ? VOICES.resolve(v.voice) : null; return r ? Object.assign({}, r, v, { voice: r.voice, name: v.name || r.name, moods: Object.assign({}, r.moods, v.moods) }) : v; };
-  const personOf = (p) => { const v = p && p.who && H && H.voiceOf && !live ? hostCall("voiceOf", p.who, p.lang || null) : null; return v && v.voice ? known(v) : null; };
+  const personOf = (p) => { const v = p && p.who && H && H.voiceOf && !live ? hostCall("voiceOf", p.who, p.lang || null, p) : null; return v && v.voice ? known(v) : null; };
   const splitVoice = (id) => { const x = ENGINE.parse(id); return x.engine === "clip" || x.engine === "pocket" ? { engine: "pocket", voice: String(id) } : x; };   // ("clip:up:…" is Pocket TTS with that clip)
   // The route of a piece: its person's voice, else its language's, else the reading voice.
   // A line that was baked on the PC (baked.js) comes from there, whoever says it: a route of its own, its "voice" only hands the finished sound over.
@@ -5662,7 +5662,7 @@ function zhG2PLib() {
     const v = personOf(p);
     if (v) { const r = castRoute(moodVoice(p, v), v.name || ""); return r.gone && p.lang ? routeFor(p.lang) : r; }
     if (!p.lang) return MAIN;
-    const own = p.who && H && H.voiceOf && !live ? hostCall("voiceOf", p.who, null) : null;      // a character's words in another language: that language's voice of the same sex
+    const own = p.who && H && H.voiceOf && !live ? hostCall("voiceOf", p.who, null, p) : null;      // a character's words in another language: that language's voice of the same sex
     return routeFor(p.lang, own && own.voice ? sexOf(own.voice) : "");
   }
   const sexOf = (id) => { const x = splitVoice(id), E = ENGINE.get(x.engine); try { const g = E && typeof E.gender === "function" ? E.gender(x.voice) : ENGINE.genderOf(`${x.engine}:${x.voice}`); return g === "male" || g === "female" ? g : ""; } catch (e) { return ""; } };
@@ -8678,7 +8678,7 @@ function zhG2PLib() {
 // Creating a kit loads nothing and starts nothing: no voice, no model, no connection, no audio, no element on the page. The
 // floating mini player is built at the first Play (options.mini: false turns it off; options.miniParent says where it goes).
 (function () {
-  const VERSION = "2.6.2";
+  const VERSION = "2.6.3";
   // langVoice: the voice for each other language (the core's langChoice; Chinese unset = Automatic, a man's or a woman's voice
   // like the reading voice). Since 2026-12-21 (VOICE-SYSTEM.md): speed is the playback speed (at once, the pitch kept) and
   // pace the voice's own; readAhead (seconds made ahead), wordHighlight (the "word" event), background (one MP3 stream that

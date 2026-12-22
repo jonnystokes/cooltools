@@ -1,4 +1,4 @@
-/* voice-story.js 2.6.2: any text read as a story (Projects\voice-kit\src\story.js, with Projects\director). After voice-kit.js. */
+/* voice-story.js 2.6.3: any text read as a story (Projects\voice-kit\src\story.js, with Projects\director). After voice-kit.js. */
 (function () { const kit = globalThis.PIECES;
 // numbers.js: numbers to words, British style, for the text sent to the voice (a voice reading digits
 // guesses, and guesses differently each time). NUMBERS.speak(text) spells every number by its shape
