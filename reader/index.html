@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1192 and 2026-12-22 2:15 PM appear. -->
+     Book reader V1.0.1199 and 2026-12-22 2:18 PM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1192</title>
+<title>Book reader V1.0.1199</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1192";
-  window.APP_BUILT = "2026-12-22 2:15 PM";
-  window.APP_NOTE = "What the AIs found out about a person stands in the cast, up to where you have read; Showtime's countdown knows both speeds; kit 2.6.2";
+  window.APP_VERSION = "Book reader V1.0.1199";
+  window.APP_BUILT = "2026-12-22 2:18 PM";
+  window.APP_NOTE = "Somebody can grow older with the story: from which chapter on which voice; kit 2.6.3";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1356,7 +1356,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
   <span class="herechip" id="herechip"></span>
-  <div class="verbar" data-v="Book reader V1.0.1192" data-at="1797977739826" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1199" data-at="1797977921041" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -9373,11 +9373,14 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     return v;
   }
   const hash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0; return h; };
-  function voiceOf(who, lang) {
+  // Which chapter a line belongs to: the piece's own (the player makes the next chapter's lines ahead), else the one being read.
+  const chapterOf = (piece) => { const c = piece && Number(piece.chapter); if (c > 0) return BOOK.numbered ? c : BOOK.indexOf(c) + 1; const h = g.PLAYER && PLAYER.state !== "stopped" && PLAYER.playhead, i = h ? h.ch : READER.chapter, e = BOOK.info(i); return e ? (BOOK.numbered ? e.c : i + 1) : 0; };
+  function agedVoice(x, piece) { let v = ""; const c = chapterOf(piece); for (const a of x.ages) if (a.from <= c && g.VOICES.resolve(a.voice)) v = a.voice; return v; }
+  function voiceOf(who, lang, piece) {
     if (!who || lang || !on() || mode() === "solo") return null;
     const x = byId.get(who), R = x && reading();
     if (!x || x.not || !(x.sex || ((x.voices || {})[R.id]) || (R.pc && (x.voices || {}).pc))) return null;                     // man or woman not known: the narrator
-    const v = mode() === "pair" ? shared(x.sex, R) : own(x, R);
+    const v = mode() === "pair" ? shared(x.sex, R) : (R.pc && x.ages && agedVoice(x, piece)) || own(x, R);
     const speed = v && /^nano:/.test((g.VOICES.resolve(v) || {}).voice || "") ? Number(SETTINGS.get("pace")) || 1 : 1;      // (a voice that acts has no Talking speed of its own: it is played faster or slower)
     return v ? Object.assign({ voice: v, pace: (x.pace || 1) * speed, gain: x.gain || 1 }, x.shape && v === (x.voices || {}).pc ? { shape: x.shape } : {}) : null;
   }
@@ -23053,7 +23056,7 @@ function zhG2PLib() {
   const level = () => { const v = H && H.actingLevel ? Number(hostCall("actingLevel")) : 1; return v >= 0 && v <= 1 ? v : 1; };
   // A voice of the Voice Manager ("mine:12") is another voice with its own pitch, speed, effects and moods: VOICES.resolve says which (null: not known here).
   const known = (v) => { if (!/^mine:/.test(v.voice)) return v; const r = globalThis.VOICES && VOICES.resolve ? VOICES.resolve(v.voice) : null; return r ? Object.assign({}, r, v, { voice: r.voice, name: v.name || r.name, moods: Object.assign({}, r.moods, v.moods) }) : v; };
-  const personOf = (p) => { const v = p && p.who && H && H.voiceOf && !live ? hostCall("voiceOf", p.who, p.lang || null) : null; return v && v.voice ? known(v) : null; };
+  const personOf = (p) => { const v = p && p.who && H && H.voiceOf && !live ? hostCall("voiceOf", p.who, p.lang || null, p) : null; return v && v.voice ? known(v) : null; };
   const splitVoice = (id) => { const x = ENGINE.parse(id); return x.engine === "clip" || x.engine === "pocket" ? { engine: "pocket", voice: String(id) } : x; };   // ("clip:up:…" is Pocket TTS with that clip)
   // The route of a piece: its person's voice, else its language's, else the reading voice.
   // A line that was baked on the PC (baked.js) comes from there, whoever says it: a route of its own, its "voice" only hands the finished sound over.
@@ -23064,7 +23067,7 @@ function zhG2PLib() {
     const v = personOf(p);
     if (v) { const r = castRoute(moodVoice(p, v), v.name || ""); return r.gone && p.lang ? routeFor(p.lang) : r; }
     if (!p.lang) return MAIN;
-    const own = p.who && H && H.voiceOf && !live ? hostCall("voiceOf", p.who, null) : null;      // a character's words in another language: that language's voice of the same sex
+    const own = p.who && H && H.voiceOf && !live ? hostCall("voiceOf", p.who, null, p) : null;      // a character's words in another language: that language's voice of the same sex
     return routeFor(p.lang, own && own.voice ? sexOf(own.voice) : "");
   }
   const sexOf = (id) => { const x = splitVoice(id), E = ENGINE.get(x.engine); try { const g = E && typeof E.gender === "function" ? E.gender(x.voice) : ENGINE.genderOf(`${x.engine}:${x.voice}`); return g === "male" || g === "female" ? g : ""; } catch (e) { return ""; } };
@@ -25205,7 +25208,7 @@ function zhG2PLib() {
     doc: book,
     // Narrator Experimental (cast.js): the voice of a person of the book, asked for every piece that has one (`who`): null =
     // the narrator's. How much of the acting is played.
-    voiceOf: (who, lang) => CAST.voiceOf(who, lang),
+    voiceOf: (who, lang, piece) => CAST.voiceOf(who, lang, piece),
     actingLevel: () => SETTINGS.get("acting"),
     nameOf: (who) => (CAST.person(who) || {}).name || "",
     // What is planned, being made, ready, and when it can start (stage.js); chapters baked on the PC (bakeview.js).
@@ -26885,6 +26888,9 @@ function zhG2PLib() {
         if (JSON.stringify(x[f]) !== JSON.stringify(v)) { if (v === undefined || v === null) delete x[f]; else x[f] = v; n++; }
         x.t[f] = t[f]; if (w[f]) x.by[f] = "me";
       }
+      // Somebody who grows older with the story: from which chapter on which voice (set in the Voice Manager); told from there only.
+      const ages = Array.isArray(p.ages) && p.ages.length ? p.ages.filter((a) => a && a.from > 0 && a.voice).map((a) => ({ from: Number(a.from), voice: String(a.voice) })).sort((a, b) => a.from - b.from) : null;
+      if (JSON.stringify(x.ages || null) !== JSON.stringify(ages)) { if (ages) x.ages = ages; else delete x.ages; n++; }
       const v = t.voice && newer("voice") ? p.voice : "", all = Object.assign({}, t.voices && newer("voices") ? p.voices : {}, v ? { [engineOf(v)]: v } : {});
       for (const [e, id] of Object.entries(all)) if (id && (x.voices || {})[e] !== id) { x.voices = Object.assign({}, x.voices, { [e]: id }); n++; }
       if (v && x.voices.pc !== v) { x.voices = Object.assign({}, x.voices, { pc: v }); if (p.shape) x.shape = p.shape; else delete x.shape; n++; }
@@ -27540,7 +27546,7 @@ function zhG2PLib() {
     if (!rec) return null;
     const opts = PIECES.options(SETTINGS);
     opts.lines = CAST.lines(rec);
-    return { key: CAST.keyOf(rec), title: BOOK.label(i), pieces: PIECES.build(rec, opts).pieces.filter((p) => !p.pause && p.speech).map(({ id, speech, who, mood, loud, pace, sound, end }) => ({ id, speech, who, mood, loud, pace, sound, end })) };
+    return { key: CAST.keyOf(rec), n: BOOK.numbered ? rec.c : i + 1, title: BOOK.label(i), pieces: PIECES.build(rec, opts).pieces.filter((p) => !p.pause && p.speech).map(({ id, speech, who, mood, loud, pace, sound, end }) => ({ id, speech, who, mood, loud, pace, sound, end })) };
   }
   const span = (first) => async (from, n) => { const out = []; for (let i = first + from; i < Math.min(BOOK.count, first + from + n); i++) { const c = await chapter(i); if (c) out.push(c); } return out; };
   const letters = (n) => n * (READER.pieces.reduce((s, p) => s + (p.speech || "").length, 0) || 8000);
