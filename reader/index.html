@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1093 and 2026-12-22 8:51 AM appear. -->
+     Book reader V1.0.1105 and 2026-12-22 9:08 AM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1093</title>
+<title>Book reader V1.0.1105</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1093";
-  window.APP_BUILT = "2026-12-22 8:51 AM";
-  window.APP_NOTE = "The voices of the Voice Manager that act: chosen on the PC for each person by the words of the cast, kept once they were heard; after ten minutes of pause it goes on one piece earlier; each stop is written down with its reason";
+  window.APP_VERSION = "Book reader V1.0.1105";
+  window.APP_BUILT = "2026-12-22 9:08 AM";
+  window.APP_NOTE = "An AI on the PC reads ahead (Narrator Experimental): who speaks, moods, the people's ages and voices; Showtime waits for it behind the curtain with an honest countdown; it takes turns with the voice on the graphics card and says who waits; its own bar beside the text; Director in Now reading";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -682,7 +682,7 @@ html.cdock .ctop apps-button { display: none; }
 .nrbtn { min-height: var(--tap); padding: 0 1em; border: 2px solid var(--warn); border-radius: 10px; background: var(--bg); color: inherit; font-weight: 600; text-align: left; cursor: pointer; }
 .nrbtn:hover { background: color-mix(in srgb, var(--warn) 12%, var(--bg)); }
 .nrnone { color: var(--made); font-weight: 700; }
-.nr-where { order: 1; } .nr-problem { order: 2; } .nr-voice { order: 3; } .nr-ready { order: 4; } .nr-speed { order: 5; } .nr-sleep { order: 5; } .nr-sleep .sseg { flex-wrap: wrap; } .nr-none { order: 6; }
+.nr-where { order: 1; } .nr-problem { order: 2; } .nr-voice { order: 3; } .nr-ready { order: 4; } .nr-speed { order: 5; } .nr-sleep { order: 5; } .nr-ai { order: 4; } .nraib { margin-top: 0.5em; border-color: var(--line); } .nr-sleep .sseg { flex-wrap: wrap; } .nr-none { order: 6; }
 .nrsheet[data-problem="1"] .nr-ready { order: 3; }
 .nrsheet[data-problem="1"] .nr-voice { order: 4; }
 .nrtech { order: 20; margin-top: 1em; border: 1px solid var(--line); border-radius: 10px; }
@@ -1207,6 +1207,13 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 .stgo { align-self: center; min-height: var(--tap); padding: 0 1.4em; margin-top: 0.3em; border: 1px solid #e0b354; border-radius: 1.4em; background: transparent; color: #ffd479; font: inherit; font-weight: 650; cursor: pointer; }
 .stgo:hover { background: rgba(224, 179, 84, 0.18); }
 @media (prefers-reduced-motion: reduce) { .sthalf, .stcard { transition: none; } .stwho.making > i, .stone.making > i, .stone.new { animation: none; } }
+/* The AI's bar: a thin one beside the bar for the sound. Pale: read; full: understood and marked; beating: where it is now. */
+:root { --ai: light-dark(#7a4fd0, #b69bff); }
+.stai > i { position: absolute; left: -12px; width: 3px; border-radius: 2px; background: color-mix(in srgb, var(--ai) 30%, transparent); }
+.stai > i.marked { background: var(--ai); }
+.stai > i.now { background: var(--ai); animation: stbreathe 1.2s ease-in-out infinite; }
+@keyframes stbreathe { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .stai > i.now { animation: none; } }
 </style>
 
 <script>/* app-kit look.js 1.73 */
@@ -1328,7 +1335,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <button class="icon find" id="find" type="button" title="Search the book (Ctrl+F)" aria-label="Search the book"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
-  <div class="verbar" data-v="Book reader V1.0.1093" data-at="1797958296089" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1105" data-at="1797959324690" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -1679,8 +1686,10 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
     // for the men, one for the women), "solo" (one voice, with whispers, shouts and moods; since stage.js) or "all" (a voice for each person who speaks much). castMan / castWoman: "auto" or
     // "engine:voice". acting: how much of the moods, whispers and shouts in the text is played, 0 to 1. castThoughts:
     // thoughts ('like this') in the person's own voice, softly. castMarks: "Show what happens"
-    // (stage.js). castStart: "jump" (it starts at once) or "show" (Showtime: when everybody is ready).
-    castMode: "off", castStart: "jump", castMan: "auto", castWoman: "auto", acting: 0.7, castThoughts: true, castMarks: true,
+    // (stage.js). castAI: the AI on the PC reads ahead (castai.js),
+    // castTogether: the AI and the PC's voice use the graphics card at the same time (else they take turns: a small card),
+    // castModel: which one ("" = the best one tried). castStart: "jump" (it starts at once) or "show" (Showtime: when everybody is ready).
+    castMode: "off", castStart: "jump", castMan: "auto", castWoman: "auto", acting: 0.7, castThoughts: true, castMarks: true, castAI: true, castModel: "", castTogether: false,
     // Read ahead (Jon, 2026-11-08: "don't limit me ... Default: 300 seconds. Have a number field and a unit field"): how much
     // sound is made ahead of the reading, on this device and with the PC alike, in seconds; no upper limit. The unit is only
     // how the number is shown (300 s, 5000 min). When the device has no room for more sound, the player holds there and
@@ -1792,6 +1801,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
     readAheadUnit: (v) => v === "s" || v === "min" || v === "h",
     theme: (v) => v === "auto" || v === "light" || v === "dark",
     castMode: (v) => v === "off" || v === "solo" || v === "pair" || v === "all",
+    castModel: (v) => typeof v === "string" && v.length < 200,
     castStart: (v) => v === "jump" || v === "show",
     acting: (v) => v >= 0 && v <= 1,
     langVoice: (v) => !!v && typeof v === "object" && !Array.isArray(v) && Object.entries(v).every(([k, x]) => /^[a-z]{2,3}$/.test(k) && typeof x === "string" && x.length <= 200),
@@ -5113,6 +5123,437 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 })();
 </script>
 <script>
+// direct.js: the voice director. An AI model reads a text and says who speaks each line and how it sounds, so that every
+// person of a story gets a voice and a mood (Jon, 2026-12-22; Projects\system-review\VOICE-MANAGER.md part 5, VOICE-EXPERIMENTS.md).
+// Pure: no page, no network, no story of its own; any program that has paragraphs can use it (the Book reader first, then
+// the Text editor). It writes the questions and reads the answers; asking is the program's business (through Home Link).
+//   DIRECT.rules("short" | "long")            the rule book: the system prompt, always the same letters, always in front, so
+//                                             that a model's memory of it can be kept ("the trained memory")
+//   DIRECT.number(paras, segs, o)             the text with a number before each spoken line; segs: WHO.segments / WHO.lines;
+//                                             o.hints: the rules' guess of the name behind the number. { text, lines: [{ n, p, k, text, seg }] }
+//   DIRECT.start(o)                           the first question: { title, cast (known people), sofar, text, ask }
+//   DIRECT.cast(), .lines(from, to, names, o), .describe(names), .sofar()
+//                                             the questions: { say, grammar, read(answer) }. grammar: llama.cpp's GBNF, the only form
+//                                             the answer can have. read: rows out of the answer, forgiving (it also reads the free form)
+// One conversation for each chapter: rules · the text · the cast · the lines in portions. The text is read once only.
+(function () {
+  const VERSION = 1;
+  const MOODS = ["happy", "sad", "crying", "angry", "afraid", "surprised", "tender", "sarcastic", "dramatic", "tense"];
+  const LOUD = ["whisper", "soft", "loud", "shout"], PACE = ["slow", "fast"], SOUNDS = ["laugh", "chuckle", "sigh", "gasp", "sniff", "groan", "cough"];
+  const SEX = ["man", "woman"], AGE = ["child", "teen", "young", "grown", "old"], KIND = ["human", "robot", "animal", "creature"], ACCENT = ["uk", "us"];
+  const SOUND_OF = ["deep", "low", "high", "soft", "rough", "warm", "cold", "thin", "rich", "nasal", "breathy", "bright", "hollow", "metallic", "clear"];
+  const TEMPER = ["calm", "lively", "shy", "proud", "kind", "stern", "nervous", "grand", "sly", "gentle", "wild", "dry", "cheerful", "gruff"];
+
+  // ---- The rule book ------------------------------------------------------------------------------------------------
+  const FORM = `You are the voice director of an audiobook. You get a piece of a story. Every spoken line in it has a number in front, like {7}"Hello." You decide who says each line and how it sounds. A program reads your answers, so you write rows in the form shown here and nothing else.
+
+The question LINES 1-20 means: write one row for each number from 1 to 20.
+A row is: the number, the name, then only the words that are needed, in this order: mood, loudness, speed, sound.
+7 Mimi
+8 Bolt afraid whisper
+9 Captain Whiskers angry shout fast
+10 Mimi sad soft slow sigh
+
+Name: only names from the cast, written exactly as there. When the story does not tell who speaks: Narrator.
+Mood: ${MOODS.join(", ")}. No word means calm.
+Loudness: ${LOUD.join(", ")}. No word means normal.
+Speed: ${PACE.join(", ")}. No word means normal.
+Sound, made just before the words: ${SOUNDS.join(", ")}. No word means none.
+
+The question CAST means: write one row for each person named in it, and one for anybody else who speaks: the name, man or woman (the voice, also for animals, robots and things), the age (${AGE.join(", ")}), what the person is (${KIND.join(", ")}; a giant, a dragon or the moon is a creature), two or three words for the sound of the voice (${SOUND_OF.join(", ")}), one or two for the temper (${TEMPER.join(", ")}). Only if the story tells where the person is from: uk or us at the end. The last row is END.
+Captain Whiskers = man, old, human, deep rough, gruff kind
+Bolt = man, young, robot, clear metallic, calm`;
+  const SHORT = `${FORM}
+
+How to decide:
+- Who: the words beside the line say it ("said Bolt"). Without such words, two people who talk take turns. A line cut in two by "said Bolt" is Bolt's in both halves.
+- How: first what the story says ("she whispered" = whisper, "he sobbed" = crying, "she laughed" = happy, laugh). Then what the words and the moment say: somebody in danger is afraid, somebody who boasts is dramatic.
+- WORDS IN CAPITALS are loud or shouted.
+- Ordinary talk is calm: write no mood. Do not overact.`;
+  const LONG = `${FORM}
+
+HOW TO FIND WHO SPEAKS
+1. Look at the words beside the line: "said Bolt", "Mimi asked", "whispered the captain". They decide, whatever else is near.
+2. "he" and "she" mean the last person of that kind who did something. In "Mimi put down her cup. {4}"No," she said." it is Mimi.
+3. A line without such words belongs to the person who acts in the same paragraph: Bolt scratched his head. {5}"Strange."
+4. Lines alone in their paragraphs, one after another: the two people who talk take turns. Count back to the last line with a name.
+5. A line cut in two by "said Bolt" is Bolt's in both halves.
+6. The person who is spoken to is not the speaker: {6}"Thank you, Bolt." is not said by Bolt.
+7. Somebody without a name ("a voice from the back", "one of the sailors", the whole crowd) is the Narrator, unless the cast has them.
+8. Not sure? Narrator. A wrong voice is worse than none.
+9. People have more names than one ("the captain", "Whiskers", "Grandpa"). Write the name of the cast.
+
+HOW TO FIND THE MOOD
+1. What the story says comes first. whispered, breathed: whisper. muttered, murmured, "in a small voice": soft. called, cried, exclaimed: loud. shouted, yelled, roared, screamed, bellowed: shout. sobbed, wept, wailed: crying. laughed, giggled: happy, laugh. sighed: sigh. gasped: surprised, gasp. growled, snapped, snarled: angry. stammered: afraid. sneered: sarcastic. "slowly": slow. "quickly", "all in one breath": fast.
+2. Then what the words say. "Help!" is afraid. "Hooray!" is happy. "I am ruined! Ruined!" is dramatic. "How clever of you" to somebody who broke a plate is sarcastic. "There, there, little one" is tender.
+3. Then the moment. In a burning house people are afraid or tense, also when nobody says so. After good news they are happy. A person who cried a moment ago is still sad.
+4. Then the person. A robot who is never excited stays calm in a storm. A grand lady is dramatic about cold tea.
+5. WORDS IN CAPITALS are loud; a whole line of them is shouted.
+6. The mood goes on from one line to the next while the moment lasts, and it changes when the story turns.
+7. Ordinary talk is calm: no mood word. Most lines in most books are calm. Do not overact.
+8. A joke said with a straight face is calm or sarcastic, not happy.
+9. angry is not always loud: a quiet threat is angry soft slow.
+
+FIVE EXAMPLES. First the story, then the questions, each with the right answer. You only ever write what stands under "Answer:", for the one question asked.
+
+Example 1: the easy case.
+{1}"Good morning," said Bolt the robot. {2}"Did you sleep well?"
+{3}"No!" cried Mimi. The cat jumped off the stove. {4}"There is a fish in my bed!"
+{5}"A fish?" whispered Bolt. He looked at the door. {6}"Is it... a big one?"
+Question: CAST: Bolt, Mimi
+Answer:
+Bolt = man, young, robot, clear metallic, calm kind
+Mimi = woman, young, animal, bright high, lively
+END
+Question: LINES 1-6
+Answer:
+1 Bolt
+2 Bolt
+3 Mimi surprised loud
+4 Mimi surprised loud fast
+5 Bolt afraid whisper
+6 Bolt afraid whisper slow
+
+Example 2: two people take turns, and nobody says who.
+Captain Whiskers looked at the empty plate, then at Bolt.
+{1}"Where is my cake?"
+{2}"What cake?"
+{3}"The one with the candles. The one for MY birthday."
+{4}"Ah," said Bolt. {5}"That cake."
+{6}"Yes. That cake."
+{7}"It was delicious, captain."
+Question: CAST: Bolt
+Answer:
+Bolt = man, young, robot, clear metallic, calm dry
+Captain Whiskers = man, old, human, deep rough, gruff proud
+END
+Question: LINES 1-7
+Answer:
+1 Captain Whiskers tense
+2 Bolt
+3 Captain Whiskers angry loud
+4 Bolt
+5 Bolt slow
+6 Captain Whiskers angry soft slow
+7 Bolt
+
+Example 3: he, she, and the person spoken to.
+Lady Ada knelt down beside the little owl. {1}"There, there," she said. {2}"It is only a scratch."
+The owl sniffed. {3}"It hurts," he said in a very small voice.
+{4}"I know, Oskar." She took off her scarf and tied it round his wing. {5}"Better?"
+{6}"A little." He tried to smile. {7}"Will I fly again, Lady Ada?"
+{8}"By Sunday," she laughed.
+Question: CAST: Lady Ada
+Answer:
+Lady Ada = woman, grown, human, warm rich, kind calm
+Oskar = man, child, animal, high thin, shy gentle
+END
+Question: LINES 1-8
+Answer:
+1 Lady Ada tender soft
+2 Lady Ada tender soft
+3 Oskar sad soft slow sniff
+4 Lady Ada tender soft
+5 Lady Ada tender
+6 Oskar soft
+7 Oskar afraid soft
+8 Lady Ada happy laugh
+
+Example 4: a crowd, a quiet threat, and somebody who is never excited.
+{1}"FIRE!" somebody screamed. {2}"FIRE IN THE CHEESE SHOP!"
+People ran in all directions. Mimi stood in the door with her arms crossed.
+{3}"Who," she said very quietly, {4}"left the oven on?"
+{5}"Interesting," said Bolt. {6}"The cheese has reached four hundred degrees. I would step back."
+{7}"BOLT!"
+{8}"It was me," Captain Whiskers muttered. He looked at his boots. {9}"I wanted toast."
+Question: CAST: Bolt, Mimi, Captain Whiskers
+Answer:
+Bolt = man, young, robot, clear metallic, calm dry
+Mimi = woman, young, animal, bright clear, lively stern
+Captain Whiskers = man, old, human, deep rough, gruff shy
+END
+Question: LINES 1-9
+Answer:
+1 Narrator afraid shout
+2 Narrator afraid shout fast
+3 Mimi angry soft slow
+4 Mimi angry soft slow
+5 Bolt
+6 Bolt
+7 Mimi angry shout
+8 Captain Whiskers sad soft
+9 Captain Whiskers sad soft
+
+Example 5: a later chapter. The cast is known, one person is new, and the moment gives the mood.
+Known cast: Bolt, Mimi, Captain Whiskers
+So far: The three have built a boat out of a bathtub. A storm has carried them far out to sea, and Mimi is angry with the captain.
+The wave was as high as a church.
+{1}"Hold on!" Something cracked. {2}"The mast! Bolt, the mast!"
+{3}"I have it, captain."
+{4}"I told you," Mimi said through her teeth. {5}"Did I tell you? A bathtub, I said. What a WONDERFUL idea."
+Then a large, friendly head came out of the water. It belonged to a whale.
+{6}"Good evening," said the whale. {7}"Are you lost?"
+Nobody said a word. Then Mimi began to laugh and could not stop. {8}"Lost?" she said. {9}"Us? Never!"
+Question: CAST: anybody who speaks and is not known yet
+Answer:
+The whale = man, old, animal, deep hollow, gentle calm
+END
+Question: LINES 1-9
+Answer:
+1 Captain Whiskers tense shout
+2 Captain Whiskers afraid shout fast
+3 Bolt
+4 Mimi angry soft
+5 Mimi sarcastic
+6 The whale soft slow
+7 The whale tender soft slow
+8 Mimi happy laugh
+9 Mimi happy loud
+
+TWO MORE QUESTIONS YOU MAY GET
+DESCRIBE Bolt means: two or three sentences about how this voice sounds, for somebody who has to make it: man or woman, age, high or deep, the sound, the way of speaking, the temper. Only what the story shows so far. Nothing about what happens in the story.
+SO FAR means: at most ten short sentences for yourself, to read before the next chapter: who is where, who is with or against whom, who feels what, what is about to happen.
+
+Now the real work begins. Remember: only rows, only names of the cast, every number once, and calm when it is calm.`;
+  const rules = (which) => (which === "short" ? SHORT : LONG);
+
+  // ---- The text with its numbers --------------------------------------------------------------------------------------
+  // Spoken lines and thoughts get a number; k: which spoken line of its paragraph it is (as in the reader's notes).
+  function number(paras, segs, o = {}) {
+    const by = new Map(), lines = [], out = [];
+    for (const s of segs) { if (!s.kind) continue; if (!by.has(s.p)) by.set(s.p, []); by.get(s.p).push(s); }
+    let n = o.first || 1;
+    paras.forEach((p, i) => {
+      let at = 0, t = "";
+      (by.get(i) || []).forEach((s, k) => {
+        const guess = o.hints && o.names && o.names.get(s.who);
+        t += p.slice(at, s.from) + `{${n}${guess ? " " + guess : ""}}` + p.slice(s.from, s.to);
+        lines.push({ n: n++, p: i, k, text: p.slice(s.from, s.to), seg: s });
+        at = s.to;
+      });
+      t += p.slice(at);
+      if (t.trim()) out.push(t.trim());
+    });
+    return { text: out.join("\n"), lines };
+  }
+
+  // ---- The questions ----------------------------------------------------------------------------------------------------
+  const lit = (s) => JSON.stringify(String(s)), any = (list) => list.map(lit).join(" | ");
+  const NARRATOR = "Narrator";
+  // The text of a chapter in front of the first question. Always the same order, so that what was read stays in memory.
+  function start(o) {
+    return [o.title ? `Title: ${o.title}` : "", o.cast && o.cast.length ? `Known cast: ${o.cast.join(", ")}` : "", o.sofar ? `So far: ${o.sofar}` : "",
+      o.hints ? "The name behind a number is the guess of a simple program. It is mostly right; correct it where the story says otherwise." : "", o.text].filter(Boolean).join("\n");
+  }
+// A new name: words of letters with capitals, no numbers, no long run of spaces, and not a word of the questions.
+  const NAME_G = `name ::= first (" " word){0,3} | [\u{4E00}-\u{9FFF}]{2,6}\nfirst ::= [A-Z\u{C0}-\u{DE}] [a-z\u{DF}-\u{17F}'’-]{1,14}\nword ::= [A-Za-z\u{C0}-\u{17F}] [a-z\u{DF}-\u{17F}'’-]{0,14}`;
+  function cast(o = {}) {
+    const fixed = (o.names || []).filter((n) => n !== NARRATOR);          // only these (the rules found them), else whoever the AI finds
+    const who = fixed.length ? fixed.map((n) => `${lit(n + " = ")} what "\\n"`) : null, more = o.more === undefined ? 3 : o.more;
+    return {
+      // (everybody known already: only who is new)
+      say: o.known && !fixed.length ? "CAST: anybody who speaks and is not known yet" : fixed.length ? `CAST: ${fixed.join(", ")}${more ? "; then anybody else who speaks" : ""}` : "CAST",
+      grammar: [o.known && !fixed.length ? `root ::= row{0,${more}} "END\\n"\nrow ::= name " = " what "\\n"\n${NAME_G}` : who ? `root ::= ${who.join(" ")}${more ? ` row{0,${more}} "END\\n"\nrow ::= name " = " what "\\n"\n${NAME_G}` : ""}` : `root ::= row{1,${o.max || 14}} "END\\n"\nrow ::= name " = " what "\\n"\n${NAME_G}`,
+        `what ::= sex ", " age ", " kind ", " sound (" " sound){0,2} ", " temper (" " temper)? (", " accent)?`, `kind ::= ${any(KIND)}`, `accent ::= ${any(ACCENT)}`, `sex ::= ${any(SEX)}`, `age ::= ${any(AGE)}`, `sound ::= ${any(SOUND_OF)}`, `temper ::= ${any(TEMPER)}`].join("\n"),
+      read(answer) {
+        const out = [];
+        for (const line of clean(answer)) {
+          const m = /^[-*\s]*(.{1,60}?)\s*(?:=|:|\|)\s*(.+)$/.exec(line);
+          if (!m) continue;
+          const w = m[2].toLowerCase().split(/[^\p{L}]+/u), has = (list, max) => w.filter((x, i) => list.includes(x) && w.indexOf(x) === i).slice(0, max);
+          const sex = w.includes("woman") || w.includes("female") || w.includes("girl") ? "woman" : w.includes("man") || w.includes("male") || w.includes("boy") ? "man" : "";
+          const name = m[1].replace(/[*"]/g, "").trim();
+          if (name && name !== NARRATOR && !out.some((x) => x.name === name)) out.push({ name, sex, age: has(AGE, 1)[0] || (w.includes("girl") || w.includes("boy") ? "child" : ""), kind: (has(KIND, 1)[0] || "").replace("human", ""), accent: has(ACCENT, 1)[0] || "", sound: has(SOUND_OF, 3), temper: has(TEMPER, 2) });
+        }
+        return out;
+      },
+    };
+  }
+  // The lines from..to (numbers), names: the cast. o.only: rows only for lines that are not plain and calm, or whose guess is wrong.
+  function lines(from, to, names, o = {}) {
+    const all = Array.from(new Set([...names, NARRATOR])), rows = [];
+    for (let n = from; n <= to; n++) rows.push(n);
+    const row = `who how "\\n"`;
+    return {
+      say: o.only ? `LINES ${from}-${to}, only the rows where the guessed name is wrong or a word for the sound is needed` : `LINES ${from}-${to}`,
+      grammar: [o.only ? `root ::= row{0,${rows.length}}\nrow ::= num " " ${row}\nnum ::= ${rows.map((n) => lit(String(n))).join(" | ")}` : `root ::= ${rows.map((n) => `${lit(n + " ")} ${row}`).join(" ")}`,
+        `who ::= ${any(all)}`, `how ::= (" " mood)? (" " loud)? (" " pace)? (" " sound)?`, `mood ::= ${any(MOODS)}`, `loud ::= ${any(LOUD)}`, `pace ::= ${any(PACE)}`, `sound ::= ${any(SOUNDS)}`].join("\n"),
+      // { rows: [{ n, who, mood, loud, pace, sound }], missing: [numbers without a usable row] }
+      read(answer) {
+        const got = new Map(), low = all.map((x) => [x.toLowerCase(), x]).sort((a, b) => b[0].length - a[0].length);
+        for (const line of clean(answer)) {
+          const m = /^[^\d]{0,3}(\d{1,5})\W+(.+)$/.exec(line), n = m && Number(m[1]);
+          if (!m || n < from || n > to || got.has(n)) continue;
+          const t = m[2].toLowerCase(), hit = low.find(([x]) => t.startsWith(x)) || low.find(([x]) => t.includes(x));
+          if (!hit) continue;                                              // a name nobody has: asked again
+          const w = t.replace(hit[0], " ").split(/[^\p{L}]+/u), of = (list) => w.find((x) => list.includes(x)) || "";
+          got.set(n, { n, who: hit[1] === NARRATOR ? "" : hit[1], mood: of(MOODS), loud: of(LOUD), pace: of(PACE), sound: of(SOUNDS) });
+        }
+        return { rows: Array.from(got.values()), missing: o.only ? [] : rows.filter((n) => !got.has(n)) };
+      },
+    };
+  }
+  const plainText = (max) => ({ grammar: `root ::= [^\\n<>{}]{20,${max}} "\\n"`, read: (a) => clean(a).join(" ").slice(0, max) });
+  const describe = (name) => Object.assign({ say: `DESCRIBE ${name}` }, plainText(420));
+  const sofar = () => Object.assign({ say: "SO FAR" }, plainText(1400));
+  // The answer's lines, without what a thinking model says to itself and without fences.
+  const clean = (a) => String(a || "").replace(/<think>[\s\S]*?(?:<\/think>|$)/g, "").replace(/```\w*/g, "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+
+  globalThis.DIRECT = { VERSION, NARRATOR, MOODS, LOUD, PACE, SOUNDS, SEX, AGE, KIND, ACCENT, SOUND_OF, TEMPER, rules, number, start, cast, lines, describe, sofar };
+})();
+</script>
+<script>
+// director.js: text in, cast and marked lines out. The rules (who.js) answer at once; an AI model (direct.js: the questions)
+// lays its better answers over them while it works. No page and no program in here: the Book reader, the Voice Manager's
+// playground and the tests all call the same thing.
+//   const job = DIRECTOR.run({
+//     paras,                        the paragraphs (strings), as they are read aloud
+//     title, chapter,               for the first question (chapter: its number, 1 when left out)
+//     style,                        WHO.style of the whole book (where it puts the names), when known
+//     people,                       people known before (from WHO.people or an earlier run), or none
+//     sofar,                        the short notes of the chapters before, or ""
+//     ask,                          (messages, { grammar, max }) => { text, stats }; DIRECTOR.router(...) makes one. None = rules only
+//     rules: "long" | "short", portion: 20, trust: true (a name that stands beside the speech is not given to the AI to change), hints: false, only: false, cast: true, story: false (write "so far" at the end)
+//     signal,                       an AbortSignal: stops after the question being asked
+//     on: (what, job) => {}         "rules" (at once), "cast", "lines" (after each portion), "done", "error"
+//   });
+//   job.people   [{ id, name, also, sex, age, kind ("" a human, "robot", "animal", "creature"), accent ("", "uk", "us"), sound: [], temper: [], said, first, by: "rules" | "AI" }]
+//   job.lines    [{ n, p, k, text, who (an id, "" = the narrator), mood, loud, pace, sound, by: "rules" | "AI" }]
+//   job.stats    { model, asks: [{ what, read, kept (tokens from memory), wrote, first_s, s, tps, tries }], first_line_s, s, read, kept, wrote }
+//   await job.done
+// Tokens: "read" are those the model really had to read, "kept" those it still had in its memory.
+(function () {
+  const G = globalThis;
+  const flat = (s) => String(s || "").toLowerCase().replace(/^the /, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const idOf = (name, taken) => { const base = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 40) || "x"; let id = base, k = 2; while (taken.has(id)) id = `${base}-${k++}`; return id; };
+
+  // Which known person a name of the AI's means: the same name, another name of theirs, or one that shares a word nobody else has.
+  function match(name, people) {
+    const n = flat(name), all = (x) => [x.name, ...(x.also || [])].map(flat);
+    const same = people.find((x) => all(x).includes(n));
+    if (same) return same;
+    const w = n.split(" "), hits = people.filter((x) => all(x).some((y) => { const z = y.split(" "); return z[z.length - 1] === w[w.length - 1] || (z.length === 1 && w.includes(z[0])) || (w.length === 1 && z.includes(w[0])); }));
+    return hits.length === 1 ? hits[0] : null;
+  }
+
+  function run(o) {
+    const now = () => performance.now(), t0 = now(), secs = (t) => Math.round((now() - t) / 10) / 100;
+    const paras = o.paras.map(String), chapter = o.chapter || 1, emit = (what) => { if (o.on) o.on(what, job); };
+    const job = { title: o.title || "", people: [], lines: [], sofar: o.sofar || "", stats: { model: (o.ask && o.ask.model) || "rules", asks: [], first_line_s: 0, s: 0, read: 0, kept: 0, wrote: 0 }, error: "" };
+
+    // 1. The rules, at once.
+    let people = o.people;
+    if (!people) { const f = WHO.found(); WHO.scan(f, paras, chapter); people = WHO.people(f, 1); }
+    job.people = people.map((x) => Object.assign({ also: [], age: "", kind: "", accent: "", sound: [], temper: [], by: "rules" }, x));
+    const segs = WHO.lines(paras, job.people, o.style), names = new Map(job.people.map((x) => [x.id, x.name]));
+    const said = segs.filter((s) => s.kind), here = new Set(said.map((s) => s.who).filter(Boolean));
+    // ... and the known people whose name stands in this text: one of them may speak where the rules could not tell.
+    const whole = paras.join("\n");
+    for (const x of job.people) if (!here.has(x.id) && [x.name, ...(x.also || [])].some((n) => n.length > 2 && whole.includes(n.replace(/^The /, "")))) here.add(x.id);
+    const num = DIRECT.number(paras, segs, { hints: o.hints, names });
+    job.lines = num.lines.map((x) => ({ n: x.n, p: x.p, k: x.k, text: x.text, who: x.seg.sure >= 0.5 ? x.seg.who : "", mood: x.seg.mood || "", loud: x.seg.loud || "", pace: x.seg.pace || "", sound: x.seg.sound || "", by: "rules", sure: x.seg.how === "tag" ? x.seg.sure : 0 }));
+    emit("rules");
+
+    // 2. The AI: the cast, then the lines in portions, in one conversation.
+    const again = () => { if (o.signal && o.signal.aborted) throw Object.assign(new Error("stopped"), { stopped: true }); };
+    async function work() {
+      if (!o.ask || !job.lines.length) return;
+      const known = job.people.filter((x) => here.has(x.id));
+      const talk = [{ role: "system", content: DIRECT.rules(o.rules) }];
+      const open = DIRECT.start({ title: o.title, cast: o.people ? known.map((x) => x.name) : [], sofar: o.sofar, hints: o.hints, text: num.text });
+      let first = true;
+      // One question: asked, its answer read; what is missing is asked for once more.
+      const ask = async (what, q, max) => {
+        again();
+        const t = now(), say = first ? `${open}\n\n${q.say}` : q.say;
+        const r = await o.ask(talk.concat({ role: "user", content: say }), { grammar: o.free ? "" : q.grammar, max });
+        again();
+        first = false;
+        talk.push({ role: "user", content: say }, { role: "assistant", content: r.text });
+        const s = Object.assign({ what, read: 0, kept: 0, wrote: 0, first_s: 0, s: secs(t), tps: 0 }, r.stats);
+        job.stats.asks.push(s);
+        for (const k of ["read", "kept", "wrote"]) job.stats[k] += s[k];
+        if (r.stats && r.stats.model) job.stats.model = r.stats.model;
+        return q.read(r.text);
+      };
+      if (o.cast !== false) {
+        const taken = new Set(job.people.map((x) => x.id));
+        for (const c of await ask("cast", DIRECT.cast({ names: known.filter((x) => !x.age).map((x) => x.name), more: 3, known: known.length > 0 }), 500)) {
+          const x = match(c.name, job.people);
+          if (x) { Object.assign(x, { sex: c.sex || x.sex, age: c.age || x.age, kind: c.kind || x.kind || "", accent: c.accent || x.accent || "", sound: c.sound.length ? c.sound : x.sound, temper: c.temper.length ? c.temper : x.temper }); if (flat(x.name) !== flat(c.name) && !x.also.some((y) => flat(y) === flat(c.name))) x.also = [...x.also, c.name]; x.ai = c.name; here.add(x.id); }
+          else { const id = idOf(c.name, taken); taken.add(id); job.people.push(Object.assign({ id, also: [], said: 0, n: 0, first: chapter, by: "AI", ai: c.name }, c)); here.add(id); }
+        }
+        emit("cast");
+      }
+      const cast = job.people.filter((x) => here.has(x.id)), word = new Map(cast.map((x) => [x.ai || x.name, x.id])), last = job.lines.length, step = o.portion || 20;
+      for (let from = 1; from <= last; from += step) {
+        const to = Math.min(last, from + step - 1), q = DIRECT.lines(from, to, Array.from(word.keys()), { only: o.only });
+        let got = await ask(`lines ${from}-${to}`, q, (to - from + 1) * 24 + 40);
+        if (got.missing.length && got.missing.length < to - from + 1) {
+          const a = got.missing[0], b = got.missing[got.missing.length - 1], more = await ask(`lines ${a}-${b} again`, DIRECT.lines(a, b, Array.from(word.keys()), {}), (b - a + 1) * 24 + 40), have = new Set(got.rows.map((r) => r.n));
+          got = { rows: got.rows.concat(more.rows.filter((r) => !have.has(r.n))), missing: [] };
+        }
+        // What stands in the text itself is not given away: "said Bolt" beside the speech, and "she whispered" (trust).
+        for (const r of got.rows) {
+          const l = job.lines[r.n - 1], sure = o.trust !== false, told = l.told || (l.told = { mood: l.mood, loud: l.loud, pace: l.pace, sound: l.sound });
+          Object.assign(l, { who: sure && l.sure >= 0.9 ? l.who : r.who ? word.get(r.who) || "" : "", by: "AI" });
+          for (const k of ["mood", "loud", "pace", "sound"]) l[k] = (sure && told[k]) || r[k];
+        }
+        if (!job.stats.first_line_s) job.stats.first_line_s = secs(t0);
+        emit("lines");
+      }
+      for (const x of job.people) x.said = Math.max(x.said || 0, job.lines.filter((l) => l.who === x.id).length);
+      if (o.story) { job.sofar = await ask("so far", DIRECT.sofar(), 400); emit("story"); }
+      job.talk = talk;                                                      // (for DESCRIBE, or to go on)
+    }
+    job.done = Promise.resolve().then(work).then(() => { job.stats.s = secs(t0); emit("done"); return job; }, (e) => {
+      job.stats.s = secs(t0); job.error = e && e.stopped ? "stopped" : String((e && e.message) || e); emit("error"); return job;
+    });
+    return job;
+  }
+
+  // Asks a model through Home Link's router (OpenAI's form, streamed, so the first word's time is known). extra: added to the
+  // body (e.g. { chat_template_kwargs: { enable_thinking: false } }). A page cannot reach the router: it gives `send`, which hands
+  // the question to Home Link (its api/ask: { model, messages, grammar, max_tokens, temperature, title, caller, memory, extra,
+  // stream }; home-link-pc\server\ask.py) and returns the Response. memory: the rule book is read once and kept. on(status). Only the first
+  // question asks for the memory: after it the model still has the talk itself.
+  function router({ base = "http://127.0.0.1:8080", model, title = "Voice director", caller = "voice-director", extra = {}, signal, send, on, memory = { name: "voice-director-v" + DIRECT.VERSION, front: 1 } } = {}) {
+    const post = (body) => fetch(`${base}/v1/chat/completions`, { method: "POST", signal, headers: { "Content-Type": "application/json", "X-HL-Title": encodeURI(title).replace(/%20/g, " "), "X-HL-Caller": caller }, body: JSON.stringify(Object.assign({ cache_prompt: true, stream_options: { include_usage: true } }, body, extra)) });
+    const ask = async (messages, { grammar, max } = {}) => {
+      const t = performance.now(), body = Object.assign({ model, messages, stream: true, temperature: 0, max_tokens: max || 400 }, grammar ? { grammar } : {});
+      const r = await (send ? send(Object.assign(body, Object.assign({ title, caller, extra }, messages.length <= 2 ? { memory } : {})), signal) : post(body));
+      if (!r.ok) throw new Error(`the AI model did not answer (${r.status}): ${(await r.text()).slice(0, 300)}`);
+      let text = "", think = 0, first = 0, usage = null, tim = null, rest = "", kept0 = null;
+      const dec = new TextDecoder();
+      for await (const part of r.body) {
+        rest += dec.decode(part, { stream: true });
+        const rows = rest.split("\n"); rest = rows.pop();
+        for (const row of rows) {
+          if (!row.startsWith("data:") || row.includes("[DONE]")) continue;
+          let e; try { e = JSON.parse(row.slice(5)); } catch (x) { continue; }
+          if (e.error) throw new Error(String(e.error.message || e.error));
+          if (e.status) { if (on) on(e.status, e); if (e.status === "memory") kept0 = e; }                    // (Home Link's own form: waits, loading, memory, reading; then content, thinking, done)
+          if (e.content || e.thinking) { if (!first) first = performance.now() - t; if (e.content) text += e.content; else think += e.thinking.length; }
+          if (e.done) { if (typeof e.text === "string") text = e.text; if (e.memory) kept0 = e.memory; }
+          const d = (e.choices && e.choices[0] && e.choices[0].delta) || {};
+          if ((d.content || d.reasoning_content) && !first) first = performance.now() - t;
+          if (d.reasoning_content) think += d.reasoning_content.length;
+          if (d.content) text += d.content;
+          if (e.usage) usage = e.usage;
+          if (e.timings) tim = e.timings;
+        }
+      }
+      const round = (x, k = 100) => Math.round(x * k) / k, kept = tim ? tim.cache_n || 0 : 0;
+      return { text, stats: { model, read: tim ? tim.prompt_n : (usage || {}).prompt_tokens || 0, kept, wrote: (usage || {}).completion_tokens || (tim ? tim.predicted_n : 0), first_s: round(first / 1000), s: round((performance.now() - t) / 1000), tps: tim ? round(tim.predicted_per_second, 10) : 0, read_tps: tim ? round(tim.prompt_per_second, 10) : 0, thought: think, memory: kept0 } };
+    };
+    ask.model = model;
+    return ask;
+  }
+
+  G.DIRECTOR = { run, router, match };
+})();
+</script>
+<script>
 // compare.js: the listener's word comparison (step 8a), pure (Node runs it in test/compare.mjs). The text
 // SENT to the voice (a chunk of the piece's speech, after the text rules: numbers already spelled out,
 // watermarks already gone) against the words the listener HEARD. COMPARE.run(sent, heard) gives
@@ -8327,7 +8768,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       seen.set(o, Object.assign({}, o, { name: mine.name ? o.name : f.name, also: Array.from(new Set([...(o.also || []), ...f.also].filter((n) => n !== (mine.name ? o.name : f.name)))), sex: mine.sex ? o.sex : f.sex || o.sex, said: f.said, n: f.n, first: f.first }));
       out.push(seen.get(o));
     }
-    for (const o of old) if (!seen.has(o) && (Object.keys(o.by || {}).length || Object.keys(o.voices || {}).length)) out.push(o);
+    for (const o of old) if (!seen.has(o) && (Object.keys(o.by || {}).length || Object.keys(o.voices || {}).length || o.found === "AI")) out.push(o);
     const ids = new Set();
     for (const x of out) { let id = x.id, k = 2; while (ids.has(id)) id = `${x.id}-${k++}`; x.id = id; ids.add(id); }
     return out;
@@ -8391,6 +8832,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   const paraHash = (t) => { const s = plain(t); return hash(s).toString(36) + (s.length % 1296).toString(36); };
   const keyOf = (r) => (BOOK.numbered ? `n:${r.c}` : `t:${hash(String(r.title || "")).toString(36)}`);
   const textHash = (r) => hash((r.text || []).map(plain).join("\n")).toString(36);
+  const MANNER = ["mood", "loud", "pace", "sound"];
   // Lays the notes of a chapter over its lines (from who.js).
   function overlay(r, l) {
     const n = notes.get(keyOf(r));
@@ -8402,25 +8844,51 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       const y = n.lines[`${h}.${k}`];
       if (!y) continue;
       if (y.who !== undefined && (y.who === "" || byId.has(y.who))) { x.who = y.who; x.how = y.by || "note"; x.sure = 1; }
-      if (y.by !== "me") for (const w of ["mood", "loud", "pace", "sound"]) { if (y[w]) x[w] = y[w]; else delete x[w]; }
+      const m = y.by === "me" ? y.ai : y;                 // (a person says who speaks; how it sounds stays the AI's word)
+      if (m) for (const w of MANNER) { if (m[w]) x[w] = m[w]; else delete x[w]; }
     }
   }
   // Writes notes for a chapter: list [{ p, k, who, mood, loud, pace, sound }] (paragraph, which spoken line of it).
-  function note(r, list, by) {
+  function note(r, list, by, more) {
     const key = keyOf(r), n = notes.get(key) || { book, key, lines: {} }, at = Date.now();
     n.hash = textHash(r);
     for (const x of list) {
       const id = `${paraHash(r.text[x.p])}.${x.k}`, was = n.lines[id];
-      if (was && was.by === "me" && by !== "me") continue;
+      const how = (z) => Object.fromEntries(MANNER.filter((w) => z && z[w] !== undefined).map((w) => [w, z[w]]));
+      if (was && was.by === "me" && by !== "me") { was.ai = how(x); continue; }
       const y = { by, at };
+      if (by === "me" && was) y.ai = was.by === "me" ? was.ai : how(was);
       for (const w of ["who", "mood", "loud", "pace", "sound"]) if (x[w] !== undefined) y[w] = x[w];
       n.lines[id] = y;
     }
-    n.by = by; n.at = at;
+    n.by = by; n.at = at; Object.assign(n, more);
     notes.set(key, n);
     keepNotes(n);
-    cache.delete(r);
+    // A chapter that is being read aloud keeps its voices to the end: what the AI found counts from the next time (`late`).
+    if (by !== "me" && playing(r)) late.add(r);
+    else { cache.delete(r); if (by !== "me" && shows(key)) { READER.rebuildPieces(); if (g.PLAYER) PLAYER.rebuild(); emit("lines"); } }
     emit("notes", key);
+  }
+  const late = new Set(), shows = (key) => { const here = BOOK.info(READER.chapter); return !!here && keyOf(here) === key; };
+  const playing = (r) => { const h = g.PLAYER && PLAYER.state !== "stopped" && PLAYER.playhead, i = h ? BOOK.info(h.ch) : null; return !!i && keyOf(i) === keyOf(r); };
+  // The reading stopped, or went on to another chapter: what came in late counts now.
+  function settle() { let hit = false; for (const r of Array.from(late)) if (!playing(r)) { late.delete(r); cache.delete(r); if (shows(keyOf(r))) hit = true; } if (hit) { READER.rebuildPieces(); if (g.PLAYER && PLAYER.state === "stopped") PLAYER.rebuild(); emit("lines"); } }
+  // What the AI says of the people: age, kind, voice, temper; man or woman only where the rules did not know; new people. What a
+  // person set by hand stays, and so does somebody who is "not a person".
+  function learn(list) {
+    if (!rec) return 0;
+    let n = 0; const at = Date.now(), fresh = [];
+    for (const c of list) {
+      const x = byId.get(c.id);
+      if (!x) { if (c.by !== "AI") continue; const y = { id: c.id, name: c.name, also: c.also || [], sex: c.sex || "", said: c.said || 0, n: c.n || 0, first: c.first || 1, voices: {}, by: {}, t: {}, found: "AI" }; for (const f of ["age", "kind", "accent", "sound", "temper"]) if (c[f] && c[f].length) { y[f] = c[f]; y.t[f] = at; } fresh.push(y); n++; continue; }
+      x.t = x.t || {};
+      for (const f of ["age", "kind", "accent", "sound", "temper"]) if (c[f] && c[f].length && !(x.by || {})[f] && JSON.stringify(x[f]) !== JSON.stringify(c[f])) { x[f] = c[f]; x.t[f] = at; n++; }
+      if (!x.sex && c.sex && !(x.by || {}).sex) { x.sex = c.sex; x.t.sex = at; n++; }
+    }
+    if (!n) return 0;
+    if (fresh.length) rec.people = people.concat(fresh);
+    use(rec.people); save(); emit("people");
+    return n;
   }
   const keepNotes = (n) => { if (keepable(book)) tx(["notes"], "readwrite", (s) => { s.put(n); }).catch((e) => log("error", "the notes of a chapter could not be kept", e)); };
   // The notes of a chapter as the PC has them (castsync.js), laid over ours: the newer word for each line, a person's before a program's.
@@ -8433,7 +8901,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
       n.lines[id] = y; hit++;
     }
     if (!hit) return 0;
-    n.hash = theirs.hash || n.hash; n.at = Math.max(n.at || 0, theirs.at || 0); n.by = n.by || theirs.by;
+    n.hash = theirs.hash || n.hash; n.at = Math.max(n.at || 0, theirs.at || 0); n.by = n.by || theirs.by; if (theirs.read) n.read = theirs.read;
     notes.set(key, n); keepNotes(n); cache.delete(r);
     const here = BOOK.info(READER.chapter);
     if (here && keyOf(here) === key) { READER.rebuildPieces(); if (g.PLAYER) PLAYER.settingsChanged(["joinShort"]); }
@@ -8582,7 +9050,7 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
   }
   READER.onChange((what, v) => { if (what === "book") { if (v) open().catch((e) => log("error", "the cast", e)); else { book = ""; rec = null; full = false; use([]); } } });
 
-  g.CAST = { lines, voiceOf, change, join, changed, keep: save, lay: layNotes, notesAt: (key) => notes.get(key) || null, get record() { return rec; }, merge, nobody, forget, open, pool, reading, alone, nameOf, summary, met, readTo, note, correct, keyOf, textHash, paraHash, notesOf: (r) => notes.get(keyOf(r)) || null, on: (fn) => { listeners.push(fn); }, rescan: () => { if (rec) rec.at = 0; full = false; return open(); },
+  g.CAST = { lines, voiceOf, change, join, learn, settle, changed, keep: save, lay: layNotes, notesAt: (key) => notes.get(key) || null, get record() { return rec; }, merge, nobody, forget, open, pool, reading, alone, nameOf, summary, met, readTo, note, correct, keyOf, textHash, paraHash, notesOf: (r) => notes.get(keyOf(r)) || null, on: (fn) => { listeners.push(fn); }, rescan: () => { if (rec) rec.at = 0; full = false; return open(); },
     get people() { return people; }, person: (id) => byId.get(id) || null, get ready() { return full; }, get mode() { return mode(); }, get active() { return on(); }, get looking() { return !!scanning; }, MAIN };
 })();
 </script>
@@ -20256,6 +20724,12 @@ function zhG2PLib() {
     S.speed = row("speed", "Speed");
     S.speedMain = el("div", "nrmain"); S.speedSub = el("div", "nrsub");
     S.speed.v.append(S.speedMain, S.speedSub);
+    // The AI that reads ahead (castai.js): how far it is, what it waits for, and a button.
+    if (globalThis.CASTAI) {
+      S.ai = row("ai", "Director"); S.aiMain = el("div", "nrmain"); S.aiSub = el("div", "nrsub"); S.aiBtn = el("button", "nrbtn nraib", ""); S.aiBtn.type = "button";
+      S.aiBtn.addEventListener("click", () => { if (CASTAI.state.busy || CASTAI.state.wait) CASTAI.stop(); else CASTAI.want(); setTimeout(drawWindow, 50); });
+      S.ai.v.append(S.aiMain, S.aiSub, S.aiBtn);
+    }
     if (globalThis.SLEEP) { S.sleep = row("sleep", "Sleep timer"); S.sleep.v.appendChild(SLEEP.row()); }
     S.none = row("none", "Problems");
     S.none.v.appendChild(el("div", "nrmain nrnone", "None"));
@@ -20281,6 +20755,7 @@ function zhG2PLib() {
     if (S.root.dataset.problem !== (p ? "1" : "")) S.root.dataset.problem = p ? "1" : "";
     setMade(S.whereMain, where.name);
     setText(S.whereSub, whereSub(where, s, d));
+    if (S.ai) { const on = CAST.active && SETTINGS.get("castAI"); show(S.ai.r, on); if (on) { const w = CASTAI.words(), busy = CASTAI.state.busy || !!CASTAI.state.wait; setText(S.aiMain, w.main); setText(S.aiSub, w.sub); show(S.aiSub, !!w.sub); setText(S.aiBtn, busy ? "Stop it" : "Read ahead now"); show(S.aiBtn, CASTAI.may() && (busy || !/^Has read to/.test(w.main))); } }
     // The problem: its reason, and what can be done (Try now, Sign in, Use this phone's voice).
     show(S.problem.r, !!p);
     show(S.none.r, !p);
@@ -23813,7 +24288,7 @@ function zhG2PLib() {
     nameOf: (who) => (CAST.person(who) || {}).name || "",
     // What is planned, being made, ready, and when it can start (stage.js); chapters baked on the PC (bakeview.js).
     outlook: (x) => STAGE.take(x),
-    later: () => 0,
+    later: () => CASTAI.later(),
     bakedOf: (ch) => BAKEVIEW.of(ch),
     // A few seconds back after a break: after ten minutes of pause it goes on one piece earlier (how many pieces to go back).
     back: (paused) => (paused >= 600 ? 1 : 0),
@@ -23849,7 +24324,7 @@ function zhG2PLib() {
     edge: (d) => READER.say(d < 0 ? "This is the start of the book." : "This is the end of the book."),
     say: (text) => READER.say(text),
     marks: HIGHLIGHT,
-    update: (s) => { PLAYBAR.update(s); if (s === "stopped" && globalThis.STAGE) STAGE.stopped(); },
+    update: (s) => { PLAYBAR.update(s); if (s === "stopped" && globalThis.STAGE) { STAGE.stopped(); CAST.settle(); } },
     refresh: () => PLAYBAR.refresh(),
     tick: () => { if (globalThis.SLEEP) SLEEP.tick(); if (document.visibilityState !== "hidden") PLAYBAR.refresh(); },   // job 3, C3: nothing drawn while hidden (playbar.js draws on the way back)
     rebuild(textToo) { if (textToo) READER.rebuildPieces(); HIGHLIGHT.refresh(READER.pieces, () => null); },
@@ -23857,7 +24332,15 @@ function zhG2PLib() {
       const pc = SETTINGS.get("useMyPC") && globalThis.CLOUDVOICE;
       return pc ? `${CLOUDVOICE.voiceLabel(CLOUDVOICE.choice().voice)} on ${CLOUDVOICE.pcName()}` : ENGINE.voiceLabel ? ENGINE.voiceLabel(SETTINGS.get("voice")) : SETTINGS.get("voice");
     },
-    beforePlay() { if (!voiceDecided()) { firstVoice(); return false; } if (STAGE.wantsCurtain()) PLAYER.curtain(true); return true; },
+    beforePlay() {
+      if (!voiceDecided()) { firstVoice(); return false; }
+      if (!STAGE.wantsCurtain()) { CASTAI.want(); return true; }      // Jump in: the voices start at once, the AI reads ahead when there is room for it
+      // Showtime: the AI reads the chapter first, behind the curtain, then the voices get ready (stage.js); "Start now" is always there.
+      const ch = READER.chapter;
+      if (CASTAI.may() && !STAGE.skipped(ch)) { STAGE.directed(ch); return false; }
+      PLAYER.curtain(true);
+      return true;
+    },
     get listener() { return LISTENER; },
     readAheadText: () => PLAYBAR.readAheadText(),
     dur: (s) => PLAYBAR.dur(s),
@@ -23937,7 +24420,7 @@ function zhG2PLib() {
   const LISTEN_KEYS = ["listenerOn", "listener", "listenMode", "reroll"];
   const OWNS = {
     Reading: ["volume", "textSize", "uiSize", "theme", "readTitle", "continueChapters", "wordHighlight", "screenAwake", "backgroundPlay", "keepAlive", "keepAliveIdle"],
-    Voice: ["useMyPC", "pcVoice", "pcChip", "pcSteps", "pcPickedAt", "voice", "pace", "speed", "langVoice", "castMode", "castStart", "castMan", "castWoman", "acting", "castThoughts", "castMarks", "runOn", "precision", "steps", "readAhead", "readAheadUnit", "holdOnScroll"].concat(LISTEN_KEYS),
+    Voice: ["useMyPC", "pcVoice", "pcChip", "pcSteps", "pcPickedAt", "voice", "pace", "speed", "langVoice", "castMode", "castStart", "castMan", "castWoman", "acting", "castThoughts", "castMarks", "castAI", "castModel", "castTogether", "runOn", "precision", "steps", "readAhead", "readAheadUnit", "holdOnScroll"].concat(LISTEN_KEYS),
     Text: ["skipWatermarks", "watermarkRules", "spelling", "capsAsWords", "numbersToWords", "joinShort"],
     Storage: ["offline"],
     Debug: ["detailedMarks", "logTypesOff"].concat(LISTEN_KEYS),
@@ -23950,7 +24433,7 @@ function zhG2PLib() {
     backgroundPlay: "Keep reading with the screen off", keepAlive: "Quiet tone that keeps the sound open", keepAliveIdle: "Quiet tone while stopped or paused", screenAwake: "Keep the screen on while reading",
     offline: "Never download", holdOnScroll: "Pause making sound while I scroll",
     listenerOn: "Mistake check", listener: "Listener model", listenMode: "When to check", reroll: "Re-roll faulty chunks",
-    castMode: "Narrator Experimental", castStart: "How it starts", castMan: "The men's voice", castWoman: "The women's voice", acting: "How much acting", castThoughts: "Thoughts in the person's own voice", castMarks: "Show what happens",
+    castMode: "Narrator Experimental", castStart: "How it starts", castMan: "The men's voice", castWoman: "The women's voice", acting: "How much acting", castThoughts: "Thoughts in the person's own voice", castMarks: "Show what happens", castAI: "An AI reads ahead", castModel: "Which AI reads ahead", castTogether: "AI and voice at the same time",
     detailedMarks: "Detailed marks", logTypesOff: "Log types", langVoice: "Other languages",
     get useMyPC() { return `Make the voice on ${pcName()}`; }, get pcVoice() { return `Voice on ${pcName()}`; }, pcChip: "Speed check pick", pcSteps: "Steps on the PC", pcPickedAt: "Speed check pick",
   };
@@ -23958,7 +24441,7 @@ function zhG2PLib() {
   // own voice (pcVoice, pcChip, pcSteps) too: nothing is checked or downloaded on this device for it, and a row of the
   // speed check is used the moment it is tapped (plan 5: "Tap a row to use it").
   const LIVE = ["theme", "textSize", "uiSize", "speed", "pace", "volume", "readTitle", "continueChapters", "wordHighlight", "holdOnScroll", "keepAlive", "keepAliveIdle", "screenAwake", "detailedMarks", "logTypesOff", "readAhead", "readAheadUnit", "pcVoice", "pcChip", "pcSteps", "pcPickedAt",
-    "castMode", "castStart", "castMan", "castWoman", "acting", "castThoughts", "castMarks",   // Narrator Experimental (cast.js): nothing to download on its own
+    "castMode", "castStart", "castMan", "castWoman", "acting", "castThoughts", "castMarks", "castAI", "castModel", "castTogether",   // Narrator Experimental (cast.js): nothing to download on its own
     "langVoice"];   // Other languages (2026-12-20): saved at once like the kit's; the voice downloads at its first piece, its size said on the row
   const HEAVY = new Set(Object.values(OWNS).flat().filter((n) => !LIVE.includes(n)));
   const APPLY_NOTE = "The marked changes apply when you press Apply.";
@@ -24310,9 +24793,11 @@ function zhG2PLib() {
       }
     }
     body.appendChild(slider("acting", "How much acting", "Whispers, shouts and moods, as far as the text says so.", { min: 0, max: 1, step: 0.1, show: (v) => (v ? `${Math.round(v * 100)}%` : "Off"), onRelease: true }));
+    if (CASTAI.offered()) body.appendChild(toggle("castAI", "An AI reads ahead", "It understands the story: who speaks and how. It works on your PC and needs a minute or two for each chapter; the reading starts at once."));
     body.appendChild(row("The people of this book", CAST.summary(), button("sbtn scastbtn", "The cast", () => CASTWIN.open()), { name: "cast" }));
     const box = more(body, "cast", "More about the voices", "Thoughts, what is shown in the text");
     box.appendChild(toggle("castMarks", "Show what happens", "A line in the person's colour under what they say: dotted = planned, dashes = being made, solid = ready, pale = read. Signs for whispers and moods, and the people above the play bar. A long press on a line: somebody else says this."));
+    if (CASTAI.offered() && value("castAI")) box.appendChild(toggle("castTogether", "AI and voice at the same time", "Off: they take turns on the graphics card (4 GB hold only one of them well). On: for a larger card."));
     box.appendChild(toggle("castThoughts", "Thoughts in the person's own voice", "Softly, where the book has them between single marks."));
   }
   // The two speeds side by side under the voice list (Jon, 2026-11-15: "split into pace and post speed adjust").
@@ -25509,10 +25994,10 @@ function zhG2PLib() {
   // ---- The notes of a chapter -------------------------------------------------------------------------------------------
   const nameOf = (key) => String(key).replace(/[^\w.-]+/g, "_").slice(0, 80);
   const WORDS = ["who", "mood", "loud", "pace", "sound"];
-  const write = (n) => [`# ${n.hash || ""} ${n.by || "AI"} ${n.at || Date.now()}`].concat(Object.entries(n.lines).map(([k, y]) => [k, ...WORDS.map((w) => (y[w] === undefined ? "?" : y[w] || "-")), y.by || "AI", y.at || 0].join(" | "))).join("\n") + "\n";
+  const write = (n) => [`# ${n.hash || "-"} ${n.by || "AI"} ${n.at || Date.now()} ${n.read || 0}`].concat(Object.entries(n.lines).map(([k, y]) => [k, ...WORDS.map((w) => { const v = w !== "who" && y.by === "me" ? (y.ai || {})[w] : y[w]; return v === undefined ? "?" : v || "-"; }), y.by || "AI", y.at || 0].join(" | "))).join("\n") + "\n";
   function read(text) {
-    const rows = String(text || "").split("\n"), m = /^# (\S*) (\S+) (\d+)/.exec(rows[0] || ""), out = { hash: m ? m[1] : "", by: m ? m[2] : "AI", at: m ? Number(m[3]) : 0, lines: {} };
-    for (const r of rows.slice(1)) { const c = r.split(" | "); if (c.length < 6) continue; const y = { by: c[6] || out.by, at: Number(c[7]) || out.at }; WORDS.forEach((w, i) => { if (c[i + 1] !== "?") y[w] = c[i + 1] === "-" ? "" : c[i + 1]; }); out.lines[c[0]] = y; }
+    const rows = String(text || "").split("\n"), m = /^# (\S*) (\S+) (\d+)(?: (\d+))?/.exec(rows[0] || ""), out = { hash: m && m[1] !== "-" ? m[1] : "", read: m ? Number(m[4]) || 0 : 0, by: m ? m[2] : "AI", at: m ? Number(m[3]) : 0, lines: {} };
+    for (const r of rows.slice(1)) { const c = r.split(" | "); if (c.length < 6) continue; const y = { by: c[6] || out.by, at: Number(c[7]) || out.at }; WORDS.forEach((w, i) => { if (c[i + 1] === "?") return; const v = c[i + 1] === "-" ? "" : c[i + 1]; if (w !== "who" && y.by === "me") (y.ai = y.ai || {})[w] = v; else y[w] = v; }); out.lines[c[0]] = y; }
     return out;
   }
   async function chapter(i) {
@@ -25546,6 +26031,151 @@ function zhG2PLib() {
     soon();
   }
   g.CASTSYNC = { start, sync, casting, idOf, narrator, hooks, write, read, get state() { return Object.assign({}, st, { keys: st.keys ? Array.from(st.keys) : null, asked: Array.from(st.asked) }); } };
+})();
+</script>
+<script>
+// castai.js: the AI that reads ahead (Jon, 2026-12-13 and 12-22: "a small local AI model that understands the story reads a few
+// minutes ahead ... and marks how every sentence should sound"). While Narrator Experimental is on and the person may use the
+// AI on the PC, the shared director (Projects\director) reads the chapter being read and the next ones, one after another: who
+// speaks each line, mood, loudness, pace; for each person age, kind and voice; and a few sentences "so far" for the next chapter.
+//   When: from the first Play in a book on, or at once with "Read ahead now" in the Now reading sheet; never by only opening a book.
+//   What it finds goes into the cast (CAST.learn) and the notes (CAST.note, by "AI"); the person's own word is never written over.
+//   The chapter being read aloud keeps its voices to the end: what comes in late counts from the next time it is opened
+//   (nobody changes his voice in the middle of a scene). With Showtime the chapter is read by the AI first, behind the curtain.
+// One graphics card for two (4 GB on Jon's PC): the director wants 3 GB of it and the voice about 2. `together` (setting
+// castTogether) = both at once, the director takes what is free. Else they take turns: the director works before the start, while
+// the reading is stopped or paused, and while it plays only when so much sound is ready that the change-over never runs it dry:
+// ready >= loading the AI + reading the chapter + loading the voice again + a margin. Meanwhile the player asks for no new sound
+// (VKPLAY.hold), and afterwards the director leaves the card. st.wait says in words what it waits for.
+//   Asked through Home Link (service home-link, api/ask), where the work can be seen and stopped.
+//   CASTAI.want(), ready(ch) -> Promise (Showtime), stop(), later(piece), words() -> { main, sub }
+(function () {
+  const g = globalThis, AHEAD = 3, listeners = [];
+  const BEST = ["qwen3.6-35b-a3b-ud-q4_k_m", "minicpm-v-4.7-35b-a3b-q4_k_m"];       // tried on the demo story (VOICE-EXPERIMENTS.md): #71 all names and moods right, #68 a little quicker
+  const NAMES = { [BEST[0]]: "Qwen 3.6", [BEST[1]]: "MiniCPM" };
+  const st = { ch: -1, doing: "", done: 0, of: 0, left_s: 0, why: "", wait: "", model: "", ctl: null, busy: false, held: false, waits: [], lines: null, want: "", t0: 0 };
+  const hooks = { send: null, pool: null, card: undefined };               // the tests: a made-up AI, a made-up card
+  // What was learned about the times on this PC (seconds): loading the model, one spoken line, the voice coming back.
+  const KEY = (g.APP_KEY || "br1") + "-director", T = Object.assign({ load: 31, start: 25, line: 0.65, voice: 15 }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } })());
+  const learn = (k, v) => { if (!(v > 0)) return; T[k] = Math.round((T[k] * 0.5 + v * 0.5) * 100) / 100; try { localStorage.setItem(KEY, JSON.stringify(T)); } catch (e) {} };
+  const tell = () => { for (const f of listeners) { try { f(st); } catch (e) { log("error", "the reading AI's listener", e); } } };
+  const R = () => (g.CLOUD && CLOUD.relay) || null;
+  const offered = () => !!hooks.send || !!(g.CLOUD && CLOUD.on && CLOUD.canUse("home-link"));
+  const may = () => CAST.active && SETTINGS.get("castAI") && !BOOK.quick && !!BOOK.row && offered();
+  const models = () => { const m = SETTINGS.get("castModel"); return m ? [m, ...BEST.filter((x) => x !== m)] : BEST; };
+  const onCard = () => hooks.card !== undefined ? hooks.card : !!SETTINGS.get("useMyPC") && !SETTINGS.get("castTogether");       // the PC makes the voice too, and they take turns
+  // Has the AI read this chapter, as it is now, with the present rule book?
+  const fresh = (rec) => { const n = CAST.notesOf(rec); return !!(n && n.read === DIRECT.VERSION && n.hash === CAST.textHash(rec)); };
+  const send = async (body, signal) => { if (hooks.send) return hooks.send(body, signal); return R().fetch("home-link", "api/ask", { method: "POST", signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ busy: "now" }, body)) }); };
+  // Home Link's list of running AIs: what it does, in plain words (never waited for).
+  function work(o) { const r = R(); if (!r || hooks.send) return; r.call("home-link", "api/work", { method: "POST", timeout: 5000, json: Object.assign({ id: "director" }, o) }).catch(() => {}); }
+  // The director leaves the card: its model is unloaded by Home Link (it stays in the PC's memory of files, so it is back quicker).
+  async function leave() {
+    if (hooks.pool) return hooks.pool();
+    const r = await R().call("home-link", "api/pool", { timeout: 8000 }).catch(() => null), list = (r && r.ok && r.data && (r.data.workers || r.data.pool || [])) || [];
+    for (const w of Array.isArray(list) ? list : []) if (st.model && (w.id === st.model || w.model === st.model) && w.port) await R().call("home-link", "api/pool/stop", { method: "POST", timeout: 15000, json: { port: w.port } }).catch(() => {});
+  }
+  const ready = () => { try { const b = PLAYER.detail().buffer; return (b && b.ready) || 0; } catch (e) { return 0; } };
+  const cost = (lines) => T.load + T.start + lines * T.line + T.voice;      // the whole change-over, with this many spoken lines
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+  // May it work now? "" or what it waits for, in words.
+  function waitsFor(lines) {
+    if (!onCard() || !g.PLAYER || PLAYER.state !== "playing") return "";
+    const need = cost(lines) * 1.15, have = ready() / Math.max(0.5, Number(SETTINGS.get("speed")) || 1);
+    return have >= need ? "" : `The voice needs the graphics card now. The director reads on when ${mmss(need)} of sound is ready (${mmss(have)} now).`;
+  }
+  const hold = (on) => { if (st.held === on) return; st.held = on; if (g.VKPLAY && VKPLAY.hold) VKPLAY.hold(on); };
+
+  async function chapter(i, model) {
+    const rec = await BOOK.chapter(i);
+    if (!rec || fresh(rec) || !rec.text.length) return true;
+    const t0 = st.t0 = performance.now(), before = CAST.record && CAST.record.sofar, sofar = before && before.i === i - 1 ? before.text : "", ctl = st.ctl = new AbortController(), id = BOOK.current;
+    let loaded = 0, first = 0, lines0 = 0;
+    Object.assign(st, { ch: i, doing: "waking", done: 0, of: 0, why: "", wait: "", model, lines: null }); tell();
+    const mine = () => BOOK.current === id && !ctl.signal.aborted, secs = () => (performance.now() - t0) / 1000;
+    const ask = DIRECTOR.router({ model, title: `Voice director: ${BOOK.title}`, extra: { chat_template_kwargs: { enable_thinking: false } }, signal: ctl.signal, send: (b) => send(b, ctl.signal), on: (what) => { if (what === "reading" && !loaded) { loaded = secs(); if (loaded > 4) learn("load", loaded); st.doing = "reading"; tell(); } } });
+    const job = DIRECTOR.run({ paras: rec.text.map(String), title: `${BOOK.title}, ${BOOK.label(i)}: ${rec.title}`, chapter: rec.c, people: CAST.people.filter((x) => !x.not), sofar, style: CAST.record && CAST.record.style, ask, signal: ctl.signal, story: true,
+      on(what, j) {
+        if (!mine()) { ctl.abort(); return; }
+        st.of = j.lines.length; st.lines = j.lines;
+        if (what === "rules") st.left_s = Math.round(T.load * (loaded ? 0 : 1) + T.start + st.of * T.line);
+        else if (what === "cast") { CAST.learn(j.people); first = secs(); learn("start", first - loaded); st.doing = "marking"; if (g.CASTSYNC) CASTSYNC.casting(j.people.map((x) => x.id)).catch(() => {}); }
+        else if (what === "lines") { st.done = j.lines.filter((l) => l.by === "AI").length; if (first && st.done > lines0) { learn("line", (secs() - first) / st.done); lines0 = st.done; } st.left_s = Math.max(1, Math.round((st.of - st.done) * T.line)); }
+        if (what !== "done" && what !== "error") work({ name: NAMES[model] || model, kind: "director", doing: `reading ${BOOK.label(i).toLowerCase()} ahead: who speaks and how`, for_whom: "Jon", done: st.done, of: st.of, left: st.left_s, for: 60 });
+        tell();
+      } });
+    await job.done;
+    if (!mine()) return false;
+    if (job.error) { st.why = job.error; log("voice", `the reading AI stopped at ${BOOK.label(i)}: ${job.error}`); tell(); return false; }
+    CAST.note(rec, job.lines.filter((l) => l.by === "AI").map((l) => ({ p: l.p, k: l.k, who: l.who, mood: l.mood, loud: l.loud, pace: l.pace, sound: l.sound })), "AI", { read: DIRECT.VERSION });
+    if (CAST.record) { CAST.record.sofar = { i, c: rec.c, text: job.sofar }; CAST.keep(); }
+    const s = job.stats;
+    log("voice", `the reading AI (${NAMES[model] || model}) read ${BOOK.label(i)} in ${Math.round(s.s)} s: ${job.lines.length} spoken lines, ${job.people.filter((x) => x.by === "AI").length} new people; ${s.read} tokens read, ${s.kept} from memory, ${s.wrote} written`);
+    return true;
+  }
+  const here = () => (g.PLAYER && PLAYER.state !== "stopped" && PLAYER.playhead ? PLAYER.playhead.ch : READER.chapter);
+  async function next() { const a = here(); for (let i = Math.max(0, a); i <= Math.min(BOOK.count - 1, a + AHEAD); i++) { const rec = await BOOK.chapter(i); if (rec && rec.text.length && !fresh(rec)) return { i, rec }; } return null; }
+  let again = 0;
+  // One chapter after another, the nearest first. force: Showtime waits for this chapter, the voice does not need the card yet.
+  async function run() {
+    clearTimeout(again); again = 0;
+    if (st.busy || !may() || !CAST.ready || (st.want !== BOOK.current && !st.waits.length)) return;
+    st.busy = true;
+    let worked = false;
+    try {
+      for (let guard = 0; guard < 200 && may(); guard++) {
+        const n = await next();
+        if (!n) break;
+        const lines = WHO.segments(n.rec.text.map(String)).filter((s) => s.kind).length, w = st.waits.length ? "" : waitsFor(lines);
+        if (w) { st.wait = w; tell(); again = setTimeout(run, 5000); break; }
+        if (onCard() && PLAYER.state === "playing") hold(true);
+        worked = true;
+        let ok = false;
+        for (const m of models()) { ok = await chapter(n.i, m); if (ok || !st.why || /stopped|aborted/i.test(st.why)) break; }      // (the second one when the first cannot be loaded)
+        for (const x of st.waits.splice(0)) { if (x.ch === n.i || !ok) x.done(ok); else st.waits.push(x); }
+        if (!ok) break;
+        if (onCard() && PLAYER.state === "playing") break;           // the voice first: whether there is time for one more is counted anew
+      }
+    } catch (e) { st.why = String(e.message || e); log("error", "the reading AI", e); }
+    finally {
+      if (worked && onCard() && (st.held || PLAYER.state === "playing" || st.showtime)) await leave().catch(() => {});
+      hold(false);
+      const more = worked && !st.why && !again && may() && PLAYER.state === "playing";
+      Object.assign(st, { busy: false, ctl: null, ch: -1, doing: "", left_s: 0, showtime: false });
+      for (const x of st.waits.splice(0)) x.done(false);
+      if (worked) work({ over: true });
+      if (more) again = setTimeout(run, 3000);
+      tell();
+    }
+  }
+  function want() { if (!BOOK.current || BOOK.quick) return; st.want = BOOK.current; st.why = ""; run(); }
+  // Showtime: the promise that the AI has read this chapter (false: it could not).
+  async function chapterReady(ch) {
+    if (!may()) return false;
+    const rec = await BOOK.chapter(ch);
+    if (!rec || !rec.text.length || fresh(rec)) return true;
+    st.want = BOOK.current; st.why = "";
+    return new Promise((done) => { st.showtime = true; st.waits.push({ ch, done }); run(); });
+  }
+  function stop() { st.want = ""; clearTimeout(again); again = 0; if (st.ctl) st.ctl.abort(); st.wait = ""; tell(); }
+  // While the voice waits for the director: in how many seconds new sound can be made again (the player's sum counts it).
+  const later = () => (st.held ? Math.max(1, st.left_s) + T.voice : 0);
+  // The sheet's two lines.
+  function words() {
+    const name = NAMES[st.model] || st.model || "The AI", ch = st.ch >= 0 ? BOOK.label(st.ch).toLowerCase() : "";
+    if (!offered()) return { main: "Your PC's AI is not here", sub: "The rules find who speaks." };
+    if (st.busy && st.doing) return { main: st.doing === "waking" ? "Waking up the director…" : `Reading ${ch}: ${st.done} of ${st.of} lines${st.left_s ? `, ${st.left_s >= 60 ? mmss(st.left_s) : st.left_s + " s"} left` : ""}`, sub: st.held ? `${name}. The voices wait meanwhile: ${mmss(ready())} of sound is ready.` : name };
+    if (st.wait) return { main: "Waits for its turn", sub: st.wait };
+    if (st.why) return { main: "It stopped", sub: st.why };
+    let last = -1; for (let i = here(); i < Math.min(BOOK.count, here() + AHEAD + 1); i++) { const e = BOOK.info(i), n = e && CAST.notesOf(e); if (n && n.read) last = i; else break; }
+    return last >= 0 ? { main: `Has read to ${BOOK.label(last).toLowerCase()}`, sub: "" } : { main: "Has not read this chapter yet", sub: "It begins with Play, or now." };
+  }
+  function start() {
+    READER.onChange((what) => { if (what === "book") stop(); else if (what === "chapter") run(); });
+    CAST.on((what) => { if (what === "people" && !st.busy) run(); });
+    SETTINGS.onChange((names) => { if (["castMode", "castAI", "castModel", "useMyPC", "castTogether"].some((n) => names.includes(n))) { if (!may()) stop(); else run(); } });
+  }
+  g.CASTAI = { start, run, want, stop, ready: chapterReady, later, words, may, offered, fresh, hooks, cost, times: T, waitsFor, onChange: (f) => { listeners.push(f); }, get state() { return st; } };
 })();
 </script>
 <script>
@@ -25603,7 +26233,7 @@ function zhG2PLib() {
         drawn.set(p.id, d); put(d, wayOf(stateOf(p)));
       }
     }
-    signs(); row();
+    signs(); row(); barKey = "-"; aiBars();
   }
   function restyle() {
     let making = 0;
@@ -25629,7 +26259,7 @@ function zhG2PLib() {
     text.appendChild(layer);
   }
   let signT = 0;
-  const later = () => { if (!signT) signT = setTimeout(() => { signT = 0; if (layer || on()) signs(); }, 150); };
+  const later = () => { if (!signT) signT = setTimeout(() => { signT = 0; if (layer || on()) signs(); aiBars(); }, 150); };
   if (g.ResizeObserver) new ResizeObserver(later).observe(document.getElementById("text"));
 
   // ---- The people of the chapter, above the play bar ------------------------------------------------------------------------
@@ -25669,13 +26299,17 @@ function zhG2PLib() {
   function clock() { if (cur && cur.end) cur.time.textContent = `It begins in ${due(Math.max(0, (cur.end - performance.now()) / 1000))}`.replace("in any", "any"); }
   function curtain() {
     const down = !!(x && x.curtain);
-    if (!down) { if (cur) openCurtain(); return; }
+    if (!down) { if (cur && !cur.directing) openCurtain(); return; }
     closeCurtain();
     const end = performance.now() + x.wait_s * 1000;
     cur.end = !cur.end ? end : cur.end + (end - cur.end) * (end > cur.end ? 0.6 : 0.2);
     clock();
     const b = x.because && READER.pieces.find((p) => p.id === x.because), who = b && b.who && CAST.person(b.who);
     cur.why.textContent = x.because ? `Everybody waits for ${who ? who.name : "the narrator"}` : "Everybody is ready";
+    arrive();
+  }
+  // The cast behind the curtain, each with what they are doing; who has just got ready walks in.
+  function arrive() {
     const list = people();
     cur.list.replaceChildren(...[{ id: "", name: "The narrator", state: narratorState() }].concat(list.map((q) => ({ id: q.id, name: q.x.name, state: q.state }))).map((q) => { const r = h("div", "stone " + q.state); if (q.id) r.style.setProperty("--hue", CASTWIN.hue(q.id)); r.append(h("i"), h("span", "stname", q.name), h("span", "ststate", { ready: "is ready", making: "is putting on the costume", planned: "is on the way" }[q.state])); if (q.state === "ready" && !cur.seen.has(q.id)) { cur.seen.add(q.id); r.classList.add("new"); } return r; }));
   }
@@ -25685,6 +26319,39 @@ function zhG2PLib() {
     c.el.classList.remove("shut"); c.el.classList.add("open");
     setTimeout(() => c.el.remove(), calm() ? 0 : 1300);
   }
+
+  // Showtime with the AI: it reads the chapter first. The curtain is closed at once and says so; when it is done (or cannot), the
+  // reading is started, and the player's own curtain takes over for the voices.
+  let skip = -1;
+  async function directed(ch) {
+    skip = -1; closeCurtain();
+    const c = cur; c.directing = true; c.why.textContent = "The director is reading the chapter";
+    // It begins when the director is done AND the voices are back: both are counted, so that nothing is promised too early.
+    const draw = () => { if (cur !== c || !c.directing) return; const s = CASTAI.state, end = s.left_s ? performance.now() + (s.left_s + CASTAI.times.voice) * 1000 : 0; if (end) c.end = !c.end ? end : c.end + (end - c.end) * (end > c.end ? 0.6 : 0.3); if (c.end) clock(); else c.time.textContent = "Waking up the director…";
+      c.why.textContent = !s.of || s.doing === "waking" ? "First the director reads the chapter, then the voices get ready" : `The director has understood ${s.done} of ${s.of} lines; then the voices get ready`; arrive(); };
+    draw(); CASTAI.onChange(draw);
+    c.el.querySelector(".stgo").onclick = () => { if (cur === c && c.directing) { c.directing = false; skip = ch; openCurtain(); PLAYER.play(); } };
+    await CASTAI.ready(ch);
+    if (cur !== c || !c.directing) return;
+    c.directing = false; skip = ch;
+    PLAYER.play();
+  }
+  const skipped = (ch) => skip === ch;
+  // ---- The AI's bar, left of the bar for the sound: what it has read (pale), understood and marked (full), where it is (beating)
+  let bars = null, barKey = "";
+  function aiBars() {
+    const text = document.getElementById("text"), a = g.CASTAI && CASTAI.state, info = BOOK.info(READER.chapter), busy = a && a.ch === READER.chapter && a.doing, n = info && on() ? CAST.notesOf(info) : null, done = !!(n && n.read);
+    const key = !on() || !(busy || done) ? "" : `${READER.chapter}|${busy ? a.done + "/" + a.of : "all"}|${text.clientWidth}|${text.offsetHeight}`;
+    if (key === barKey) return;
+    barKey = key;
+    if (bars) { bars.remove(); bars = null; }
+    if (!key) return;
+    bars = h("div", "stai"); bars.setAttribute("aria-hidden", "true");
+    const lines = busy && a.lines ? a.lines : [], upTo = busy && a.done < lines.length ? lines[a.done].p : busy ? -1 : Infinity, ps = Array.from(READER.paragraphs()), at = ps.map((p) => [p.offsetTop, p.offsetHeight]);
+    at.forEach(([top, high], i) => { const b = h("i", busy ? (i < upTo ? "marked" : i === upTo ? "now" : "read") : "marked"); b.style.top = top + "px"; b.style.height = high + "px"; bars.appendChild(b); });
+    text.appendChild(bars);
+  }
+  if (g.CASTAI) CASTAI.onChange(aiBars);
 
   // ---- What the player tells ----------------------------------------------------------------------------------------------------
   function take(o) {
@@ -25698,15 +26365,15 @@ function zhG2PLib() {
     row(); curtain();
   }
   // Stopped: what is made stays "ready"; nothing is being made.
-  function stopped() { x = null; for (const [k, s] of states) if (s === "making") states.delete(k); restyle(); row(); if (cur) openCurtain(); }
+  function stopped() { x = null; for (const [k, s] of states) if (s === "making") states.delete(k); restyle(); row(); if (cur && !cur.directing) openCurtain(); }
   const dry = [];                          // each stop of this visit: { who, needs_s, work_per_s, limit, text }
   function ranDry(p) { dry.push(Object.assign({ at: Date.now(), book: BOOK.title, chapter: BOOK.label(READER.chapter) }, p)); if (dry.length > 100) dry.shift(); log("playback", `the reading ran dry (${dry.length} this visit): ${p.text}`); }
   const wantsCurtain = () => CAST.active && SETTINGS.get("castStart") === "show";
 
-  CAST.on((what) => { if (what === "people") build(); });
+  CAST.on((what) => { if (what === "people" || what === "lines") build(); });
   READER.onChange((what) => { if (what === "chapter" || what === "book") { if (what === "book") states = new Map(); build(); } });
   SETTINGS.onChange((names) => { if (names.some((n) => ["castMarks", "castMode", "acting"].includes(n))) setTimeout(build, 0); });
-  g.STAGE = { take, build, stopped, ranDry, get dry() { return dry.slice(); }, manner, signOf, stateOf: (p) => stateOf(p), wantsCurtain, get outlook() { return x; }, get curtainUp() { return !cur; } };
+  g.STAGE = { take, build, stopped, directed, skipped, ranDry, get dry() { return dry.slice(); }, manner, signOf, stateOf: (p) => stateOf(p), wantsCurtain, get outlook() { return x; }, get curtainUp() { return !cur; } };
 })();
 </script>
 <script>
@@ -28463,6 +29130,7 @@ function zhG2PLib() {
     SHELLBAR.start();                       // More, the settings and the circle, the same as in every program (shellbar.js)
     BOOKMARKS.start();                      // bookmarks, at the top of the Index (bookmarks.js)
     BAKEVIEW.start();                       // the Bake button, which chapters are baked (bakeview.js)
+    CASTAI.start();                         // the AI on the PC that reads ahead (castai.js)
     CASTSYNC.start();                       // the same people and voices on every device, and in the Voice Manager (castsync.js)
     FOLLOW.start();                         // the place in each book and a few settings follow the signed-in person (follow.js)
     // A saved voice that this build no longer offers moved to the nearest kept one at load (settings.js MOVES, Jon's
