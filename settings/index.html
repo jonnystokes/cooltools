@@ -686,7 +686,7 @@ button.danger.armed, button.danger.armed:hover:not(:disabled) { background: var(
   <apps-button app="settings" stack="560"></apps-button>
   <h1 id="title">Settings</h1>
   <shell-end></shell-end>
-  <div class="verbar" data-v="V2.0.76" data-at="1797970992210" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="V2.0.79" data-at="1797971315884" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -5086,6 +5086,33 @@ const NotifyPanel = {
     S.app.loadStatus();
     return r;
   }
+  // Screen Peek: may Jon's other devices click and type here? (decision 15 of 2026-12-22: only for him, off until he switches it
+  // on.) Only in PC Relay's own window at the PC, the one place that may switch it on. Asking starts Screen Peek, so nothing is
+  // asked before the fold is opened, and only once for each opening.
+  function clickHere() {
+    const inside = h("div"), note = h("p.say");
+    const fold = S.more("Clicking and typing from your other devices", inside);
+    fold.classList.add("clickhere");
+    const ask = (on) => S.pc.R.call("screen", "control" + (on === undefined ? "" : "?on=" + (on ? 1 : 0)), { method: on === undefined ? "GET" : "POST", timeout: 20000 });
+    const tell = (r, done) => S.say(note, !r.ok ? S.sentence(r.why) : r.data.now ? `${r.data.who || "Somebody"} is clicking and typing here right now.` : done || "", r.ok ? (r.data.now ? "" : "ok") : "bad");
+    fold.addEventListener("toggle", async () => {
+      if (!fold.open) return;
+      clear(inside, note);
+      S.say(note, "Asking Screen Peek…");
+      const r = await ask();
+      tell(r);
+      if (!r.ok || !r.data) return;
+      const sw = S.toggle("Let my other devices click and type here", r.data.allowed === true, async (want) => {
+        const w = await ask(want);
+        if (w.ok) S.setToggle(sw, w.data.allowed === true);
+        tell(w, w.ok && w.data.allowed ? "On." : "Off.");
+      });
+      const row = S.row("Let my other devices click and type here", "Only you, signed in, for one visit at a time. This PC shows a sign with Stop meanwhile.", sw);
+      row.querySelector(".rl").append(note);
+      clear(inside, row);
+    });
+    return fold;
+  }
   function makeCard(p) {
     const main = S.pc.can("pc.control"), isMain = S.pc.isMain();
     const sw = S.toggle(`${p.name}, on or off`, p.on !== false, (want) => change({ action: "allowed", id: p.id, on: want }), { disabled: !main });
@@ -5106,6 +5133,7 @@ const NotifyPanel = {
       state, reason,
       h("div.uses", cpu.box, mem.box, gpu.box),
       h("div.pf", h("div.pw", h("span.pl", { text: "Who may use it" }), who), stop),
+      p.id === "screen" && S.pc.door && S.pc.can("screen.control") ? clickHere() : null,   // (the right: PC Relay 3.8.0 and later)
       !main ? h("div.only", { text: "Only the main admin changes these" }) : null);
     return { card, sw, state, reason, cpu, mem, gpu, stop, who };
   }
@@ -6836,7 +6864,7 @@ const NotifyPanel = {
 
 </script>
 <script>
-S.VERSION = "2.0.76"; S.BUILT = "2026-12-22 12:23 PM";
+S.VERSION = "2.0.79"; S.BUILT = "2026-12-22 12:28 PM";
 S.app.start();
 </script>
 </body>
