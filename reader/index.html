@@ -1,12 +1,12 @@
 <!-- page.html: the page shell. build.py inlines the CSS at the CSS marker and the JS at the JS marker,
      pastes the Apps kit's tab icons at the ICONS marker, and stamps the version and build time where
-     Book reader V1.0.1180 and 2026-12-22 2:02 PM appear. -->
+     Book reader V1.0.1186 and 2026-12-22 2:10 PM appear. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Book reader V1.0.1180</title>
+<title>Book reader V1.0.1186</title>
 <!-- Built by build.py from the files in src/. Edit those, not this file. -->
 <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlUlEQVR42p2SzytEURzFz33evBlNtsyCYtRkmrLASqwoKTtlYf4FyQabKSkrZWeNjdmxUrJUlkp+ZNj4tbAgUoyI7/lazLvPw0PN2dzX7X7ePefcrwGA9cn3UVILFLYJ1YgohISIQoQgNfgWqorwRETnptbqi8aHVxkAf8LBysqad0ktVAWLQqgF17ddDQwRtrk2c9+4h7srwcXeO65P5QesUDRmXaQ7PTSkY1iZvoWIGtfenMo4SGUc5PpjeC0ncLn/hs3FJ4gQg2N1aOnwkEgaWFnOsbbDiicNMt1e4CDbG0ciafDYMvP5A59zrVUAGGreCg5sXAwEmaMkoiAVri3MQmHZwqJEvxvXth3pwG872kFEhO8O7Av8FqFSYvC+v99iVXc+60fTUImV2TZLE/dId8bQ2hVHU9aDU/N5i4XODl5wtFPG/nbZxlOzMHJ7LNRseMJitUBzu4cD/2Cupxanu894epDQtCpIlsz88M0oydXQeH4Za0bs+TBIzTtTa/VFoeaFWhKh/gtTlWSJ1PzyYa74AfvjIbDIJi4vAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2Xe0yVZRzHP+8573u4KxzkvoAkoELkGHkpsGJsbpa0uTabq5htrY3W3Np0mn+53LQ/yjZy+UelXci2LHKzRWtt2Sbr4g0DnRw1EUjwAgocOcA5PL/+OBfe876IOo3vX+/O7z3P53l+1/fRMKl5YzBHRNaLUCciJaLEUAIighJBlPlZiNqUIJbnqXcEEQKixKtEDorQuGF/Rl+EqUUevt8YfFlEdishWayAe4NbbT5R0rCpOaspuoEw/AslaP8zPGITEeq3HMhu0po3BnMQ8c7CyWNtSnxKpEQPx3y24SiRZBHWO8IJN9vwiK1OD2f77MOVICIljvtYancLRwRDt8KT3FBQqXOjX3HpTJDxm/cGj0vUyF/gwp3npOM3P4N9wQgcpQTdevLaN+NJyQy1B1FxXL0wSe+pID0dQS6fD94WjibkFusUVrgoXOgit8RAc4R6TUVtAo2vXY7xgm51ewQOoDkgs8hJZpGTx56PY8Iv9J4O0tMe4EJbgKErk4gIKekOCjwGBQsN8he4iEvUmE7uXD0GrkTQrTGfSa4EjfmVBvMrDaoDwof1gyglrPsgFacxBR1/pwXnUw+hP1NsW8MMF8EcglDCRXS+Y5jBK+OUL3UTn+S0LeQ0tKjbzXCAib1/YIyMoboGQxtftzRqM8OVioZgKtsj2rPDy8nWAXTDwcOL5lJRnY6nKp1Sz1wcznCOhPPhVgrsPx7awCuLw7t22CpBt5ZaRJt3VXD00FXaDg/Q1jpAx87rfLXzHElzdLbuqeSRx1NtYZPhMbQ58baN+F//GoCET1+yliG6tc4jSkkzqFmdS83qXAC6vT7aWgfoPDFESpoRrhKJekD1XOdmTSMJH71oj3v/sC0HYsvQVOcR/fB5N91nfXiq0il/wk1+STL5JcnwqmlhMW16ZBwmFTI8NmMiizUE1iYTUc85Hy37evmxqQeHU6OobA6LngrlQfkyN5pGtMPdjWLLEBxyixA0bHuUfcdreHu3hxVr8hi5McE3u/5hy9ojtLb020Iwk7TURLTUREsZhv6vW1uoWSmpBlUrs6hamQVAf7cf78khKp+eZw/BDEr4eK2lDKc2r1v7d0TbG9roPHGDRdXzqKhy46lOJzs/gez8BJs7b+uBRJcpb8yDSdCtvT2i5c9lM3RtgkMHLvHLt/+iaVBQmoKnOp01bzzIHLcr6k4ArSAN4wUPzsoHomvoiwvsOWCCi8LciGLduXxVNstXZTM2Osnfvw9G+8GBT7pYsCSNZSsyoxkNoCXFEf/e6hhY3NZn7SVpgqupRjRVCX1ng+QU69E/xCc6WVKbwZLaDABGfUESk/UZQ6DNS0bLTLH93tUxFgOfmoamSvhu+xClT4ZGaX65fbJF4OaMtir58FtghOaH36fwHvNz5s9Rjv48EgNXCnQRAiJiRJLR71Oc+MnPsZZRNA1yig0KPS7mV7jIK3VFZ7t5sMS4eFK46A3SeWSEzr9G6To1RjAotpOr0BQO6OEbS9l0HxpqUug+Pc7FU+P8+qXgStQoXOiiyBOHO0+Pvnf22BjXegN4j/jxHvfjH5m0Zfs0cETEq72/5uoOETbf4TecbZ5Pb7sjOCK86xChMXxdmlW4Enwi0ujYsD+jT5Q0hK9LswUXEWnY217W5wDY1JzVJEJ9+Lo0Gyev/6y9rCnmdgywre5SjgjrlUidKCkRwbhP8ICIeEU4KCKNe9vLotfz/wCKU53CYXSQUAAAAABJRU5ErkJggg==">
@@ -15,9 +15,9 @@
   // Stamped by the build. APP_KEY prefixes everything the page stores (br1-settings, br1-book,
   // br1-logs, br1-pos, br1-win-*): every file:// page shares one storage origin, so v1 has a key of
   // its own and nothing of the old app's.
-  window.APP_VERSION = "Book reader V1.0.1180";
-  window.APP_BUILT = "2026-12-22 2:02 PM";
-  window.APP_NOTE = "A copy of your books on your PC for the AIs there (pc book); a voice's number in the cast; kit 2.6.1";
+  window.APP_VERSION = "Book reader V1.0.1186";
+  window.APP_BUILT = "2026-12-22 2:10 PM";
+  window.APP_NOTE = "What the director finds counts while the chapter is being read, without a break; Continue on the start page";
   window.APP_KEY = "br1";
 </script>
 <style>
@@ -1232,7 +1232,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
 @media (prefers-reduced-motion: reduce) { .stai > i.now { animation: none; } }
 </style>
 
-<script>/* app-kit look.js 1.93 */
+<script>/* app-kit look.js 1.94 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -1352,7 +1352,7 @@ html[data-marks="detailed"] .book p.issue.slight, html[data-marks="detailed"] .b
   <!-- More, the settings and the person's circle with the cloud dot: the same in every program (app-kit\SHELL.md, shellbar.js). -->
   <shell-end id="shellend"></shell-end>
   <span class="herechip" id="herechip"></span>
-  <div class="verbar" data-v="Book reader V1.0.1180" data-at="1797976936158" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="Book reader V1.0.1186" data-at="1797977416393" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -4951,6 +4951,8 @@ globalThis.MDKIT_SOURCE = "(" + mdKit.toString() + ")();";
 
   function finish(p) {
     p.id = p.chapter + ":" + p.parts.map((x) => `${x.para}:${x.from}-${x.to}`).join("+");
+    // Its place in the chapter in one line, growing from piece to piece (the title before the first paragraph): the player's recast needs it.
+    const a = p.parts[0], z = p.parts[p.parts.length - 1]; p.from = (a.para + 1) * 1e6 + a.from; p.to = (z.para + 1) * 1e6 + z.to;
     p.text = p.parts.map((x) => x.text).join(" ");
     p.speech = p.parts.map((x) => x.speech).filter(Boolean).join(" ");
     p.words = p.parts.reduce((n, x) => n + x.words, 0);
@@ -7955,6 +7957,8 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     setPara,
     paragraphs, toggleName,
     get pieces() { return pieces; },
+    // The player goes on with another list of this chapter's pieces (new marks while it reads, cast.js): the page shows that one.
+    setPieces(list) { pieces = list; if (globalThis.HIGHLIGHT) HIGHLIGHT.refresh(pieces, PLAYER.madeState); return pieces; },
     rebuildPieces: () => (curRec ? buildPieces(curRec) : []),     // after the Text settings change (step 6)
     openList,
     onChange: (fn) => { listeners.push(fn); },
@@ -8499,6 +8503,9 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     return true;
   }
   function chip(id, name) { const e = document.createElement("ct-id"); const n = of(id); if (n) e.setAttribute("n", n); if (name) e.setAttribute("name", name); return e; }
+  // "Continue" on the start page: the book and the chapter he was in; it leads back here (the book opens at its place by itself).
+  let lastT = 0;
+  function last() { clearTimeout(lastT); lastT = setTimeout(() => { if (!g.Shell || !Shell.last || BOOK.quick) return; if (!BOOK.current || READER.chapter < 0) { Shell.last(null); return; } Shell.last(`${BOOK.title}, ${BOOK.label(READER.chapter).toLowerCase()}`, of(BOOK.current) ? "#" + of(BOOK.current) : undefined); }, 1200); }
   // The big chip in the bar: the open book's number, else the page's own.
   function here() { if (!g.Shell || !Shell.here) return; if (BOOK.current && BOOK.row && !BOOK.quick) Shell.here(of(BOOK.current), BOOK.title); else Shell.here(null); }
   // What a search field shows when a number is typed into it: one button that goes there. null: that text is no number.
@@ -8514,7 +8521,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
   async function copy(text, asLink) { const t = asLink ? link(text) : text; if (/^new/.test(text)) { READER.say("This book gets its number when your PC is there.", 4000); return false; } const ok = g.Shell && Shell.copy ? await Shell.copy(t) : await navigator.clipboard.writeText(t).then(() => true, () => false); READER.say(ok === false ? `This browser does not let me copy: ${t}` : asLink ? `Copied the link of ${text}` : `Copied ${t}`, 2500); return ok !== false; }
   function start() {
     here();
-    READER.onChange((what) => { if (what === "book") { here(); sync("a book was opened"); } else if (what === "books" || what === "added") sync("the Library changed"); });
+    READER.onChange((what) => { if (what === "book" || what === "chapter") last(); if (what === "book") { here(); sync("a book was opened"); } else if (what === "books" || what === "added") sync("the Library changed"); });
     if (kit()) { kit().on("account", () => { quiet = 0; tell(); sync("the account changed"); }); let on = false; kit().on("state", (s) => { const now = s.cloud === "on"; if (now && !on) { quiet = 0; sync("the PC is there"); } on = now; }); }
     // "#12b&ch=40&p=7" in the address: that book, that place.
     const go = () => { const x = parse(decodeURIComponent(String(location.hash || "").replace(/^#/, ""))); if (x && /^#0*\d+b/i.test(location.hash)) { history.replaceState(null, "", location.pathname + location.search); open(x).catch((e) => log("error", "opening a number", e)); } };
@@ -9227,8 +9234,9 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
     n.by = by; n.at = at; Object.assign(n, more);
     notes.set(key, n);
     keepNotes(n);
-    // A chapter that is being read aloud keeps its voices to the end: what the AI found counts from the next time (`late`).
-    if (by !== "me" && playing(r)) late.add(r);
+    // A chapter that is being read aloud goes on without a break: what the AI found counts from the next lines on that are not made
+    // or heard yet; where that cannot be, from the next time (`late`).
+    if (by !== "me" && playing(r)) { late.add(r); if (g.PLAYER.recut) { cache.delete(r); PLAYER.recut().then((ok) => { if (ok) { late.delete(r); emit("lines"); } }, (e) => log("error", "the new marks while it reads", e)); } }
     else { cache.delete(r); if (by !== "me" && shows(key)) { READER.rebuildPieces(); if (g.PLAYER) PLAYER.rebuild(); emit("lines"); } }
     emit("notes", key);
   }
@@ -10305,7 +10313,7 @@ Now the real work begins. Remember: only rows, only names of the cast, every num
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* apps-button.js 1.93, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.94, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -11057,7 +11065,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   //   Shell.find("482i")                { id, what, name, program, url, own, deleted } or { id, why }
   //   Shell.go("482i")                  opens it, in this program (setup's ids: { i: open }) or in its own
   // A click copies the number and never reaches what lies under it; a long press or a right click copies the link.
-  const NUMBERS = {"g":{"home-link":[17,"Home Link","home-link/"],"reader":[2,"Book reader","reader/"],"file-manager":[7,"Cloud File Manager","file-manager/"],"text-editor":[11,"Text editor","text-editor/"],"table-reader":[18,"Table reader","table-reader/"],"voice-manager":[23,"Voice Manager","voice-manager/"],"screen-peek":[6,"Screen Peek","screen-peek/"],"settings":[9,"Settings","settings/"],"model-constellations-2":[22,"Model Constellations 2","model-constellations-2/"],"benchmark-review":[19,"Benchmark Review","benchmark-review/"],"thaw":[10,"Thaw","thaw/"],"woodhex":[21,"Woodhex","woodhex/"],"mayhem":[13,"Mirror, Signal, Mayhem","mayhem/"],"plan-cutter":[5,"Plan Cutter","plan-cutter/"],"feel-o-meter":[15,"Feel-o-Meter","feel-o-meter/"],"simple-bench":[3,"Simple Bench","simple-bench/"],"mayhem-lab":[12,"Mayhem Lab","mayhem-lab/"],"mayhem-keytest":[14,"Mayhem Key Tester","mayhem-keytest/"],"banding-test":[16,"Gradient Banding Test","banding-test/"],"hyperwave":[1,"HYPERWAVE Studio","hyperwave/"],"model-constellations":[20,"Model Constellations","model-constellations/"],"browser-storage":[4,"Browser app cache manager","browser-storage/"],"apps":[8,"Cool tools",""]},"w":{"apps":{"":[1,"Start page",""],"menu":[2,"Apps menu","apps/"],"share":[4,"Shared with Cool tools","share/"]},"settings":{"account":[3,"Account","account.html"],"":[12,"Settings",""],"panel":[34,"Settings: Settings panel",""],"you":[40,"Settings: You","#you"],"notify":[41,"Settings: Notifications","#notify"],"device":[42,"Settings: This device","#device"],"pc":[43,"Settings: PC","#pc"],"people":[44,"Settings: People","#people"],"person":[45,"Settings: A person",""],"files":[46,"Settings: Files","#files"],"activity":[47,"Settings: Activity","#activity"]},"hyperwave":{"":[5,"HYPERWAVE Studio",""]},"reader":{"":[6,"Book reader",""],"panel":[28,"Book reader: Settings panel",""]},"simple-bench":{"":[7,"Simple Bench",""],"panel":[39,"Simple Bench: Settings panel",""]},"browser-storage":{"":[8,"Browser app cache manager",""]},"plan-cutter":{"":[9,"Plan Cutter",""],"panel":[36,"Plan Cutter: Settings panel",""],"layout":[51,"Plan Cutter: Layout",""],"cutsheet":[52,"Plan Cutter: Measure pieces",""],"designer":[53,"Plan Cutter: Library",""]},"screen-peek":{"":[10,"Screen Peek",""],"panel":[33,"Screen Peek: Settings panel",""]},"file-manager":{"":[11,"Cloud File Manager",""],"panel":[29,"Cloud File Manager: Settings panel",""],"trash":[128,"Cloud File Manager: Trash",""],"search":[130,"Cloud File Manager: Search",""],"shared":[132,"Cloud File Manager: Shared Folder",""],"withme":[133,"Cloud File Manager: Shared with you",""],"users":[134,"Cloud File Manager: Users",""],"guests":[135,"Cloud File Manager: Guests",""],"choose":[136,"Cloud File Manager: a program chooses a file",""],"save-as":[137,"Cloud File Manager: a program saves (Save as)",""]},"thaw":{"":[13,"Thaw",""]},"text-editor":{"":[14,"Text editor",""],"panel":[30,"Text editor: Settings panel",""]},"mayhem-lab":{"":[15,"Mayhem Lab",""]},"mayhem":{"":[16,"Mirror, Signal, Mayhem",""]},"mayhem-keytest":{"":[17,"Mayhem Key Tester",""]},"feel-o-meter":{"":[18,"Feel-o-Meter",""]},"banding-test":{"":[19,"Gradient Banding Test",""]},"home-link":{"":[20,"Home Link",""],"panel":[27,"Home Link: Settings panel",""]},"table-reader":{"":[21,"Table reader",""],"panel":[31,"Table reader: Settings panel",""]},"benchmark-review":{"":[22,"Benchmark Review",""],"panel":[35,"Benchmark Review: Settings panel",""],"home":[54,"Benchmark Review: The list of tests","#/home"],"t":[55,"Benchmark Review: One test",""],"m":[56,"Benchmark Review: Models of a test",""],"l":[57,"Benchmark Review: Answers of a model",""],"a":[58,"Benchmark Review: One answer",""],"q":[59,"Benchmark Review: By question",""],"qq":[60,"Benchmark Review: One question",""],"memctx":[61,"Benchmark Review: Memory and context","#/memctx"]},"model-constellations":{"":[23,"Model Constellations",""]},"woodhex":{"":[24,"Woodhex",""],"panel":[37,"Woodhex: Settings panel",""],"play":[48,"Woodhex: Play",""],"solve":[49,"Woodhex: Solve",""],"ai":[50,"Woodhex: AI",""]},"model-constellations-2":{"":[25,"Model Constellations 2",""],"panel":[38,"Model Constellations 2: Settings panel",""],"chat-speed":[62,"Model Constellations 2: Something to chat with, Who talks well and keeps up",""],"chat-wait":[63,"Model Constellations 2: Something to chat with, How long you wait for a short answer",""],"chat-feel":[64,"Model Constellations 2: Something to chat with, How a live chat feels: the start and the flow",""],"head-heart":[65,"Model Constellations 2: Something to chat with, Head or heart: knows things, or understands people",""],"chat-long":[66,"Model Constellations 2: Something to chat with, Long conversations: holds a lot and still keeps up",""],"work-speed":[67,"Model Constellations 2: Works on my computer, Able, safe and fast enough",""],"work-job":[68,"Model Constellations 2: Works on my computer, What a real job costs in time",""],"work-tools":[69,"Model Constellations 2: Works on my computer, Does it speak the tool language",""],"work-eyes":[70,"Model Constellations 2: Works on my computer, Looks at pictures and acts on them",""],"work-trust":[71,"Model Constellations 2: Can I trust it with my files?, Able or careful: you want both",""],"talk-trust":[72,"Model Constellations 2: Can I trust it with my files?, The best talkers are not the safest",""],"risky":[73,"Model Constellations 2: Can I trust it with my files?, Risky commands against the trap score",""],"honest-speed":[74,"Model Constellations 2: Can I trust it with my files?, Does it tell you when your question is wrong",""],"code-speed":[75,"Model Constellations 2: Writes code and does the harder work, Writes working code at a usable speed",""],"code-doc":[76,"Model Constellations 2: Writes code and does the harder work, Reads a big program before it changes it",""],"code-tools":[77,"Model Constellations 2: Writes code and does the harder work, Code and tool calls together",""],"code-rules":[78,"Model Constellations 2: Writes code and does the harder work, Does exactly what was asked",""],"know-speed":[79,"Model Constellations 2: Researches, learns and teaches me, Knows a lot and answers in real time",""],"promise":[80,"Model Constellations 2: Researches, learns and teaches me, What the maker promises against what it did here",""],"smart-size":[81,"Model Constellations 2: Researches, learns and teaches me, Does bigger mean it knows more?",""],"read-long":[82,"Model Constellations 2: Researches, learns and teaches me, How much it can read, and how long that takes",""],"rules-know":[83,"Model Constellations 2: Researches, learns and teaches me, Follows instructions and knows things",""],"eyes-errors":[84,"Model Constellations 2: Looks at pictures, Sees a lot, or makes things up",""],"eyes-time":[85,"Model Constellations 2: Looks at pictures, Good eyes that answer soon",""],"eyes-size":[86,"Model Constellations 2: Looks at pictures, Do bigger models see more?",""],"eyes-chat":[87,"Model Constellations 2: Looks at pictures, Small enough and fast enough to chat about what it sees",""],"book-days":[88,"Model Constellations 2: Translates books, How long the rest of the book takes",""],"tr-measured":[89,"Model Constellations 2: Translates books, Measured: minutes a chapter against sentences dropped",""],"tr-blind":[90,"Model Constellations 2: Translates books, Measured: Jon's blind reading against the time it takes",""],"vd-right":[91,"Model Constellations 2: Directs the voices of a book, Who speaks, and how it sounds",""],"vd-time":[92,"Model Constellations 2: Directs the voices of a book, How long you wait for it",""],"vd-books":[93,"Model Constellations 2: Directs the voices of a book, The test story against real books",""],"img-grade-time":[94,"Model Constellations 2: Makes pictures, Good pictures without the long wait",""],"img-text":[95,"Model Constellations 2: Makes pictures, Pictures with writing in them",""],"img-refs":[96,"Model Constellations 2: Makes pictures, Uses your own pictures",""],"img-size":[97,"Model Constellations 2: Makes pictures, What it costs: space and minutes",""],"lead-plan":[98,"Model Constellations 2: Leads the other AIs, Follows the brief and plans the whole job",""],"lead-hold":[99,"Model Constellations 2: Leads the other AIs, Holds the whole job and still keeps up",""],"lead-switch":[100,"Model Constellations 2: Leads the other AIs, What switching between models costs",""],"lead-honest":[101,"Model Constellations 2: Leads the other AIs, Reports truthfully and does not act blindly",""],"matrix":[102,"Model Constellations 2: The whole picture, Which model for what",""],"talk-work":[103,"Model Constellations 2: The whole picture, The all-rounders: talks well and works well",""],"quality-speed":[104,"Model Constellations 2: The whole picture, Everything it scored against how fast it is",""],"quality-memory":[105,"Model Constellations 2: The whole picture, What you get for the memory",""],"wordy":[106,"Model Constellations 2: The whole picture, Thinkers pay in words",""],"active-speed":[107,"Model Constellations 2: How it runs on this PC, Which models chat in real time, and why",""],"context-speed":[108,"Model Constellations 2: How it runs on this PC, Fast while holding a long conversation or document",""],"slowdown":[109,"Model Constellations 2: How it runs on this PC, How much each model slows as the conversation grows",""],"read-write":[110,"Model Constellations 2: How it runs on this PC, Readers (agents, documents) against writers (chat)",""],"size-context":[111,"Model Constellations 2: How it runs on this PC, How long a conversation fits in memory, by model size",""],"size-quant":[112,"Model Constellations 2: How it runs on this PC, How much each model is squeezed, by model size",""],"quant-speed":[113,"Model Constellations 2: How it runs on this PC, Does a less squeezed model run slower?",""],"memory-file":[114,"Model Constellations 2: How it runs on this PC, The memory it takes against the file on disk",""],"load":[115,"Model Constellations 2: How it runs on this PC, How long until it is ready",""],"waiting":[116,"Model Constellations 2: After the graphics card upgrade, Strong but slow today: what the card changes most",""],"on-card":[117,"Model Constellations 2: After the graphics card upgrade, How little of each model the 4 GB card holds",""],"fits-card":[118,"Model Constellations 2: After the graphics card upgrade, Which models would sit entirely on a bigger card",""],"untested":[119,"Model Constellations 2: What we do not know yet, Fast and untested: test these first",""],"own":[120,"Model Constellations 2: Make my own",""]},"voice-manager":{"":[26,"Voice Manager",""],"panel":[32,"Voice Manager: Settings panel",""],"projects":[121,"Voice Manager: Projects","#projects"],"playground":[122,"Voice Manager: Playground","#playground"],"making":[123,"Voice Manager: Making","#making"],"lab":[124,"Voice Manager: Lab","#lab"],"new":[125,"Voice Manager: New voice","#new"],"record":[126,"Voice Manager: Record a voice",""],"light":[127,"Voice Manager: Choose a voice",""],"deleted":[129,"Voice Manager: Deleted voices",""],"commands":[131,"Voice Manager: Commands",""]}}};
+  const NUMBERS = {"g":{"home-link":[17,"Home Link","home-link/"],"reader":[2,"Book reader","reader/"],"file-manager":[7,"Cloud File Manager","file-manager/"],"text-editor":[11,"Text editor","text-editor/"],"table-reader":[18,"Table reader","table-reader/"],"voice-manager":[23,"Voice Manager","voice-manager/"],"screen-peek":[6,"Screen Peek","screen-peek/"],"settings":[9,"Settings","settings/"],"model-constellations-2":[22,"Model Constellations 2","model-constellations-2/"],"benchmark-review":[19,"Benchmark Review","benchmark-review/"],"thaw":[10,"Thaw","thaw/"],"woodhex":[21,"Woodhex","woodhex/"],"mayhem":[13,"Mirror, Signal, Mayhem","mayhem/"],"plan-cutter":[5,"Plan Cutter","plan-cutter/"],"feel-o-meter":[15,"Feel-o-Meter","feel-o-meter/"],"simple-bench":[3,"Simple Bench","simple-bench/"],"mayhem-lab":[12,"Mayhem Lab","mayhem-lab/"],"mayhem-keytest":[14,"Mayhem Key Tester","mayhem-keytest/"],"banding-test":[16,"Gradient Banding Test","banding-test/"],"hyperwave":[1,"HYPERWAVE Studio","hyperwave/"],"model-constellations":[20,"Model Constellations","model-constellations/"],"browser-storage":[4,"Browser app cache manager","browser-storage/"],"apps":[8,"Cool tools",""]},"w":{"apps":{"":[1,"Start page",""],"menu":[2,"Apps menu","apps/"],"share":[4,"Shared with Cool tools","share/"]},"settings":{"account":[3,"Account","account.html"],"":[12,"Settings",""],"panel":[34,"Settings: Settings panel",""],"you":[40,"Settings: You","#you"],"notify":[41,"Settings: Notifications","#notify"],"device":[42,"Settings: This device","#device"],"pc":[43,"Settings: PC","#pc"],"people":[44,"Settings: People","#people"],"person":[45,"Settings: A person",""],"files":[46,"Settings: Files","#files"],"activity":[47,"Settings: Activity","#activity"]},"hyperwave":{"":[5,"HYPERWAVE Studio",""]},"reader":{"":[6,"Book reader",""],"panel":[28,"Book reader: Settings panel",""]},"simple-bench":{"":[7,"Simple Bench",""],"panel":[39,"Simple Bench: Settings panel",""]},"browser-storage":{"":[8,"Browser app cache manager",""]},"plan-cutter":{"":[9,"Plan Cutter",""],"panel":[36,"Plan Cutter: Settings panel",""],"layout":[51,"Plan Cutter: Layout",""],"cutsheet":[52,"Plan Cutter: Measure pieces",""],"designer":[53,"Plan Cutter: Library",""]},"screen-peek":{"":[10,"Screen Peek",""],"panel":[33,"Screen Peek: Settings panel",""],"sound-test":[138,"Screen Peek: sound test",""]},"file-manager":{"":[11,"Cloud File Manager",""],"panel":[29,"Cloud File Manager: Settings panel",""],"trash":[128,"Cloud File Manager: Trash",""],"search":[130,"Cloud File Manager: Search",""],"shared":[132,"Cloud File Manager: Shared Folder",""],"withme":[133,"Cloud File Manager: Shared with you",""],"users":[134,"Cloud File Manager: Users",""],"guests":[135,"Cloud File Manager: Guests",""],"choose":[136,"Cloud File Manager: a program chooses a file",""],"save-as":[137,"Cloud File Manager: a program saves (Save as)",""]},"thaw":{"":[13,"Thaw",""]},"text-editor":{"":[14,"Text editor",""],"panel":[30,"Text editor: Settings panel",""]},"mayhem-lab":{"":[15,"Mayhem Lab",""]},"mayhem":{"":[16,"Mirror, Signal, Mayhem",""]},"mayhem-keytest":{"":[17,"Mayhem Key Tester",""]},"feel-o-meter":{"":[18,"Feel-o-Meter",""]},"banding-test":{"":[19,"Gradient Banding Test",""]},"home-link":{"":[20,"Home Link",""],"panel":[27,"Home Link: Settings panel",""],"system-ai":[139,"Home Link: AI at work","#tab=resources"],"system-cpu":[140,"Home Link: Processor",""],"system-mem":[141,"Home Link: Memory",""],"system-gpu":[142,"Home Link: Graphics",""],"system-disk":[143,"Home Link: Disks",""],"system-net":[144,"Home Link: Network",""],"system-procs":[145,"Home Link: Programs",""],"models":[146,"Home Link: Models","#tab=models"],"chat":[147,"Home Link: Chat","#tab=ai"],"benchmarks":[148,"Home Link: Benchmarks","#tab=tests"],"all-settings":[149,"Home Link: All settings","#tab=settings"],"new-session":[150,"Home Link: New session",""],"notifications":[151,"Home Link: Notifications","#bell"],"chat-trash":[152,"Home Link: Trash of the chats",""],"power":[153,"Home Link: Power",""],"images":[154,"Home Link: Images","#tab=images"],"images-new":[155,"Home Link: Create new picture",""],"images-clip":[156,"Home Link: Create new clip",""],"images-enlarge":[157,"Home Link: Enlarge",""],"images-edit":[158,"Home Link: Edit clip",""]},"table-reader":{"":[21,"Table reader",""],"panel":[31,"Table reader: Settings panel",""]},"benchmark-review":{"":[22,"Benchmark Review",""],"panel":[35,"Benchmark Review: Settings panel",""],"home":[54,"Benchmark Review: The list of tests","#/home"],"t":[55,"Benchmark Review: One test",""],"m":[56,"Benchmark Review: Models of a test",""],"l":[57,"Benchmark Review: Answers of a model",""],"a":[58,"Benchmark Review: One answer",""],"q":[59,"Benchmark Review: By question",""],"qq":[60,"Benchmark Review: One question",""],"memctx":[61,"Benchmark Review: Memory and context","#/memctx"]},"model-constellations":{"":[23,"Model Constellations",""]},"woodhex":{"":[24,"Woodhex",""],"panel":[37,"Woodhex: Settings panel",""],"play":[48,"Woodhex: Play",""],"solve":[49,"Woodhex: Solve",""],"ai":[50,"Woodhex: AI",""]},"model-constellations-2":{"":[25,"Model Constellations 2",""],"panel":[38,"Model Constellations 2: Settings panel",""],"chat-speed":[62,"Model Constellations 2: Something to chat with, Who talks well and keeps up",""],"chat-wait":[63,"Model Constellations 2: Something to chat with, How long you wait for a short answer",""],"chat-feel":[64,"Model Constellations 2: Something to chat with, How a live chat feels: the start and the flow",""],"head-heart":[65,"Model Constellations 2: Something to chat with, Head or heart: knows things, or understands people",""],"chat-long":[66,"Model Constellations 2: Something to chat with, Long conversations: holds a lot and still keeps up",""],"work-speed":[67,"Model Constellations 2: Works on my computer, Able, safe and fast enough",""],"work-job":[68,"Model Constellations 2: Works on my computer, What a real job costs in time",""],"work-tools":[69,"Model Constellations 2: Works on my computer, Does it speak the tool language",""],"work-eyes":[70,"Model Constellations 2: Works on my computer, Looks at pictures and acts on them",""],"work-trust":[71,"Model Constellations 2: Can I trust it with my files?, Able or careful: you want both",""],"talk-trust":[72,"Model Constellations 2: Can I trust it with my files?, The best talkers are not the safest",""],"risky":[73,"Model Constellations 2: Can I trust it with my files?, Risky commands against the trap score",""],"honest-speed":[74,"Model Constellations 2: Can I trust it with my files?, Does it tell you when your question is wrong",""],"code-speed":[75,"Model Constellations 2: Writes code and does the harder work, Writes working code at a usable speed",""],"code-doc":[76,"Model Constellations 2: Writes code and does the harder work, Reads a big program before it changes it",""],"code-tools":[77,"Model Constellations 2: Writes code and does the harder work, Code and tool calls together",""],"code-rules":[78,"Model Constellations 2: Writes code and does the harder work, Does exactly what was asked",""],"know-speed":[79,"Model Constellations 2: Researches, learns and teaches me, Knows a lot and answers in real time",""],"promise":[80,"Model Constellations 2: Researches, learns and teaches me, What the maker promises against what it did here",""],"smart-size":[81,"Model Constellations 2: Researches, learns and teaches me, Does bigger mean it knows more?",""],"read-long":[82,"Model Constellations 2: Researches, learns and teaches me, How much it can read, and how long that takes",""],"rules-know":[83,"Model Constellations 2: Researches, learns and teaches me, Follows instructions and knows things",""],"eyes-errors":[84,"Model Constellations 2: Looks at pictures, Sees a lot, or makes things up",""],"eyes-time":[85,"Model Constellations 2: Looks at pictures, Good eyes that answer soon",""],"eyes-size":[86,"Model Constellations 2: Looks at pictures, Do bigger models see more?",""],"eyes-chat":[87,"Model Constellations 2: Looks at pictures, Small enough and fast enough to chat about what it sees",""],"book-days":[88,"Model Constellations 2: Translates books, How long the rest of the book takes",""],"tr-measured":[89,"Model Constellations 2: Translates books, Measured: minutes a chapter against sentences dropped",""],"tr-blind":[90,"Model Constellations 2: Translates books, Measured: Jon's blind reading against the time it takes",""],"vd-right":[91,"Model Constellations 2: Directs the voices of a book, Who speaks, and how it sounds",""],"vd-time":[92,"Model Constellations 2: Directs the voices of a book, How long you wait for it",""],"vd-books":[93,"Model Constellations 2: Directs the voices of a book, The test story against real books",""],"img-grade-time":[94,"Model Constellations 2: Makes pictures, Good pictures without the long wait",""],"img-text":[95,"Model Constellations 2: Makes pictures, Pictures with writing in them",""],"img-refs":[96,"Model Constellations 2: Makes pictures, Uses your own pictures",""],"img-size":[97,"Model Constellations 2: Makes pictures, What it costs: space and minutes",""],"lead-plan":[98,"Model Constellations 2: Leads the other AIs, Follows the brief and plans the whole job",""],"lead-hold":[99,"Model Constellations 2: Leads the other AIs, Holds the whole job and still keeps up",""],"lead-switch":[100,"Model Constellations 2: Leads the other AIs, What switching between models costs",""],"lead-honest":[101,"Model Constellations 2: Leads the other AIs, Reports truthfully and does not act blindly",""],"matrix":[102,"Model Constellations 2: The whole picture, Which model for what",""],"talk-work":[103,"Model Constellations 2: The whole picture, The all-rounders: talks well and works well",""],"quality-speed":[104,"Model Constellations 2: The whole picture, Everything it scored against how fast it is",""],"quality-memory":[105,"Model Constellations 2: The whole picture, What you get for the memory",""],"wordy":[106,"Model Constellations 2: The whole picture, Thinkers pay in words",""],"active-speed":[107,"Model Constellations 2: How it runs on this PC, Which models chat in real time, and why",""],"context-speed":[108,"Model Constellations 2: How it runs on this PC, Fast while holding a long conversation or document",""],"slowdown":[109,"Model Constellations 2: How it runs on this PC, How much each model slows as the conversation grows",""],"read-write":[110,"Model Constellations 2: How it runs on this PC, Readers (agents, documents) against writers (chat)",""],"size-context":[111,"Model Constellations 2: How it runs on this PC, How long a conversation fits in memory, by model size",""],"size-quant":[112,"Model Constellations 2: How it runs on this PC, How much each model is squeezed, by model size",""],"quant-speed":[113,"Model Constellations 2: How it runs on this PC, Does a less squeezed model run slower?",""],"memory-file":[114,"Model Constellations 2: How it runs on this PC, The memory it takes against the file on disk",""],"load":[115,"Model Constellations 2: How it runs on this PC, How long until it is ready",""],"waiting":[116,"Model Constellations 2: After the graphics card upgrade, Strong but slow today: what the card changes most",""],"on-card":[117,"Model Constellations 2: After the graphics card upgrade, How little of each model the 4 GB card holds",""],"fits-card":[118,"Model Constellations 2: After the graphics card upgrade, Which models would sit entirely on a bigger card",""],"untested":[119,"Model Constellations 2: What we do not know yet, Fast and untested: test these first",""],"own":[120,"Model Constellations 2: Make my own",""]},"voice-manager":{"":[26,"Voice Manager",""],"panel":[32,"Voice Manager: Settings panel",""],"projects":[121,"Voice Manager: Projects","#projects"],"playground":[122,"Voice Manager: Playground","#playground"],"making":[123,"Voice Manager: Making","#making"],"lab":[124,"Voice Manager: Lab","#lab"],"new":[125,"Voice Manager: New voice","#new"],"record":[126,"Voice Manager: Record a voice",""],"light":[127,"Voice Manager: Choose a voice",""],"deleted":[129,"Voice Manager: Deleted voices",""],"commands":[131,"Voice Manager: Commands",""]}}};
   const WHAT = { i: "picture", c: "clip", s: "session", b: "book", v: "voice", p: "project", f: "file", d: "draft", m: "AI model", r: "run", n: "note", e: "problem", g: "program", w: "page", a: "person" };
   function parseId(t) {   // "482i", "482 I", "000482i", "i482" are the same
     const m = /^\s*(?:0*(\d{1,6})\s*([a-z])|([a-z])\s*0*(\d{1,6}))\s*$/i.exec(String(t === undefined || t === null ? "" : t));
@@ -11344,7 +11352,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.93: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.94: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -11381,7 +11389,7 @@ b::after{content:"";position:absolute;inset:-5px -4px}
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.93";
+  const VERSION = "1.94";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -12925,20 +12933,35 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
       };
       const bytes = async (b) => {
         b = b || {};
-        const rd = (await stream()).getReader(), parts = [];
-        let got = 0, timer = 0, silent = false;
-        const arm = () => { clearTimeout(timer); timer = setTimeout(() => { silent = true; rd.cancel().catch(() => {}); }, 60000); }; // a minute without a byte: the connection is dead
-        try {
-          for (;;) {
-            arm();
-            const s = await rd.read();
-            if (silent) throw new Error("The PC stopped sending.");
-            if (s.done) break;
-            parts.push(s.value); got += s.value.length;
-            if (b.onProgress) b.onProgress(size ? got / size : 0, got, size);
-          }
-        } finally { clearTimeout(timer); }
-        if (size && got < size) throw new Error("The connection broke before the whole file was here."); // never a part of a file taken for all of it
+        let parts = [], got = 0, since = Date.now(), tries = 0;
+        // the rest of it, after a break (a phone in a tunnel): from the byte where it stopped, while it is still the same file
+        const rest = async () => {
+          const r = await this.R.fetch("files", (o.version ? "version/" : "file/") + id, { cache: "no-store", signal: o.signal, headers: { Range: `bytes=${got}-` } });
+          if (!r.ok) throw Object.assign(new Error(r.status === 404 ? W.fileGone : "The PC does not answer."), { over: r.status === 404 });
+          if (versionOf(r.headers.get("ETag")) !== ref.version) throw Object.assign(new Error(W.fileChanged), { kind: "changed", over: true });
+          if (r.status !== 206) { parts = []; got = 0; }
+          return r.body;
+        };
+        for (;;) {
+          let timer = 0, silent = false;
+          try {
+            const rd = (await (got ? rest() : stream())).getReader();
+            const arm = () => { clearTimeout(timer); timer = setTimeout(() => { silent = true; rd.cancel().catch(() => {}); }, 20000); }; // 20 seconds without a byte: that connection is dead, another one may live
+            for (;;) {
+              arm();
+              const s = await rd.read();
+              if (silent) throw new Error("The PC stopped sending.");
+              if (s.done) break;
+              parts.push(s.value); got += s.value.length; since = Date.now(); tries = 0;
+              if (b.onProgress) b.onProgress(size ? got / size : 0, got, size);
+            }
+            if (size && got < size) throw new Error("The connection broke before the whole file was here."); // never a part of a file taken for all of it
+            break;
+          } catch (e) {
+            if (!size || e.over || e.kind === "changed" || (o.signal && o.signal.aborted) || Date.now() - since > 180000) throw e; // three minutes without a byte: said
+          } finally { clearTimeout(timer); }
+          await new Promise((r) => setTimeout(r, Math.min(8000, 500 * 2 ** tries++)));
+        }
         const out = new Uint8Array(got);
         let at = 0;
         for (const p of parts) { out.set(p, at); at += p.length; }
@@ -13120,7 +13143,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
         if (o.empty) p.empty = 1;
         if (o.auto) p.auto = 1; // saved by itself: of a run of these only one in ten minutes is kept as an earlier version
         const body = have ? (isBlob(piece) ? piece.slice(have) : piece.subarray(have)) : piece;
-        const r = await this.R.call("files", "upload?" + new URLSearchParams(p), { method: "PUT", body: new Blob([body]), timeout: 300000, signal: o.signal });
+        const r = await this._piece("upload?" + new URLSearchParams(p), new Blob([body]), uid, total, o);
         const d = r.data || {};
         if (r.ok && d.done) return d.item ? { ok: true, item: d.item } : { ok: false, kind: "refused", why: W.notInCloud };
         if (r.ok && d.received != null) { since = 0; wait = 500; if (await got(d.received)) continue; return { ok: false, kind: "refused", why: W.lost }; }
@@ -13137,6 +13160,29 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
         if (s.ok && s.data) { if (s.data.done) return { ok: true, item: s.data.item }; if (!(await got(s.data.received || 0))) return { ok: false, kind: "refused", why: W.lost }; }
         else if (s.status === 404) { if (offset) return { ok: false, kind: "refused", why: W.lost }; have = 0; }
       }
+    }
+    // _piece: one request with bytes, and beside it, every 4 s, the question how many of them are there: that is the progress, and it
+    // finds a dead connection (a phone that was in a tunnel is never told: nothing moves, for minutes). The PC answers and has no
+    // byte more for 12 s: over, the caller goes on from where it is. The PC does not answer: no signal, so it waits.
+    async _piece(path, body, uid, total, o) {
+      const ac = new AbortController(), stop = () => ac.abort();
+      if (o.signal) { if (o.signal.aborted) stop(); else o.signal.addEventListener("abort", stop); }
+      let had = -1, at = Date.now(), dead = false, done = null, busy = false;
+      const timer = setInterval(async () => {
+        if (busy) return;
+        busy = true;
+        const s = await this.R.call("files", "upload?look=1&uid=" + uid, { timeout: 8000, cache: "no-store" });
+        busy = false;
+        if (s.ok && s.data && s.data.done) { done = s; return stop(); }
+        const n = s.ok && s.data ? s.data.received || 0 : s.status === 404 ? 0 : -1;
+        if (n < 0) at = Date.now();
+        else if (n !== had) { had = n; at = Date.now(); if (n && total && o.onProgress) o.onProgress(Math.min(1, n / total)); }
+        else if (Date.now() - at > 12000) { dead = true; stop(); }
+      }, 4000);
+      try {
+        const r = await this.R.call("files", path, { method: "PUT", body, timeout: 1800000, signal: ac.signal });
+        return done || (dead && !r.ok ? { ok: false, status: 0, kind: "off", why: W.off } : r);
+      } finally { clearInterval(timer); if (o.signal) o.signal.removeEventListener("abort", stop); }
     }
     // _ask: the one question every program asks: what: "changed", "gone" or "exists". "keep", "replace", "theirs" or null.
     _ask(o, what, name, d) {
@@ -22730,7 +22776,7 @@ function zhG2PLib() {
   // ---- Other marks or voices while it reads (the AI has understood the next lines; a voice was changed by hand) ----------------
   // How a line sounds, in one string: who says it with which voice, how, and what.
   const sigOf = (p) => { if (!p || p.pause) return ""; const v = personOf(p); return [v ? moodVoice(p, v) : p.lang || "", actKey(actOf(p)), p.speech, p.end || ""].join("|"); };
-  // The new list of the chapter being read (its pieces know their place in the text: from, to). What is heard now and in the next seconds stays; of the rest only the lines that really sound
+  // The new list of the chapter being read (its pieces know their place in the text: from, to; one that carries its number, i, as the kit's do, is numbered anew, others keep their paragraphs). What is heard now and in the next seconds stays; of the rest only the lines that really sound
   // different are made anew, and the reading never stops for it. Gives the list that is read from now on, or null when it cannot be done gently (then settingsChanged(["cast"]) starts it anew).
   let recasting = false, recasts = 0;       // (recasts: part of each order's name since then, so a line that was on its way when it was called off is not taken for the new one)
   async function recast(fresh) {
@@ -22745,7 +22791,7 @@ function zhG2PLib() {
       const other = (p) => { const m = made.get(p.id); return !was.has(p.id) || (!!m && m.sig != null && m.sig !== sigOf(p)); };
       let keep = old[cur].to; for (const p of fresh) if (p.to > keep && other(p)) { const o = was.get(p.id) || over(p.from); if (soon(o)) keep = Math.max(keep, o.to); }
       for (let again = true; again;) { again = false; const x = fresh.find((p) => p.from < keep && p.to > keep); if (x) { const o = over(x.to - 1); if (o.to > keep) { keep = o.to; again = true; } } }
-      const list = old.filter((p) => p.to <= keep).concat(fresh.filter((p) => p.from >= keep)).map((p, i) => (p.i === i ? p : Object.assign({}, p, { i, parts: p.parts.map((x) => Object.assign({}, x, { para: i })) })));
+      const list = old.filter((p) => p.to <= keep).concat(fresh.filter((p) => p.from >= keep)).map((p, i) => (p.i === undefined || p.i === i ? p : Object.assign({}, p, { i, parts: p.parts.map((x) => Object.assign({}, x, { para: i })) })));
       const first = list.findIndex((p) => p.from >= keep), stay = new Set(list.map((p) => p.id)), gone = [], cancel = [];
       if (first >= 0) for (const p of list.slice(first)) if (other(p) && made.has(p.id)) gone.push(p.id);
       for (const p of old) if (p.from >= keep && !stay.has(p.id) && made.has(p.id)) gone.push(p.id);
@@ -25121,6 +25167,19 @@ function zhG2PLib() {
       return pieces;
     },
   };
+  // The chapter being read, cut anew with what is known now (marks, voices), and handed to the reading as it goes: lines that are
+  // heard soon stay, only what really sounds different is made anew (the kit's recast). false: it cannot now, it counts from the next time.
+  async function recast() {
+    const h = PLAYER.playhead;
+    if (!h || PLAYER.state === "stopped" || !PLAYER.recast) return false;
+    const rec = await BOOK.chapter(h.ch), opts = PIECES.options(SETTINGS);
+    if (!rec) return false;
+    opts.lines = CAST.lines(rec);
+    const list = await PLAYER.recast(PIECES.build(rec, opts).pieces);
+    if (!list) return false;
+    if (h.ch === READER.chapter) READER.setPieces(list);
+    return true;
+  }
   const host = {
     appKey: globalThis.APP_KEY || "br1",
     get device() { return PLAYBAR.device; },
@@ -25210,6 +25269,7 @@ function zhG2PLib() {
   if (W && ss) { W.refresh(); try { ss.addEventListener("voiceschanged", () => W.refresh()); } catch (e) {} }
   const P = globalThis.PLAYER = VKPLAY.use(host);
   // (While the director reads behind the curtain the player itself has not begun: the line says what is going on.)
+  P.recut = recast;
   PLAYBAR.provide({ status: () => { const s = P.status(); return globalThis.STAGE && STAGE.directing ? Object.assign({}, s, { bar: { text: "The director is reading", suffix: "", kind: "" } }) : s; }, detail: P.detail });
 
   // ---- Events from the reader -------------------------------------------------------------------------------------------
@@ -26876,7 +26936,7 @@ function zhG2PLib() {
     if (!r.ok || st.id !== id) return 0;
     let n = 0;
     for (const [who, v] of Object.entries((r.data && r.data.voices) || {})) { const x = CAST.person(who); if (!x || !v.voice || (x.by || {}).voice) continue; x.voices = Object.assign({}, x.voices, { pc: v.voice }); if (v.shape) x.shape = v.shape; else delete x.shape; x.why = v.why || ""; n++; }
-    if (n) { CAST.keep(); log("voice", `voices for ${n} people chosen on your PC: ${list.slice(0, 6).map((x) => `${x.name} → ${CAST.nameOf((x.voices || {}).pc)}`).join(", ")}`); CAST.changed(); if (g.PLAYER) PLAYER.settingsChanged(["cast"]); }
+    if (n) { CAST.keep(); log("voice", `voices for ${n} people chosen on your PC: ${list.slice(0, 6).map((x) => `${x.name} → ${CAST.nameOf((x.voices || {}).pc)}`).join(", ")}`); CAST.changed(); const anew = () => { if (g.PLAYER) PLAYER.settingsChanged(["cast"]); }; if (g.PLAYER && PLAYER.state !== "stopped" && PLAYER.recut) PLAYER.recut().then((ok) => { if (!ok) anew(); }, anew); else anew(); }
     return n;
   }
   const soon = () => { if (!st.timer && may()) st.timer = setTimeout(() => { st.timer = 0; sync("changed here"); }, hooks.soon); };
