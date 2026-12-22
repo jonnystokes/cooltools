@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Voice Manager</title>
-<!-- Voice Manager V0.1.3 (built 2026-12-22 4:53 AM). Written by build.py from page.html and src\: edit those, never the built dist\index.html. -->
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACg0lEQVR42n1TTUhUURT+3pvnjOOM8iT8qcSK0DQzioh+iHFlBYGFFJLash+KXNQqUKgItwXSWhdpUIKRCZaG4MaQwNykBNWQmf+jjo6jb953bovXDDM1dDb38p3vnPPdc+7RAKDtarReRJopUkZSo9ggCQrTnYrkJMV+1DZwqEtzglVnnHS8xo2RN+vYjDpJAAsxW8GmpCTTtC1sWVqD7lSOV7BRGXDD41cJsj97AY31T2AYEVAIpWKoOdeDAxXjoNjNBkXKjEzB2Ste+EwNPlNHbZOJjTDR174IPRZBedk4mm61Ym6+ANn+MPbs/o6OZ5dAsswgqZUeNFB+wo24FZU496X5bIz1RQAABfmzKMifTXA8nihIajrFhtIEwS8rCOxqR2ghisuBbgy++gYjQ4Mncx2W5cKLnv2wLBd6+0uwuJQFX9Y6KIROEiICX44bp6qL4ck0cDSwE/k7fFBK4HFHEF7zoPdtCcJrHrzuL8WPnznwejecZj6s+6UqA5m4cDMXf9tIfwjvOj6i5V4rdF1SfI+fXsTI6D5HQfBzFOEQUwjWpmBsOISZuVw8f3ketu1K+AaHjuDDaKmjoLk2qNJ+mj9jTYzTv4rioilMz5iYnjETuPG/YDPPAEXD/LSF0LIXC4t7/+HqyYCZ58KxMyZEOdi1+yW48aAUFEKEqKrZjm2FbiR/PJ2kigOHq3JQf6cYXr/myMvQYGToIImsHBeut1Tg5OnC5Ocpw1kMlpPE++5ZjI8sYSW0CZJYDW1BKQUKsbxo4W7dMKa+rib1Ria129Wf6knpTLeBgIBCWJadIjvuF1ENetvAoS4KGyicoDBlIlbMThesKDIhohqGgo1dvwFcDhwzFwEWpQAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<!-- Voice Manager V0.1.7 (built 2026-12-22 5:16 AM). Written by build.py from page.html and src\: edit those, never the built dist\index.html. -->
 <style>
 :root { --bg: #f3f4fb; --bar: #fff; --card: #fff; --text: #1a1f33; --soft: #5b6480; --line: #dde1ee; --btn: #e9ebf7; --go: #6a3df0; --go-text: #fff; --on: #ebe4ff; --on-line: #6a3df0; --star: #e09a00; --shadow: 0 10px 34px rgba(30, 25, 80, .16); }
 @media (prefers-color-scheme: dark) { :root { --bg: #11131f; --bar: #191c2c; --card: #1a1e30; --text: #eceefa; --soft: #a0a8c6; --line: #2d3350; --btn: #282d47; --go: #8a63ff; --on: #312a58; --on-line: #a588ff; --star: #ffc53d; --shadow: 0 10px 34px rgba(0, 0, 0, .5); } }
@@ -62,16 +65,18 @@ footer { display: flex; align-items: center; gap: 10px; padding: 10px 14px calc(
 .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; max-width: min(92vw, 560px); padding: 12px 18px; border-radius: 14px; background: #20243a; color: #fff; box-shadow: var(--shadow); z-index: 60; } .tbtn { border: 0; background: #fff; color: #20243a; border-radius: 10px; min-height: 36px; padding: 0 14px; font-weight: 650; }
 .shade { position: fixed; inset: 0; background: rgba(10, 8, 30, .45); display: grid; place-items: center; z-index: 50; padding: 12px; } .choose { width: min(440px, 100%); height: min(640px, 88vh); background: var(--card); border-radius: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; padding: 12px; } .chead { display: flex; align-items: center; justify-content: space-between; padding-left: 6px; font-size: 17px; } .choose .find { min-height: 44px; flex: none; }
 .pop { display: grid; gap: 12px; padding: 4px; min-width: min(560px, 82vw); font: 16px/1.4 "Segoe UI", system-ui, sans-serif; } .pop.chips { display: flex; min-width: 0; } .cout { margin: 0; height: min(46vh, 420px); overflow: auto; white-space: pre-wrap; font: 14px/1.5 Consolas, "Cascadia Mono", monospace; background: color-mix(in srgb, var(--btn) 45%, transparent); border-radius: 12px; padding: 12px; } .cin { font-family: Consolas, "Cascadia Mono", monospace; }
+#card .making { display: grid; gap: 14px; } .job .jhead { display: flex; gap: 14px; align-items: center; } .job .rtext small { white-space: normal; } .bar { height: 12px; border-radius: 6px; background: var(--btn); overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 6px; background: var(--go); transition: width .6s; } .nowline { margin: 0; font-size: 16.5px; } .back.always { display: block; } audio.wide { width: 100%; }
+.plot { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 8px; } .plot svg { display: block; width: 100%; height: auto; font: 12px "Segoe UI", system-ui, sans-serif; } .plot text { fill: var(--soft); } .plot text.b { font-weight: 650; } .plot .grid { stroke: var(--line); } .plot .real { stroke: var(--go); stroke-width: 2; stroke-dasharray: 6 4; } .dot { cursor: pointer; } .dot circle { opacity: .82; stroke: var(--card); stroke-width: 2; } .dot:hover circle, .dot:focus circle { opacity: 1; stroke: var(--text); } .dot text { fill: var(--text); font-weight: 600; } .stars { display: flex; } .stars .icon { width: 32px; }
 body.light header { display: none; } body.light main { grid-template-columns: 1fr; } body.light #card { display: none; } body.light #list { border: 0; }
 @media (max-width: 760px) {
-  header { gap: 4px 6px; padding: 6px 8px 3px; } header .btn { padding: 0 12px; min-height: 40px; } .views .chip { padding: 0 10px; }
+  header { gap: 4px 6px; padding: 6px 8px 3px; } .views { order: 5; flex: 1 1 100%; overflow-x: auto; } .views .chip { flex: 1; } header .btn { padding: 0 12px; min-height: 40px; } .views .chip { padding: 0 8px; font-size: 15px; }
   main { grid-template-columns: 1fr; } #list { border: 0; } #card { display: none; padding: 12px 12px 24px; gap: 12px; } body.one #card { display: flex; } body.one:not(.light) #list { display: none; } .back { display: block; }
   .bigface svg { width: 92px; height: 92px; } .id { min-width: 140px; } .vname { font-size: 23px; } .top { gap: 8px 14px; } .top .back { order: -2; } .top .topbtns { order: -1; flex: 1 1 50%; justify-content: flex-end; }
   .speak { flex-direction: column; } .fx { grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); } .tile { min-height: 66px; } .savebar .btn { flex: 1; padding: 0 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .actor { transition: none; } .actor.on { transform: none; outline: 3px solid var(--on-line); } }
 </style>
-<script>/* app-kit look.js 1.66 */
+<script>/* app-kit look.js 1.69 */
 (function (root) {
   "use strict";
   if (root.CTLook || !root.document) return;
@@ -177,10 +182,10 @@ body.light header { display: none; } body.light main { grid-template-columns: 1f
 <header>
   <apps-button app="voice-manager" stack="560"></apps-button>
   <button type="button" class="btn go" id="new">New voice</button>
-  <nav class="views" aria-label="What is shown"><button type="button" class="chip" data-view="voices">Voices</button><button type="button" class="chip" data-view="casts">Casts</button><button type="button" class="chip" data-view="stage">Stage</button></nav>
+  <nav class="views" aria-label="What is shown"><button type="button" class="chip" data-view="voices">Voices</button><button type="button" class="chip" data-view="casts">Casts</button><button type="button" class="chip" data-view="stage">Stage</button><button type="button" class="chip" data-view="making">Making</button><button type="button" class="chip" data-view="lab">Lab</button></nav>
   <span class="grow"></span>
   <shell-end></shell-end>
-  <div class="verbar" data-v="V0.1.3" data-at="1797944026641" title="This page's version, when it was made and how long ago"></div>
+  <div class="verbar" data-v="V0.1.7" data-at="1797945370086" title="This page's version, when it was made and how long ago"></div>
 <style>
   .verbar { flex: 0 0 100%; order: 99; width: 100%; min-width: 0; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.25; font-weight: 400; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .72; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   @media print { .verbar { display: none; } }
@@ -707,7 +712,7 @@ body.light header { display: none; } body.light main { grid-template-columns: 1f
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* apps.js 1.66 (built 2026-12-22 4:46 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.69 (built 2026-12-22 5:12 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -836,6 +841,9 @@ if (!window.WindowKit) {
     };
     function layout() {
       const sheet = isSheet();
+      // a page that follows "Size of everything" by zooming its body: the window stays as it is (the page inside follows by itself)
+      const z = document.body.currentCSSZoom || parseFloat(getComputedStyle(document.body).zoom) || 1;
+      el.style.zoom = z === 1 ? "" : String(1 / z);
       el.classList.toggle("wk-sheet", sheet);
       el.classList.toggle("wk-maxed", maxed && !sheet);
       maxBtn.innerHTML = maxed ? ICON.restore : ICON.max;
@@ -1034,7 +1042,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.66, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.69, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1657,6 +1665,82 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (L()) L().on(() => refresh());
   root.addEventListener("online", refresh); root.addEventListener("offline", refresh);
 
+  // ---- at each visit, on the live site: this device's mark, and "Please choose a password" ----------------------------
+  // Jon's rules of 2026-12-22 (PC Relay 3.6): somebody without a password signs in only on a device the PC knows, by a
+  // mark the browser keeps (localStorage "relay-mark", never deleted). A page with a new relay client fetches it by itself;
+  // for all others this does, once. And who has no password is asked for one, in a friendly way: at most once a day
+  // ("ct-askpw": { id, until }), never while somebody types or a window is open; "Later" is always there.
+  const kept = (k) => { try { return JSON.parse(root.localStorage.getItem(k) || "null") || {}; } catch (e) { return {}; } };
+  const keep = (k, v) => { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const HOUR = 3600000, MIN = 5;
+  let pcAt = "";
+  async function ask(path, json) {   // one request to the PC, as this browser's person: { status, d } or null
+    const pass = kept("relay-pass").pass, app = O.app || ((doc.querySelector("apps-button") || { getAttribute() {} }).getAttribute("app") || "");
+    try {
+      if (!pcAt) { const R = relay(); pcAt = (R && R.base) || (await (await root.fetch(SITE + "relay.json", { cache: "no-store" })).json()).address || ""; }
+      if (!pass || !/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:|$)/.test(pcAt)) return null;
+      const r = await root.fetch(pcAt.replace(/\/+$/, "") + "/relay/" + path, { method: json ? "POST" : "GET", cache: "no-store", body: json ? JSON.stringify(json) : undefined,
+        headers: Object.assign({ "X-Relay-Pass": pass }, app ? { "X-Relay-Client": app + "/3" } : {}, json ? { "Content-Type": "application/json" } : {}) });
+      let d = {};
+      try { d = await r.json(); } catch (e) {}
+      return kept("relay-pass").pass === pass ? { ok: r.ok, status: r.status, d: d || {} } : null;   // (signed out or switched meanwhile: not ours any more)
+    } catch (e) { return null; }
+  }
+  async function visit() {
+    const a = account();
+    let framed = true; try { framed = root.self !== root.top; } catch (e) {}
+    if (framed || !a || !kept("relay-pass").pass || !root.location.href.startsWith(SITE) || /\/account\.html/.test(root.location.pathname)) return;
+    if (!kept("relay-mark").mark && !(kept("ct-nomark").until > Date.now())) {
+      const r = await ask("mark", {});
+      if (r && r.ok && r.d.mark) { if (!kept("relay-mark").mark) keep("relay-mark", { mark: r.d.mark, at: Date.now() }); }
+      else if (r) keep("ct-nomark", { until: Date.now() + HOUR });   // (a relay before 3.6 does not know the request)
+    }
+    const last = kept("ct-askpw");
+    if ((a.kind !== "user" && a.kind !== "admin") || (last.id === a.id && last.until > Date.now())) return;
+    const r = await ask("me");
+    if (!r || !r.ok || !r.d.min_password) return;   // the PC is away, or an older relay: the next visit
+    if (!r.d.ask_password) { keep("ct-askpw", { id: a.id, until: Date.now() + 6 * HOUR }); return; }
+    const calm = () => { let e = doc.activeElement; while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement; return !doc.hidden && !win && !open && !(root.WindowKit && root.WindowKit.windows.length) && !(e && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.isContentEditable) && (e.value || e.textContent)) && !doc.querySelector("dialog[open]"); };
+    for (let i = 0; i < 120; i++) { if (calm()) return passwordCard(a); await new Promise((f) => setTimeout(f, 5000)); }
+  }
+  const CARD = `
+:host{position:fixed;inset:0;z-index:2147483000}
+.shade{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:14px;background:rgba(8,12,22,.55);overflow:auto}
+.card{width:min(460px,100%);padding:24px;border-radius:18px;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45);font-size:18px;outline:none}
+.card h2{margin:0 0 10px;font-size:25px;line-height:1.2}.card p{margin:0 0 14px}.card .n{font-size:16px;color:var(--mut)}
+.pw{position:relative;margin:0 0 12px}.pw input{width:100%;height:56px;padding:0 92px 0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px}
+.pw input:focus{border-color:var(--acc);outline:none}.pw button{position:absolute;right:6px;top:8px;height:40px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--acc);font-weight:650;font-size:17px}
+.say{min-height:1.4em;margin:0 0 8px!important;color:var(--bad,#d23b3b);font-weight:600}.say:empty{min-height:0;margin:0!important}
+.two{display:flex;gap:10px}.two .b{flex:1;min-height:54px;font-size:18px}`;
+  function passwordCard(a) {
+    const l = layer(CARD, "ask"), back = doc.activeElement;
+    const later = () => { keep("ct-askpw", { id: a.id, until: Date.now() + 20 * HOUR }); done(); };
+    const done = () => { l.host.remove(); if (back && back.focus && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {} };
+    const inp = h("input", { type: "password", "aria-label": "Your new password", autocomplete: "new-password", autocapitalize: "none", spellcheck: "false", maxlength: "200" });
+    const show = h("button", { type: "button", text: "Show", on: { click: () => { const on = inp.type === "password"; inp.type = on ? "text" : "password"; show.textContent = on ? "Hide" : "Show"; inp.focus(); } } });
+    const say = h("p.say", { role: "status" }), save = h("button.b.main", { type: "submit", text: "Save" });
+    const form = h("form", null, h("div.pw", null, inp, show), h("p.n", { text: "5 letters or numbers, or more. Jon can see this password, so take one you don't use anywhere else." }), say,
+      h("div.two", null, h("button.b", { type: "button", text: "Later", on: { click: later } }), save));
+    const card = h("div.card", { role: "dialog", "aria-modal": "true", "aria-label": "Please choose a password", tabindex: "-1" }, h("h2", { text: "Please choose a password" }),
+      h("p", { text: `Hello ${a.name}! With a password you can sign in on any phone or computer, and nobody else can use your name.` }), form);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (inp.value.length < MIN) { say.textContent = inp.value ? "That is too short: take 5 letters or numbers, or more." : "Type a password first."; inp.focus(); return; }
+      save.disabled = true; say.textContent = "";
+      const r = await ask("me", { password: inp.value });
+      save.disabled = false;
+      if (!r || !r.ok) { say.textContent = (r && r.d.why) || `${pcName()} did not answer. Try again, or press Later.`; return; }
+      keep("ct-askpw", { id: a.id, until: Date.now() + 24 * HOUR });
+      card.replaceChildren(h("h2", { text: "Thank you!" }), h("p", { text: "From now on you sign in with your name and this password." }), h("div.two", null, h("button.b.main", { type: "button", text: "Good", on: { click: done } })));
+      card.querySelector("button").focus();
+    });
+    // (its keys are not the page's: a letter typed here is no command there; Escape = Later)
+    for (const t of ["keydown", "keypress", "keyup"]) card.addEventListener(t, (e) => { e.stopPropagation(); if (t === "keydown" && e.key === "Escape") { e.preventDefault(); if (card.contains(form)) later(); else done(); } });
+    l.b.append(h("div.shade", null, card));
+    (phone() ? card : inp).focus({ preventScroll: true });
+  }
+  if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
+
   const api = {
     VERSION, setup, menu, closeMenu: () => closeMenu(), settings: (part) => settings(part), window: (title, el) => openWindow(title, el), rows: rowsElement, away, back, gate, twice, refresh, state,
     account: openAccount, get open() { return win ? win.title : ""; }, close() { if (win) win.close(); },
@@ -1667,7 +1751,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.66: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.69: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1704,7 +1788,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.66";
+  const VERSION = "1.69";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -2044,7 +2128,7 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* voice-kit.js 2.1.0: read aloud for the Cool tools programs (Projects\voice-kit\README.md). One source: that folder's
+/* voice-kit.js 2.2.0: read aloud for the Cool tools programs (Projects\voice-kit\README.md). One source: that folder's
    src\ , built by its build.py; a program's build copies this file in. Never edit a copy. */
 /* ==== src/core.js ==== */
 // core.js: the kit's small shared parts. Voice Kit 1.0 (README.md).
@@ -6986,6 +7070,92 @@ function zhG2PLib() {
   g.PRESENT = { mark, wait, get last() { return P.last; }, get supported() { init(); return supported; }, get reported() { return P.reported; } };
 })();
 
+/* ==== src/play/outlook.js ==== */
+// outlook.js: when may it start, and will it ever run dry? "Throwing a rock at a moving object" (Jon, 2026-12-22; system-review\VOICE-EXPERIMENTS.md).
+// For each line two times are known or guessed: when it will be HEARD (the length of all sound before it) and when it will be DONE (everything still to do before it). The wait is
+// the largest DONE minus HEARD of all lines, and a margin for wrong guesses. That one line decides: it is the one everything waits for.
+//   OUTLOOK.sum(lines, { rate, margin, played, wake }) -> { wait_s, because, margin_s, lines: [{ id, state, heard_in, done_in }] }      (pure: made-up numbers in, numbers out)
+//     lines, in reading order: { id, sec (its sound), state: "ready" | "making" | "planned", work (seconds of work still to do), lane (who makes it: lanes work side by side, each one line
+//     after another), later (seconds until it may begin: the director has not marked it yet), wake (seconds its voice needs to load, once for each lane), load (the voice's own loading, once each voice), voice }
+//   OUTLOOK.guess(lane, sec) -> seconds of work · OUTLOOK.learn(lane, sec, work): a line was made · OUTLOOK.woke(lane, s): a voice was loaded · OUTLOOK.judge(guessed, real): how wrong a guess was
+//   OUTLOOK.margin(work) -> seconds: what the guesses were too short by in nine of ten of the last runs
+// What was learned stays on this device (localStorage "vk-outlook"), so the second story is guessed better than the first.
+(function () {
+  const START = { "pc kokoro": 0.2, "pc piper": 0.07, "pc supertonic": 0.35, "pc kokorozh": 0.45, "pc pocket": 0.55, "pc nano": 1.2, "device kokoro": 0.9, "device piper": 0.35, "device supertonic": 0.8 };      // seconds of work for a second of sound, before anything was measured
+  const WAKE = { "pc kokoro": 4, "pc piper": 2, "pc pocket": 8, "pc kokorozh": 4, "pc nano": 12, "device kokoro": 12, "device piper": 4 };
+  let L = null;
+  const load = () => { if (!L) { try { L = JSON.parse(localStorage.getItem("vk-outlook") || "null"); } catch (e) {} if (!L || !L.per) L = { per: {}, wake: {}, wrong: [] }; } return L; };
+  let saveT = 0; const save = () => { if (saveT) return; saveT = setTimeout(() => { saveT = 0; try { localStorage.setItem("vk-outlook", JSON.stringify(L)); } catch (e) {} }, 2000); };
+  const r1 = (x) => Math.round(x * 10) / 10;
+
+  function sum(lines, o = {}) {
+    const rate = o.rate > 0 ? o.rate : 1, lane = new Map(), voices = new Set(), out = []; let heard = -(o.played || 0), gap = -Infinity, because = "", work = 0;
+    for (const l of lines) {
+      let done = 0;
+      if (l.state !== "ready") {
+        const k = l.lane || "";
+        let t = lane.has(k) ? lane.get(k) : l.wake || 0;
+        if (l.load && l.voice && !voices.has(l.voice)) { voices.add(l.voice); t += l.load; }
+        t = Math.max(t, l.later || 0) + (l.work || 0); lane.set(k, t); done = t; work += l.work || 0;
+        if (done - heard > gap) { gap = done - heard; because = l.id; }
+      }
+      out.push({ id: l.id, state: heard + l.sec / rate <= 0 ? "heard" : l.state, heard_in: r1(Math.max(0, heard)), done_in: r1(done) });
+      heard += l.sec / rate;
+    }
+    const margin = because ? (o.margin != null ? o.margin : 0) : 0;
+    return { wait_s: because ? Math.max(0, r1(gap + margin)) : 0, because: because && gap + margin > 0 ? because : "", margin_s: r1(margin), work_s: r1(work), sound_s: r1(heard + (o.played || 0)), lines: out };
+  }
+  function guess(lane, sec) { const p = load().per[lane]; return sec * (p ? p.v : START[lane] != null ? START[lane] : 0.5); }
+  function learn(lane, sec, work) { if (!(sec > 0.3) || !(work > 0)) return; const P = load().per, x = work / sec, p = P[lane] || (P[lane] = { v: x, n: 0 }); p.n++; p.v += (x - p.v) * Math.max(0.12, 1 / p.n); p.v = Math.round(p.v * 1000) / 1000; save(); }
+  const wake = (lane) => { const w = load().wake[lane]; return w != null ? w : WAKE[lane] != null ? WAKE[lane] : 5; };
+  function woke(lane, s) { if (!(s >= 0)) return; const W = load().wake; W[lane] = Math.round((W[lane] == null ? s : W[lane] * 0.6 + s * 0.4) * 10) / 10; save(); }
+  // guessed and real seconds of a run's work: kept as real / guessed.
+  function judge(guessed, real) { if (!(guessed > 3) || !(real > 0)) return; const w = load().wrong; w.push(Math.round(real / guessed * 100) / 100); if (w.length > 20) w.shift(); save(); }
+  function margin(work) { const w = load().wrong.slice().sort((a, b) => a - b), x = w.length >= 3 ? w[Math.min(w.length - 1, Math.floor(w.length * 0.9))] : 1.15; return Math.max(0.5, Math.min(60, work * Math.max(0.03, x - 1))); }
+  globalThis.OUTLOOK = { sum, guess, learn, wake, woke, judge, margin, get learned() { return load(); }, forget() { L = null; try { localStorage.removeItem("vk-outlook"); } catch (e) {} } };
+})();
+
+/* ==== src/play/baked.js ==== */
+// baked.js: chapters that were baked on the PC (pc-relay\services\voice\bake.mjs), taken by the player before anything is made live (2026-12-22, Jon's Bake).
+// A baked chapter is one MP3 (the pieces' own MP3s one after another) and a list with the place, the length and the word times of each piece; both are kept in this browser
+// (Cache "vk-baked"), so a chapter that was opened once plays without the PC.
+//   BAKED.setRelay(R) · BAKED.load({ cast, key }) -> Promise<number of lines> (0: not baked) · BAKED.of(piece) -> entry | null · BAKED.engine: gives an entry's sound like a voice does
+//   BAKED.forget({ cast, key }) · BAKED.at(piece text) the text's mark, as the PC writes it
+(function () {
+  const STORE = "vk-baked", chapters = new Map(), lines = new Map();       // "cast|key" -> { info, blob } ; piece id -> [{ t, line, chapter }]
+  let relay = null;
+  const url = (c, kind) => `https://vk-baked.local/${encodeURIComponent(c.cast)}/${encodeURIComponent(c.key)}.${kind}`;
+  const path = (c, kind) => `baked/${encodeURIComponent(c.cast)}/${encodeURIComponent(c.key)}.${kind}`;
+  const at = (s) => { let h = 2166136261; for (const c of String(s || "").replace(/\s+/g, " ").trim()) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
+  const box = () => (globalThis.caches ? caches.open(STORE).catch(() => null) : Promise.resolve(null));
+  async function load(c) {
+    if (!c || !c.cast || !c.key) return 0;
+    const id = c.cast + "|" + c.key, B = await box(); let info = null, blob = null, fresh = null;
+    if (relay) { try { const r = await relay.call("voice", path(c, "json"), { timeout: 6000 }); if (r.ok) fresh = r.data; else if (r.status === 404 && /not baked/.test(r.why || "")) { await forget(c); return 0; } } catch (e) {} }
+    if (B) { try { const j = await B.match(url(c, "json")), m = await B.match(url(c, "mp3")); if (j && m) { info = await j.json(); blob = await m.blob(); } } catch (e) { info = blob = null; } }
+    if (fresh && (!info || info.made !== fresh.made || !blob || blob.size !== fresh.bytes)) {
+      const r = await relay.fetch("voice", path(c, "mp3"), { timeout: 60000 }).catch(() => null); if (!r || !r.ok) return info ? put(id, info, blob) : 0;
+      blob = await r.blob(); info = fresh; if (blob.size !== info.bytes) return 0;
+      if (B) { try { await B.put(url(c, "mp3"), new Response(blob, { headers: { "content-type": "audio/mpeg" } })); await B.put(url(c, "json"), new Response(JSON.stringify(info), { headers: { "content-type": "application/json" } })); } catch (e) {} }      // (no room: it plays all the same, from memory)
+    }
+    return info && blob ? put(id, info, blob) : 0;
+  }
+  function put(id, info, blob) {
+    drop(id); const ch = { id, info, blob }; chapters.set(id, ch);
+    for (const l of info.pieces) { if (!lines.has(l.id)) lines.set(l.id, []); lines.get(l.id).push({ t: l.t, line: l, ch }); }
+    return info.pieces.length;
+  }
+  function drop(id) { if (!chapters.delete(id)) return; for (const [k, a] of lines) { const b = a.filter((x) => x.ch.id !== id); if (b.length) lines.set(k, b); else lines.delete(k); } }
+  async function forget(c) { drop(c.cast + "|" + c.key); const B = await box(); if (B) { await B.delete(url(c, "json")); await B.delete(url(c, "mp3")); } }
+  // The baked line of a piece: the same id and the same text (a changed text is read live).
+  const of = (p) => { const a = p && !p.pause && lines.size ? lines.get(p.id) : null; if (!a) return null; const t = at(p.speech); return a.find((x) => x.t === t) || null; };
+  const engine = { id: "baked", name: "Baked", hidden: true, voices: [], can: {}, sampleRate: 24000, copies: 3, async init() {}, stop() {},
+    async synth(part, o) { const x = o && o.baked; if (!x) throw new Error("no baked sound for this line"); const l = x.line, mp3 = new Uint8Array(await x.ch.blob.slice(l.at, l.at + l.len).arrayBuffer()); if (mp3.length !== l.len) throw new Error("the baked chapter is not whole: bake it again"); return { mp3, sampleRate: l.rate, dur: l.dur, tail: l.tail, words: l.words && l.words.length ? l.words : null }; } };
+  // A line whose sound cannot be used: from now on read live.
+  function lose(x) { const id = x && x.line.id, a = lines.get(id); if (a) { const b = a.filter((y) => y !== x); if (b.length) lines.set(id, b); else lines.delete(id); } }
+  globalThis.BAKED = { lose, setRelay(r) { relay = r || null; }, load, of, at, engine, forget, get chapters() { return [...chapters.values()].map((c) => ({ id: c.id, title: c.info.title, lines: c.info.pieces.length, seconds: c.info.seconds })); }, clear() { chapters.clear(); lines.clear(); } };
+})();
+
 /* ==== src/play/player.js ==== */
 // play/player.js: VKPLAY, the Voice Kit's player core (VOICE-SYSTEM.md, 2026-12-21, Jon: "all this voice-out technology be
 // made into one system, and all three of these would share the same system"). It is the Book reader's player, moved here:
@@ -7259,6 +7429,9 @@ function zhG2PLib() {
       const pieces = await D().pieces(ch, { maxChars: (engine && engine.maxChars) || 0 });
       if (!pieces) throw new Error(`${D().label(ch)} could not be read`);
       if (!lists.has(ch)) lists.set(ch, pieces);
+      if (H && H.bakedOf && globalThis.BAKED && !live) {      // this chapter baked on the PC: its lines are taken from there (8 s at most are waited for it)
+        const b = hostCall("bakedOf", ch); if (b) { const n = await Promise.race([BAKED.load(b).catch(() => 0), new Promise((r) => setTimeout(() => r(-1), 8000))]); if (n > 0) log("pieces", `${D().label(ch)}: ${n} lines are baked`); }
+      }
       if (soundKey && !live) await SOUNDSTORE.warm(soundKey, D().id, ch, D().only || "");   // the sound made earlier, from this device's store (a reload)
       return lists.get(ch);
     };
@@ -7538,8 +7711,11 @@ function zhG2PLib() {
   const personOf = (p) => { const v = p && p.who && H && H.voiceOf && !live ? hostCall("voiceOf", p.who, p.lang || null) : null; return v && v.voice ? known(v) : null; };
   const splitVoice = (id) => { const x = ENGINE.parse(id); return x.engine === "clip" || x.engine === "pocket" ? { engine: "pocket", voice: String(id) } : x; };   // ("clip:up:…" is Pocket TTS with that clip)
   // The route of a piece: its person's voice, else its language's, else the reading voice.
+  // A line that was baked on the PC (baked.js) comes from there, whoever says it: a route of its own, its "voice" only hands the finished sound over.
+  const bakedR = (p) => { const b = globalThis.BAKED && !live ? BAKED.of(p) : null; return b ? b.route || (b.route = { kind: "alt", baked: b, lang: null, key: `baked ${b.ch.info.made}`, name: "", alt: { id: "baked", engine: BAKED.engine, opts: {}, ready: true } }) : null; };
   function routeP(p) {
     if (!p || p.pause) return MAIN;
+    const b = bakedR(p); if (b) return b;
     const v = personOf(p);
     if (v) { const r = castRoute(moodVoice(p, v), v.name || ""); return r.gone && p.lang ? routeFor(p.lang) : r; }
     if (!p.lang) return MAIN;
@@ -7607,6 +7783,7 @@ function zhG2PLib() {
   }
   // The options a piece's chunks are made with.
   function optsOf(r, a) {
+    if (r.baked) return { baked: r.baked };
     const E = r.kind === "alt" ? r.alt.engine : engine;
     let o = r.kind === "alt" ? Object.assign({}, r.alt.opts, { pace: get("pace") }, r.over ? { over: r.over } : {}) : r.kind === "pc" ? Object.assign({}, engineOpts, { over: r.over }) : engineOpts;
     if (r.cast && !r.gone) o = Object.assign({}, o, r.over ? { over: r.over } : { voice: r.voice });
@@ -7645,6 +7822,7 @@ function zhG2PLib() {
   // other sound); a piece the device says (or skips) is never kept.
   const kept = (p) => { if (!p || (!p.lang && !p.who)) return true; const k = routeP(p).kind; return k === "main" || k === "pc" || k === "alt"; };
   function sp(p) {
+    const b = p && bakedR(p); if (b) return { id: p.id, speech: `${p.speech} #voice ${b.key}` };
     if (!p || (!p.lang && !p.who && !p.mood && !p.loud && !p.pace && !p.sound)) return p;
     const r = routeP(p), a = actKey(actOf(p));
     return r.key || a ? { id: p.id, speech: `${p.speech}${r.key ? ` #voice ${r.key}` : ""}${a}` } : p;
@@ -7839,7 +8017,7 @@ function zhG2PLib() {
     if (!x || peek) return x ? true : null;
     let m = made.get(x.piece.id);
     if (!m) {
-      const spans = PIECES.chunks(x.piece.speech, x.route.kind === "alt" && !x.route.over ? PIECES.CHUNK : chunkSize);   // this device's Chinese voice: a sentence or two at a time
+      const spans = x.route.baked ? [] : PIECES.chunks(x.piece.speech, x.route.kind === "alt" && !x.route.over ? PIECES.CHUNK : chunkSize);   // this device's Chinese voice: a sentence or two at a time
       const chunks = spans.map((c) => ({ text: c.text, chars: c.text.length }));
       m = { piece: x.piece, chunks: chunks.length ? chunks : [{ text: x.piece.speech, chars: x.piece.speech.length }], spans: spans.length ? spans : null, done: 0, dur: 0, chars: x.piece.speech.length, ms: 0, t0: performance.now(), complete: false, appended: 0, want: STREAM.run };
       made.set(x.piece.id, m);
@@ -7974,7 +8152,7 @@ function zhG2PLib() {
       return E.synth(part, optsOf(route, actOf(rec.piece)));
     };
     const p = route.kind === "alt" ? Promise.resolve().then(run) : LIS().gate("voice", run);   // this device's Chinese voice runs on the processor: no card turns
-    p.then((r) => { if (mine()) done(rec, i, job, r); else if (gen === myGen && made.get(rec.piece.id) === m && c.dur == null && r && r.audio && r.audio.length) late(m, i, job, r); },
+    p.then((r) => { if (mine()) done(rec, i, job, r); else if (gen === myGen && made.get(rec.piece.id) === m && c.dur == null && r && ((r.audio && r.audio.length) || r.mp3)) late(m, i, job, r); },
       (e) => {
         if (!mine()) return;
         // Ended by our own stop or restart (another chunk's recovery, the newer Kokoro engine closing its
@@ -7991,6 +8169,11 @@ function zhG2PLib() {
     settle(rec || { piece: m.piece, name: m.piece.id, m }, i);
   }
   function fill(m, i, job, r) {
+    if (r.mp3) {                                    // baked: finished, with its pause, as the player would have made it
+      Object.assign(m.chunks[i], { mp3: r.mp3, sampleRate: r.sampleRate, dur: r.dur, tail: r.tail || 0, words: r.words, ms: 0 }); m.done++; m.dur += r.dur; stats.baked = (stats.baked || 0) + 1;
+      if (STREAM.mode && STREAM.mode !== "stream") { m.url = URL.createObjectURL(new Blob([r.mp3], { type: "audio/mpeg" })); m.offs = [0]; }
+      return;
+    }
     r = dress(m, i, shape(m, i, r));               // another voice's piece: the reading voice's rate and loudness; the quiet edges off, our pause on
     if (m.route && m.route.kind !== "main") stats.alt++;
     // The making time: from when it was asked; with the PC from its LAST asking (a piece asked again after a drop: the
@@ -8003,6 +8186,7 @@ function zhG2PLib() {
     if (r.peak != null && !(m.peak >= r.peak)) m.peak = r.peak;
     if (r.seed != null) m.seed = r.seed;
     stats.chunks++; stats.chars += c.chars; stats.synthMs += ms; stats.sound += dur;
+    if (globalThis.OUTLOOK) { const E = m.route && m.route.kind === "alt" ? m.route.alt.engine : engine; OUTLOOK.learn(laneOf(m.route || MAIN), dur, r.pc && r.pc.gen > 0 ? r.pc.gen / 1000 : ms / 1000 / Math.max(1, jobsOn(E))); }
     speedLog.push({ a: job.t0, b: job.t0 + ms, dur });
     stats.spans.push([job.t0, job.t0 + ms]);
     if (r.pc) {                                    // Use my PC: where this piece's time went
@@ -8054,11 +8238,11 @@ function zhG2PLib() {
   }
   const chapterOf = (piece) => { for (const [ch, list] of lists) if (QUEUE.indexOf(list, piece.id) >= 0) return ch; return -1; };
   function done(rec, i, job, r) {
-    if (!(r && r.audio && r.audio.length > 0 && r.sampleRate > 0)) { failed(rec, i, new Error("the voice gave no sound")); return; }
+    if (!(r && ((r.audio && r.audio.length > 0) || (r.mp3 && r.dur > 0)) && r.sampleRate > 0)) { failed(rec, i, new Error("the voice gave no sound")); return; }
     // The silent-chunk check (job 4): a seed-based voice (Supertonic) makes such a chunk again itself; a
     // deterministic one would give the same sound again, so it is only logged, plainly, and played.
     const E = rec.E || engine;
-    if (!(E.can && E.can.reroll)) {
+    if (r.audio && !(E.can && E.can.reroll)) {
       const c = rec.m.chunks[i], q = ENGINE.silence(r.audio, r.sampleRate, c && c.text);
       if (q) log("voice", `${E.name} gave ${q.why.replace(/^all silent/, "only silence")} for "${String(c.text).length > 40 ? String(c.text).slice(0, 40).trimEnd() + "…" : c.text}" (piece ${rec.name}${rec.m.chunks.length > 1 ? `, chunk ${i + 1} of ${rec.m.chunks.length}` : ""}); it plays as it is: this voice is not seed-based, so making it again would give the same sound`);
     }
@@ -8086,6 +8270,41 @@ function zhG2PLib() {
     M().made(m.piece, flagsOf(m), m.spans);
     feed();
     pump();
+    tellOutlook();
+  }
+  // ---- When may it start, will it run dry (outlook.js) ------------------------------------------------------------------
+  // Who makes a route's sound: "pc kokoro", "device piper" ... (lanes work side by side).
+  function laneOf(r) {
+    if (r.over) return "pc " + r.over.engine;
+    const E = r.kind === "alt" ? r.alt.engine : engine; if (!E) return "";
+    if (E.id === "cloud") { const c = globalThis.CLOUDVOICE && CLOUDVOICE.info && CLOUDVOICE.info.chosen; return "pc " + ((c && c.engine) || "kokoro"); }
+    return (E.pc ? "pc " : "device ") + E.id;
+  }
+  // From the line being read on: what is ready, being made, planned, and the wait that is needed (null: nothing is read). later(piece): seconds until the director has marked it.
+  function outlook(o) {
+    if (state === "stopped" || live || !playhead || !globalThis.OUTLOOK) return null;
+    o = o || {}; const later = o.later || (H && H.later ? (p) => hostCall("later", p) : null), lines = [], upto = o.upto || 1800, rate = Number(get("speed")) || 1, now = performance.now();
+    let ch = playhead.ch, list = lists.get(ch), k = list ? QUEUE.indexOf(list, playhead.id) : -1, sec = 0, work = 0; if (k < 0) return null;
+    const e = STREAM.isOpen ? STREAM.entryAt(STREAM.time()) : null, played = e && e.id === playhead.id ? Math.max(0, STREAM.time() - e.start) / rate : 0;
+    for (; list && sec < upto && lines.length < 1500; k++) {
+      if (k >= list.length) { if (!get("continueChapters") || ch + 1 >= D().count) break; ch++; k = -1; list = lists.get(ch); continue; }
+      const p = list[k]; if (p.pause) { sec += PAUSE_SEC; lines.push({ id: p.id, sec: PAUSE_SEC, state: "ready", work: 0 }); continue; }
+      const m = made.get(p.id), rec = making.get(p.id), kept0 = m && m.complete ? null : soundKey && kept(p) ? SOUNDSTORE.peek(soundKey, D().id, sp(p)) : null, r = routeP(p);
+      const ready = !!(m && m.complete) || !!kept0 || r.kind === "device" || r.kind === "skip", len = m && m.complete ? m.dur : kept0 ? kept0.dur : r.baked ? r.baked.line.dur : estimateSec(p);
+      const lane = ready ? "" : r.baked ? "baked" : laneOf(r), E = r.kind === "alt" ? r.alt.engine : engine, up = r.kind === "alt" ? r.alt.ready : engineLoaded; let w = 0;
+      if (!ready) { w = r.baked ? 0.05 : OUTLOOK.guess(lane, len) * (m ? 1 - m.done / Math.max(1, m.chunks.length) : 1); if (rec && rec.jobs.size) w = Math.max(w * 0.1, w - (now - Math.min(...[...rec.jobs.values()].map((j) => j.t0))) / 1000); work += w; }
+      lines.push({ id: p.id, sec: len, state: ready ? "ready" : rec ? "making" : "planned", work: w, lane, wake: ready || r.baked || up ? 0 : OUTLOOK.wake(lane), later: later && !ready ? Number(later(p)) || 0 : 0, voice: r.cast || "" });
+      sec += len;
+    }
+    return Object.assign(OUTLOOK.sum(lines, { rate, played, margin: OUTLOOK.margin(work) }), { curtain: !!curtain, playing: state === "playing" && !curtain });
+  }
+  // The host hears of every change, at most four times a second; a closed curtain opens by itself when nothing can run dry any more.
+  let outT = 0, curtain = null;
+  function tellOutlook() { if (outT || !(H && (H.outlook || curtain))) return; outT = setTimeout(() => { outT = 0; const x = outlook(); if (!x) return; if (curtain && !curtain.first) curtain.first = { at: performance.now(), wait: x.wait_s }; if (curtain && state === "playing" && x.wait_s <= 0 && STREAM.ahead() > 0.5) raise("everything is ready"); else if (H && H.outlook) hostCall("outlook", x); }, 240); }
+  function raise(why) {
+    if (!curtain) return; const c = curtain; curtain = null; if (c.first && !c.early) OUTLOOK.judge(c.first.wait, (performance.now() - c.first.at) / 1000);
+    log("playback", `the curtain opens: ${why} (after ${c.first ? sec((performance.now() - c.first.at)) : 0} s, guessed ${c.first ? c.first.wait : 0} s)`);
+    if (state === "playing" && setup !== gen) { STREAM.play(); pump(); feed(); } if (H && H.outlook) hostCall("outlook", outlook());
   }
   // A chunk that failed: one more layer each time (TROUBLE), then stop. A timeout goes straight to
   // the restart (the voice is stuck, not just wrong). The piece's other chunks in flight are dropped
@@ -8099,6 +8318,7 @@ function zhG2PLib() {
     making.delete(rec.piece.id);
     stats.failures++;
     if (e && e.timeout) stats.timeouts++;
+    if (rec.route && rec.route.baked) { log("error", `the baked sound of piece ${rec.name} could not be used (${firstLine((e && e.message) || e)}): it is read live`); BAKED.lose(rec.route.baked); if (made.get(rec.piece.id) === rec.m && !rec.m.complete) made.delete(rec.piece.id); pump(true); return; }
     if (rec.route && rec.route.kind === "pc") { pcFailed(rec, e); return; }      // the PC could not make a Chinese piece: this device makes them
     if (rec.route && rec.route.kind === "alt" && !rec.route.cast && rec.route.alt && rec.route.alt.id === "cloud" && !settingFailed(e)) {   // an app's voice on the PC: the same, through the PC engine
       altFailed(rec.route.alt, firstLine((e && e.message) || e).slice(0, 200) || "unknown error", gen);
@@ -8944,12 +9164,12 @@ function zhG2PLib() {
     for (const a of alts.values()) a.failed = "";                   // a Chinese voice that could not start is tried again by a new reading
     // Other languages: a model voice of this device that the piece Play starts at does not need (a Chinese book with an
     // English voice chosen) is loaded only when a piece needs it (wakeMain), never for nothing.
-    if (!live && engine.id !== "cloud" && !engineLoaded && !engineReady) {
+    if (!live && (engine.id !== "cloud" || (H.bakedOf && globalThis.BAKED)) && !engineLoaded && !engineReady) {
       try {
         const l0 = await loadList(ch);
         if (gen !== myGen) return;
         const s0 = keepHead(ch, () => QUEUE.start2(l0, para, keepWhole)), p0 = s0.k >= 0 ? l0[s0.k] : null;
-        lazy = !!p0 && !p0.pause && routeP(p0).kind !== "main";
+        lazy = !!p0 && !p0.pause && routeP(p0).kind !== "main" && (engine.id !== "cloud" || !!routeP(p0).baked);
       } catch (e) { lazy = false; }
       if (gen !== myGen) return;
     }
@@ -9012,6 +9232,7 @@ function zhG2PLib() {
     status("");
     if (hiddenHold()) return;
     if (live) { say(); return; }
+    if (curtain) { pump(); feed(); tellOutlook(); return; }        // (Showtime: raise() starts the sound)
     STREAM.play();
     pump();
     feed();
@@ -9028,6 +9249,7 @@ function zhG2PLib() {
       else say();
       return;
     }
+    if (curtain) { pump(); feed(); tellOutlook(); return; }
     if (devCut && devCut.e) { const c = devCut; sayDevice(c.e, c.back); pump(); feed(); return; }   // the device's piece a pause cut: again from two words before, then the stream
     STREAM.play();
     pump();
@@ -9263,6 +9485,7 @@ function zhG2PLib() {
     if (head && !feeding && STREAM.ahead() < aheadMax()) feed();
     pump();
     try { pumpWatchdog(); } catch (e) { log("error", "the pump watchdog failed", e); }
+    if (curtain || (H && H.outlook)) tellOutlook();
     hostCall("tick");                                // (the reader draws its bar only while the page shows: job 3, C3)
   }
   // The estimate between word boundaries, or without them (a plain timer: it runs with the page hidden).
@@ -9378,6 +9601,10 @@ function zhG2PLib() {
     get room() { return room; },                    // { ahead, why, at }: the browser refused more sound this reading; null
     get held() { return !!held; },                  // the next chunk waiting while the page is scrolled (E3)
     get sentence() { return nowSaid; },             // what the notification title shows (E6)
+    // When may it start, will it run dry (outlook.js): outlook({ later, upto }) now; the host's outlook(x) hears of every change. curtain(true) before Play: the sound waits
+    // until nothing can run dry any more (Showtime); curtain(false): start now.
+    outlook, curtain(on) { if (on) { curtain = { first: null, early: false }; return true; } if (curtain) { curtain.early = true; raise("started by hand"); } return false; },
+    get curtainDown() { return !!curtain; },
   };
 })();
 
@@ -9791,6 +10018,47 @@ function zhG2PLib() {
     set(more) { extra = Array.isArray(more) ? more : []; changed(); },       // voices a program knows of by itself
     on(fn) { subs.add(fn); return () => subs.delete(fn); }, changed,
   };
+})();
+
+/* ==== src/panel.js ==== */
+// panel.js: the part "Sound and voice" of a program's Settings, as rows for the shell (app-kit\SHELL.md, `sound: () => VOICEPANEL.rows(kit, more)`; 2026-12-22, agreed with
+// cool-tools-settings). At once: Voice, Speed, Mark the word being read (and Narrator Experimental where the program has it). Behind Advanced: everything else.
+//   VOICEPANEL.rows(kit, { narrator: { get, set }, marks: false, only: ["voice", "speed"] }) -> rows          kit: VoiceKit.create(...)
+//   VOICEPANEL.choose(kit) -> Promise<voice | null>   the light Voice Manager over the page; the choice is taken into the kit's settings
+//   VOICEPANEL.take(kit, "mine:12")   a voice id into the settings · VOICEPANEL.now(kit) -> { id, name }
+(function () {
+  const manager = () => (globalThis.VOICEPANEL.url || "../voice-manager/");
+  function now(kit) {
+    const s = kit.settings.all(), id = s.where === "pc" ? s.pcVoice || "" : `${s.engine || "webspeech"}:${s.voice || ""}`;
+    const name = !id ? "Automatic" : /^webspeech:$/.test(id) ? "This device's own" : (VOICES.now.find((v) => v.id === id) || {}).name || ENGINE.voiceLabel(/^clip:/.test(id) ? "pocket:" + id : id);
+    return { id, name };
+  }
+  function take(kit, id) {
+    const v = VOICES.get(id) || {}, p = ENGINE.parse(id), S = kit.settings, pcOnly = /^(mine|pocket|clip):/.test(id) || v.where === "pc", here = p.engine === "webspeech" || p.engine === "piperzh" || !kit.relay;
+    if (pcOnly || (!here && (S.get("where") === "pc" || (kit.relay && (!kit.relay.canUse || kit.relay.canUse("voice")))))) S.patch({ where: "pc", pcVoice: id }); else S.patch({ where: "device", engine: p.engine, voice: p.voice === p.engine ? "" : p.voice });
+    return now(kit);
+  }
+  async function choose(kit, o = {}) {
+    if (!globalThis.WindowKit || !WindowKit.pick) throw new Error("the window kit is not in this page");
+    const got = await WindowKit.pick(manager(), { app: kit.app, host: o.host || document.title, title: o.title || "Choose a voice", want: { voice: now(kit).id, device: true, language: o.language || "en" } });
+    if (!got || !got.item) return null;
+    if (/^mine:/.test(got.item.id) && !VOICES.resolve(got.item.id)) await VOICES.list().catch(() => {});       // made a moment ago: known from now on
+    take(kit, got.item.id); if (globalThis.Shell && Shell.refresh) Shell.refresh("sound"); return got.item;
+  }
+  function rows(kit, o = {}) {
+    const S = kit.settings, sw = (key, label, help, more) => Object.assign({ kind: "switch", label, help, get: () => S.get(key) !== false && !!S.get(key), set: (v) => S.set(key, v), def: true }, more), adv = { advanced: true };
+    const n = o.narrator, all = [
+      ["voice", { kind: "pick", label: "Voice", value: () => now(kit).name, run: () => choose(kit, o).catch((e) => { if (globalThis.Shell && Shell.window) { const p = document.createElement("p"); p.textContent = "The list of voices could not be opened: " + e.message; Shell.window("Voice", p); } }) }],
+      n ? ["narrator", { kind: "switch", label: "Narrator Experimental", help: "The AI reads ahead and gives each person a voice", get: n.get, set: n.set, def: false }] : null,
+      ["speed", { kind: "amount", label: "Speed", min: 0.5, max: 2.5, step: 0.05, show: (v) => Number(v).toFixed(2) + "×", get: () => Number(S.get("speed")) || 1, set: (v) => (kit.player && kit.player.setSpeed ? kit.player.setSpeed(v) : S.set("speed", v)), def: 1 }],
+      o.marks === false ? null : ["marks", sw("wordHighlight", "Mark the word being read", "", { def: false })],
+      ["pauses", { kind: "amount", label: "Pauses between sentences", min: 0, max: 2, step: 0.1, show: (v) => (Math.abs(v - 1) < 0.01 ? "normal" : Math.round(v * 100) + "%"), get: () => { const v = Number(S.get("pauses")); return Number.isFinite(v) ? v : 1; }, set: (v) => S.set("pauses", v), def: 1, ...adv }],
+      ["pace", { kind: "amount", label: "Talking speed", help: "The voice itself talks slower or faster. The pitch may change a little", min: 0.7, max: 1.5, step: 0.05, show: (v) => Number(v).toFixed(2) + "×", get: () => Number(S.get("pace")) || 1, set: (v) => S.set("pace", v), def: 1, ...adv }],
+      ["where", { kind: "choice", label: "Where the voice is made", options: [["pc", "On the PC"], ["device", "Here"]], get: () => S.get("where"), set: (v) => S.set("where", v), when: () => !!kit.relay && !/^(mine|pocket|clip):/.test(S.get("pcVoice") || ""), ...adv }],
+      ["screen", sw("screenAwake", "Keep the screen on while reading", "", adv)], ["background", sw("keepAlive", "Keep reading with the screen off", "", adv)]].filter(Boolean);
+    return all.filter(([id]) => !o.only || o.only.includes(id)).map(([, r]) => r);
+  }
+  globalThis.VOICEPANEL = { rows, choose, take, now, url: "" };
 })();
 
 /* ==== src/ui.js ==== */
@@ -10250,7 +10518,7 @@ function zhG2PLib() {
 // Creating a kit loads nothing and starts nothing: no voice, no model, no connection, no audio, no element on the page. The
 // floating mini player is built at the first Play (options.mini: false turns it off; options.miniParent says where it goes).
 (function () {
-  const VERSION = "2.1.0";
+  const VERSION = "2.2.0";
   // langVoice: the voice for each other language (the core's langChoice; Chinese unset = Automatic, a man's or a woman's voice
   // like the reading voice). Since 2026-12-21 (VOICE-SYSTEM.md): speed is the playback speed (at once, the pitch kept) and
   // pace the voice's own; readAhead (seconds made ahead), wordHighlight (the "word" event), background (one MP3 stream that
@@ -10266,6 +10534,7 @@ function zhG2PLib() {
     if (o.relay) {                                       // only remembered: Jon's desktop is not contacted before Play
       CLOUDVOICE.setRelay(o.relay);
       if (globalThis.VOICES) VOICES.setRelay(o.relay);
+      if (globalThis.BAKED) BAKED.setRelay(o.relay);
       const PK = ENGINE.get("pocket");                   // Pocket TTS: Home Link's voices, made on the PC (engines/pocket.js)
       if (PK && PK.setRelay) PK.setRelay(o.relay);
     }
@@ -10367,7 +10636,13 @@ function zhG2PLib() {
   function stop() { run++; if (node) { try { node.onended = null; node.stop(); } catch (e) {} node = null; } cancelAnimationFrame(raf); if (now) { now = null; tell(); } }
   // Plays it. A newer say, or stop, ends an older one. o: { who: anything to know it by, frame(level, part) }
   async function say(v, text, how, o = {}) {
-    stop(); const my = run; ac = ac || new (globalThis.AudioContext || globalThis.webkitAudioContext)(); if (ac.state === "suspended") ac.resume().catch(() => {});
+    stop(); const my = run;
+    if (/^webspeech:/.test(v.id)) {                    // this device's own voice speaks by itself; pitch and speed as far as it can
+      const u = new SpeechSynthesisUtterance(text), all = speechSynthesis.getVoices(), id = v.id.slice(10), sh = v.shape ? SHAPE.clean(v.shape) : null; u.voice = all.find((x) => x.voiceURI === id || x.name === id) || null; if (u.voice) u.lang = u.voice.lang; u.rate = Math.max(0.5, Math.min(2, (PACE[(how || {}).pace] || 1) * (sh ? sh.speed : 1))); u.pitch = sh ? Math.max(0, Math.min(2, 1 + sh.pitch / 12)) : 1; if ((how || {}).loud === "soft" || (how || {}).loud === "whisper") u.volume = 0.5;
+      now = { who: o.who || v.id, state: "playing" }; tell();
+      return new Promise((done) => { const end = (x) => { clearInterval(w); if (my !== run) return done(false); if (o.frame) o.frame(0, 1); now = null; tell(); done(x); }, w = setInterval(() => { if (my !== run) { speechSynthesis.cancel(); end(false); } else if (o.frame) o.frame(speechSynthesis.speaking ? 0.2 + 0.5 * Math.random() : 0, 0); }, 110); u.onend = () => end(true); u.onerror = () => end(false); speechSynthesis.cancel(); speechSynthesis.speak(u); });
+    }
+    ac = ac || new (globalThis.AudioContext || globalThis.webkitAudioContext)(); if (ac.state === "suspended") ac.resume().catch(() => {});
     now = { who: o.who || v.id, state: "making" }; tell();
     let s; try { s = await render(v, text, how); } catch (e) { if (my === run) { now = null; tell(); } throw e; }
     if (my !== run) return false;
@@ -10387,7 +10662,7 @@ function zhG2PLib() {
 // commands an AI uses (SOUND.line). Full: list and one big voice. Light (opened by another program through the window kit, WindowKit.pick): the list, ▶, Use, Expand.
 (function () {
   "use strict";
-  const APP = "voice-manager", VERSION = "V0.1.3", R = RelayClient.create({ app: APP });
+  const APP = "voice-manager", VERSION = "V0.1.7", R = RelayClient.create({ app: APP });
   SOUND.use(R); VOICES.setRelay(R);
   const $ = (id) => document.getElementById(id);
   const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem("vm-" + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("vm-" + k, JSON.stringify(v)); } catch (e) {} } };
@@ -10433,7 +10708,7 @@ function zhG2PLib() {
     if (!r.ok) { if (!quiet || !S.ready) away(r); return false; }
     clearTimeout(awayT); $("away").replaceChildren();
     const first = !S.ready;
-    S.ready = true; S.voices = r.data.voices; S.fx = r.data.fx; S.moods = r.data.moods; S.me = r.data.me; S.jobs = r.data.jobs || [];
+    S.ready = true; S.voices = r.data.voices.concat(VOICES.now.filter((v) => v.group === "device")); S.fx = r.data.fx; S.moods = r.data.moods; S.me = r.data.me; S.jobs = r.data.jobs || [];
     LS.set("list", S.voices.slice(0, 400));
     if (S.sel && !S.sel.unsaved) S.sel = byId(S.sel.id);
     draw(); if (first) begin();
@@ -10451,8 +10726,8 @@ function zhG2PLib() {
   }
 
   // ---- The list ----------------------------------------------------------------------------------------------------------
-  const FILTERS = [["all", "All"], ["mine", "Mine"], ["star", "★"], ["man", "Men"], ["woman", "Women"], ["fun", "Fun"], ["zh", "中文"]];
-  const FITS = { all: () => true, mine: (v) => v.mine || v.recorded, star: (v) => v.star, man: (v) => v.sex === "male", woman: (v) => v.sex === "female", zh: (v) => (v.langs || []).includes("zh"), fun: (v) => (v.shape && v.shape.fx) || FACE.kind(v) !== "person" };
+  const FILTERS = [["all", "All"], ["mine", "Mine"], ["star", "★"], ["man", "Men"], ["woman", "Women"], ["fun", "Fun"], ["zh", "中文"], ["device", "This device"]];
+  const FITS = { all: () => true, mine: (v) => v.mine || v.recorded, star: (v) => v.star, man: (v) => v.sex === "male", woman: (v) => v.sex === "female", zh: (v) => (v.langs || []).includes("zh"), device: (v) => v.group === "device", fun: (v) => (v.shape && v.shape.fx) || FACE.kind(v) !== "person" };
   function shown(filter, words) {
     const w = words.toLowerCase().split(/\s+/).filter(Boolean), n = (x) => (x ? 1 : 0);
     return S.voices.filter((v) => (FITS[filter] || FITS.all)(v) && w.every((x) => ` ${[v.name, kindOf(v), v.desc, v.note, (v.tags || []).join(" "), v.shape && v.shape.fx, GROUP[v.group]].join(" ").toLowerCase()} `.includes(x)))
@@ -10525,6 +10800,8 @@ function zhG2PLib() {
   function drawCard() {
     const box = $("card"), v = S.sel;
     if (S.view === "stage") return drawStage();
+    if (S.view === "making") return drawMaking();
+    if (S.view === "lab") return drawLab();
     if (S.cast) return drawCast();
     if (!v) { if (!$("words")) box.replaceChildren(welcome()); return; }
     const name = h("input", { class: "vname", id: "vname", maxlength: "60", "aria-label": "Name", spellcheck: "false", onkeydown: (e) => { if (e.key === "Enter") e.target.blur(); if (e.key === "Escape") { e.target.value = v.name; e.target.blur(); } }, onchange: async (e) => { const n = e.target.value.trim(); if (!n || n === v.name) { e.target.value = v.name; return; } if (v.unsaved) { v.name = n; return; } await cmd(`rename ${q(v.id)} ${q(n)}`); } });
@@ -10684,8 +10961,55 @@ function zhG2PLib() {
     label(); $("card").replaceChildren(h("div", { class: "top" }, h("button", { class: "btn back", onclick: () => view("voices") }, "‹ Voices"), h("h2", {}, "The stage")), band, t, h("p", { class: "sub" }, "One line for each person: Name (whisper): words. Tap a face to give it another voice."), h("div", { class: "two" }, b)); actors();
   }
 
+  // ---- Making: what is being made for good on the PC (Bake), live, and what is finished ------------------------------------------------
+  let makeT = 0;
+  const long = (s) => (s < 90 ? `${Math.round(s)} s` : s < 5400 ? `${Math.round(s / 60)} min` : `${(s / 3600).toFixed(1)} h`), size = (b) => (b > 1e9 ? `${(b / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(b / 1e6))} MB`);
+  const STATE = { works: "being made", waits: "waits for its turn", paused: "paused", done: "ready", failed: "stopped" };
+  async function drawMaking() {
+    clearTimeout(makeT); const box = $("card"), had = $("making"), r = await R.call("voice", "bake", { timeout: 20000 }); if (S.view !== "making") return;
+    if (!r.ok) { if (!had) box.replaceChildren(h("p", { class: "note" }, r.status === 404 ? "The PC cannot bake yet." : say(r.why))); makeT = setTimeout(drawMaking, 5000); return; }
+    const jobs = r.data.jobs.filter((j) => j.state !== "done"), books = r.data.books.filter((b) => b.chapters), voice = (n) => S.voices.find((v) => v.name === n);
+    const act = (j, what, method) => async () => { const x = await R.call("voice", `bake/${j.n}${what ? "/" + what : ""}`, { method: method || "POST", timeout: 20000 }); if (!x.ok) toast(say(x.why)); drawMaking(); };
+    const job = (j) => { const stop = h("button", { class: "btn" }, "Stop"); Shell.twice(stop, "Tap again to stop", act(j, "", "DELETE"));
+      return h("div", { class: "group job" }, h("div", { class: "jhead" }, j.line && voice(j.line.voice) ? h("span", { class: "rface", html: FACE.svg(voice(j.line.voice), 64) }) : null, h("div", { class: "rtext" }, h("b", {}, j.title || "A book"), h("small", {}, [STATE[j.state], j.chapter, `${j.done} of ${j.of} lines`, j.state === "works" || j.state === "waits" ? `${long(j.left_s)} left` : "", size(j.bytes)].filter(Boolean).join(" · ")))),
+        h("div", { class: "bar", role: "progressbar", "aria-valuenow": String(Math.round(j.done / Math.max(1, j.of) * 100)) }, h("i", { style: `width:${(j.done / Math.max(1, j.of) * 100).toFixed(1)}%` })), j.why ? h("p", { class: "note" }, j.why) : null,
+        j.line ? h("p", { class: "nowline" }, h("b", {}, j.line.voice + (j.line.mood ? ` (${j.line.mood})` : "") + ": "), "“" + j.line.text + "”") : null, h("div", { class: "two" }, j.state === "works" || j.state === "waits" ? h("button", { class: "btn", onclick: act(j, "pause") }, "Pause") : h("button", { class: "btn go", onclick: act(j, "resume") }, "Go on"), stop)); };
+    const book = (b) => h("div", { class: "row" }, h("button", { class: "rmain", onclick: () => openBook(b) }, h("span", { class: "rface book" }, "🍞"), h("span", { class: "rtext" }, h("b", {}, b.title || b.cast), h("small", {}, `${b.chapters} ${b.chapters === 1 ? "chapter" : "chapters"} · ${long(b.seconds)} · ${size(b.bytes)}`))));
+    box.replaceChildren(h("div", { id: "making", class: "making" }, h("div", { class: "top" }, h("button", { class: "btn back", onclick: () => view("voices") }, "‹ Voices"), h("h2", {}, "Being made")), ...(jobs.length ? jobs.map(job) : [h("p", { class: "note" }, "Nothing right now. The button Bake in the Book reader makes a chapter with the best voices and keeps it.")]), books.length ? h("h2", {}, "Baked") : "", ...books.map(book)));
+    makeT = setTimeout(drawMaking, jobs.some((j) => j.state === "works") ? 1500 : 6000);
+  }
+  let tape = null;
+  async function openBook(b) {
+    clearTimeout(makeT); const r = await R.call("voice", "bake?cast=" + encodeURIComponent(b.cast), { timeout: 20000 }); if (!r.ok) return toast(say(r.why));
+    const player = h("audio", { controls: true, class: "wide" }), play = async (c) => { try { const f = await R.fetch("voice", `baked/${encodeURIComponent(b.cast)}/${encodeURIComponent(c.key)}.mp3`, { timeout: 60000 }); if (!f.ok) throw new Error("This chapter could not be fetched."); if (tape) URL.revokeObjectURL(tape); player.src = tape = URL.createObjectURL(await f.blob()); player.play().catch(() => {}); } catch (e) { toast(say(e)); } };
+    $("card").replaceChildren(h("div", { class: "top" }, h("button", { class: "btn back always", onclick: () => view("making") }, "‹ Making"), h("h2", {}, b.title || "A book")), player, ...r.data.chapters.map((c) => h("div", { class: "row" }, h("button", { class: "rmain", onclick: () => play(c) }, h("span", { class: "rtext" }, h("b", {}, c.title), h("small", {}, `${long(c.seconds)} · ${size(c.bytes)} · ${c.voices.join(", ")}`))), h("button", { class: "icon play", "aria-label": "Hear " + c.title, onclick: () => play(c) }, "▶"))));
+  }
+
+  // ---- Lab: every try with a voice, how fast and how good; his ear gives the stars (AI\\voice-lab, VOICE-EXPERIMENTS.md) ------------------------
+  const HOW = { words: ["Right words", (r) => r.quality && r.quality.words], same: ["Same person", (r) => r.quality && r.quality.same_person != null ? r.quality.same_person * 100 : null], stars: ["Your stars", (r) => r.stars ? r.stars * 20 : null] };
+  const mean = (l) => l.reduce((a, b) => a + b, 0) / l.length, hueOf = (s) => FACE.hash(s) % 360;
+  async function drawLab() {
+    const r = await R.call("voice", "lab", { timeout: 20000 }), box = $("card"); if (S.view !== "lab") return; if (!r.ok) { box.replaceChildren(h("p", { class: "note" }, say(r.why))); return; }
+    const st = new Map(r.data.stars.map((x) => [x.run, x.stars])), runs = r.data.runs.map((x) => Object.assign(x, { stars: st.get(x.id) || 0 })), y = LS.get("lab-y", "words"), sets = new Map();
+    for (const x of runs) { if (!x.ok || !x.sound_s || !x.work_s) continue; const s = x.settings || {}, key = [x.model, s.int8 ? "8-bit" : "", s.card === true ? "on the card" : "", s.threads && s.threads !== 8 ? s.threads + " threads" : "", s.ref_s && s.ref_s !== 10 ? s.ref_s + " s sample" : "", s.steps && s.steps !== 2 ? s.steps + " steps" : ""].filter(Boolean).join(", "); if (!sets.has(key)) sets.set(key, []); sets.get(key).push(x); }
+    const dots = [...sets].map(([key, l]) => { const q = l.map(HOW[y][1]).filter((v) => v != null); return { key, l, x: l.reduce((a, b) => a + b.sound_s, 0) / l.reduce((a, b) => a + b.work_s, 0), y: q.length ? mean(q) : null, mb: Math.max(...l.map((v) => v.mb || 0)) }; }).filter((d) => d.x > 0);
+    const W = 760, H = 380, L = 56, B = 44, lo = Math.log10(0.03), hi = Math.log10(20), X = (v) => L + (Math.log10(Math.max(0.03, Math.min(20, v))) - lo) / (hi - lo) * (W - L - 20), Y = (v) => 16 + (100 - v) / 100 * (H - B - 16), svg = [];
+    for (const v of [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10]) svg.push(`<line x1="${X(v)}" x2="${X(v)}" y1="16" y2="${H - B}" class="${v === 1 ? "real" : "grid"}"/><text x="${X(v)}" y="${H - B + 18}" text-anchor="middle">${v}×</text>`); for (const v of [0, 25, 50, 75, 100]) svg.push(`<line x1="${L}" x2="${W - 20}" y1="${Y(v)}" y2="${Y(v)}" class="grid"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${y === "stars" ? v / 20 : v}</text>`);
+    svg.push(`<text x="${X(1) + 6}" y="28" class="b">real time</text><text x="${(W + L) / 2}" y="${H - 6}" text-anchor="middle" class="b">faster →</text>`);
+    dots.forEach((d, i) => { if (d.y != null) svg.push(`<g class="dot" data-i="${i}" tabindex="0" role="button" aria-label="${d.key.replace(/[<&"]/g, "")}"><circle cx="${X(d.x)}" cy="${Y(d.y)}" r="${8 + Math.sqrt(d.mb || 200) / 5}" fill="hsl(${hueOf(d.l[0].model)} 65% 55%)"/><text x="${X(d.x)}" y="${Y(d.y) - 14 - Math.sqrt(d.mb || 200) / 5}" text-anchor="middle">${d.key.replace(/[<&]/g, "").slice(0, 34)}</text></g>`); });
+    const plot = h("div", { class: "plot", html: `<svg viewBox="0 0 ${W} ${H}">${svg.join("")}</svg>` }), listBox = h("div", {}), player = new Audio();
+    const hear1 = async (x) => { try { const f = await R.fetch("voice", "lab/sample/" + encodeURIComponent(x.id), { timeout: 30000 }); if (!f.ok) throw new Error("That sample is gone."); player.src = URL.createObjectURL(await f.blob()); await player.play(); } catch (e) { toast(say(e)); } };
+    const stars = (x) => h("span", { class: "stars", role: "group", "aria-label": "Stars" }, [1, 2, 3, 4, 5].map((n) => h("button", { class: "icon star" + (x.stars >= n ? " yes" : ""), "aria-label": n + " of 5", onclick: async (e) => { const a = await R.call("voice", "lab/stars", { method: "POST", json: { run: x.id, stars: n }, timeout: 20000 }); if (!a.ok) return toast(say(a.why)); x.stars = n; e.target.parentNode.replaceWith(stars(x)); } }, x.stars >= n ? "★" : "☆")));
+    const tryRow = (x, blind) => h("div", { class: "row" }, h("span", { class: "rmain still" }, h("span", { class: "rtext" }, h("b", {}, blind ? `“${(x.text || "").replace(/^\[[a-z ]+\] /, "").slice(0, 70)}”` : `${x.voice || x.model} · ${x.mood || "calm"}`), h("small", {}, blind ? `should be: ${x.mood || "calm"}` : [`${x.x}× real time`, x.quality ? `words ${x.quality.words}%` : "", x.quality && x.quality.same_person != null ? `same person ${x.quality.same_person}` : "", x.mb ? `${x.mb} MB` : "", x.note || ""].filter(Boolean).join(" · ")))), h("button", { class: "icon play", "aria-label": "Hear it", onclick: () => hear1(x) }, "▶"), stars(x));
+    const show = (d) => { listBox.replaceChildren(h("h3", {}, `${d.key}: ${d.x.toFixed(2)}× real time`), ...d.l.filter((x) => x.sample).slice(-40).reverse().map((x) => tryRow(x))); listBox.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+    plot.addEventListener("click", (e) => { const g = e.target.closest(".dot"); if (g) show(dots[Number(g.dataset.i)]); }); plot.addEventListener("keydown", (e) => { const g = e.target.closest(".dot"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); show(dots[Number(g.dataset.i)]); } });
+    const blind = () => { const l = runs.filter((x) => x.sample && x.ok && !x.stars && x.mood).sort(() => Math.random() - 0.5).slice(0, 8); listBox.replaceChildren(h("h3", {}, "Which mood do you hear? Give stars, the names come later."), ...(l.length ? l.map((x) => tryRow(x, true)) : [h("p", { class: "note" }, "Nothing left to rate.")])); listBox.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+    box.replaceChildren(h("div", { class: "top" }, h("button", { class: "btn back", onclick: () => view("voices") }, "‹ Voices"), h("h2", {}, "Lab"), h("span", { class: "grow" }), h("div", { class: "chips" }, Object.entries(HOW).map(([id, [n]]) => h("button", { class: "chip" + (y === id ? " on" : ""), onclick: () => { LS.set("lab-y", id); drawLab(); } }, n)))),
+      runs.length ? plot : h("p", { class: "note" }, "No tries yet."), h("p", { class: "sub" }, `${runs.length} tries, ${runs.filter((x) => !x.ok).length} failed. A dot is a voice model with its settings: to the right it is faster, higher is better, bigger needs more memory. Tap one.`), h("div", { class: "two" }, h("button", { class: "btn go", onclick: blind }, "Rate moods blind")), listBox);
+  }
+
   // ---- The rest: which view, commands, the light version -------------------------------------------------------------------------
-  function view(v) { SOUND.stop(); acting = 0; S.view = v; S.sel = null; S.cast = null; hashTo(""); document.body.classList.toggle("one", v === "stage"); $("card").replaceChildren(); draw(true); }
+  function view(v) { SOUND.stop(); acting = 0; clearTimeout(makeT); S.view = v; S.sel = null; S.cast = null; hashTo(""); document.body.classList.toggle("one", v === "stage" || v === "making" || v === "lab"); $("card").replaceChildren(); if (v === "casts") $("rows").replaceChildren(); draw(true); }
   const typing = () => { const a = document.activeElement; return !!a && $("card").contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== "range"; };
   function draw(now) {
     for (const b of document.querySelectorAll("[data-view]")) { const on = b.dataset.view === S.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }
