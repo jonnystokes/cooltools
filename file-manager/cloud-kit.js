@@ -122,6 +122,7 @@
   // a file's name: as badName, but longer ones are fine
   const badFile = (n) => (n.length > 80 && n.length <= 255 ? badName(n.slice(-80)) : badName(n));
   // ---- files (kit 2): small pieces ----
+  const sizeOf = (r) => Number(r.headers.get("X-Zip-Bytes")) || Number(r.headers.get("Content-Length")) || 0; // (it came packed: how many bytes it is unpacked)
   const versionOf = (etag) => { const x = String(etag || "").replace(/^W\//, "").replace(/"/g, ""), m = /^(.+-.+)-[0-9a-f]{8}$/.exec(x); return m ? m[1] : x; };
   const uid24 = () => Array.from(root.crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
   const whenText = (ms) => {
@@ -706,11 +707,12 @@
     }
     async _getDoc(name, extra, etag) { // { ok, bytes, version, date, id } or { ok, same } or { ok: false, status, why, kind }
       let res;
-      try { res = await this.R.fetch("files", `app/${this.app}/doc?name=${q(name)}${extra || ""}`, { cache: "no-store", timeout: 120000, headers: etag ? { "If-None-Match": `"${etag}"` } : {} }); }
+      try { res = await this.R.fetch("files", `app/${this.app}/doc?name=${q(name)}${extra || ""}&z=1`, { cache: "no-store", timeout: 120000, headers: etag ? { "If-None-Match": `"${etag}"` } : {} }); }
       catch (e) { return { ok: false, status: 0, why: this.R.base ? "could not reach the PC" : this.R.where.why, kind: this.R.base ? "network" : "off" }; }
       if (res.status === 304) return { ok: true, same: true };
       if (!res.ok) { const j = await res.json().catch(() => null); return { ok: false, status: res.status, why: (j && j.why) || `the PC answered ${res.status}`, kind: (j && j.kind) || "http" }; }
       const bytes = new Uint8Array(await res.arrayBuffer()), h = (n) => res.headers.get(n) || "";
+      if (bytes.length < Number(h("X-Zip-Bytes"))) return { ok: false, status: 0, why: "the answer broke off", kind: "network" }; // (packed: the browser cannot tell)
       let file = "";
       try { file = decodeURIComponent(h("X-Doc-Name")); } catch (e) {}
       return { ok: true, bytes, version: h("X-Doc-Version"), date: h("X-Doc-Date"), id: h("X-Doc-Id"), file };
@@ -1270,7 +1272,7 @@
       id = typeof id === "object" && id ? id.id : String(id || "").replace(/^#?open=/, "").split("/")[0];
       if (!(o.version ? /^\d{8}-\d{6}-[0-9a-f]{6}$/ : /^([0-9a-f]{20}|\d{1,6}f|n\d{1,9})$/i).test(id)) return { ok: false, kind: "gone", why: W.fileGone };
       await this.start();
-      const get = () => this.R.fetch("files", (o.version ? "version/" : "file/") + id, { cache: "no-store", signal: o.signal }); // (an earlier version: versions())
+      const get = () => this.R.fetch("files", (o.version ? "version/" : "file/") + id + "?z=1", { cache: "no-store", signal: o.signal }); // (an earlier version: versions(); z=1: a text comes packed)
       let res, info;
       try { [res, info] = await Promise.all([get(), o.version ? { ok: false } : this._fileInfo(id)]); }
       catch (e) {
@@ -1279,7 +1281,7 @@
         return { ok: false, kind: "off", why: W.off };
       }
       if (!res.ok) { const j = await res.json().catch(() => null); return this._fileFail({ status: res.status, kind: (j && (j.kind || j.code)) || "", why: (j && j.why) || `the PC answered ${res.status}` }); }
-      const name = nameIn(res.headers.get("Content-Disposition")) || W.untitled, size = Number(res.headers.get("Content-Length")) || 0;
+      const name = nameIn(res.headers.get("Content-Disposition")) || W.untitled, size = sizeOf(res);
       const ref = Object.assign({ id, num: "", name, path: name, parent: "", folder: null, where: "", mtime: 0, writable: null }, info.ok ? info.ref : {}, { size, version: versionOf(res.headers.get("ETag")) });
       if (!o.version) this._recent(ref.id, ref.name);
       let first = res;
@@ -1354,9 +1356,20 @@
     // o: { onProgress(fraction), signal, empty: true (it is meant to be empty), auto: true (the program saves by itself, nobody
     // pressed Save), ask }. { ok, ref (its new version), kept }.
     // Changed elsewhere meanwhile: the person is asked, Keep both first (kept: true, and ref is the new file beside it).
+    // Pressed again before the first save has come back (a slow line): the second waits for it and goes on from what it saved. The two
+    // are one person's, so nobody is asked about "another device".
     async _fileSave(ref, what, o) {
-      o = o || {};
       if (!ref || !ref.id) return { ok: false, kind: "gone", why: W.fileGone };
+      const all = this._saves || (this._saves = new Map()), first = all.get(ref.id), mine = { base: ref.version || "" };
+      mine.job = (async () => {
+        const r = first && first.base === mine.base ? await first.job.catch(() => null) : null;
+        return this._fileSaveOne(r && r.ok ? r.ref : ref, what, o);
+      })();
+      all.set(ref.id, mine);
+      try { return await mine.job; } finally { if (all.get(ref.id) === mine) all.delete(ref.id); }
+    }
+    async _fileSaveOne(ref, what, o) {
+      o = o || {};
       await this.start();
       this._work(1);
       try {
