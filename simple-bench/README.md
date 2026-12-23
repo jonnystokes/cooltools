@@ -6,8 +6,8 @@ setup marked (runs well / barely / too slow / can't run here) and its predicted 
 
 Open it: https://jonnystokes.github.io/cooltools/simple-bench/
 
-Everything runs on your device. It downloads nothing, speaks nothing aloud and sends nothing anywhere. The last result stays
-in the browser it was made in.
+The test runs on your device; it downloads nothing and speaks nothing aloud. Your last result stays in your browser, and when you are
+signed in it is also kept for you on Jon's PC, so that you see all your devices side by side.
 
 The source lives in Jon's `Projects\simple-bench` folder (its `python build.py` copies the Book
 reader's rules into the page; its `python publish.py "a change" --publish` writes this page and `version.json` here); this folder
