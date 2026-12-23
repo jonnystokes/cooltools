@@ -336,12 +336,13 @@
       this.state = { cloud: "checking", why: "", account: this.R.account(), saving: false, kept: 0, savedAt: 0, device: true, problem: "", signIn: false, unsaved: false, notice: "" };
       Object.assign(this.state, wordsFor(this.state));
       this.files = { open: (o) => this._fileOpen(o), load: (id, o) => this._fileLoad(id, o), info: (id) => this.start().then(() => this._fileInfo(id)), save: (ref, what, o) => this._fileSave(ref, what, o),
-        saveAs: (what, o) => this._fileSaveAs(what, o), create: (at, what, o) => this._fileCreate(at, what, o),
+        many: (ids) => this._fileMany(ids), saveAs: (what, o) => this._fileSaveAs(what, o), create: (at, what, o) => this._fileCreate(at, what, o),
         versions: (ref) => this._fileVersions(ref), version: (v, o) => this._fileLoad(v, Object.assign({}, o, { version: true })), bringBack: (ref, v) => this._fileBack(ref, v), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder),
         number: (ref) => this._fileNumber(ref), notes: { list: (ref, o) => this._noteList(ref, o), get: (ref, key, o) => this._noteGet(ref, key, o), set: (ref, key, data, o) => this._noteSet(ref, key, data, o), remove: (ref, key, o) => this._noteRemove(ref, key, o) } };
       this.data = { get: (k) => this._dataGet(k), set: (k, v) => this._dataSet(k, v), update: (k, fn) => this._dataUpdate(k, fn) };
       this.mine = { get: (k, normal) => this._mineGet(k, normal), set: (k, v) => this._mineSet(k, v), remove: (k) => this._mineSet(k, null), keys: () => this._lsKeys(this._owner()), take: (from) => this._mineTake(from), flush: () => this._mineFlush() };
       this.here = { get: (k, normal) => this._hereGet(k, normal), set: (k, v) => this._hereSet(k, v) };
+      this._lsClaim(this._owner());
     }
 
     // ---- state and events ----
@@ -393,6 +394,7 @@
       return this._started || (this._started = (async () => {
         try {
           if (!(await this._dev.open())) this._set({ device: false }); // said when something is saved
+          await this._claim(this._owner());
           this._listen();
           await this._check();
           await this._sync();
@@ -510,7 +512,9 @@
       this._lastSaid = "";
       this._recentId = "";
       this._pulledAt = 0;
-      if (other && was && was.kind === "guest" && a) await this._guestGone(was.id); // what a guest left here is nobody's now: it becomes this person's
+      if (other && a && !was && !quiet) this._lsClaim(a.id); // (before anything is waited for: the program may ask at once)
+      if (other && was && was.kind === "guest" && a) { await this._guestGone(was.id); this._lsClaim(a.id); } // what a guest left here is nobody's now: it becomes this person's
+      if (other && a && !quiet) await this._claim(a.id);
       const said = other && !!was && !quiet;
       if (said) { this._set({ account: a, signIn: false, problem: "" }); this._emit("account", a); } // at once: nothing of the one before stays on the screen while the PC answers
       if (this._reach) await this.R.me();
@@ -519,6 +523,28 @@
       await this._learn();
       if (other && !said && !quiet) this._emit("account", this.R.account()); // (nobody was here: first their work becomes this person's)
       await this._minePull();
+    }
+    // What nobody signed in made here belongs to the first person who signs in, from that moment on: also when the next one signs in a
+    // second later and the PC has not answered yet. It goes up as a guest's: it never pushes away what the person has there already.
+    _lsClaim(me) {
+      if (!me) return;
+      for (const rec of this._lsKept("")) {
+        if (this._ls(me, rec.name)) continue; // they have one: _claim puts this one beside it
+        if (this._lsPut(me, rec.name, { v: rec.value, at: rec.at, ver: "", g: 1 })) this._lsDrop("", rec.name);
+      }
+    }
+    async _claim(me) {
+      if (!me) return;
+      const beside = (name) => this._vkey(me, name) + SEP + "guest";
+      for (const rec of await soft(this._dev.kept("values", this.app, ""), [])) {
+        if (await soft(this._dev.put("values", Object.assign({}, rec, { key: beside(rec.name), owner: me, guest: true, version: "" })).then(() => true), false)) await soft(this._dev.remove("values", rec.key));
+      }
+      for (const rec of this._lsKept("")) { // only the quick copy has it (the page was closed at that moment)
+        if (await soft(this._dev.get("values", beside(rec.name)), null)) { this._lsDrop("", rec.name); continue; }
+        if (await soft(this._dev.put("values", Object.assign({}, rec, { key: beside(rec.name), owner: me, guest: true, version: "" })).then(() => true), false)) this._lsDrop("", rec.name);
+      }
+      for (const d of this._docsOpen()) { const m = meta(d); if (m.cur && m.cur.rec.kept && !m.cur.rec.owner) await this._adopt(m.cur, me, d); }
+      for (const rec of await soft(this._dev.kept("docs", this.app, ""), [])) if (!rec.copyOf && !this._docAt(rec.key)) await this._adopt({ rec, data: await soft(this._dev.body(rec.key), "") }, me, null);
     }
     // a guest stores nothing on the PC: what they made waits in this browser, and goes to the person who signs in after them
     async _guestGone(guest) {
@@ -1096,7 +1122,7 @@
     }
     // open: the small Open chooser, under the program's Open button (o.anchor). Cloud File Manager first, then This
     // device (a file; and a folder when o.folder). o.accept: extensions; o.keep: { label } for one checkbox in the
-    // cloud chooser; o.start: the folder the cloud chooser opens in ("Shared Folder/Reader files"; without it, the
+    // cloud chooser; o.start: the folder the cloud chooser opens in ("Shared Folder/Books"; without it, the
     // program's own folder). Resolves the document (with file, and files / paths for a folder, and keep), or null.
     async open(o) {
       o = o || {};
@@ -1394,9 +1420,21 @@
       if (!r.ok) return r.kind === "exists" ? { ok: false, kind: "exists", why: W.nameTaken(String(name).trim()) } : this._fileFail(r);
       return { ok: true, ref: refOf({ item: r.data.item, writable: true }, !!this._owner()), why: "" };
     }
+    // many: how are these files now? (ids or numbers, "482f"; files or folders; any number of them.) One answer for each, in their order:
+    // { asked, ref, moved } or { asked, ref: null, gone }. ref.version is another one when it was changed; a folder's when anything in it was.
+    async _fileMany(ids) {
+      await this.start();
+      const out = [], all = Array.from(ids || [], (x) => String((x && (x.num || x.id)) || x || "")).filter(Boolean);
+      for (let i = 0; i < all.length; i += 150) {
+        const r = await this.R.call("files", "items?ids=" + all.slice(i, i + 150).map(q).join(","), { timeout: 30000 });
+        if (!r.ok || !r.data || !Array.isArray(r.data.items)) return this._fileFail(r);
+        for (const x of r.data.items) out.push({ asked: x.asked, ref: x.item ? Object.assign(refOf({ item: x.item }, !!this._owner()), { dir: !!x.item.dir }) : null, moved: !!x.moved, gone: x.gone || null });
+      }
+      return { ok: true, files: out };
+    }
     async _fileList(folder) {
       await this.start();
-      const r = await this.R.call("files", "list?folder=" + q(folder || "root"), { timeout: 30000 });
+      const r = await this.R.call("files", folder && folder.path ? "list?path=" + q(folder.path) : "list?folder=" + q(folder || "root"), { timeout: 30000 });
       if (!r.ok) return this._fileFail(r);
       for (const i of [r.data.folder, ...(r.data.items || [])]) if (i) i.num = i.no || ""; // the number everybody sees, named as in a ref
       return { ok: true, folder: r.data.folder, items: r.data.items || [], writable: r.data.writable !== false };
@@ -1634,7 +1672,7 @@
     // another one there: put together when the program said how (joins), else the newest one stands and the other is kept beside it as
     // "<key>.before" ({ value, at }). A guest's never pushes away what the person has. Nothing is thrown away.
     async _pushValue(rec, me) {
-      const path = `app/${this.app}/data/${q(rec.name)}`, mine = this._vkey(me, rec.name), guest = !rec.owner;
+      const path = `app/${this.app}/data/${q(rec.name)}`, mine = this._vkey(me, rec.name), guest = !rec.owner || !!rec.guest;
       const join = this._joins[rec.name] || this._joins[Object.keys(this._joins).find((k) => k.endsWith("*") && rec.name.startsWith(k.slice(0, -1)))];
       let value = rec.value, base = guest ? "" : rec.version || "", beside = null, r = null, was = 0;
       for (let i = 0; i < 6; i++) {
@@ -1682,7 +1720,7 @@
     _lsKept(owner) { // what is not on the PC yet, as far as the quick copy knows
       const pre = this._lsName(owner, ""), out = [];
       try { for (let i = 0; i < root.localStorage.length; i++) { const k = root.localStorage.key(i); if (k.startsWith(pre)) out.push(k.slice(pre.length)); } } catch (e) {}
-      return out.map((k) => [k, this._ls(owner, k)]).filter(([k, x]) => KEY.test(k) && x && !x.up).map(([k, x]) => ({ key: this._vkey(owner, k), app: this.app, owner, name: k, value: x.v, version: x.ver || "", at: x.at || 1, kept: true }));
+      return out.map((k) => [k, this._ls(owner, k)]).filter(([k, x]) => KEY.test(k) && x && !x.up).map(([k, x]) => Object.assign({ key: this._vkey(owner, k) + (x.g ? SEP + "guest" : ""), app: this.app, owner, name: k, value: x.v, version: x.ver || "", at: x.at || 1, kept: true }, x.g ? { guest: true } : {}));
     }
     _lsHeard(e) { // another tab of this browser wrote one
       const pre = this._lsName(this._owner(), "");
@@ -1693,7 +1731,7 @@
     _parse(s) { try { const x = JSON.parse(s); return x && x.v !== undefined ? x.v : null; } catch (e) { return null; } }
     _mineGet(key, normal) {
       this._mineUsed = true;
-      const me = this._owner(), x = this._ls(me, key) || (me ? this._ls("", key) : null);
+      const x = this._ls(this._owner(), key);
       return x && x.v !== null ? x.v : normal === undefined ? null : normal;
     }
     _mineSet(key, value, at) { // true: it is in this browser. The PC gets it a second after the last change

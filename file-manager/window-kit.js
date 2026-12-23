@@ -8,7 +8,7 @@
    Version 2 (2026-11-11, the Cool tools upgrade): pick takes `app` (the asking program's id from the one list: the
    chooser starts in its folder and shows its recent files) and `keep` ({ label }: one checkbox beside Use selected);
    its answer carries `ids` (each file's id in the cloud), `folderId` and `keep`. Nothing about the window changed.
-   Version 3 (2026-11-12): pick takes `start`, the folder the chooser opens in ("Shared Folder/Reader files").
+   Version 3 (2026-11-12): pick takes `start`, the folder the chooser opens in ("Shared Folder/Books").
    Version 4 (2026-11-14): pick takes `save` ({ name, fixed }: Save as, a folder and a name instead of files); the
    answer is then { kind: "save", folderId, folder, path, name, replace }. Without `save` nothing changed.
    The window: drag by its title bar, resize from every edge and corner, maximise (button or double-click the
@@ -233,7 +233,7 @@
   // folder (false | "files" | "zip"), host (the name shown: "Book reader"), app (the asking program's id from the one
   // list: the chooser starts in that program's folder, with its recent files on top, and shows its name),
   // keep ({ label }: one unticked checkbox beside Use selected; the answer's `keep` says whether it was ticked),
-  // start (the folder the chooser opens in, as a signed-in person sees its path: "Shared Folder/Reader files"; it
+  // start (the folder the chooser opens in, as a signed-in person sees its path: "Shared Folder/Books"; it
   // comes before the program's own folder, and when it is not there the chooser says so and opens where it would
   // have without it), title, name, onProgress, signal. In the answer, ids[i] is the cloud id of files[i] for kind
   // "files"; for a folder ("folder", "zip") folderId is the folder's id and ids holds "" for each file.
