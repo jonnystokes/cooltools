@@ -1,4 +1,4 @@
-/* apps.js 1.120 (built 2026-12-23 1:15 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.126 (built 2026-12-23 4:28 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -339,7 +339,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.120, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.126, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1124,12 +1124,15 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     on(fn) { appSubs.add(fn); return () => appSubs.delete(fn); },
   };
   root.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); offer = e; tellApp(); });
-  root.addEventListener("appinstalled", () => { offer = null; tellApp(); });
+  // "Share, Cool tools" exists only for an installed one, so its page (56 KB) is kept from then on, not for everybody (2026-12-23)
+  const keepShare = () => root.fetch(SITE + "share/", { cache: "no-cache" }).catch(() => {});
+  root.addEventListener("appinstalled", () => { offer = null; tellApp(); keepShare(); });
   function asApp() {
     let framed = true; try { framed = root.self !== root.top; } catch (e) {}
     if (framed || !root.location.href.startsWith(SITE)) return;
     if (!doc.querySelector('link[rel="manifest"]')) { const l = doc.createElement("link"); l.rel = "manifest"; l.href = SITE + "manifest.webmanifest"; doc.head.append(l); }
     const sw = root.navigator.serviceWorker; if (!sw) return;
+    if (sw.controller && app.here && root.caches) root.caches.match(SITE + "share/").then((r) => r || keepShare()).catch(() => {});
     const early = !sw.controller;   // this page came before sw.js was at work here
     sw.register(SITE + "sw.js").then(() => early && keepThis(sw)).catch((e) => console.warn("sw.js: " + e.message));
   }
@@ -1141,7 +1144,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     if (!sw.controller) await new Promise((f) => { sw.addEventListener("controllerchange", f, { once: true }); setTimeout(f, 15000); });
     if (!sw.controller) return;
     const bare = (u) => u.split(/[?#]/)[0], files = root.performance.getEntriesByType("resource").map((r) => bare(r.name)).filter((u) => u.startsWith(SITE) && /\.(js|mjs|css)$/i.test(u) && !u.endsWith("/sw.js"));
-    for (const u of new Set([bare(root.location.href), ...files])) try { await (await fetch(u, { cache: "no-cache" })).blob(); } catch (e) { console.warn("not kept for later: " + u + ", " + e.message); }
+    if (app.here) files.push(SITE + "share/");
+    for (const u of new Set([bare(root.location.href), ...files])) try { if (await root.caches.match(u)) continue; await (await fetch(u, { cache: "no-cache" })).blob(); } catch (e) { console.warn("not kept for later: " + u + ", " + e.message); }
   }
   if (doc.readyState === "complete") asApp(); else root.addEventListener("load", asApp);
 
@@ -1637,7 +1641,7 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.120: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.126: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1674,7 +1678,7 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.120";
+  const VERSION = "1.126";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.

@@ -1,4 +1,4 @@
-/* versions.js 1.120: each program's version, the date it was last built and how long ago that was, under its line
+/* versions.js 1.126: each program's version, the date it was last built and how long ago that was, under its line
    on the Cool tools front page and in the Apps menu. ONE source: Projects\app-kit\versions.js (built into the menu;
    published as https://jonnystokes.github.io/cooltools/apps/versions.js, which the front page loads).
 
@@ -143,14 +143,17 @@
   function fill(a, into) {
     let url;
     try { url = new URL("version.json", a.href); } catch (e) { return; }
-    fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+    fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((j) => put(a, into, j)).catch(() => {});
+  }
+  // the line of one program from what its version.json says (the start page has read it already: front.html)
+  function put(a, into, j) {
       const v = info(j);
       if (!v.text) return;
       const box = (into && a.querySelector(into)) || a;
       let s = box.querySelector(".ver");   // the line's place, kept by the page so nothing moves when it arrives
       if (!s) { s = document.createElement("span"); s.className = "ver"; box.append(s); }
       s.textContent = "";
-      const put = (box, text, short) => {
+      const part = (box, text, short) => {
         box.append(text);
         if (!v.at) return;
         const g = document.createElement("span");
@@ -159,21 +162,21 @@
         live.push({ el: g, at: v.at, short });
       };
       const long = nb("Version " + v.version) + (v.date ? sep + nb("updated " + v.date) : "");
-      if (!a.hasAttribute("data-short")) put(s, long, false);
+      if (!a.hasAttribute("data-short")) part(s, long, false);
       else {   // both: .vs the short one, .vl the whole one (the page shows one of them); the whole one also as a hint
         const vs = document.createElement("span"), vl = document.createElement("span");
         vs.className = "vs"; vl.className = "vl";
-        put(vs, "V" + v.version, true); put(vl, long, false);
+        part(vs, "V" + v.version, true); part(vl, long, false);
         s.append(vs, vl);
         s.title = v.text;
       }
       tick();
-    }).catch(() => {});
   }
   function fillAll(scope) { for (const a of (scope || document).querySelectorAll("a[data-ver]")) fill(a, a.getAttribute("data-ver")); }
-  root.AppsVersions = { parse, when, ago, shortAgo, line, info, fill, fillAll };
+  root.AppsVersions = { parse, when, ago, shortAgo, line, info, fill, put, fillAll };
   if (typeof document !== "undefined") {
     document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else tick(); });
+    if (document.documentElement.hasAttribute("data-front")) return;   // (the start page reads every version.json itself, once)
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => fillAll());
     else fillAll();
   }
