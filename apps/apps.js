@@ -1,4 +1,4 @@
-/* apps.js 1.101 (built 2026-12-22 3:08 PM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.109 (built 2026-12-22 8:28 PM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -12,7 +12,7 @@ if (!window.WindowKit) {
    Version 2 (2026-11-11, the Cool tools upgrade): pick takes `app` (the asking program's id from the one list: the
    chooser starts in its folder and shows its recent files) and `keep` ({ label }: one checkbox beside Use selected);
    its answer carries `ids` (each file's id in the cloud), `folderId` and `keep`. Nothing about the window changed.
-   Version 3 (2026-11-12): pick takes `start`, the folder the chooser opens in ("Shared Folder/Reader files").
+   Version 3 (2026-11-12): pick takes `start`, the folder the chooser opens in ("Shared Folder/Books").
    Version 4 (2026-11-14): pick takes `save` ({ name, fixed }: Save as, a folder and a name instead of files); the
    answer is then { kind: "save", folderId, folder, path, name, replace }. Without `save` nothing changed.
    The window: drag by its title bar, resize from every edge and corner, maximise (button or double-click the
@@ -65,8 +65,19 @@ if (!window.WindowKit) {
   const svg = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
   const ICON = { max: svg('<rect x="3" y="3" width="10" height="10" rx="1.5"/>'), restore: svg('<rect x="3" y="5.5" width="7.5" height="7.5" rx="1.3"/><path d="M5.5 5.5V4.3c0-.7.6-1.3 1.3-1.3h4.9c.7 0 1.3.6 1.3 1.3v4.9c0 .7-.6 1.3-1.3 1.3h-1.2"/>'), close: svg('<path d="M4 4l8 8M12 4l-8 8"/>') };
 
-  function load(name) { try { const g = JSON.parse(localStorage.getItem(KEY + name)); return g && typeof g.w === "number" ? g : null; } catch (e) { return null; } }
-  function save(name, g) { try { localStorage.setItem(KEY + name, JSON.stringify(g)); } catch (e) {} }
+  // Where a window stood: for the person who is here, on this device ("wk-win:<name>:<person or nobody>"). A name that has its person
+  // already (the Apps menu's) stays as it is. The place kept for everybody before goes to the first who opens that window.
+  const person = () => { try { return JSON.parse(localStorage.getItem("relay-account")).id || "nobody"; } catch (e) { return "nobody"; } };
+  const place = (name) => { const p = person(); return KEY + (name.endsWith(":" + p) || name.endsWith(":nobody") ? name : name + ":" + p); };
+  const geo = (k) => { try { const g = JSON.parse(localStorage.getItem(k)); return g && typeof g.w === "number" ? g : null; } catch (e) { return null; } };
+  function load(name) {
+    const k = place(name), g = geo(k);
+    if (g || k === KEY + name) return g;
+    const old = geo(KEY + name);
+    if (old) { save(name, old); try { localStorage.removeItem(KEY + name); } catch (e) {} }
+    return old;
+  }
+  function save(name, g) { try { localStorage.setItem(place(name), JSON.stringify(g)); } catch (e) {} }
   function fit(g) {
     const W = innerWidth, H = innerHeight;
     const w = Math.round(Math.min(Math.max(g.w, MIN_W), W - 2 * MARGIN)), h = Math.round(Math.min(Math.max(g.h, MIN_H), H - 2 * MARGIN));
@@ -226,7 +237,7 @@ if (!window.WindowKit) {
   // folder (false | "files" | "zip"), host (the name shown: "Book reader"), app (the asking program's id from the one
   // list: the chooser starts in that program's folder, with its recent files on top, and shows its name),
   // keep ({ label }: one unticked checkbox beside Use selected; the answer's `keep` says whether it was ticked),
-  // start (the folder the chooser opens in, as a signed-in person sees its path: "Shared Folder/Reader files"; it
+  // start (the folder the chooser opens in, as a signed-in person sees its path: "Shared Folder/Books"; it
   // comes before the program's own folder, and when it is not there the chooser says so and opens where it would
   // have without it), title, name, onProgress, signal. In the answer, ids[i] is the cloud id of files[i] for kind
   // "files"; for a folder ("folder", "zip") folderId is the folder's id and ids holds "" for each file.
@@ -328,7 +339,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.101, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.109, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -338,6 +349,8 @@ if (!window.WindowKit) {
    The copy built in below is the fallback: it runs when the page is not on the live site (a file on this device, a
    test page, PC Relay's own window), when the live file cannot be loaded (offline: an error comes at once), or when it
    has not come after 4 seconds. Whichever runs first serves; the other sees window.AppsKit and stands aside.
+   On the site itself the copy is dead weight (38 KB packed): the page came from the same place as the live file. So a build may leave it
+   out of what it publishes (slim.py, site(page)); then the loader asks for the live file again until it comes, and says nothing meanwhile.
    While the live button loads, the place of <apps-button> is kept, so the bar does not jump.
    The live button runs on the page's own window kit (window-kit.js 3, in the page): it must keep working with it.
    Since 2026-12-22 two more things come with the button, in the same file: the look all programs share (look.js, at once,
@@ -479,8 +492,9 @@ if (!window.WindowKit) {
   const LIVE = SITE + "apps/button.js";
   const WAIT_MS = 4000;
   let ran = false;
-  function builtIn() {
+  function builtIn(failed) {
     if (ran || root.AppsKit) return;
+    "spare:begin";
     ran = true;
 /* shell.js: the parts every program of Cool tools shows in the same way (Jon's go of 2026-12-22, "one way for all";
    system-review\cool-tools-settings.md, section 6). ONE source: Projects\app-kit\shell.js. It is inside the Apps button's
@@ -814,7 +828,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     } else if (kind === "button") {
       const b = h("button.b.small", { type: "button", text: val(r.text) || val(r.label) });
       if (r.twice) twice(b, r.twice, () => { r.run(b); refresh(); }); else b.addEventListener("click", () => { r.run(b); refresh(); });
-      if (!r.text) label.querySelector("b").textContent = val(r.about) || "";
+      label.querySelector("b").textContent = val(r.about) || (r.text ? val(r.label) : "") || "";   // (about: what stands at its left)
       c.append(b); sync = () => { b.disabled = !!val(r.off); };
     } else if (kind === "text") {
       const i = h("input", { type: "text", "aria-label": val(r.label), placeholder: r.placeholder || "" });
@@ -843,7 +857,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     if (O.size && L()) rows.push({ kind: "amount", label: "Size of everything", min: L().SIZES[0], max: L().SIZES[1], step: 5, unit: "%", get: () => L().get().size, set: (v) => L().set({ size: v }), def: 100 });
     const shared = rows.length;
     rows.push(...(val(O.lookRows) || []));
-    return rows.length ? { title: "Look", note: shared ? (shared > 1 ? "Light or dark and the size count for all programs on this device." : "Light or dark counts for all programs on this device.") : "", rows } : null;
+    return rows.length ? { title: "Look", note: shared ? (shared > 1 ? "Light or dark and the size count for all programs on this device." : `${rows[0].kind === "amount" ? "The size" : "Light or dark"} counts for all programs on this device.`) : "", rows } : null;
   }
   function debugPart() {
     const facts = [["This program", `${O.name || doc.title} ${val(O.version) || (root.AppsKit && root.AppsKit.version ? root.AppsKit.version.own : "")}`.trim()], ["Apps kit", root.AppsKit ? root.AppsKit.VERSION : ""],
@@ -966,22 +980,61 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
     for (const off of relayOff) try { off(); } catch (e) {}
     relayOff = [];
     const R = relay();
-    if (R && R.on) relayOff.push(R.on("account", refresh), R.on("status", refresh));
+    if (R && R.on) relayOff.push(R.on("account", () => { person(); refresh(); }), R.on("status", refresh));
     if (O.cloud && O.cloud.on) { const off = O.cloud.on("state", refresh); if (typeof off === "function") relayOff.push(off); }
     refresh();
     drawHere();
   }
-  root.addEventListener("storage", (e) => { if (e.key === "relay-picture" || e.key === "relay-account" || e.key === null) refresh(); });
-  if (L()) L().on(() => refresh());
+  root.addEventListener("storage", (e) => { if (e.key === "relay-picture" || e.key === "relay-account" || e.key === null) { if (e.key !== "relay-picture") person(); refresh(); } });
+  if (L()) L().on(() => { if (whoWas && whoId() === whoWas) lookOf(); refresh(); });
   root.addEventListener("online", refresh); root.addEventListener("offline", refresh);
 
   // ---- at each visit, on the live site: this device's mark, and "Please choose a password" ----------------------------
   // Jon's rules of 2026-12-22 (PC Relay 3.6): somebody without a password signs in only on a device the PC knows, by a
   // mark the browser keeps (localStorage "relay-mark", never deleted). A page with a new relay client fetches it by itself;
   // for all others this does, once. And who has no password is asked for one, in a friendly way: at most once a day
-  // ("ct-askpw": { id, until }), never while somebody types or a window is open; "Later" is always there.
+  // (askpw: { id, until }, for each person), never while somebody types or a window is open; "Later" is always there.
   const kept = (k) => { try { return JSON.parse(root.localStorage.getItem(k) || "null") || {}; } catch (e) { return {}; } };
   const keep = (k, v) => { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  // ---- saved for the person, never for everybody (Jon, 2026-12-22) ----
+  // Each of these stands under "ct:<person>:<name>" in this browser: look, used (Last used), last (what was open), seen (what is new), mic,
+  // askpw. "nobody" = no one is signed in. They belong to this device too (WEB-APP-CONVENTIONS.md, "Saved for the person", 7): the size
+  // chosen on the PC does not come along to the phone, so they are not sent anywhere.
+  const whoId = () => { const a = account(); return a && a.id ? String(a.id) : "nobody"; };
+  const mineKey = (k, who) => `ct:${who || whoId()}:${k}`, keptMine = (k) => kept(mineKey(k)), keepMine = (k, v) => keep(mineKey(k), v);
+  const raw = (k) => { try { return root.localStorage.getItem(k); } catch (e) { return null; } }, put1 = (k, v) => { try { if (v === null) root.localStorage.removeItem(k); else root.localStorage.setItem(k, v); } catch (e) {} };
+  const MINE = ["used", "last", "seen", "mic", "askpw", "look"];
+  let whoWas = "";
+  // What was kept for everybody until 2026-12-22 goes to who is here now, once ("ct-moved" says to whom). What "nobody" chose becomes the
+  // person's who signs in, where they have nothing yet; the next person does not get it.
+  function claim() {
+    const who = whoId();
+    if (!kept("ct-moved").id) {
+      let any = false;
+      for (const k of MINE) { const old = raw("ct-" + k); if (old !== null && k !== "look") { any = true; if (raw(mineKey(k)) === null) put1(mineKey(k), old); if (raw(mineKey(k)) !== null) put1("ct-" + k, null); } }
+      if (any || raw("ct-look") !== null) keep("ct-moved", { id: who, at: Date.now() });
+    }
+    if (who !== "nobody") for (const k of MINE) { const n = mineKey(k, "nobody"), old = raw(n); if (old !== null) { if (raw(mineKey(k)) === null) put1(mineKey(k), old); put1(n, null); } }
+  }
+  // The look: pages read "ct-look" before anything is drawn (look.js, also the copies in pages built long ago), so that is always the look of
+  // who is here now ("ct-look-of"); each person's own stands beside it. Somebody else signs in: theirs takes its place at once, in every tab.
+  function lookOf() {
+    const l = L(), who = whoId(), of = raw("ct-look-of");
+    if (!l) return;
+    const now = () => { const g = l.get(); return JSON.stringify({ light: g.light, size: g.size }); };
+    if (of !== who) {
+      const own = raw(mineKey("look"));
+      if (own === null && (of === null || of === "nobody")) put1(mineKey("look"), now());   // (chosen before anybody was asked for: it stays)
+      else { let g = null; try { g = JSON.parse(own || "null"); } catch (e) {} l.set({ light: (g && g.light) || "auto", size: (g && g.size) || 100 }); }
+      put1("ct-look-of", who);
+    } else put1(mineKey("look"), now());
+  }
+  function person() {   // at the start, and whenever somebody signs in, out or switches, here or in another tab
+    const who = whoId();
+    if (who === whoWas) return;
+    whoWas = who; claim(); lookOf(); used();
+    root.dispatchEvent(new Event("ct-person"));   // (the start page draws "Last used" anew: it was there before this file)
+  }
   const HOUR = 3600000, MIN = 5;
   let pcAt = "";
   async function ask(path, json, anybody) {   // one request to the PC, as this browser's person: { status, d } or null
@@ -1014,11 +1067,11 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       if (r && r.ok && r.d.mark) { if (!kept("relay-mark").mark) keep("relay-mark", { mark: r.d.mark, at: Date.now() }); }
       else if (r) keep("ct-nomark", { until: Date.now() + HOUR });   // (a relay before 3.6 does not know the request)
     }
-    const last = kept("ct-askpw");
+    const last = keptMine("askpw");
     if ((a.kind !== "user" && a.kind !== "admin") || (last.id === a.id && last.until > Date.now())) return;
     const r = await ask("me");
     if (!r || !r.ok || !r.d.min_password) return;   // the PC is away, or an older relay: the next visit
-    if (!r.d.ask_password) { keep("ct-askpw", { id: a.id, until: Date.now() + 6 * HOUR }); return; }
+    if (!r.d.ask_password) { keepMine("askpw", { id: a.id, until: Date.now() + 6 * HOUR }); return; }
     const calm = () => { let e = doc.activeElement; while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement; return !doc.hidden && !win && !open && !(root.WindowKit && root.WindowKit.windows.length) && !(e && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.isContentEditable) && (e.value || e.textContent)) && !doc.querySelector("dialog[open]"); };
     for (let i = 0; i < 120; i++) { if (calm()) return passwordCard(a); await new Promise((f) => setTimeout(f, 5000)); }
   }
@@ -1033,7 +1086,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
 .two{display:flex;gap:10px}.two .b{flex:1;min-height:54px;font-size:18px}`;
   function passwordCard(a) {
     const l = layer(CARD, "ask"), back = doc.activeElement;
-    const later = () => { keep("ct-askpw", { id: a.id, until: Date.now() + 20 * HOUR }); done(); };
+    const later = () => { keepMine("askpw", { id: a.id, until: Date.now() + 20 * HOUR }); done(); };
     const done = () => { l.host.remove(); if (back && back.focus && back.isConnected) try { back.focus({ preventScroll: true }); } catch (e) {} };
     const inp = h("input", { type: "password", "aria-label": "Your new password", autocomplete: "new-password", autocapitalize: "none", spellcheck: "false", maxlength: "200" });
     const show = h("button", { type: "button", text: "Show", on: { click: () => { const on = inp.type === "password"; inp.type = on ? "text" : "password"; show.textContent = on ? "Hide" : "Show"; inp.focus(); } } });
@@ -1049,7 +1102,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:6px 0;font-si
       const r = await ask("me", { password: inp.value });
       save.disabled = false;
       if (!r || !r.ok) { say.textContent = (r && r.d.why) || `${pcName()} did not answer. Try again, or press Later.`; return; }
-      keep("ct-askpw", { id: a.id, until: Date.now() + 24 * HOUR });
+      keepMine("askpw", { id: a.id, until: Date.now() + 24 * HOUR });
       card.replaceChildren(h("h2", { text: "Thank you!" }), h("p", { text: "From now on you sign in with your name and this password." }), h("div.two", null, h("button.b.main", { type: "button", text: "Good", on: { click: done } })));
       card.querySelector("button").focus();
     });
@@ -1286,10 +1339,13 @@ b::after{content:"";position:absolute;inset:-5px -4px}
   // ---- a number typed into any search field of any program ----
   // The program looks in its own way as always; beside that a small card under the field says what the number is, and opens it
   // (its button, or Enter). A field counts when it is type="search", or its words say search or find, or it has data-ids;
-  // data-ids="off": never.
+  // data-ids="off": never. data-ids="all" (the start page, the Apps menu): words count too: programs, pages, and everything on the PC that
+  // has a number and that this person may see (PC Relay: id?find=): pictures, books, files, chats, voices ...
   const FIND = `
 :host{position:fixed;inset:0;z-index:2147481550;pointer-events:none}
 .f{position:fixed;pointer-events:auto;display:flex;align-items:center;gap:10px;width:min(380px,calc(100vw / var(--z,1) - 16px));padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 10px 32px rgba(0,0,0,.35)}
+.f.many{display:block;padding:6px;max-height:min(420px,calc(100vh / var(--z,1) - 80px));overflow-y:auto;overscroll-behavior:contain;width:min(460px,calc(100vw / var(--z,1) - 16px))}
+.f a{display:flex;align-items:center;gap:10px;min-height:48px;padding:5px 8px;border-radius:9px;color:inherit;text-decoration:none;outline:none}.f a:hover,.f a.on,.f a:focus-visible{background:var(--soft)}.f .no{padding:10px 8px;color:var(--mut)}
 .f .t{flex:1;min-width:0}.f .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f .t small{display:block;color:var(--mut);font-size:.87em}`;
   let card = null;   // { l, field, id, info }
   const isSearch = (i) => !!i && i.tagName === "INPUT" && i.dataset.ids !== "off" && (i.type === "search" || i.dataset.ids !== undefined || i.getAttribute("role") === "searchbox" || (/^(text|)$/.test(i.type) && /\b(search|find)\b/i.test(`${i.placeholder} ${i.getAttribute("aria-label") || ""} ${i.id}`)));
@@ -1312,11 +1368,52 @@ b::after{content:"";position:absolute;inset:-5px -4px}
     if (i.url && !i.deleted) f.append(h("button.b.main.small", { type: "button", text: "Open", on: { click: openFound } }));
     place();
   }
-  const typed = (e) => { const i = e.composedPath()[0]; if (!isSearch(i)) { cardAway(); return; } const p = parseAt(i.value); if (p) { clearTimeout(typed.t); typed.t = setTimeout(() => { const q = parseAt(i.value); if (q && i.isConnected) showCard(i, q); }, 250); } else if (card && card.field === i) cardAway(); };
+  // the program or page whose name holds every word: the kit's own list, without the PC
+  function byName(words) {
+    const all = words.toLowerCase().split(/\s+/).filter(Boolean), hit = (n) => all.every((w) => n.toLowerCase().includes(w)), out = [];
+    for (const [id, g] of Object.entries(NUMBERS.g)) if (id !== "apps" && hit(g[1])) out.push({ id: g[0] + "g", what: WHAT.g, name: g[1], program: "", url: SITE + g[2] });
+    for (const [app, keys] of Object.entries(NUMBERS.w)) for (const [k, v] of Object.entries(keys)) if (k && k !== "panel" && (v[2] || app === "apps") && hit(v[1])) out.push({ id: v[0] + "w", what: WHAT.w, name: v[1], program: "", url: SITE + (NUMBERS.g[app] || [0, "", app + "/"])[2] + (v[2] || "") });
+    return out.slice(0, 8);
+  }
+  async function findAll(words) {
+    const own = byName(words), R = relay(), at = R && R.base, q = "id?max=24&find=" + encodeURIComponent(words);
+    let r = null;
+    if (at && at === root.location.origin) try { const x = await root.fetch(at + "/relay/" + q, { cache: "no-store" }); r = { ok: x.ok, d: await x.json() }; } catch (e) {} else r = await ask(q, undefined, true);
+    const things = r && r.ok && Array.isArray(r.d.things) ? r.d.things.filter((x) => x && x.id && !x.deleted && !/[gw]$/.test(x.id)) : [];   // (programs and pages: from our own list, above)
+    const list = things.map((x) => { const g = NUMBERS.g[x.program] || [0, x.program || "", (x.program || "") + "/"], a = x.at === undefined ? "#" + x.id : String(x.at); return { id: x.id, what: x.what || "", name: x.name || x.id, program: g[1], url: SITE + g[2] + (/^[#?]/.test(a) || !a ? a : "#" + a) }; });
+    return { list: own.concat(list.filter((x) => !own.some((y) => y.id === x.id))), more: !!(r && r.ok && r.d.more), away: !r };
+  }
+  async function showAll(field, words) {
+    if (card && card.field === field && card.id === "all:" + words) return;
+    const l = card && card.field === field && card.many ? card.l : (cardAway(), layer(FIND, "find")), old = card && card.l === l ? card : null;   // (typing on: the same list is filled anew, nothing jumps)
+    const f = old ? old.f : h("div.f.many", { role: "listbox", "aria-label": "What was found" }), me = { l, f, field, id: "all:" + words, many: true, info: null, stop: old ? old.stop : () => {} };
+    card = me;
+    const place = () => { if (!field.isConnected || !field.getClientRects().length) { cardAway(); return; } const z = zoomAt(l.host), r = field.getBoundingClientRect(), W = root.innerWidth / z, H = root.innerHeight / z, w = f.offsetWidth, hh = f.offsetHeight, under = H - r.bottom / z - 14, over = r.top / z - 14; f.style.left = Math.max(8, Math.min(r.left / z, W - w - 8)) + "px"; f.style.top = (hh <= under || under >= over ? r.bottom / z + 6 : Math.max(8, r.top / z - hh - 6)) + "px"; };
+    if (!old) {
+      const away2 = (e) => { if (card && card.l === l && !e.composedPath().includes(l.host) && !e.composedPath().includes(card.field)) cardAway(); };
+      root.addEventListener("resize", place); root.addEventListener("scroll", place, true); root.addEventListener("pointerdown", away2, true);
+      me.stop = () => { root.removeEventListener("resize", place); root.removeEventListener("scroll", place, true); root.removeEventListener("pointerdown", away2, true); };
+      f.append(h("div.no", { text: "Looking…" })); l.b.append(f); place();
+    }
+    const r = await findAll(words);
+    if (card !== me) return;
+    const top = framedIn() ? "_top" : null;
+    f.replaceChildren(...r.list.map((x) => h("a", { href: x.url, role: "option", target: top }, h("ct-id", { n: x.id, name: x.name }), h("div.t", null, h("b", { text: x.name, title: x.name }), h("small", { text: [x.what, x.program].filter(Boolean).join(" · ") })))),
+      ...(!r.list.length ? [h("div.no", { text: r.away ? `Nothing here by that name, and ${pcName()} does not answer.` : `Nothing is called "${words}".` })] : r.more ? [h("div.no", { text: "There is more: type another word." })] : r.away ? [h("div.no", { text: `${pcName()} does not answer: only programs and pages are shown.` })] : []));
+    if (f.firstElementChild && f.firstElementChild.tagName === "A") f.firstElementChild.classList.add("on");
+    place();
+  }
+  const framedIn = () => { try { return root.self !== root.top; } catch (e) { return true; } };
+  const typed = (e) => { const i = e.composedPath()[0]; if (!isSearch(i)) { cardAway(); return; } if (i.dataset.ids === "all" && !parseAt(i.value)) { clearTimeout(typed.t); const v = i.value.trim(); if (v.length < 2) { cardAway(); return; } typed.t = setTimeout(() => { if (i.isConnected && i.value.trim() === v) showAll(i, v); }, 250); return; } const p = parseAt(i.value); if (p) { clearTimeout(typed.t); typed.t = setTimeout(() => { const q = parseAt(i.value); if (q && i.isConnected) showCard(i, q); }, 250); } else if (card && card.field === i) cardAway(); };
   root.addEventListener("input", typed, true);
   root.addEventListener("keydown", (e) => {
     if (!card || e.composedPath()[0] !== card.field) return;
     if (e.key === "Escape") { cardAway(); }
+    else if (card.many) {
+      const all = [...card.f.querySelectorAll("a")], k = all.findIndex((a) => a.classList.contains("on"));
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && all.length) { e.preventDefault(); if (k >= 0) all[k].classList.remove("on"); const n = all[(k + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length]; n.classList.add("on"); n.scrollIntoView({ block: "nearest" }); }
+      else if (e.key === "Enter" && k >= 0) { e.preventDefault(); e.stopPropagation(); all[k].click(); }
+    }
     else if (e.key === "Enter" && card.info && card.info.url && !card.info.deleted) { e.preventDefault(); e.stopPropagation(); openFound(); }
   }, true);
 
@@ -1378,14 +1475,14 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
   const verNum = (v) => (String(v || "").match(/\d+/g) || []).map(Number);
   const verNewer = (a, b) => { const x = verNum(a), y = verNum(b); for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
   const ownVer = () => { const k = root.AppsKit && root.AppsKit.version; return (k && k.own) || val(O.version) || ""; };
-  // "New since you were last here" (localStorage "ct-seen", this browser): the version of the last visit, and the one before it
+  // "New since you were last here" (localStorage "ct:<person>:seen", this browser): the version of the last visit, and the one before it
   // until its log was looked at.
   function seenVer() {
     const id = progId(), v = ownVer();
     if (!id || !/\d/.test(v) || !root.location.href.startsWith(SITE)) return;
-    const all = kept("ct-seen"), s = all[id];
+    const all = keptMine("seen"), s = all[id];
     if (!s) all[id] = { v }; else if (s.v !== v) all[id] = { v, old: s.done ? s.v : s.old || s.v }; else if (s.done && s.old) all[id] = { v }; else return;
-    keep("ct-seen", all);
+    keepMine("seen", all);
   }
   const folderOf = (id) => (id === "apps" ? "apps/" : (NUMBERS.g[id] || [0, "", id + "/"])[2]);
   async function getJson(url) { const r = await root.fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(String(r.status)); return r.json(); }
@@ -1396,7 +1493,7 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
     const name = o.name || (all ? "" : (NUMBERS.g[id] || [0, id === "apps" ? "Cool tools" : id])[1]);
     box.append(h("div.ls", null, q), list);
     const w = openWindow(all ? "What's new" : `What's new in ${name}`, [Object.assign(doc.createElement("style"), { textContent: LOG }), box], { wide: true, id: pageOf("apps", all ? "new" : "log"), anchor });
-    const seen = kept("ct-seen"), was = all ? (seen.all || {}).t || 0 : (seen[id] || {}).old || "", ver = mine ? ownVer() : "";
+    const seen = keptMine("seen"), was = all ? (seen.all || {}).t || 0 : (seen[id] || {}).old || "", ver = mine ? ownVer() : "";
     let rows = null, more = false, names = {}, shown = 0, find = "", busy = false;
     const scroll = w.el.querySelector(".pb");
     const isNew = (r) => (all ? was > 0 && r.t > was : !!was && verNewer(r.v, was));
@@ -1434,9 +1531,9 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
       try { d = o.load ? await o.load() : await getJson(SITE + (all ? "apps/changes-all.json" : folderOf(id) + "changes.json")); why = (d && d.why) || ""; } catch (e) { why = root.navigator.onLine === false ? "No internet here, and this list was never opened on this device." : /^404$/.test(e.message) ? "No changes are noted for this program yet." : "The list did not come. Try again in a moment."; }
       if (!d || !d.list) { list.replaceChildren(h("p.no", null, why || "No changes are noted yet.", h("br"), h("button.b.small", { type: "button", text: "Try again", style: "margin-top:12px", on: { click: start } }))); return; }
       rows = d.list; more = !!d.more; names = d.names || {}; draw(true); fill();
-      const s = kept("ct-seen");
+      const s = keptMine("seen");
       if (all) s.all = { t: Math.max(...rows.slice(0, 1).map((r) => r.t), 0) }; else if (s[id]) s[id].done = true;
-      if (all || s[id]) keep("ct-seen", s);
+      if (all || s[id]) keepMine("seen", s);
     };
     start();
     return w;
@@ -1475,8 +1572,8 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
   // Voice-system's one microphone button (voice-kit\src\mic-button.js): it stands at the right end of the field somebody is in. The
   // file is fetched when the first text field is entered, never before; until the button is pressed there is no microphone and no
   // connection. For the main admin only at first (2026-12-22: no real microphone and no phone were tried yet), where Home Link may be
-  // used; Home Link has its own. Off: "Sound and voice" in the Settings panel ("ct-mic"). A program that wants none: setup({ mic: false }).
-  const micOn = () => { try { return root.localStorage.getItem("ct-mic") !== "0"; } catch (e) { return true; } };
+  // used; Home Link has its own. Off: "Sound and voice" in the Settings panel (mic). A program that wants none: setup({ mic: false }).
+  const micOn = () => { try { return root.localStorage.getItem(mineKey("mic")) !== "0"; } catch (e) { return true; } };
   function micMay() {
     const a = account(), R = relay();
     return O.mic !== false && progId() !== "home-link" && !!a && a.kind === "main" && !!R && typeof R.ws === "function" && !!R.canUse && R.canUse("home-link");
@@ -1493,26 +1590,26 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
     doc.head.append(s);
   }
   root.addEventListener("focusin", micField, true);
-  const micRow = () => (micMay() ? { kind: "switch", label: "Talk button in text fields", help: "A small microphone in the field you are in. Nothing listens before you press it.", get: micOn, set: (v) => { try { root.localStorage.setItem("ct-mic", v ? "1" : "0"); } catch (e) {} }, def: true } : null);
+  const micRow = () => (micMay() ? { kind: "switch", label: "Talk button in text fields", help: "A small microphone in the field you are in. Nothing listens before you press it.", get: micOn, set: (v) => { try { root.localStorage.setItem(mineKey("mic"), v ? "1" : "0"); } catch (e) {} }, def: true } : null);
 
-  // What was used last on this device, for the start page ("Last used"): localStorage "ct-used", { program: time }.
+  // What was used last on this device, for the start page ("Last used"): localStorage "ct:<person>:used", { program: time }.
   function used() {
     let framed = true; try { framed = root.self !== root.top; } catch (e) {}
     const b = doc.querySelector("apps-button[app]"), id = O.app || (b && b.getAttribute("app")) || "";
     if (framed || !id || id === "apps" || !root.location.href.startsWith(SITE)) return;
-    const all = kept("ct-used");
+    const all = keptMine("used");
     all[id] = Date.now();
-    keep("ct-used", Object.fromEntries(Object.entries(all).filter(([, t]) => Number(t) > 0).sort((a, b) => b[1] - a[1]).slice(0, 40)));
+    keepMine("used", Object.fromEntries(Object.entries(all).filter(([, t]) => Number(t) > 0).sort((a, b) => b[1] - a[1]).slice(0, 40)));
   }
-  if (root.location && root.location.href.startsWith(SITE)) { if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", used); else used(); }
+  if (root.location && root.location.href.startsWith(SITE)) { if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", person); else person(); }
   // "Continue" (Jon's list): a program says what is open in it, in a few words, and the start page shows them under its picture
   // in "Last used". Kept in this browser with the person's id: the next person who signs in here never sees them.
   // at: what the program's address needs to open just that ("#open=<id>"); without it the program opens as it does by itself.
   function last(words, at) {
     const id = O.app; if (!id || !root.location.href.startsWith(SITE)) return;
-    const all = kept("ct-last"), who = String((kept("relay-account") || {}).id || "");
+    const all = keptMine("last"), who = String((kept("relay-account") || {}).id || "");
     if (!words) delete all[id]; else all[id] = { t: String(words).slice(0, 80), a: /^[#?]/.test(at || "") ? String(at).slice(0, 300) : "", w: who };
-    keep("ct-last", all);
+    keepMine("last", all);
   }
   if (root.location && root.location.href.startsWith(SITE)) root.setTimeout(() => visit().catch(() => {}), 2500);
 
@@ -1528,7 +1625,7 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.101: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.109: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1565,7 +1662,7 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.101";
+  const VERSION = "1.109";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
@@ -1579,7 +1676,8 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
   const LIVE = (() => { try { return SITES.some((s) => root.location.href.startsWith(s)); } catch (e) { return false; } })();
   const W = 460, H = 780;        // the menu window's first size (less on a short screen); the window kit remembers
                                  // what the person makes it
-  const NAME = "apps";           // its key in the window kit (localStorage wk-win:apps); the same in every program
+  // its key in the window kit (localStorage wk-win:apps:<person>): the same in every program, for each person by themselves
+  const who = () => { try { return String((JSON.parse(localStorage.getItem("relay-account") || "{}") || {}).id || "nobody"); } catch (e) { return "nobody"; } }, NAME = () => "apps:" + who();
   let current = null;            // { win, href } while the menu is open
 
   const BARS = ["#ff3df2", "#ffd23d", "#3dfcff"];
@@ -1622,14 +1720,16 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
   // before it opens); once the person moves or resizes it, the window kit keeps their place and this leaves it be.
   function place(anchor) {
     try {
-      const key = "wk-win:" + NAME, seeded = localStorage.getItem("apps-place");
+      const key = "wk-win:" + NAME(), at = `ct:${who()}:apps-place`, seeded = localStorage.getItem(at);
+      // (the place of before 2026-12-22 was everybody's: who comes first takes it along)
+      if (localStorage.getItem(key) === null && localStorage.getItem("wk-win:apps") !== null) { if (localStorage.getItem("wk-win:apps") !== localStorage.getItem("apps-place")) localStorage.setItem(key, localStorage.getItem("wk-win:apps")); localStorage.removeItem("wk-win:apps"); localStorage.removeItem("apps-place"); }
       const saved = localStorage.getItem(key);
       if (saved && saved !== seeded) return;   // the person's own place
       const r = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: 8, bottom: 8 };
       const y = Math.round(r.bottom + 8);
       const g = JSON.stringify({ x: Math.max(8, Math.round(r.left)), y, w: Math.min(W, innerWidth - 16), h: Math.max(320, Math.min(H, innerHeight - y - 8)), max: false });
       localStorage.setItem(key, g);
-      localStorage.setItem("apps-place", g);
+      localStorage.setItem(at, g);
     } catch (e) { /* no storage: the window kit centres it */ }
   }
 
@@ -1643,7 +1743,7 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
     place(o.anchor);
     const btn = o.anchor || null;
     const win = root.WindowKit.open(href, {
-      title: "Apps", name: NAME, width: W, height: H,
+      title: "Apps", name: NAME(), width: W, height: H,
       onClose: () => {
         if (current && current.win === win) { current.stop(); current = null; }
         if (btn) { btn.setAttribute("aria-expanded", "false"); letGo(btn); }
@@ -1888,6 +1988,12 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
   root.AppsKit = api;
   if (root.customElements && !root.customElements.get("apps-button")) root.customElements.define("apps-button", AppsButton);
 })(typeof window !== "undefined" ? window : globalThis);
+    "spare:end";
+    if (!ran && failed) again();
+  }
+  let tries = 0;
+  function again() {   // (only in a page without the copy: the live file did not come)
+    setTimeout(() => { if (!root.AppsKit) load(); }, Math.min(30000, 1500 * 2 ** tries++));
   }
   let href = "";
   try { href = root.location.href; } catch (e) {}
@@ -1896,12 +2002,15 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
     const keep = root.document.createElement("style");
     keep.textContent = "apps-button:not(:defined){display:inline-block;flex:none;vertical-align:middle;width:calc(var(--apps-h,36px)*2.9);height:var(--apps-h,36px)}shell-end:not(:defined){display:inline-block;flex:none;margin-left:auto;width:182px;height:var(--shell-h,40px)}";
     (root.document.head || root.document.documentElement).appendChild(keep);
+    load();
+  } catch (e) { builtIn(true); }
+  function load() {
     const s = root.document.createElement("script");
     s.src = LIVE;
     s.async = true;
     const timer = setTimeout(builtIn, WAIT_MS);
-    s.onload = () => { clearTimeout(timer); if (!root.AppsKit) builtIn(); };
-    s.onerror = () => { clearTimeout(timer); builtIn(); };
+    s.onload = () => { clearTimeout(timer); if (!root.AppsKit) builtIn(true); };
+    s.onerror = () => { clearTimeout(timer); s.remove(); builtIn(true); };
     (root.document.head || root.document.documentElement).appendChild(s);
-  } catch (e) { builtIn(); }
+  }
 })(typeof window !== "undefined" ? window : globalThis);
