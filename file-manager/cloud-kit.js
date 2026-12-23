@@ -123,6 +123,7 @@
   const badFile = (n) => (n.length > 80 && n.length <= 255 ? badName(n.slice(-80)) : badName(n));
   // ---- files (kit 2): small pieces ----
   const sizeOf = (r) => Number(r.headers.get("X-Zip-Bytes")) || Number(r.headers.get("Content-Length")) || 0; // (it came packed: how many bytes it is unpacked)
+  const inPieces = (name, size) => size > 200e3 && !/\.(txt|md|markdown|csv|tsv|json|jsonl|ndjson|log|html?|xml|svg|css|m?js|ts|py|go|rs|c|h|cpp|cs|java|sql|ini|toml|ya?ml|bat|cmd|ps1|sh|srt|vtt|ass|tex|plan-cutter)$/i.test(name); // big and no text: see _filePieces
   const versionOf = (etag) => { const x = String(etag || "").replace(/^W\//, "").replace(/"/g, ""), m = /^(.+-.+)-[0-9a-f]{8}$/.exec(x); return m ? m[1] : x; };
   const uid24 = () => Array.from(root.crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
   const whenText = (ms) => {
@@ -1090,19 +1091,11 @@
       id = String(id || "").replace(/^#?open=/, "").split("/")[0];
       if (!/^[0-9a-f]{20}$/.test(id)) { this._notice(W.cantOpen("", "")); return null; }
       if (!this._reach) { this._notice(W.cantOpen("", W.off)); return null; }
-      let res;
-      try { res = await this.R.fetch("files", "file/" + id, { cache: "no-store", timeout: 120000 }); }
-      catch (e) { this._down(""); this._notice(W.cantOpen("", W.off)); return null; }
-      if (!res.ok) {
-        const j = await res.json().catch(() => null);
-        this._notice(W.cantOpen("", ((j && j.why) || `the PC answered ${res.status}`) + (this._owner() ? "" : " Sign in if it is yours.")));
-        return null;
-      }
-      const name = nameIn(res.headers.get("Content-Disposition")) || W.untitled;
-      const file = new File([await res.blob()], name, { type: res.headers.get("Content-Type") || "" });
-      const doc = await this._fromCloud(file, id);
-      this._recent(id, name);
-      return doc;
+      const f = await this._fileLoad(id);
+      let data = null;
+      if (f.ok) { try { data = await f.bytes(); } catch (e) { Object.assign(f, { ok: false, kind: "network", why: String((e && e.message) || e) }); } }
+      if (!f.ok) { this._notice(W.cantOpen("", (f.why || W.off) + (this._owner() || f.kind === "off" || f.kind === "network" ? "" : " Sign in if it is yours."))); return null; }
+      return this._fromCloud(new File([data], f.ref.name, { type: f.type }), id);
     }
     _recent(id, name) { // the program's recent files, which the chooser shows on top
       if (!id || !this._owner() || !this._reach) return;
@@ -1241,7 +1234,7 @@
     // replaced: until when it was the file; by: who saved over it; auto: written by a program saving by itself.
     async _fileVersions(ref) {
       await this.start();
-      const r = await this.R.call("files", `item/${q((ref && (ref.num || ref.id)) || ref)}/versions`, { timeout: 30000, cache: "no-store" });
+      const r = await this.R.call("files", `item/${q((ref && (ref.num || ref.id)) || ref)}/versions`, { timeout: 30000 });
       if (!r.ok) return this._fileFail(r);
       return { ok: true, ref: refOf({ item: r.data.item, writable: true }, !!this._owner()), bytes: r.data.bytes || 0,
         versions: (r.data.versions || []).map((v) => ({ id: v.tid, name: v.name, size: v.size, modified: v.modified, replaced: v.replaced, by: v.by_name || "", auto: !!v.auto })) };
@@ -1255,7 +1248,7 @@
       return Object.assign(this._fileSaved(r.data.item, false), { replaced: r.data.replaced || "" });
     }
     async _fileInfo(id) {
-      const r = await this.R.call("files", "item/" + q(id), { timeout: 15000, cache: "no-store" });
+      const r = await this.R.call("files", "item/" + q(id), { timeout: 15000 });
       if (!r.ok) return this._fileFail(r);
       return { ok: true, ref: refOf(r.data, !!this._owner()), moved: !!r.data.moved };
     }
@@ -1269,12 +1262,19 @@
     // reads it again), bytes() the whole of it. o.signal stops it.
     async _fileLoad(id, o) {
       o = o || {};
+      const given = id;
       id = typeof id === "object" && id ? id.id : String(id || "").replace(/^#?open=/, "").split("/")[0];
       if (!(o.version ? /^\d{8}-\d{6}-[0-9a-f]{6}$/ : /^([0-9a-f]{20}|\d{1,6}f|n\d{1,9})$/i).test(id)) return { ok: false, kind: "gone", why: W.fileGone };
+      const known = typeof given === "object" && given && given.size && given.name ? given : null;
       await this.start();
+      let what = null;
+      if (typeof this.R.read === "function" && !o.version) { // (an id alone: first what it is)
+        what = known && !inPieces(known.name, known.size) ? null : await this._fileInfo(id);
+        if (what && what.ok && inPieces(what.ref.name, what.ref.size)) return this._filePieces(id, o, what.ref);
+      }
       const get = () => this.R.fetch("files", (o.version ? "version/" : "file/") + id + "?z=1", { cache: "no-store", signal: o.signal }); // (an earlier version: versions(); z=1: a text comes packed)
       let res, info;
-      try { [res, info] = await Promise.all([get(), o.version ? { ok: false } : this._fileInfo(id)]); }
+      try { [res, info] = await Promise.all([get(), o.version ? { ok: false } : what && what.ok ? what : this._fileInfo(id)]); }
       catch (e) {
         if (o.signal && o.signal.aborted) return { ok: false, kind: "stopped", why: "" };
         this._down("");
@@ -1331,6 +1331,67 @@
         return out;
       };
       return { ok: true, ref, size, type: res.headers.get("Content-Type") || "", stream, bytes };
+    }
+    // A big file that is no text comes in pieces (R.read of PC Relay's client), two on the way at most: whole, it stands in one queue before
+    // the line, and every small answer of every program waits behind it (22 s behind 3 MB, on Jon's phone line). It begins to come at once.
+    async _filePieces(id, o, ref) {
+      const begin = () => {
+        const ac = new AbortController(), j = { parts: [], end: null, stop: () => ac.abort() };
+        let wake = null, headed;
+        const go = () => { const w = wake; wake = null; if (w) w(); };
+        if (o.signal) { if (o.signal.aborted) ac.abort(); else o.signal.addEventListener("abort", j.stop, { once: true }); }
+        j.more = () => new Promise((r) => { wake = r; if (j.end) go(); });
+        j.head = new Promise((r) => { headed = r; });
+        this.R.read("files", "file/" + id, { signal: ac.signal, onHead: (h) => headed(h), onBytes: (b) => { j.parts.push(b); go(); } })
+          .catch((e) => ({ ok: false, kind: "network", why: String((e && e.message) || e) })).then((r) => { j.end = r; headed(null); go(); });
+        return j;
+      };
+      const wrong = (r) => Object.assign(new Error(r.kind === "changed" ? W.fileChanged : r.status === 404 ? W.fileGone : r.why || "The PC does not answer."), { kind: r.kind === "stopped" ? "stopped" : r.kind || "" });
+      let first = begin();
+      const h = await first.head;
+      if (!h) {
+        const r = first.end;
+        if (o.signal && o.signal.aborted) return { ok: false, kind: "stopped", why: "" };
+        if (!r.status) { this._down(""); return { ok: false, kind: "off", why: W.off }; }
+        return this._fileFail(r);
+      }
+      ref = Object.assign({}, ref, { version: versionOf(h.get("ETag")) });
+      const size = Number((/\/(\d+)$/.exec(h.get("Content-Range") || "") || [])[1]) || sizeOf({ headers: h }) || ref.size;
+      ref.size = size;
+      this._recent(ref.id, ref.name);
+      const take = async () => { // what is on its way already; asked for again: from the beginning, while it is the same file
+        const j = first || begin();
+        first = null;
+        const now = await j.head;
+        if (!now) throw wrong(j.end);
+        if (versionOf(now.get("ETag")) !== ref.version) { j.stop(); throw wrong({ kind: "changed" }); }
+        return j;
+      };
+      const stream = async () => {
+        const j = await take();
+        return new ReadableStream({
+          async pull(c) {
+            while (!j.parts.length && !j.end) await j.more();
+            if (j.parts.length) c.enqueue(j.parts.shift());
+            else if (j.end.ok) c.close();
+            else c.error(wrong(j.end));
+          },
+          cancel() { j.stop(); },
+        });
+      };
+      const bytes = async (b) => {
+        const j = await take(), out = new Uint8Array(size);
+        let got = 0;
+        for (;;) {
+          while (j.parts.length) { const p = j.parts.shift(); if (got + p.length > size) throw wrong({ kind: "changed" }); out.set(p, got); got += p.length; if (b && b.onProgress) b.onProgress(got / size, got, size); }
+          if (j.end) break;
+          await j.more();
+        }
+        if (!j.end.ok) throw wrong(j.end);
+        if (got < size) throw new Error("The connection broke before the whole file was here.");
+        return out;
+      };
+      return { ok: true, ref, size, type: h.get("Content-Type") || "", stream, bytes };
     }
     // open: the same small chooser as cloud.open (Cloud File Manager, This device), for files as they are. A list, one entry
     // for each: { ref } (load it with cloud.files.load) or { file } (from this device). null: closed.
@@ -1566,7 +1627,7 @@
         if (t - since > (offset + have ? 120000 : 5000)) return this._fileFail(Object.assign({}, r, { status: 0 }));
         await new Promise((res) => setTimeout(res, wait));
         wait = Math.min(8000, wait * 2);
-        const s = await this.R.call("files", "upload?uid=" + uid, { timeout: 5000, cache: "no-store" });
+        const s = await this.R.call("files", "upload?uid=" + uid, { timeout: 5000 });
         if (s.ok && s.data) { if (s.data.done) return { ok: true, item: s.data.item }; if (!(await got(s.data.received || 0))) return { ok: false, kind: "refused", why: W.lost }; }
         else if (s.status === 404) { if (offset) return { ok: false, kind: "refused", why: W.lost }; have = 0; }
       }
@@ -1581,7 +1642,7 @@
       const timer = setInterval(async () => {
         if (busy) return;
         busy = true;
-        const s = await this.R.call("files", "upload?look=1&uid=" + uid, { timeout: 20000, cache: "no-store" });
+        const s = await this.R.call("files", "upload?look=1&uid=" + uid, { timeout: 20000 });
         busy = false;
         if (s.ok && s.data && s.data.done) { done = s; return stop(); }
         const n = s.ok && s.data ? s.data.received || 0 : s.status === 404 ? 0 : -1;
