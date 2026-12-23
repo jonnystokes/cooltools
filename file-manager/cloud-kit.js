@@ -340,7 +340,7 @@
         versions: (ref) => this._fileVersions(ref), version: (v, o) => this._fileLoad(v, Object.assign({}, o, { version: true })), bringBack: (ref, v) => this._fileBack(ref, v), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder),
         number: (ref) => this._fileNumber(ref), notes: { list: (ref, o) => this._noteList(ref, o), get: (ref, key, o) => this._noteGet(ref, key, o), set: (ref, key, data, o) => this._noteSet(ref, key, data, o), remove: (ref, key, o) => this._noteRemove(ref, key, o) } };
       this.data = { get: (k) => this._dataGet(k), set: (k, v) => this._dataSet(k, v), update: (k, fn) => this._dataUpdate(k, fn) };
-      this.mine = { get: (k, normal) => this._mineGet(k, normal), set: (k, v) => this._mineSet(k, v), remove: (k) => this._mineSet(k, null), keys: () => this._lsKeys(this._owner()), take: (from) => this._mineTake(from), flush: () => this._mineFlush() };
+      this.mine = { get: (k, normal) => this._mineGet(k, normal), set: (k, v, o) => this._mineSet(k, v, o && o.auto ? { auto: true } : null), remove: (k) => this._mineSet(k, null), keys: () => this._lsKeys(this._owner()), take: (from) => this._mineTake(from), flush: () => this._mineFlush() };
       this.here = { get: (k, normal) => this._hereGet(k, normal), set: (k, v) => this._hereSet(k, v) };
       this._lsClaim(this._owner());
     }
@@ -503,6 +503,7 @@
       const a = this.R.account(), was = this.state.account;
       const quiet = this._quiet && !was && a && a.kind === "guest"; // the guest this page's own first save just made
       const other = (a && a.id) !== (was && was.id);
+      if (!a) this._heir = ""; // from now on it is nobody's again
       if (other && was) for (const x of Array.from(this._autos)) { // what is still open goes into the space of the one who was here, never into the new one's
         const m = meta(x.doc);
         if (m.owner === undefined) m.owner = was.id;
@@ -513,7 +514,7 @@
       this._recentId = "";
       this._pulledAt = 0;
       if (other && a && !was && !quiet) this._lsClaim(a.id); // (before anything is waited for: the program may ask at once)
-      if (other && was && was.kind === "guest" && a) { await this._guestGone(was.id); this._lsClaim(a.id); } // what a guest left here is nobody's now: it becomes this person's
+      if (other && was && was.kind === "guest" && a) { this._lsGuestGone(was.id); this._lsClaim(a.id); await this._guestGone(was.id); } // what a guest left here is nobody's now: it becomes this person's
       if (other && a && !quiet) await this._claim(a.id);
       const said = other && !!was && !quiet;
       if (said) { this._set({ account: a, signIn: false, problem: "" }); this._emit("account", a); } // at once: nothing of the one before stays on the screen while the PC answers
@@ -526,11 +527,15 @@
     }
     // What nobody signed in made here belongs to the first person who signs in, from that moment on: also when the next one signs in a
     // second later and the PC has not answered yet. It goes up as a guest's: it never pushes away what the person has there already.
+    // _heir: that first person. What nobody made and what is still on its way into the browser at that moment (a timer, a write that has
+    // just begun) goes to them too, not to whoever is signed in when it arrives.
     _lsClaim(me) {
       if (!me) return;
+      this._heir = me;
+      for (const [id, x] of Array.from(this._mineSoon || [])) if (id.startsWith(SEP)) { clearTimeout(x.timer); this._mineSoon.delete(id); } // (the quick copy has it, and goes along)
       for (const rec of this._lsKept("")) {
         if (this._ls(me, rec.name)) continue; // they have one: _claim puts this one beside it
-        if (this._lsPut(me, rec.name, { v: rec.value, at: rec.at, ver: "", g: 1 })) this._lsDrop("", rec.name);
+        if (this._lsPut(me, rec.name, Object.assign({ v: rec.value, at: rec.at, ver: "", g: 1 }, rec.auto ? { a: 1 } : {}))) this._lsDrop("", rec.name);
       }
     }
     async _claim(me) {
@@ -547,12 +552,14 @@
       for (const rec of await soft(this._dev.kept("docs", this.app, ""), [])) if (!rec.copyOf && !this._docAt(rec.key)) await this._adopt({ rec, data: await soft(this._dev.body(rec.key), "") }, me, null);
     }
     // a guest stores nothing on the PC: what they made waits in this browser, and goes to the person who signs in after them
-    async _guestGone(guest) {
+    _lsGuestGone(guest) {
       for (const here of [false, true]) {
         const pre = this._lsName(guest, "", here), names = [];
         try { for (let i = 0; i < root.localStorage.length; i++) { const k = root.localStorage.key(i); if (k.startsWith(pre)) names.push(k.slice(pre.length)); } } catch (e) {}
         for (const k of names) { const x = this._ls(guest, k, here); if (x && !x.up && !this._ls("", k, here)) this._lsPut("", k, x, here); this._lsDrop(guest, k, here); }
       }
+    }
+    async _guestGone(guest) {
       for (const rec of await soft(this._dev.kept("values", this.app, guest), [])) {
         const key = this._vkey("", rec.name);
         if (rec.note) continue; // (about a file: only who may see it can have it)
@@ -724,6 +731,7 @@
         if (!me) return { kind: "later" };
       }
       if (rec.owner && rec.owner !== me) return { kind: "other", why: W.others }; // the person before: it waits here for them, never in somebody else's space
+      if (!rec.owner && this._heir && this._heir !== me) { await this._adopt(cur, this._heir, doc); return { kind: "other", why: W.others }; } // made by nobody, and somebody signed in before this one
       if (rec.owner !== me) rec = await this._adopt(cur, me, doc);
       if (doc) { rec.version = doc.version || ""; rec.date = doc.date || ""; rec.cloudName = m.cloudName || ""; } // the open document knows what went up last
       const bytes = cur.bytes || (cur.bytes = await toBytes(cur.data));
@@ -841,12 +849,13 @@
     // ---- saving ----
     // _write: into this browser first. Resolves the newest write, { rec, data, bytes, hash, ok } (ok: the browser kept it).
     _write(doc, data) {
-      const m = meta(doc), seq = ++m.seq;
+      const m = meta(doc), seq = ++m.seq, who = this._owner(); // whose it is, is decided now
       return (m.w = m.w.then(async () => {
         if (seq < m.done) return m.cur; // something newer is in already (the page was hidden meanwhile)
         const bytes = await toBytes(data), hash = await hashOf(bytes);
         if (seq < m.done) return m.cur;
-        if (m.owner === undefined) m.owner = this._owner();
+        if (m.owner === undefined) m.owner = who;
+        if (!m.owner && this._heir) m.owner = this._heir;
         const rec = this._rec(doc, m, hash, bytes.byteLength);
         let ok = false;
         try {
@@ -1610,15 +1619,17 @@
     // set: { ok, where }. Whose it is, is decided now, at the call, and it is in this browser before anything is asked of the PC.
     // Nobody signed in: it stays in this browser (a setting never makes a guest) and goes up when someone signs in who has none
     // yet. The cloud off: kept here, sent when it is back.
-    _dataSet(key, value, whose, at) {
+    _dataSet(key, value, whose, at, how) {
       if (!KEY.test(key) || key === "last" || key === "recent") return Promise.resolve({ ok: false, where: "", why: W.badKey });
       const me = whose === undefined ? this._owner() : whose, k = this._vkey(me, key);
-      const rec = { key: k, app: this.app, owner: me, name: key, value: value === undefined ? null : value, version: "", at: at || this._now(), kept: true };
+      const rec = Object.assign({ key: k, app: this.app, owner: me, name: key, value: value === undefined ? null : value, version: "", at: at || this._now(), kept: true }, how || {});
       const first = this._dev.open().then(async () => {
         const old = await soft(this._dev.get("values", k), null);
         if (old && old.at > rec.at && at === undefined) rec.at = this._now(); // (the PC's clock is ahead: this one is the newer all the same)
+        if (rec.auto && old && old.kept && !old.auto) return;
         rec.version = old ? old.version || "" : "";
         await this._dev.put("values", rec);
+        if (!me && this._heir) await this._claim(this._heir);
       }).then(() => true, () => { this._refused(); return false; });
       return this._vjob(key, async () => {
         const here = await first;
@@ -1663,6 +1674,7 @@
         const value = fn(rec ? rec.value : null);
         rec = { key: k, app: this.app, owner: me, name: key, value: value === undefined ? null : value, version: rec ? rec.version : "", at: this._now(), kept: true };
         const here = await this._dev.put("values", rec).then(() => true, () => { this._refused(); return false; });
+        if (!me && this._heir) await this._claim(this._heir);
         this._tell("data", key);
         if (me) { await this._count(); this._later(); }
         return here ? { ok: true, where: "device", value, why: "" } : { ok: false, where: "", value, why: W.notSaved };
@@ -1684,12 +1696,13 @@
         if (alike(theirs, value)) { r = there; break; }
         if (theirs === null) continue;
         was = there.data.modified;
+        if (rec.auto) { value = theirs; r = there; break; } // nobody chose it
         if (join) {
           let both = theirs;
           try { both = join(value, theirs); } catch (e) { console.error("cloud-kit:", e); }
           value = both === undefined ? null : both;
           if (alike(theirs, value)) { r = there; break; }
-        } else if (guest || was > rec.at) { beside = { value, at: rec.at }; value = theirs; r = there; break; }
+        } else if (guest || was > rec.at || (rec.young && typeof theirs === "object")) { beside = { value, at: rec.at }; value = theirs; r = there; break; }
         else beside = { value: theirs, at: was };
       }
       if (!r.ok || !r.data) return this._verdict(r);
@@ -1720,7 +1733,7 @@
     _lsKept(owner) { // what is not on the PC yet, as far as the quick copy knows
       const pre = this._lsName(owner, ""), out = [];
       try { for (let i = 0; i < root.localStorage.length; i++) { const k = root.localStorage.key(i); if (k.startsWith(pre)) out.push(k.slice(pre.length)); } } catch (e) {}
-      return out.map((k) => [k, this._ls(owner, k)]).filter(([k, x]) => KEY.test(k) && x && !x.up).map(([k, x]) => Object.assign({ key: this._vkey(owner, k) + (x.g ? SEP + "guest" : ""), app: this.app, owner, name: k, value: x.v, version: x.ver || "", at: x.at || 1, kept: true }, x.g ? { guest: true } : {}));
+      return out.map((k) => [k, this._ls(owner, k)]).filter(([k, x]) => KEY.test(k) && x && !x.up).map(([k, x]) => Object.assign({ key: this._vkey(owner, k) + (x.g ? SEP + "guest" : ""), app: this.app, owner, name: k, value: x.v, version: x.ver || "", at: x.at || 1, kept: true }, x.g ? { guest: true } : {}, x.a ? { auto: true } : {}, x.y ? { young: true } : {}));
     }
     _lsHeard(e) { // another tab of this browser wrote one
       const pre = this._lsName(this._owner(), "");
@@ -1734,18 +1747,29 @@
       const x = this._ls(this._owner(), key);
       return x && x.v !== null ? x.v : normal === undefined ? null : normal;
     }
-    _mineSet(key, value, at) { // true: it is in this browser. The PC gets it a second after the last change
+    // auto: the program wrote it by itself (random colours at the start): no choice. It is older than anything a person chose, here or on
+    // the PC, and never takes its place. young: a whole object that is set before this browser has ever had the PC's answer for this person
+    // (one tap on a new phone in its first second): what is on the PC knows more, so it stays, and this one is kept beside it.
+    _seenKey(me) { return "ck-seen:" + this.app + ":" + me; }
+    _isYoung(me, value, old) {
+      if (!me || !value || typeof value !== "object") return false;
+      if (old && old.y && !old.up) return true;
+      try { return !root.localStorage.getItem(this._seenKey(me)); } catch (e) { return false; }
+    }
+    _mineSet(key, value, o) { // true: it is in this browser. The PC gets it a second after the last change. o: { at, auto }
       this._mineUsed = true;
       if (!KEY.test(key) || key === "last" || key === "recent") { console.error("cloud-kit: " + W.badKey + " (" + key + ")"); return false; }
-      const me = this._owner(), old = this._ls(me, key), rec = { v: value === undefined ? null : value, at: at || this._now(), ver: old ? old.ver || "" : "" };
-      if (old && alike(old.v, rec.v)) return true;
+      const auto = !!(o && o.auto), me = this._owner(), old = this._ls(me, key), rec = { v: value === undefined ? null : value, at: (o && o.at) || (auto ? 1 : this._now()), ver: old ? old.ver || "" : "" };
+      if (auto && old && !old.a) return true; // somebody chose already
+      if (old && alike(old.v, rec.v) && (auto || !old.a)) return true;
+      if (auto) rec.a = 1; else if (this._isYoung(me, rec.v, old)) rec.y = 1;
       if (JSON.stringify(rec.v).length > MINE_MOST) { console.error(`cloud-kit: mine.set("${key}"): more than ${MINE_MOST / 1000} KB; use cloud.data or a document`); return false; }
       const here = this._lsPut(me, key, rec);
       if (!here) this._refused();
       this._mineSoon = this._mineSoon || new Map();
       const id = me + SEP + key, was = this._mineSoon.get(id);
       if (was) clearTimeout(was.timer);
-      const go = () => { this._mineSoon.delete(id); return this._dataSet(key, rec.v, me, rec.at); };
+      const go = () => { this._mineSoon.delete(id); return this._dataSet(key, rec.v, me, rec.at, { auto: auto || undefined, young: rec.y ? true : undefined }); };
       this._mineSoon.set(id, { go, timer: setTimeout(go, 1000) });
       return here;
     }
@@ -1754,7 +1778,7 @@
       const x = this._ls(me, rec.name), g = rec.owner ? null : this._ls("", rec.name);
       if (!x && !g) return; // (a value of cloud.data: no quick copy)
       if (!x || x.up || x.at <= rec.at) {
-        this._lsPut(me, rec.name, { v: value, at: rec.at, ver: version, up: true });
+        this._lsPut(me, rec.name, Object.assign({ v: value, at: rec.at, ver: version, up: true }, rec.auto && !changed ? { a: 1 } : {}));
         if (changed || !x) this._emit("mine", { key: rec.name, value });
       }
       if (g && g.at <= rec.at) this._lsDrop("", rec.name);
@@ -1766,6 +1790,7 @@
       const r = await this.R.call("files", `app/${this.app}/data?values=1`, { timeout: 30000 });
       if (this._owner() !== me) return;
       if (!r.ok || !r.data || !Array.isArray(r.data.keys)) { if (isLater(r)) this._down(r.why); return; }
+      try { root.localStorage.setItem(this._seenKey(me), "1"); } catch (e) {} // this browser has had the PC's answer for them
       const there = new Set();
       for (const k of r.data.keys) {
         there.add(k.key);
@@ -1805,7 +1830,7 @@
       let done = {}, names = [];
       try { done = JSON.parse(root.localStorage.getItem(book)) || {}; } catch (e) {}
       try { for (let i = 0; i < root.localStorage.length; i++) names.push(root.localStorage.key(i)); } catch (e) { return took; }
-      names = names.filter((n) => !/^(ck:|ck-here:|ck-took:)/.test(n));
+      names = names.filter((n) => !/^(ck:|ck-here:|ck-took:|ck-seen:)/.test(n));
       for (const name of names) {
         let to = typeof from === "function" ? from(name) : Object.prototype.hasOwnProperty.call(from, name) ? from[name] : null;
         if (!to) continue;
@@ -1822,7 +1847,7 @@
         if (to.here) { if (!this._ls(me, to.key, true)) this._hereSet(to.key, value); root.localStorage.removeItem(name); took.push(to.key); continue; }
         const own = this._ls(me, to.key);
         if (own && own.v !== null && !alike(own.v, value)) { this._mineSet(to.key.slice(0, 64 - BEFORE.length) + BEFORE, { value, at: 1 }); }
-        else if (!own && !this._mineSet(to.key, value, 1)) continue; // (at 1: older than anything the person has on the PC)
+        else if (!own && !this._mineSet(to.key, value, { at: 1 })) continue; // (at 1: older than anything the person has on the PC)
         done[name] = { owner: me, key: to.key };
         took.push(to.key);
       }
