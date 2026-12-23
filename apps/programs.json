@@ -176,6 +176,18 @@
    "opens": []
   },
   {
+   "id": "netpulse",
+   "group": "day",
+   "name": "NetPulse",
+   "path": "netpulse/",
+   "short": "How much can this internet carry?",
+   "about": "Downloads at full speed and watches a small signal beside it: how fast is this device's internet, and at what speed does it begin to lose pieces? For walking around with the phone. Works without the PC.",
+   "source": "Projects\\netpulse-web",
+   "folder": "NetPulse",
+   "extensions": [".netpulse"],
+   "opens": []
+  },
+  {
    "id": "model-constellations-2",
    "group": "ai",
    "name": "Model Constellations 2",

@@ -1,6 +1,6 @@
 {
  "_": "The fixed numbers of programs (g) and pages (w), system-review\\IDS.md. Given once, never again: change this file only with ids.py.",
- "programs": {"hyperwave": 1, "reader": 2, "simple-bench": 3, "browser-storage": 4, "plan-cutter": 5, "screen-peek": 6, "file-manager": 7, "apps": 8, "settings": 9, "thaw": 10, "text-editor": 11, "mayhem-lab": 12, "mayhem": 13, "mayhem-keytest": 14, "feel-o-meter": 15, "banding-test": 16, "home-link": 17, "table-reader": 18, "benchmark-review": 19, "model-constellations": 20, "woodhex": 21, "model-constellations-2": 22, "voice-manager": 23, "motherboard-map": 24},
+ "programs": {"hyperwave": 1, "reader": 2, "simple-bench": 3, "browser-storage": 4, "plan-cutter": 5, "screen-peek": 6, "file-manager": 7, "apps": 8, "settings": 9, "thaw": 10, "text-editor": 11, "mayhem-lab": 12, "mayhem": 13, "mayhem-keytest": 14, "feel-o-meter": 15, "banding-test": 16, "home-link": 17, "table-reader": 18, "benchmark-review": 19, "model-constellations": 20, "woodhex": 21, "model-constellations-2": 22, "voice-manager": 23, "motherboard-map": 24, "netpulse": 25},
  "pages": [
   {"n": 1, "app": "apps", "key": "", "name": "Start page", "at": ""},
   {"n": 2, "app": "apps", "key": "menu", "name": "Apps menu", "at": "apps/"},
@@ -220,6 +220,8 @@
   {"n": 216, "app": "motherboard-map", "key": "facts", "name": "Motherboard Map: Facts", "at": "#facts"},
   {"n": 217, "app": "motherboard-map", "key": "panel", "name": "Motherboard Map: Settings panel", "at": ""},
   {"n": 218, "app": "motherboard-map", "key": "grow", "name": "Motherboard Map: the growing tree", "at": "#grow"},
-  {"n": 219, "app": "motherboard-map", "key": "slots", "name": "Motherboard Map: All slots", "at": "#slots"}
+  {"n": 219, "app": "motherboard-map", "key": "slots", "name": "Motherboard Map: All slots", "at": "#slots"},
+  {"n": 220, "app": "netpulse", "key": "", "name": "NetPulse", "at": ""},
+  {"n": 221, "app": "netpulse", "key": "panel", "name": "NetPulse: Settings panel", "at": ""}
  ]
 }
