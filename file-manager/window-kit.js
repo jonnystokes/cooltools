@@ -61,8 +61,19 @@
   const svg = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
   const ICON = { max: svg('<rect x="3" y="3" width="10" height="10" rx="1.5"/>'), restore: svg('<rect x="3" y="5.5" width="7.5" height="7.5" rx="1.3"/><path d="M5.5 5.5V4.3c0-.7.6-1.3 1.3-1.3h4.9c.7 0 1.3.6 1.3 1.3v4.9c0 .7-.6 1.3-1.3 1.3h-1.2"/>'), close: svg('<path d="M4 4l8 8M12 4l-8 8"/>') };
 
-  function load(name) { try { const g = JSON.parse(localStorage.getItem(KEY + name)); return g && typeof g.w === "number" ? g : null; } catch (e) { return null; } }
-  function save(name, g) { try { localStorage.setItem(KEY + name, JSON.stringify(g)); } catch (e) {} }
+  // Where a window stood: for the person who is here, on this device ("wk-win:<name>:<person or nobody>"). A name that has its person
+  // already (the Apps menu's) stays as it is. The place kept for everybody before goes to the first who opens that window.
+  const person = () => { try { return JSON.parse(localStorage.getItem("relay-account")).id || "nobody"; } catch (e) { return "nobody"; } };
+  const place = (name) => { const p = person(); return KEY + (name.endsWith(":" + p) || name.endsWith(":nobody") ? name : name + ":" + p); };
+  const geo = (k) => { try { const g = JSON.parse(localStorage.getItem(k)); return g && typeof g.w === "number" ? g : null; } catch (e) { return null; } };
+  function load(name) {
+    const k = place(name), g = geo(k);
+    if (g || k === KEY + name) return g;
+    const old = geo(KEY + name);
+    if (old) { save(name, old); try { localStorage.removeItem(KEY + name); } catch (e) {} }
+    return old;
+  }
+  function save(name, g) { try { localStorage.setItem(place(name), JSON.stringify(g)); } catch (e) {} }
   function fit(g) {
     const W = innerWidth, H = innerHeight;
     const w = Math.round(Math.min(Math.max(g.w, MIN_W), W - 2 * MARGIN)), h = Math.round(Math.min(Math.max(g.h, MIN_H), H - 2 * MARGIN));

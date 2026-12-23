@@ -11,7 +11,10 @@
      await cloud.save(doc, text);                  // now: into this browser first, then to the cloud
      const auto = cloud.autosave(doc, () => text); // auto.touch() on every change, auto.stop() when it is closed
      await cloud.rename(doc, "Garage");   await cloud.list();
-     await cloud.data.get("settings");    await cloud.data.set("settings", value);    // small things that follow the person
+     cloud.mine.get("speed", 1);   cloud.mine.set("speed", 3);      // small things of this person: at once here, then on the PC and their other devices
+     cloud.here.get("volume", 80); cloud.here.set("volume", 40);   // for this person on this device only
+     await cloud.data.get("settings");    await cloud.data.set("settings", value);    // the same as mine, with an answer when it is on the PC
+     cloud.on("account", () => { ... });          // somebody else is here: clear the screen, show their things
      <cloud-status></cloud-status>                 // the dot and the few words, in the program's bar
      // a program that works on people's own files (the Text editor, the Table reader):
      const [f] = (await cloud.files.open({ anchor: button, accept: [".txt"] })) || [];   // { ref } or { file }
@@ -27,6 +30,9 @@
      "<name> <date> (2)"), a small notice says so, nobody is asked anything.
    - The browser refuses to keep a copy (full, private mode): said once, plainly; saving to the cloud goes on.
    - When the page is hidden or closed, what was not yet saved is handed to the browser at once.
+   - Everything is saved for the person (section 9 of the conventions): whose it is counts when it is made. Somebody else signs in in the
+     middle of work: what is open goes into the space of the one before, nothing of theirs into the new one's; it goes up when they are back.
+   - Of two versions of a small value none is thrown away: put together (joins), or the older one is kept as "<key>.before".
    - No timer runs while the page is hidden. "This program is open" (seen) is said once a minute while it is in view.
    Nothing here throws for a failure it expects: results carry ok and why, and cloud.state says where things stand. */
 (function (root) {
@@ -36,6 +42,8 @@
   const DB = "cloud-kit", SEP = "\n", HIGH = String.fromCharCode(0xffff);
   const SAVE_AFTER = 1500, SAVE_MAX = 8000, SEEN_EVERY = 60000, RETRY = [5000, 10000, 20000, 30000], NOTE_MS = 15000, KEEP_DOCS = 12;
   const KEY = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}$/;
+  const BEFORE = ".before", MINE_MOST = 200000; // <key>.before: the value that lost against a newer one; mine: at most so much in one value
+  const alike = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
 
   // Every word a person reads comes from here, so every program says the same thing.
   const W = {
@@ -48,6 +56,7 @@
     noCopyOff: "This browser cannot keep a copy on this device, and Cloud File Manager is off. Keep this page open.",
     nothing: "There is nothing to save.",
     badKey: "That name cannot be used for a setting.",
+    others: "This belongs to the person who was here before. It is saved on this device for them.",
     clash: (n) => `“${n}” was changed on another device too. Both versions are kept.`,
     clashTab: (n) => `“${n}” was changed in another tab too. Both versions are kept.`,
     taken: (n) => `There is already a document named “${n}”.`,
@@ -313,7 +322,8 @@
       this.fileManager = o.fileManager || "../file-manager/";
       this.accountPage = o.accountPage || "../settings/account.html";
       this.saveAfter = o.saveAfter || SAVE_AFTER;
-      this._subs = { state: new Set(), notice: new Set(), account: new Set(), data: new Set() };
+      this._subs = { state: new Set(), notice: new Set(), account: new Set(), data: new Set(), mine: new Set() };
+      this._joins = o.joins || {}; // key (or "best.*") -> (this one, the other one) => both together
       this._dev = makeDevice();
       this._q = Promise.resolve(); // one cloud write at a time
       this._autos = new Set();
@@ -330,11 +340,14 @@
         versions: (ref) => this._fileVersions(ref), version: (v, o) => this._fileLoad(v, Object.assign({}, o, { version: true })), bringBack: (ref, v) => this._fileBack(ref, v), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder),
         number: (ref) => this._fileNumber(ref), notes: { list: (ref, o) => this._noteList(ref, o), get: (ref, key, o) => this._noteGet(ref, key, o), set: (ref, key, data, o) => this._noteSet(ref, key, data, o), remove: (ref, key, o) => this._noteRemove(ref, key, o) } };
       this.data = { get: (k) => this._dataGet(k), set: (k, v) => this._dataSet(k, v), update: (k, fn) => this._dataUpdate(k, fn) };
+      this.mine = { get: (k, normal) => this._mineGet(k, normal), set: (k, v) => this._mineSet(k, v), remove: (k) => this._mineSet(k, null), keys: () => this._lsKeys(this._owner()), take: (from) => this._mineTake(from), flush: () => this._mineFlush() };
+      this.here = { get: (k, normal) => this._hereGet(k, normal), set: (k, v) => this._hereSet(k, v) };
     }
 
     // ---- state and events ----
     on(what, fn) {
       const set = this._subs[what];
+      if (what === "mine") this._mineUsed = true;
       if (!set || typeof fn !== "function") return () => {};
       set.add(fn);
       return () => set.delete(fn);
@@ -384,6 +397,7 @@
           await this._check();
           await this._sync();
           await this._learn();
+          await this._minePull();
           this._tick(true);
         } catch (e) { console.error("cloud-kit:", e); }
         if (this.state.cloud === "checking") this._set({ cloud: "off" });
@@ -397,6 +411,7 @@
         [root, "pagehide", () => this._hidden()],
         [root, "pageshow", (e) => { if (e.persisted) this._tick(); }],
         [root, "online", () => this._recheck()],
+        [root, "storage", (e) => this._lsHeard(e)],
       ];
       for (const [t, n, f] of this._handlers) t.addEventListener(n, f);
       this._offAccount = this.R.on("account", () => { this._account().catch((e) => console.error("cloud-kit:", e)); });
@@ -406,6 +421,7 @@
     async stop() {
       this._stopped = true;
       for (const a of Array.from(this._autos)) await a.stop();
+      await this._mineFlush();
       for (const [t, n, f] of this._handlers || []) t.removeEventListener(n, f);
       if (this._offAccount) this._offAccount();
       clearInterval(this._seenTimer); clearTimeout(this._retryTimer); clearTimeout(this._noteTimer);
@@ -451,7 +467,7 @@
         this._retryTimer = 0;
         try {
           if (!this._reach) await this._check();
-          if (this._reach) await this._sync();
+          if (this._reach) { await this._sync(); await this._minePull(); }
         } catch (e) { console.error("cloud-kit:", e); }
         this._checking = null;
         this._later();
@@ -465,7 +481,7 @@
       if (Date.now() - (this._seenAt || 0) >= SEEN_EVERY) this._seen();
       if (this.state.notice && !this._noteTimer) this._noteTimer = setTimeout(() => { this._noteTimer = 0; this._set({ notice: "" }); }, NOTE_MS);
       if (first) this._later(); // start() has just looked
-      else if (!this._reach || this.state.kept) this._recheck();
+      else if (!this._reach || this.state.kept || (this._mineUsed && Date.now() - (this._pulledAt || 0) > 60000)) this._recheck();
     }
     _seen() {
       this._seenAt = Date.now();
@@ -479,18 +495,51 @@
       clearInterval(this._seenTimer); clearTimeout(this._retryTimer); clearTimeout(this._noteTimer);
       this._seenTimer = this._retryTimer = this._noteTimer = 0;
       for (const a of this._autos) a._hide();
+      this._mineFlush();
     }
     async _account() { // signed in, out, or another person (this tab or another)
       const a = this.R.account(), was = this.state.account;
       const quiet = this._quiet && !was && a && a.kind === "guest"; // the guest this page's own first save just made
+      const other = (a && a.id) !== (was && was.id);
+      if (other && was) for (const x of Array.from(this._autos)) { // what is still open goes into the space of the one who was here, never into the new one's
+        const m = meta(x.doc);
+        if (m.owner === undefined) m.owner = was.id;
+        x._hide();
+      }
       this._docsCache = null;
       this._lastSaid = "";
       this._recentId = "";
+      this._pulledAt = 0;
+      if (other && was && was.kind === "guest" && a) await this._guestGone(was.id); // what a guest left here is nobody's now: it becomes this person's
+      const said = other && !!was && !quiet;
+      if (said) { this._set({ account: a, signIn: false, problem: "" }); this._emit("account", a); } // at once: nothing of the one before stays on the screen while the PC answers
       if (this._reach) await this.R.me();
       this._set({ account: this.R.account(), signIn: false, problem: "" });
       await this._sync();
       await this._learn();
-      if ((a && a.id) !== (was && was.id) && !quiet) this._emit("account", this.R.account());
+      if (other && !said && !quiet) this._emit("account", this.R.account()); // (nobody was here: first their work becomes this person's)
+      await this._minePull();
+    }
+    // a guest stores nothing on the PC: what they made waits in this browser, and goes to the person who signs in after them
+    async _guestGone(guest) {
+      for (const here of [false, true]) {
+        const pre = this._lsName(guest, "", here), names = [];
+        try { for (let i = 0; i < root.localStorage.length; i++) { const k = root.localStorage.key(i); if (k.startsWith(pre)) names.push(k.slice(pre.length)); } } catch (e) {}
+        for (const k of names) { const x = this._ls(guest, k, here); if (x && !x.up && !this._ls("", k, here)) this._lsPut("", k, x, here); this._lsDrop(guest, k, here); }
+      }
+      for (const rec of await soft(this._dev.kept("values", this.app, guest), [])) {
+        const key = this._vkey("", rec.name);
+        if (rec.note) continue; // (about a file: only who may see it can have it)
+        if (!(await soft(this._dev.get("values", key), null))) await soft(this._dev.put("values", Object.assign({}, rec, { key, owner: "", version: "" })));
+        await soft(this._dev.remove("values", rec.key));
+      }
+      for (const rec of await soft(this._dev.kept("docs", this.app, guest), [])) {
+        if (rec.copyOf) continue;
+        const names = new Set((await soft(this._dev.docs(this.app, ""), [])).map((x) => lower(x.name))), name = unique(rec.name, names), key = this._key("", name);
+        const moved = await soft(this._dev.move(rec.key, (x) => Object.assign(x, { owner: "", name, key, cloudName: "", version: "", date: "", id: "" })), null);
+        const d = this._docAt(rec.key);
+        if (d && moved) { const m = meta(d); m.owner = ""; m.cloudName = ""; d.name = name; d.version = d.date = d.id = ""; if (m.cur) m.cur.rec = moved; m.rev = moved.rev; this._remember(d); }
+      }
     }
     _heard(m) { // another tab of this browser changed what is kept here
       if (!m || m.app !== this.app) return;
@@ -557,14 +606,15 @@
         const me = this._owner();
         for (const o of me ? [me, ""] : [""]) {
           for (const rec of await soft(this._dev.kept("docs", this.app, o), [])) {
-            if (!this._reach) return;
+            if (!this._reach || this._owner() !== me) return;
             const d = rec.copyOf ? null : this._docAt(rec.key);
             if (d && meta(d).rev === rec.rev) note(await this._push(d)); // this page's own content
             else note(await this._pushKept(rec)); // kept by an earlier visit, or by another tab that has gone
           }
         }
         if (!me) return;
-        for (const o of [me, ""]) for (const rec of await soft(this._dev.kept("values", this.app, o), [])) { if (!this._reach) return; note(await this._pushValue(rec, me)); }
+        for (const o of [me, ""]) for (const rec of await soft(this._dev.kept("values", this.app, o), [])) { if (!this._reach || this._owner() !== me) return; note(await (rec.note ? this._pushNote(rec) : this._pushValue(rec, me))); }
+        for (const o of [me, ""]) for (const rec of this._lsKept(o)) { if (!this._reach || this._owner() !== me) return; note(await this._pushValue(rec, me)); } // (written as the page closed: only the quick copy has it)
         await this._pushLast(me);
       };
       const locks = root.navigator && root.navigator.locks;
@@ -647,12 +697,14 @@
         me = this._owner();
         if (!me) return { kind: "later" };
       }
+      if (rec.owner && rec.owner !== me) return { kind: "other", why: W.others }; // the person before: it waits here for them, never in somebody else's space
       if (rec.owner !== me) rec = await this._adopt(cur, me, doc);
       if (doc) { rec.version = doc.version || ""; rec.date = doc.date || ""; rec.cloudName = m.cloudName || ""; } // the open document knows what went up last
       const bytes = cur.bytes || (cur.bytes = await toBytes(cur.data));
       const hash = cur.hash || (cur.hash = await hashOf(bytes));
       let clashed = false;
       for (let round = 0; round < 6; round++) {
+        if (this._owner() !== me) return { kind: "other", why: W.others }; // somebody else signed in on the way
         if (!rec.cloudName) { // new in the cloud: its name must be free there
           const docs = await this._docs(3000);
           if (!docs) return this._verdict(this._failed);
@@ -667,6 +719,7 @@
         }
         const date = rec.date > today() ? rec.date : today(); // never an earlier day than the file it came from
         if (rec.cloudName && hash && hash === rec.version) return this._settled(cur, doc, {}, clashed); // the cloud has exactly this
+        if (this._owner() !== me) return { kind: "other", why: W.others };
         const r = await this._putDoc(rec.name, date, bytes, "&base=" + q(rec.version), cur.keepalive);
         if (r.ok && r.data && r.data.version) return this._settled(cur, doc, r.data, clashed);
         if (r.status === 409 && r.kind === "clash") {
@@ -714,17 +767,16 @@
       this._known.add(lower(rec.name));
       this._docsCache = null;
       if (rec.id && rec.id !== this._recentId) { this._recentId = rec.id; this.R.call("files", `app/${this.app}/recent`, { method: "POST", json: { id: rec.id, name: rec.name }, timeout: 15000 }); }
-      this._last(rec.name);
+      this._last(rec.name, rec.owner);
       this._trim(rec.owner);
       this._tell("docs");
       return { kind: "saved" };
     }
-    // nobody's document becomes this person's (it moves); another person's becomes a new one of this person's
+    // nobody's document becomes this person's (it moves)
     async _adopt(cur, me, doc) {
       const old = cur.rec, names = new Set((await soft(this._dev.docs(this.app, me), [])).map((r) => lower(r.name)));
       const change = (r) => Object.assign(r, { owner: me, name: unique(r.name, names), cloudName: "", version: "", date: "", id: "", kept: true, key: this._key(me, unique(r.name, names)) });
-      let rec = old.owner ? null : await soft(this._dev.move(old.key, change), null);
-      if (!rec) { rec = keptIn(change(Object.assign({}, old))); if (old.owner) await soft(this._dev.putDoc(rec, typeof cur.data === "string" ? cur.data : cur.bytes || (cur.bytes = await toBytes(cur.data)), rec.rev), null); }
+      const rec = (await soft(this._dev.move(old.key, change), null)) || keptIn(change(Object.assign({}, old)));
       cur.rec = rec;
       if (doc) { const m = meta(doc); m.owner = me; m.cloudName = ""; m.rev = rec.rev; doc.name = rec.name; doc.version = ""; doc.date = ""; doc.id = ""; this._remember(doc); }
       return rec;
@@ -744,13 +796,13 @@
       this._notice(W.savedAs(was, name));
       return old;
     }
-    async _last(name) { // this is what was open last: said here, and to the cloud
-      const me = this._owner(), said = me + SEP + lower(name);
+    async _last(name, whose) { // this is what was open last (whose: the document's person): said here, and to the cloud
+      const me = whose === undefined ? this._owner() : whose || "", said = me + SEP + lower(name);
       if (this._lastSaid === said && (this._lastSent || !me || !this._reach)) return;
       this._lastSaid = said; this._lastSent = false;
       const mark = { key: this._key(me, "") + "last", name, at: Date.now(), sent: false };
       await soft(this._dev.put("marks", mark));
-      if (!me || !this._reach) return;
+      if (!me || !this._reach || me !== this._owner()) return;
       const r = await this.R.call("files", `app/${this.app}/last`, { method: "PUT", json: { name, at: mark.at }, timeout: 15000 });
       if (r.ok) { this._lastSent = mark.sent = true; await soft(this._dev.put("marks", mark)); }
     }
@@ -812,7 +864,7 @@
       await this.start();
       const r = this._reach ? await this._push(doc) : { kind: "later" };
       const up = r.kind === "saved" || r.kind === "same";
-      if (!up && w.ok) { this._persist(); this._last(doc.name); } // (only on this device so far: opened again after a reload all the same)
+      if (!up && w.ok) { this._persist(); this._last(doc.name, meta(doc).owner); } // (only on this device so far: opened again after a reload all the same)
       if (!up && !w.ok) { this._set({ unsaved: true }); this._refused(); } // neither the cloud nor this browser has it
       await this._count();
       if (!up) this._later();
@@ -846,7 +898,7 @@
           const m = meta(doc);
           if (m.owner === undefined) m.owner = kit._owner();
           const rec = kit._rec(doc, m, "", 0);
-          if (kit._dev.putNow(rec, data)) { m.rev = rec.rev; m.done = ++m.seq; m.cur = { rec, data, ok: true, keepalive: true }; kit._remember(doc); kit._last(doc.name); }
+          if (kit._dev.putNow(rec, data)) { m.rev = rec.rev; m.done = ++m.seq; m.cur = { rec, data, ok: true, keepalive: true }; kit._remember(doc); kit._last(doc.name, m.owner); }
           kit.save(doc, data);
         },
       };
@@ -895,7 +947,7 @@
         this._recent(id, to);
         this._known.delete(lower(from));
         this._lastSaid = "";
-        if (m.cur || m.cloudName) this._last(to);
+        if (m.cur || m.cloudName) this._last(to, m.owner);
         this._tell("docs");
         await this._count();
         if (pending) this._later();
@@ -928,12 +980,12 @@
       m.owner = rec.owner; m.cloudName = rec.cloudName || ""; m.rev = rec.rev;
       m.cur = { rec, data: body, hash: rec.hash || "", ok: true };
       this._remember(doc);
-      this._last(doc.name);
+      this._last(doc.name, rec.owner);
       return doc;
     }
     async _keepCopy(doc, body, o) { // the silent copy of a document just read from the cloud
       const m = meta(doc);
-      m.owner = this._owner(); m.cloudName = doc.name;
+      m.owner = o.owner === undefined ? this._owner() : o.owner; m.cloudName = doc.name;
       const rec = this._rec(doc, m, o.hash || doc.version, body.byteLength || body.length || 0);
       rec.kept = false; keptIn(rec);
       try { await this._dev.putDoc(rec, body, ""); this._set({ device: true }); } catch (e) { this._refused(); }
@@ -947,7 +999,9 @@
       if (badName(n)) n = W.untitled;
       n = unique(n, this._known);
       this._known.add(lower(n));
-      return this._doc(n, this.binary ? new ArrayBuffer(0) : "", { source: "new" });
+      const doc = this._doc(n, this.binary ? new ArrayBuffer(0) : "", { source: "new" }), me = this._owner();
+      if (me) meta(doc).owner = me; // theirs from the first letter on, also when somebody else signs in before the first save
+      return doc;
     }
     // openLast: what this person had open last: the cloud's word, or this browser's when the cloud is off. Or null.
     async openLast() {
@@ -962,6 +1016,7 @@
           await soft(this._dev.put("marks", mark));
         } else if (!r.ok && isLater(r)) this._down(r.why);
       }
+      if (this._owner() !== me) return this.openLast(); // somebody else signed in meanwhile: theirs
       if (!mark || !mark.name) return null;
       this._lastSaid = me + SEP + lower(mark.name); this._lastSent = !!mark.sent;
       return this.openDoc(mark.name);
@@ -973,14 +1028,16 @@
       const here = this._docAt(key);
       if (here) return here; // already open in this page
       const got = await soft(this._dev.getDoc(key), null);
+      if (this._owner() !== me) return null;
       if (got && got.rec.kept) { this._recheck(); return this._fromRec(got); } // newer here than in the cloud: it goes up by itself
       if (me && this._reach && this.ext) {
         const g = await this._getDoc(name, "", got ? got.rec.version : "");
+        if (this._owner() !== me) return null; // never one person's document to the next one
         if (g.ok && g.same) return this._fromRec(got); // the browser's copy is what the cloud has
         if (g.ok) {
           const real = this._docName(g.file); // its name as the cloud writes it
           const doc = this._doc(lower(real) === lower(name) ? real : got ? got.rec.name : name, this._asData(g.bytes), { date: g.date, version: g.version, source: "cloud", id: g.id });
-          await this._keepCopy(doc, this.binary ? g.bytes : doc.data, { hash: g.version });
+          await this._keepCopy(doc, this.binary ? g.bytes : doc.data, { hash: g.version, owner: me });
           this._last(doc.name);
           return doc;
         }
@@ -1029,7 +1086,7 @@
         if (here && here.version === version) return here;
         const doc = this._doc(mine.name, this._asData(bytes), { date: mine.date, version, source: "cloud", id });
         doc.file = file;
-        await this._keepCopy(doc, this.binary ? bytes : doc.data, { hash: version });
+        await this._keepCopy(doc, this.binary ? bytes : doc.data, { hash: version, owner: me });
         this._last(doc.name);
         return doc;
       }
@@ -1369,6 +1426,12 @@
     async _noteGet(ref, key, o) { // { ok, data: ArrayBuffer } or, with o.json, { ok, value }; none yet: ok with null
       await this.start();
       let res, body;
+      const kept = await this._noteKept(this._notePath(ref, key, o)); // not on the PC yet: this one is the newest
+      if (kept) {
+        body = await new Response(kept.value).arrayBuffer();
+        if (!o || !o.json) return { ok: true, data: body };
+        try { return { ok: true, value: JSON.parse(dec.decode(body)) }; } catch (e) { return { ok: true, value: null }; }
+      }
       try { res = await this.R.fetch("files", this._notePath(ref, key, o), { cache: "no-store", timeout: 30000 }); body = await res.arrayBuffer(); }
       catch (e) { this._down(""); return { ok: false, kind: "off", why: W.off }; }
       if (!res.ok) {
@@ -1380,13 +1443,30 @@
       try { return { ok: true, value: JSON.parse(dec.decode(body)) }; } catch (e) { return { ok: true, value: null }; }
     }
     async _noteSet(ref, key, data, o) { // data: text, bytes, a Blob; anything else is kept as JSON. Up to 8 MB
+      const me = this._owner(), path = this._notePath(ref, key, o), body = new Blob([savable(data) ? data : JSON.stringify(data)]);
+      // in this browser first, for this person: with the PC away it waits here and goes up by itself
+      const rec = { key: this._vkey(me, "\u{1}" + path), app: this.app, owner: me, name: "\u{1}" + path, note: path, value: body, at: this._now(), kept: true };
+      const here = me ? await this._dev.open().then(() => this._dev.put("values", rec)).then(() => true, () => false) : false;
       await this.start();
-      const r = await this.R.call("files", this._notePath(ref, key, o), { method: "PUT", body: new Blob([savable(data) ? data : JSON.stringify(data)]), timeout: 60000 });
-      return r.ok ? { ok: true, num: r.data.num, size: r.data.size } : this._fileFail(r);
+      if (me && this._owner() !== me) return here ? { ok: true, where: "device", num: "", size: body.size, why: W.others } : { ok: false, kind: "off", why: W.off };
+      const r = await this._pushNote(rec);
+      if (r.kind === "saved") return { ok: true, where: "cloud", num: r.data.num, size: r.data.size };
+      if (r.kind === "later" && here) { await this._count(); this._later(); return { ok: true, where: "device", num: "", size: body.size, why: W.off }; }
+      return r.fail;
     }
+    async _pushNote(rec) { // up it goes; the PC refuses it (the file is gone, no right): it does not wait for ever
+      const r = await this.R.call("files", rec.note, { method: "PUT", body: rec.value, timeout: 60000 });
+      const later = !r.ok && isLater(r), gone = async () => { const now = await soft(this._dev.get("values", rec.key), null); if (now && now.at === rec.at) await soft(this._dev.remove("values", rec.key)); };
+      if (later) { this._down(r.why); return { kind: "later", why: r.why || "", fail: this._fileFail(r) }; }
+      await gone();
+      return r.ok ? { kind: "saved", data: r.data || {} } : { kind: "refused", why: r.why || "", fail: this._fileFail(r) };
+    }
+    _noteKept(path) { return soft(this._dev.get("values", this._vkey(this._owner(), "\u{1}" + path)), null); }
     async _noteRemove(ref, key, o) {
       await this.start();
-      const r = await this.R.call("files", this._notePath(ref, key, o), { method: "DELETE", timeout: 15000 });
+      const path = this._notePath(ref, key, o);
+      await soft(this._dev.remove("values", this._vkey(this._owner(), "\u{1}" + path)));
+      const r = await this.R.call("files", path, { method: "DELETE", timeout: 15000 });
       return r.ok ? { ok: true } : this._fileFail(r);
     }
     // _upload: the bytes into the folder `to` as `name`: in one request up to 16 MB, else 8 MB at a time. A connection that
@@ -1469,6 +1549,7 @@
       job.then(() => { if (this._vjobs.get(key) === job) this._vjobs.delete(key); });
       return job;
     }
+    _now() { return (this._at = Math.max(Date.now(), (this._at || 0) + 0.01)); } // never twice the same: two writes in one millisecond keep their order
     // get: the value, or null. The cloud's when it answers; this browser's when it is off or holds a newer one.
     async _dataGet(key) {
       await this.start();
@@ -1478,6 +1559,7 @@
       if (rec && rec.kept) return rec.value;
       if (me && this._reach) {
         const r = await this.R.call("files", `app/${this.app}/data/${q(key)}`, { timeout: 15000 });
+        if (this._owner() !== me) return null; // somebody else is here by now: it was not for them
         if (r.ok && r.data) {
           const value = r.data.value === undefined ? null : r.data.value;
           await soft(this._dev.put("values", { key: k, app: this.app, owner: me, name: key, value, version: r.data.version || "", at: r.data.modified || 0, kept: false }));
@@ -1487,28 +1569,33 @@
       }
       return rec ? rec.value : null;
     }
-    // set: { ok, where }. Nobody signed in: it stays in this browser (a setting never makes a guest) and goes up
-    // when someone signs in who has none yet. The cloud off: kept here, sent when it is back.
-    _dataSet(key, value) {
+    // set: { ok, where }. Whose it is, is decided now, at the call, and it is in this browser before anything is asked of the PC.
+    // Nobody signed in: it stays in this browser (a setting never makes a guest) and goes up when someone signs in who has none
+    // yet. The cloud off: kept here, sent when it is back.
+    _dataSet(key, value, whose, at) {
       if (!KEY.test(key) || key === "last" || key === "recent") return Promise.resolve({ ok: false, where: "", why: W.badKey });
-      if (value === undefined) value = null;
+      const me = whose === undefined ? this._owner() : whose, k = this._vkey(me, key);
+      const rec = { key: k, app: this.app, owner: me, name: key, value: value === undefined ? null : value, version: "", at: at || this._now(), kept: true };
+      const first = this._dev.open().then(async () => {
+        const old = await soft(this._dev.get("values", k), null);
+        if (old && old.at > rec.at && at === undefined) rec.at = this._now(); // (the PC's clock is ahead: this one is the newer all the same)
+        rec.version = old ? old.version || "" : "";
+        await this._dev.put("values", rec);
+      }).then(() => true, () => { this._refused(); return false; });
       return this._vjob(key, async () => {
+        const here = await first;
         await this.start();
-        const me = this._owner(), k = this._vkey(me, key), old = await soft(this._dev.get("values", k), null);
-        const rec = { key: k, app: this.app, owner: me, name: key, value, version: old ? old.version : "", at: Date.now(), kept: true };
-        const here = await this._dev.put("values", rec).then(() => true, () => { this._refused(); return false; });
+        const now = await soft(this._dev.get("values", k), null);
+        if (now && now.kept && now.at > rec.at) return { ok: true, where: "device", why: "" }; // a newer one follows: that one goes up
+        if (now && now.at === rec.at) rec.version = now.version || rec.version;
         let why = "";
-        if (me && this._reach) {
-          const r = await this.R.call("files", `app/${this.app}/data/${q(key)}`, { method: "PUT", json: value, timeout: 20000 });
-          if (r.ok && r.data) {
-            Object.assign(rec, { version: r.data.version || "", kept: false });
-            await soft(this._dev.put("values", rec));
-            this._tell("data", key);
-            return { ok: true, where: "cloud", why: "" };
-          }
-          why = this._verdict(r).why;
-        }
-        this._tell("data", key);
+        if (me && this._reach && this._owner() === me) {
+          if (now && !now.kept) rec.version = now.version || ""; // (the one before went up meanwhile)
+          const r = await this._pushValue(rec, me);
+          this._tell("data", key);
+          if (r.kind === "saved") return { ok: true, where: "cloud", why: "" };
+          why = r.why || "";
+        } else this._tell("data", key);
         if (me) { await this._count(); this._later(); }
         return here ? { ok: true, where: "device", why } : { ok: false, where: "", why: why || this.state.why || W.notSaved };
       });
@@ -1516,17 +1603,17 @@
     // update: read, change, write, as one step: fn(old) gives the new value. Another device wrote in between: again.
     _dataUpdate(key, fn) {
       if (!KEY.test(key)) return Promise.resolve({ ok: false, where: "", why: W.badKey });
+      const me = this._owner(), k = this._vkey(me, key);
       return this._vjob(key, async () => {
         await this.start();
-        const me = this._owner(), k = this._vkey(me, key);
         let rec = await soft(this._dev.get("values", k), null);
-        if (me && this._reach && !(rec && rec.kept)) {
+        if (me && this._reach && this._owner() === me && !(rec && rec.kept)) {
           let r = await this.R.call("files", `app/${this.app}/data/${q(key)}`, { timeout: 15000 });
-          for (let i = 0; i < 5 && r.ok && r.data; i++) {
+          for (let i = 0; i < 5 && r.ok && r.data && this._owner() === me; i++) {
             const value = fn(r.data.value === undefined ? null : r.data.value), version = r.data.version || "";
             const p = await this.R.call("files", `app/${this.app}/data/${q(key)}?base=${q(version)}`, { method: "PUT", json: value === undefined ? null : value, timeout: 20000 });
             if (p.ok && p.data) {
-              await soft(this._dev.put("values", { key: k, app: this.app, owner: me, name: key, value, version: p.data.version || "", at: Date.now(), kept: false }));
+              await soft(this._dev.put("values", { key: k, app: this.app, owner: me, name: key, value, version: p.data.version || "", at: this._now(), kept: false }));
               this._tell("data", key);
               return { ok: true, where: "cloud", value, why: "" };
             }
@@ -1536,38 +1623,173 @@
           if (!r.ok && isLater(r)) this._down(r.why);
         }
         const value = fn(rec ? rec.value : null);
-        rec = { key: k, app: this.app, owner: me, name: key, value: value === undefined ? null : value, version: rec ? rec.version : "", at: Date.now(), kept: true };
+        rec = { key: k, app: this.app, owner: me, name: key, value: value === undefined ? null : value, version: rec ? rec.version : "", at: this._now(), kept: true };
         const here = await this._dev.put("values", rec).then(() => true, () => { this._refused(); return false; });
         this._tell("data", key);
         if (me) { await this._count(); this._later(); }
         return here ? { ok: true, where: "device", value, why: "" } : { ok: false, where: "", value, why: W.notSaved };
       });
     }
-    // a value kept here goes up. The cloud's was changed after this one was set: the cloud's is the newer, it stays.
+    // _pushValue: a value goes up, into the space of `me`. Somebody (another device, or this person before they signed in here) has
+    // another one there: put together when the program said how (joins), else the newest one stands and the other is kept beside it as
+    // "<key>.before" ({ value, at }). A guest's never pushes away what the person has. Nothing is thrown away.
     async _pushValue(rec, me) {
-      const path = `app/${this.app}/data/${q(rec.name)}`, mine = this._vkey(me, rec.name);
-      if (!rec.owner) { // set while nobody was signed in: it becomes this person's, unless they have one already
-        const r = await this.R.call("files", path + "?base=", { method: "PUT", json: rec.value, timeout: 20000 });
-        if (!r.ok && r.status !== 409) return this._verdict(r);
-        const has = await soft(this._dev.get("values", mine), null);
-        if (r.ok && r.data && !has) await soft(this._dev.put("values", Object.assign({}, rec, { key: mine, owner: me, version: r.data.version || "", kept: false })));
-        await soft(this._dev.remove("values", rec.key));
-        this._emit("data", rec.name);
-        return { kind: "saved" };
-      }
-      let r = await this.R.call("files", `${path}?base=${q(rec.version || "")}`, { method: "PUT", json: rec.value, timeout: 20000 });
-      if (!r.ok && r.status === 409 && r.data) {
-        if ((r.data.modified || 0) > rec.at) {
-          await soft(this._dev.put("values", Object.assign({}, rec, { value: r.data.value === undefined ? null : r.data.value, version: r.data.version || "", at: r.data.modified, kept: false })));
-          this._emit("data", rec.name);
-          return { kind: "saved" };
-        }
-        r = await this.R.call("files", path, { method: "PUT", json: rec.value, timeout: 20000 });
+      const path = `app/${this.app}/data/${q(rec.name)}`, mine = this._vkey(me, rec.name), guest = !rec.owner;
+      const join = this._joins[rec.name] || this._joins[Object.keys(this._joins).find((k) => k.endsWith("*") && rec.name.startsWith(k.slice(0, -1)))];
+      let value = rec.value, base = guest ? "" : rec.version || "", beside = null, r = null, was = 0;
+      for (let i = 0; i < 6; i++) {
+        if (this._owner() !== me) return { kind: "other", why: W.others };
+        r = await this.R.call("files", `${path}?base=${q(base)}`, { method: "PUT", json: value, timeout: 20000 });
+        if (r.ok || r.status !== 409 || !r.data) break;
+        const theirs = r.data.value === undefined ? null : r.data.value, there = { ok: true, data: { version: r.data.version || "", modified: r.data.modified || 0 } };
+        base = there.data.version;
+        if (alike(theirs, value)) { r = there; break; }
+        if (theirs === null) continue;
+        was = there.data.modified;
+        if (join) {
+          let both = theirs;
+          try { both = join(value, theirs); } catch (e) { console.error("cloud-kit:", e); }
+          value = both === undefined ? null : both;
+          if (alike(theirs, value)) { r = there; break; }
+        } else if (guest || was > rec.at) { beside = { value, at: rec.at }; value = theirs; r = there; break; }
+        else beside = { value: theirs, at: was };
       }
       if (!r.ok || !r.data) return this._verdict(r);
-      const now = await soft(this._dev.get("values", rec.key), null);
-      if (now && now.at === rec.at) await soft(this._dev.put("values", Object.assign({}, rec, { version: r.data.version || "", kept: false })));
-      return { kind: "saved" };
+      if (beside && beside.value !== null && !rec.name.endsWith(BEFORE) && this._owner() === me) {
+        const b = await this.R.call("files", `app/${this.app}/data/${q(rec.name.slice(0, 64 - BEFORE.length) + BEFORE)}`, { method: "PUT", json: beside, timeout: 20000 });
+        if (!b.ok && isLater(b)) return this._verdict(b); // (it stays kept here until the other one is safe too)
+      }
+      const version = r.data.version || "", now = await soft(this._dev.get("values", mine), null), changed = !alike(value, rec.value);
+      if (!now || !now.kept || now.at === rec.at || (guest && now.at <= rec.at)) await soft(this._dev.put("values", { key: mine, app: this.app, owner: me, name: rec.name, value, version, at: changed ? r.data.modified || rec.at : rec.at, kept: false }));
+      if (guest) { const g = await soft(this._dev.get("values", rec.key), null); if (g && g.at <= rec.at) await soft(this._dev.remove("values", rec.key)); }
+      this._mineUp(rec, me, value, version, changed);
+      if (guest || changed) this._emit("data", rec.name);
+      return { kind: "saved", value };
+    }
+
+    // ---- mine and here: small values at once (localStorage), for the person who is here ----
+    // mine: at once in this browser, then on the PC like data, by itself. here: for this person on this device only (volume, size).
+    // What nobody signed in chose becomes the person's who signs in, when they have none yet.
+    _lsName(owner, key, here) { return (here ? "ck-here:" : "ck:") + this.app + ":" + (owner || "nobody") + ":" + key; }
+    _ls(owner, key, here) { try { const v = JSON.parse(root.localStorage.getItem(this._lsName(owner, key, here))); return v && typeof v === "object" && "v" in v ? v : null; } catch (e) { return null; } }
+    _lsPut(owner, key, rec, here) { try { root.localStorage.setItem(this._lsName(owner, key, here), JSON.stringify(rec)); return true; } catch (e) { return false; } }
+    _lsDrop(owner, key, here) { try { root.localStorage.removeItem(this._lsName(owner, key, here)); } catch (e) {} }
+    _lsKeys(owner) {
+      const pre = this._lsName(owner, ""), out = [];
+      try { for (let i = 0; i < root.localStorage.length; i++) { const k = root.localStorage.key(i); if (k.startsWith(pre)) out.push(k.slice(pre.length)); } } catch (e) {}
+      return out.filter((k) => KEY.test(k) && (this._ls(owner, k) || { v: null }).v !== null);
+    }
+    _lsKept(owner) { // what is not on the PC yet, as far as the quick copy knows
+      const pre = this._lsName(owner, ""), out = [];
+      try { for (let i = 0; i < root.localStorage.length; i++) { const k = root.localStorage.key(i); if (k.startsWith(pre)) out.push(k.slice(pre.length)); } } catch (e) {}
+      return out.map((k) => [k, this._ls(owner, k)]).filter(([k, x]) => KEY.test(k) && x && !x.up).map(([k, x]) => ({ key: this._vkey(owner, k), app: this.app, owner, name: k, value: x.v, version: x.ver || "", at: x.at || 1, kept: true }));
+    }
+    _lsHeard(e) { // another tab of this browser wrote one
+      const pre = this._lsName(this._owner(), "");
+      if (!e.key || !e.key.startsWith(pre)) return;
+      const key = e.key.slice(pre.length), was = this._parse(e.oldValue), now = this._parse(e.newValue);
+      if (!alike(was, now)) this._emit("mine", { key, value: now });
+    }
+    _parse(s) { try { const x = JSON.parse(s); return x && x.v !== undefined ? x.v : null; } catch (e) { return null; } }
+    _mineGet(key, normal) {
+      this._mineUsed = true;
+      const me = this._owner(), x = this._ls(me, key) || (me ? this._ls("", key) : null);
+      return x && x.v !== null ? x.v : normal === undefined ? null : normal;
+    }
+    _mineSet(key, value, at) { // true: it is in this browser. The PC gets it a second after the last change
+      this._mineUsed = true;
+      if (!KEY.test(key) || key === "last" || key === "recent") { console.error("cloud-kit: " + W.badKey + " (" + key + ")"); return false; }
+      const me = this._owner(), old = this._ls(me, key), rec = { v: value === undefined ? null : value, at: at || this._now(), ver: old ? old.ver || "" : "" };
+      if (old && alike(old.v, rec.v)) return true;
+      if (JSON.stringify(rec.v).length > MINE_MOST) { console.error(`cloud-kit: mine.set("${key}"): more than ${MINE_MOST / 1000} KB; use cloud.data or a document`); return false; }
+      const here = this._lsPut(me, key, rec);
+      if (!here) this._refused();
+      this._mineSoon = this._mineSoon || new Map();
+      const id = me + SEP + key, was = this._mineSoon.get(id);
+      if (was) clearTimeout(was.timer);
+      const go = () => { this._mineSoon.delete(id); return this._dataSet(key, rec.v, me, rec.at); };
+      this._mineSoon.set(id, { go, timer: setTimeout(go, 1000) });
+      return here;
+    }
+    _mineFlush() { const all = Array.from((this._mineSoon || new Map()).values()); for (const x of all) clearTimeout(x.timer); return Promise.all(all.map((x) => x.go())); }
+    _mineUp(rec, me, value, version, changed) { // the PC has it: the quick copy learns so
+      const x = this._ls(me, rec.name), g = rec.owner ? null : this._ls("", rec.name);
+      if (!x && !g) return; // (a value of cloud.data: no quick copy)
+      if (!x || x.up || x.at <= rec.at) {
+        this._lsPut(me, rec.name, { v: value, at: rec.at, ver: version, up: true });
+        if (changed || !x) this._emit("mine", { key: rec.name, value });
+      }
+      if (g && g.at <= rec.at) this._lsDrop("", rec.name);
+    }
+    async _minePull() { // what this person's other devices wrote
+      const me = this._owner();
+      if (!this._mineUsed || !me || !this._reach) return;
+      this._pulledAt = Date.now();
+      const r = await this.R.call("files", `app/${this.app}/data?values=1`, { timeout: 30000 });
+      if (this._owner() !== me) return;
+      if (!r.ok || !r.data || !Array.isArray(r.data.keys)) { if (isLater(r)) this._down(r.why); return; }
+      const there = new Set();
+      for (const k of r.data.keys) {
+        there.add(k.key);
+        const x = this._ls(me, k.key);
+        if (k.key.endsWith(BEFORE) || (x && !x.up) || (x && k.version && x.ver === k.version) || k.size > MINE_MOST) continue; // (not up yet: _sync settles it)
+        let value = k.value, version = k.version || "";
+        if (value === undefined) { // big ones, or files before 3.13
+          if (x && k.modified <= x.at) continue;
+          const v = await this.R.call("files", `app/${this.app}/data/${q(k.key)}`, { timeout: 15000 });
+          if (this._owner() !== me) return;
+          if (!v.ok || !v.data) continue;
+          value = v.data.value === undefined ? null : v.data.value; version = v.data.version || "";
+        }
+        const now = this._ls(me, k.key);
+        if (now && !now.up) continue; // changed here meanwhile
+        this._lsPut(me, k.key, { v: value, at: k.modified || 1, ver: version, up: true });
+        if (!now || !alike(now.v, value)) this._emit("mine", { key: k.key, value });
+      }
+      for (const key of this._lsKeys(me)) { const x = this._ls(me, key); if (x && x.up && !there.has(key)) { this._lsDrop(me, key); this._emit("mine", { key, value: null }); } }
+    }
+    _hereGet(key, normal) {
+      const me = this._owner();
+      let x = this._ls(me, key, true);
+      if (!x && me && (x = this._ls("", key, true))) { this._lsPut(me, key, x, true); this._lsDrop("", key, true); } // chosen here before they signed in
+      return x && x.v !== null ? x.v : normal === undefined ? null : normal;
+    }
+    _hereSet(key, value) {
+      if (!KEY.test(key)) { console.error("cloud-kit: " + W.badKey + " (" + key + ")"); return false; }
+      return this._lsPut(this._owner(), key, { v: value === undefined ? null : value, at: Date.now() }, true);
+    }
+    // take: what a program kept in localStorage for everybody becomes the person's who is here when the new version opens for the
+    // first time. from: { "old-name": "new-key" or { key, parse, here } }, or a function (old name) => one of these or nothing.
+    // The old copy stays until the PC has the new one. A person who has a value of their own keeps it (the old one: "<key>.before").
+    _mineTake(from) {
+      this._mineUsed = true;
+      const book = "ck-took:" + this.app, me = this._owner(), took = [];
+      let done = {}, names = [];
+      try { done = JSON.parse(root.localStorage.getItem(book)) || {}; } catch (e) {}
+      try { for (let i = 0; i < root.localStorage.length; i++) names.push(root.localStorage.key(i)); } catch (e) { return took; }
+      names = names.filter((n) => !/^(ck:|ck-here:|ck-took:)/.test(n));
+      for (const name of names) {
+        let to = typeof from === "function" ? from(name) : Object.prototype.hasOwnProperty.call(from, name) ? from[name] : null;
+        if (!to) continue;
+        if (typeof to === "string") to = { key: to };
+        const raw = root.localStorage.getItem(name), was = done[name];
+        if (was) { // copied at an earlier opening: safe on the PC by now?
+          const x = was.owner ? this._ls(was.owner, was.key) : me && !this._ls("", was.key) ? { up: true } : null; // (nobody's then: gone from there = it went up with somebody)
+          if (x && x.up) { root.localStorage.removeItem(name); delete done[name]; }
+          continue;
+        }
+        let value = raw;
+        try { value = to.parse ? to.parse(raw) : JSON.parse(raw); } catch (e) { value = to.parse ? undefined : raw; }
+        if (value === undefined || value === null || !KEY.test(to.key)) continue;
+        if (to.here) { if (!this._ls(me, to.key, true)) this._hereSet(to.key, value); root.localStorage.removeItem(name); took.push(to.key); continue; }
+        const own = this._ls(me, to.key);
+        if (own && own.v !== null && !alike(own.v, value)) { this._mineSet(to.key.slice(0, 64 - BEFORE.length) + BEFORE, { value, at: 1 }); }
+        else if (!own && !this._mineSet(to.key, value, 1)) continue; // (at 1: older than anything the person has on the PC)
+        done[name] = { owner: me, key: to.key };
+        took.push(to.key);
+      }
+      try { if (Object.keys(done).length) root.localStorage.setItem(book, JSON.stringify(done)); else root.localStorage.removeItem(book); } catch (e) {}
+      return took;
     }
   }
 
