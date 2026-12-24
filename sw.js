@@ -1,4 +1,4 @@
-/* sw.js 1.128: Cool tools as an app that also opens without internet (Jon's go of 2026-12-22). Source:
+/* sw.js 1.131: Cool tools as an app that also opens without internet (Jon's go of 2026-12-22). Source:
    Projects\app-kit\sw.js; the kit's build publishes it as <site>/sw.js, and the live Apps button's file (shell.js) registers it
    on every page of the site.
 
