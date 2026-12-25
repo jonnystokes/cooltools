@@ -118,6 +118,8 @@ Now the speed. Each new **version** makes every cat run twice as fast:
 | 4.0 | 1.97 GB/s | 31.5 GB/s |
 | 5.0 | 3.94 GB/s | 63 GB/s |
 
+Every cat wears a collar with its address, and collars weigh something: about a tenth of it. That is why the other pages say 28.2 for x16 of 4.0, not 31.5.
+
 So four fast cats (x4 5.0) bring as much as sixteen slow ones (x16 3.0).
 
 A **splitter** hangs one wall in four rooms: four flaps each. A **switch** is a hallway with a very quick cat who sorts the others. Nobody gets more flaps that way, but nobody waits while the rest are asleep.
