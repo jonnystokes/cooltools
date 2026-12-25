@@ -340,6 +340,7 @@
       this.files = { open: (o) => this._fileOpen(o), load: (id, o) => this._fileLoad(id, o), info: (id) => this.start().then(() => this._fileInfo(id)), save: (ref, what, o) => this._fileSave(ref, what, o),
         many: (ids) => this._fileMany(ids), saveAs: (what, o) => this._fileSaveAs(what, o), create: (at, what, o) => this._fileCreate(at, what, o),
         versions: (ref) => this._fileVersions(ref), version: (v, o) => this._fileLoad(v, Object.assign({}, o, { version: true })), bringBack: (ref, v) => this._fileBack(ref, v), rename: (ref, name) => this._fileRename(ref, name), list: (folder) => this._fileList(folder),
+        find: (words, o) => this._fileFind(words, o), link: (ref, o) => this._fileLink(ref, o), small: (ref, size, o) => this._fileSmall(ref, size, o), folder: (path, at) => this._fileFolder(path, at), copy: (refs, to, o) => this._fileCopy(refs, to, o),
         number: (ref) => this._fileNumber(ref), notes: { list: (ref, o) => this._noteList(ref, o), get: (ref, key, o) => this._noteGet(ref, key, o), set: (ref, key, data, o) => this._noteSet(ref, key, data, o), remove: (ref, key, o) => this._noteRemove(ref, key, o) } };
       this.data = { get: (k) => this._dataGet(k), set: (k, v) => this._dataSet(k, v), update: (k, fn) => this._dataUpdate(k, fn) };
       this.mine = { get: (k, normal) => this._mineGet(k, normal), set: (k, v, o) => this._mineSet(k, v, o && o.auto ? { auto: true } : null), remove: (k) => this._mineSet(k, null), keys: () => this._lsKeys(this._owner()), take: (from) => this._mineTake(from), flush: () => this._mineFlush() };
@@ -1521,6 +1522,58 @@
       if (!r.ok) return this._fileFail(r);
       for (const i of [r.data.folder, ...(r.data.items || [])]) if (i) i.num = i.no || ""; // the number everybody sees, named as in a ref
       return { ok: true, folder: r.data.folder, items: r.data.items || [], writable: r.data.writable !== false };
+    }
+    // ---- for a program that shows the cloud as a drive (a computer in a game) ----
+    // find: files and folders whose path has all the words; o.in: only below that folder
+    async _fileFind(words, o) {
+      await this.start();
+      const r = await this.R.call("files", "search?q=" + q(words) + (o && o.in ? "&in=" + q(o.in.id || o.in) : ""), { timeout: 30000, signal: o && o.signal });
+      if (!r.ok) return this._fileFail(r);
+      return { ok: true, more: !!r.data.more, items: (r.data.items || []).map((i) => Object.assign(i, { num: i.no || "" })) };
+    }
+    // link: an address for <audio>, <video>, <img>, which cannot send who is asking. It plays from any place in the file and works 4 hours,
+    // for what this person may see at that moment. Never keep it: ask again. o.download: the browser saves it instead of showing it.
+    async _fileLink(ref, o) {
+      await this.start();
+      const r = await this.R.call("files", "ticket", { method: "POST", json: { ids: [(ref && ref.id) || ref], inline: !(o && o.download) }, timeout: 15000 });
+      if (!r.ok) return this._fileFail(r);
+      return { ok: true, url: this.R.url("files", r.data.url), name: r.data.name || "", until: Number(r.data.expires) || Date.now() + 4 * 3600000 };
+    }
+    // small: a small picture of a picture, a film or a PDF, made by the PC: { ok, blob }, blob null when it can make none. size: 128, 256, 512, 1024, 2048
+    async _fileSmall(ref, size, o) {
+      await this.start();
+      let res, blob = null;
+      try { res = await this.R.fetch("files", `thumb/${q((ref && ref.id) || ref)}?s=${size || 256}`, { timeout: 60000, signal: o && o.signal }); if (res.status === 200) blob = await res.blob(); }
+      catch (e) { return o && o.signal && o.signal.aborted ? { ok: false, kind: "stopped", why: "" } : this._fileFail({ status: 0, net: true, why: e.message }); }
+      if (!res.ok) { const j = await res.json().catch(() => null); return this._fileFail({ status: res.status, kind: (j && j.kind) || "", why: (j && j.why) || "" }); }
+      return { ok: true, blob };
+    }
+    // folder: "Motherboard Map/Music" in this person's own files (or below the folder at): it is made where it is missing
+    async _fileFolder(path, at) {
+      await this.start();
+      const r = await this.R.call("files", "mkdir", { method: "POST", json: { parent: (at && at.id) || at || "root", path: String(path) }, timeout: 30000 });
+      return r.ok ? { ok: true, folder: Object.assign(r.data.item, { num: r.data.item.no || "" }) } : this._fileFail(r);
+    }
+    // copy: files and folders into another folder, on the PC itself: nothing travels, however big. A name that is taken there: beside it, as "name (2)".
+    async _fileCopy(refs, to, o) {
+      await this.start();
+      const ids = (Array.isArray(refs) ? refs : [refs]).map((x) => (x && x.id) || x), say = o && o.onProgress;
+      let end = null, buf = "";
+      try {
+        const res = await this.R.fetch("files", "copy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids, to: (to && to.id) || to || "root", conflict: "keep" }), signal: o && o.signal });
+        if (!res.ok) { const j = await res.json().catch(() => null); return this._fileFail({ status: res.status, kind: (j && j.kind) || "", why: (j && j.why) || "" }); }
+        const rd = res.body.getReader(), dec = new TextDecoder();
+        for (;;) {
+          const { value, done } = await rd.read();
+          if (value) buf += dec.decode(value, { stream: true });
+          const lines = buf.split("\n"); buf = lines.pop();
+          for (const l of lines) { if (!l) continue; const m = JSON.parse(l); if (m.type === "done") end = m; else if (say && m.total) say(m.bytes / m.total); }
+          if (done) break;
+        }
+      } catch (e) { return o && o.signal && o.signal.aborted ? { ok: false, kind: "stopped", why: "" } : this._fileFail({ status: 0, net: true, why: e.message }); }
+      if (!end) return { ok: false, kind: "off", status: 0, why: W.off };
+      const bad = end.results.find((x) => !x.ok);
+      return { ok: !bad, kind: bad ? bad.kind || "refused" : "", why: bad ? sentence(bad.error) : "", files: end.results.map((x) => ({ from: x.id, ok: !!x.ok, id: x.new_id || "", name: x.new_name || x.name, why: x.error || "" })) };
     }
     async _fileFinish(uid, conflict, base) {
       const r = await this.R.call("files", "upload/finish?" + new URLSearchParams(Object.assign({ uid, conflict }, base ? { base } : {})), { method: "POST", json: {}, timeout: 60000 });
