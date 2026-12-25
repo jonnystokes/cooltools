@@ -1,4 +1,4 @@
-/* apps.js 1.139 (built 2026-12-25 2:54 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.141 (built 2026-12-25 3:08 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -339,7 +339,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.139, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.141, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -508,7 +508,11 @@ if (!window.WindowKit) {
      CTPage.fit(url, w)    the address for window w. Chrome leaves a frame empty when the same address stands around it twice already:
                            then "?layer=2" is added (sw.js keeps one copy, whatever stands behind the "?")
      CTPage.layer          how many such browsers stand around me: 0 in a real tab, 1 in a computer in a tab, 2 in a computer in that ...
-   What the browser around it may offer, on its iframe element: frame.ctBrowser = { open(url) }  a new tab; without it the page itself goes there. */
+   What the browser around it may offer, on its iframe element, frame.ctBrowser = { ... }; each one may be missing:
+     open(url)             a new tab (without it the page itself goes there)
+     back(), forward()     its own buttons, for Alt+Left, Alt+Right and the mouse's side buttons (without them: this frame's own history)
+     fullscreen(on)        a program wants the whole screen: the browser fills the monitor that is drawn (without it: the real screen, as in a tab).
+                           The program believes that it is in full screen. Does the browser end it by itself: frame.contentWindow.CTPage.fullscreen(false) */
 (function (root) {
   "use strict";
   const doc = root.document;
@@ -548,13 +552,35 @@ if (!window.WindowKit) {
   root.addEventListener("click", link);
   root.addEventListener("auxclick", (e) => { if (e.button === 1) link(e); });
   // F5, Ctrl+R, Alt+Left and Right and the mouse's side buttons would reload or leave the real page around it
-  const move = (way) => { const w = top(), n = w.navigation; if (way === 0) w.location.reload(); else if (n && (way < 0 ? n.canGoBack : n.canGoForward)) (way < 0 ? n.back() : n.forward()); };
+  const offers = (what) => { const f = browser(), b = f && f.ctBrowser; return b && typeof b[what] === "function" ? b : null; };
+  const move = (way) => { const w = top(), n = w.navigation, what = way < 0 ? "back" : "forward"; if (way === 0) w.location.reload(); else if (offers(what)) offers(what)[what](); else if (n && (way < 0 ? n.canGoBack : n.canGoForward)) (way < 0 ? n.back() : n.forward()); };
   root.addEventListener("keydown", (e) => {
     const k = e.key, way = k === "F5" || ((e.ctrlKey || e.metaKey) && !e.altKey && k.toLowerCase() === "r") ? 0 : e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && k === "ArrowLeft" ? -1 : e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && k === "ArrowRight" ? 1 : null;
     if (way === null) return;
     const did = e.defaultPrevented; e.preventDefault(); if (!did) move(way);   // (a program that uses the key itself: only the real page stays)
   });
   for (const t of ["mousedown", "mouseup", "auxclick"]) root.addEventListener(t, (e) => { if (e.button !== 3 && e.button !== 4) return; e.preventDefault(); if (t === "mouseup") move(e.button === 3 ? -1 : 1); }, true);
+  // full screen: the drawn monitor in place of the real one
+  const E = root.Element.prototype, D = root.Document.prototype, ask = E.requestFullscreen, end = D.exitFullscreen, is = Object.getOwnPropertyDescriptor(D, "fullscreenElement");
+  let full = null;
+  function fill(e) {
+    if (full === e) return;
+    const old = full; full = e;
+    if (old) old.removeAttribute("data-ct-full");
+    if (e && e !== doc.documentElement) {
+      if (!doc.getElementById("ct-full-css")) doc.head.append(Object.assign(doc.createElement("style"), { id: "ct-full-css", textContent: "[data-ct-full]{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;z-index:2147483000!important}" }));
+      e.setAttribute("data-ct-full", "");
+    }
+    root.setTimeout(() => (e || old).dispatchEvent(new root.Event("fullscreenchange", { bubbles: true, composed: true })), 0);
+  }
+  if (ask && end && is) {
+    E.requestFullscreen = function (o) { const b = offers("fullscreen"); if (!b) return ask.call(this, o); fill(this); return Promise.resolve(b.fullscreen(true)).then(() => {}); };
+    D.exitFullscreen = function () { if (!full) return end.call(this); fill(null); const b = offers("fullscreen"); return Promise.resolve(b && b.fullscreen(false)).then(() => {}); };
+    Object.defineProperty(doc, "fullscreenElement", { configurable: true, get() { return full || is.get.call(doc); } });
+    root.CTPage.fullscreen = (on) => { if (!on) fill(null); };
+    root.addEventListener("keydown", (e) => { if (e.key === "Escape" && full) { e.preventDefault(); e.stopImmediatePropagation(); doc.exitFullscreen(); } }, true);   // (as a browser does: Escape ends it, the program does not hear it)
+    root.addEventListener("pagehide", () => { const b = full && offers("fullscreen"); if (b) b.fullscreen(false); });
+  }
   const real = root.open;
   root.open = function (url, name, how) {
     let u = ""; try { u = url ? new URL(url, root.location.href).href : ""; } catch (e) {}
@@ -1709,7 +1735,7 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.139: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.141: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1746,7 +1772,7 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.139";
+  const VERSION = "1.141";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
