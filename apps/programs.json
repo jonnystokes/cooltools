@@ -188,6 +188,18 @@
    "opens": []
   },
   {
+   "id": "music-player",
+   "group": "day",
+   "name": "Music player",
+   "path": "music-player/",
+   "short": "Plays the music in your files",
+   "about": "Plays the music in your cloud folder, folder by folder, on the PC and on the phone. A harp swings with every note, and one button switches between two pieces at the same loudness.",
+   "source": "Projects\\music-player",
+   "folder": "Music",
+   "extensions": [],
+   "opens": [".mp3", ".m4a", ".ogg", ".opus", ".flac", ".wav"]
+  },
+  {
    "id": "model-constellations-2",
    "group": "ai",
    "name": "Model Constellations 2",

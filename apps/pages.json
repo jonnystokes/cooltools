@@ -1,6 +1,6 @@
 {
  "_": "The fixed numbers of programs (g) and pages (w), system-review\\IDS.md. Given once, never again: change this file only with ids.py.",
- "programs": {"hyperwave": 1, "reader": 2, "simple-bench": 3, "browser-storage": 4, "plan-cutter": 5, "screen-peek": 6, "file-manager": 7, "apps": 8, "settings": 9, "thaw": 10, "text-editor": 11, "mayhem-lab": 12, "mayhem": 13, "mayhem-keytest": 14, "feel-o-meter": 15, "banding-test": 16, "home-link": 17, "table-reader": 18, "benchmark-review": 19, "model-constellations": 20, "woodhex": 21, "model-constellations-2": 22, "voice-manager": 23, "motherboard-map": 24, "netpulse": 25},
+ "programs": {"hyperwave": 1, "reader": 2, "simple-bench": 3, "browser-storage": 4, "plan-cutter": 5, "screen-peek": 6, "file-manager": 7, "apps": 8, "settings": 9, "thaw": 10, "text-editor": 11, "mayhem-lab": 12, "mayhem": 13, "mayhem-keytest": 14, "feel-o-meter": 15, "banding-test": 16, "home-link": 17, "table-reader": 18, "benchmark-review": 19, "model-constellations": 20, "woodhex": 21, "model-constellations-2": 22, "voice-manager": 23, "motherboard-map": 24, "netpulse": 25, "music-player": 26},
  "pages": [
   {"n": 1, "app": "apps", "key": "", "name": "Start page", "at": ""},
   {"n": 2, "app": "apps", "key": "menu", "name": "Apps menu", "at": "apps/"},
@@ -228,6 +228,9 @@
   {"n": 224, "app": "model-constellations-2", "key": "pw-main", "name": "Model Constellations 2: Finds its way on my PC", "at": ""},
   {"n": 225, "app": "model-constellations-2", "key": "tb-main", "name": "Model Constellations 2: Works with tables", "at": ""},
   {"n": 226, "app": "model-constellations-2", "key": "bk-main", "name": "Model Constellations 2: Reads a whole book", "at": ""},
-  {"n": 227, "app": "model-constellations-2", "key": "ob-main", "name": "Model Constellations 2: Follows instructions", "at": ""}
+  {"n": 227, "app": "model-constellations-2", "key": "ob-main", "name": "Model Constellations 2: Follows instructions", "at": ""},
+  {"n": 228, "app": "music-player", "key": "", "name": "Music player", "at": ""},
+  {"n": 229, "app": "music-player", "key": "panel", "name": "Music player: Settings panel", "at": ""},
+  {"n": 230, "app": "music-player", "key": "notes", "name": "Music player: a text beside the music", "at": ""}
  ]
 }

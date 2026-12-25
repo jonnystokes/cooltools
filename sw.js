@@ -1,4 +1,4 @@
-/* sw.js 1.143: Cool tools as an app that also opens without internet (Jon's go of 2026-12-22). Source:
+/* sw.js 1.145: Cool tools as an app that also opens without internet (Jon's go of 2026-12-22). Source:
    Projects\app-kit\sw.js; the kit's build publishes it as <site>/sw.js, and the live Apps button's file (shell.js) registers it
    on every page of the site.
 
@@ -15,7 +15,7 @@
 "use strict";
 const STORE = "ct-app", ROOT = new URL("./", self.location.href).href, WAIT = 4000, BIG = 8 * 1048576;
 const FIRST = ["./", "apps/programs.json", "apps/", "apps/button.js", "apps/versions.js", "manifest.webmanifest", "apps/icons/apps-48.png", "apps/icons/apps-192.png"];
-const ICONS = ["home-link", "reader", "file-manager", "text-editor", "table-reader", "voice-manager", "screen-peek", "settings", "netpulse", "model-constellations-2", "benchmark-review", "thaw", "woodhex", "mayhem", "plan-cutter", "feel-o-meter", "simple-bench", "motherboard-map", "mayhem-lab", "mayhem-keytest", "banding-test", "hyperwave", "model-constellations"];   // every program (the build fills this in): one size of each icon is kept, and stands in for the others
+const ICONS = ["home-link", "reader", "file-manager", "text-editor", "table-reader", "voice-manager", "screen-peek", "settings", "netpulse", "music-player", "model-constellations-2", "benchmark-review", "thaw", "woodhex", "mayhem", "plan-cutter", "feel-o-meter", "simple-bench", "motherboard-map", "mayhem-lab", "mayhem-keytest", "banding-test", "hyperwave", "model-constellations"];   // every program (the build fills this in): one size of each icon is kept, and stands in for the others
 FIRST.push(...ICONS.map((id) => `apps/icons/${id}-96.png`));
 
 // (What the page has just loaded comes from the browser's own memory, not from the site again: 2026-12-23. Any older copy is made new at its next use.)
