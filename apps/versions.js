@@ -1,4 +1,4 @@
-/* versions.js 1.141: each program's version, the date it was last built and how long ago that was, under its line
+/* versions.js 1.143: each program's version, the date it was last built and how long ago that was, under its line
    on the Cool tools front page and in the Apps menu. ONE source: Projects\app-kit\versions.js (built into the menu;
    published as https://jonnystokes.github.io/cooltools/apps/versions.js, which the front page loads).
 
@@ -133,6 +133,7 @@
     if (!live.length || (typeof document !== "undefined" && document.hidden)) return;
     const now = new Date();
     let next = 30 * MIN;
+    for (let i = live.length; i--;) if (!live[i].el.isConnected) live.splice(i, 1);
     for (const x of live) {
       if (!x.el.isConnected) continue;
       x.el.textContent = sep + nb(x.short ? shortAgo(x.at, now) : ago(x.at, now));
@@ -145,8 +146,12 @@
     try { url = new URL("version.json", a.href); } catch (e) { return; }
     fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((j) => put(a, into, j)).catch(() => {});
   }
-  // the line of one program from what its version.json says (the start page has read it already: front.html)
-  function put(a, into, j) {
+  // the line of one program from what its version.json says (the start page has read it already: front.html), in every button it has
+  // on this page: its own, and the one under "Last used"
+  const known = new Map(), twins = (a) => (a.dataset.id ? [...document.querySelectorAll("a[data-ver]")].filter((x) => x.dataset.id === a.dataset.id) : [a]);
+  function put(a, into, j) { if (a.dataset.id) known.set(a.dataset.id, j); for (const x of new Set([a, ...twins(a)])) one(x, into, j); }
+  function same(a) { if (known.has(a.dataset.id)) one(a, a.getAttribute("data-ver"), known.get(a.dataset.id)); }   // a button that came later
+  function one(a, into, j) {
       const v = info(j);
       if (!v.text) return;
       const box = (into && a.querySelector(into)) || a;
@@ -172,8 +177,8 @@
       }
       tick();
   }
-  function fillAll(scope) { for (const a of (scope || document).querySelectorAll("a[data-ver]")) fill(a, a.getAttribute("data-ver")); }
-  root.AppsVersions = { parse, when, ago, shortAgo, line, info, fill, put, fillAll };
+  function fillAll(scope) { const seen = new Set(); for (const a of (scope || document).querySelectorAll("a[data-ver]")) if (!a.dataset.id || (!seen.has(a.dataset.id) && seen.add(a.dataset.id))) fill(a, a.getAttribute("data-ver")); }
+  root.AppsVersions = { parse, when, ago, shortAgo, line, info, fill, put, same, fillAll };
   if (typeof document !== "undefined") {
     document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else tick(); });
     if (document.documentElement.hasAttribute("data-front")) return;   // (the start page reads every version.json itself, once)
