@@ -1,4 +1,4 @@
-/* apps-button.js 1.136, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.139, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -165,7 +165,8 @@
      CTPage.browser        the iframe of the browser around me, or null in a real tab
      CTPage.go(url)        opens it in my page                 CTPage.open(url)   in a new tab
      CTPage.fit(url, w)    the address for window w. Chrome leaves a frame empty when the same address stands around it twice already:
-                           then "?layer=3" is added (sw.js keeps one copy, whatever stands behind the "?")
+                           then "?layer=2" is added (sw.js keeps one copy, whatever stands behind the "?")
+     CTPage.layer          how many such browsers stand around me: 0 in a real tab, 1 in a computer in a tab, 2 in a computer in that ...
    What the browser around it may offer, on its iframe element: frame.ctBrowser = { open(url) }  a new tab; without it the page itself goes there. */
 (function (root) {
   "use strict";
@@ -180,17 +181,18 @@
     return w;
   }
   const browser = (w) => { const f = frameOf(top(w)); return isBrowser(f) ? f : null; };
+  const layers = (w) => { let n = 0; for (let x = w, p = up(x); p; x = p, p = up(x)) if (isBrowser(frameOf(x))) n++; return n; };
   const bare = (u) => String(u).split("#")[0];
   function fit(url, w) {
     const u = new URL(url, root.location.href); w = w || top();
-    let layer = 1, seen = false;
-    for (let x = w, p = up(x); p; x = p, p = up(x)) { if (isBrowser(frameOf(x))) layer++; try { if (bare(p.location.href) === bare(u.href)) seen = true; } catch (e) { break; } }
-    if (seen) u.searchParams.set("layer", layer);
+    let seen = false;
+    for (let x = w, p = up(x); p; x = p, p = up(x)) { try { if (bare(p.location.href) === bare(u.href)) seen = true; } catch (e) { break; } }
+    if (seen) u.searchParams.set("layer", layers(w));
     return u.href;
   }
   function go(url) { const w = top(); w.location.href = fit(url, w); }
   function open(url) { const f = browser(), b = f && f.ctBrowser; if (b && typeof b.open === "function") b.open(fit(url)); else go(url); }
-  root.CTPage = { top, fit, go, open, get framed() { return top() !== root; }, get browser() { return browser(); } };
+  root.CTPage = { top, fit, go, open, get framed() { return top() !== root; }, get browser() { return browser(); }, get layer() { return layers(root); } };
   if (!browser()) return;
 
   // ---- only inside such a browser: links and new tabs stay in it ----
@@ -204,6 +206,14 @@
   };
   root.addEventListener("click", link);
   root.addEventListener("auxclick", (e) => { if (e.button === 1) link(e); });
+  // F5, Ctrl+R, Alt+Left and Right and the mouse's side buttons would reload or leave the real page around it
+  const move = (way) => { const w = top(), n = w.navigation; if (way === 0) w.location.reload(); else if (n && (way < 0 ? n.canGoBack : n.canGoForward)) (way < 0 ? n.back() : n.forward()); };
+  root.addEventListener("keydown", (e) => {
+    const k = e.key, way = k === "F5" || ((e.ctrlKey || e.metaKey) && !e.altKey && k.toLowerCase() === "r") ? 0 : e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && k === "ArrowLeft" ? -1 : e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && k === "ArrowRight" ? 1 : null;
+    if (way === null) return;
+    const did = e.defaultPrevented; e.preventDefault(); if (!did) move(way);   // (a program that uses the key itself: only the real page stays)
+  });
+  for (const t of ["mousedown", "mouseup", "auxclick"]) root.addEventListener(t, (e) => { if (e.button !== 3 && e.button !== 4) return; e.preventDefault(); if (t === "mouseup") move(e.button === 3 ? -1 : 1); }, true);
   const real = root.open;
   root.open = function (url, name, how) {
     let u = ""; try { u = url ? new URL(url, root.location.href).href : ""; } catch (e) {}
@@ -1358,7 +1368,7 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.136: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.139: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1395,7 +1405,7 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.136";
+  const VERSION = "1.139";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
