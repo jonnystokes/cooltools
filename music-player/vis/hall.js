@@ -42,13 +42,15 @@ vec2 place(vec3 p, vec3 n, vec4 h) { return h.y == 0. ? p.xz : h.y == 3. ? vec2(
 vec2 vein(vec3 p) { vec4 b = texelFetch(bays, ivec2(p.z/zend*1024., 0), 0); return vec2(atan(p.x, p.y - dim.y)*7. / b.z + b.z*7., (p.z - b.z)/b.w*3.4/b.z); }
 `, START = "vec3 e = vec3(0., cam.w, 0.), d = ray(), n = got(face).xyz; vec4 h = got(hit); vec3 p = e + d*h.x; float al, pt = h.x/(cam.y*px.y*.5); int k = int(h.z); ", SKIN = START + "vec4 s = got(skin); al = s.w; ";
 
-  const OUT = (n) => [0, 1, 2, 3].slice(0, n).map((i) => `layout(location=${i}) out vec4 o${i}; `).join(""), piece = (text) => G.program(G.FULL, SCENE + text);
+  const piece = (text) => G.program(G.FULL, SCENE + text);
+  // Two results, one after the other: into two pictures at once Windows would translate the program a second time, at its first stroke, with the page standing still
+  const both = (text) => piece("out vec4 oo; uniform int part; vec4 o0, o1; " + text.replace("void main()", "void body()") + " void main() { body(); oo = part == 0 ? o0 : o1; }");
   // 1. the vault: a barrel with ribs, by feeling along the ray
   const P1 = piece(`out vec4 o; float arch(vec3 p) { vec2 b = texture(bays, vec2(p.z/zend, .5)).xy; return p.y < dim.y ? -1. : length(vec2(p.x/(b.x + dim.x*.62 - b.y*.06), (p.y - dim.y)/(dim.z - b.y*.08))) - 1.; }
 void main() { vec3 e = vec3(0., cam.w, 0.), d = ray(); o = vec4(0., 0., 0., 99.); if (d.y <= 0.) return; float a = (dim.y - e.y)/d.y, b = a; bool in_ = false; for (int j = 0; j < 40; j++) { b = a*1.035 + .02; if (arch(e + d*b) > 0.) { in_ = true; break; } a = b; } if (!in_) return;
   for (int j = 0; j < 8; j++) { float m = (a + b)*.5; if (arch(e + d*m) > 0.) b = m; else a = m; } vec3 p = e + d*a; p.y = max(p.y, dim.y + .003); vec2 x = vec2(.002, 0.); float f = arch(p); o = vec4(p.y < dim.y + .004 ? vec3(0, -1, 0) : -normalize(vec3(arch(p + x.xyy) - f, arch(p + x.yxy) - f, arch(p + x.yyx) - f)), a); }`);
   // 2. what the ray meets first
-  const P2 = piece(`${OUT(2)}void main() { vec3 e = vec3(0., cam.w, 0.), d = ray(); float x = d.x < 0. ? -1. : 1., t = zend/d.z; Hit h = Hit(dim.w/max(abs(d.x), 1e-5), vec3(-x, 0, 0), 4., 0.); if (t < h.t) { h.t = t; h.n = vec3(0, 0, -1); }
+  const P2 = both(`void main() { vec3 e = vec3(0., cam.w, 0.), d = ray(); float x = d.x < 0. ? -1. : 1., t = zend/d.z; Hit h = Hit(dim.w/max(abs(d.x), 1e-5), vec3(-x, 0, 0), 4., 0.); if (t < h.t) { h.t = t; h.n = vec3(0, 0, -1); }
   if (d.y < 0. && -e.y/d.y < h.t) h = Hit(-e.y/d.y, vec3(0, 1, 0), 0., 0.); vec4 v = got(vault); if (v.w < h.t) h = Hit(v.w, v.xyz, v.y < -.999 && e.y + d.y*v.w < dim.y + .01 ? 4. : 3., 0.); row(e, d, x, h); o0 = vec4(h.t, h.m, h.k, x); o1 = vec4(h.n, 0.); }`);
   // 3. the stone itself: strokes of the chisel over the waves of the rock, worn edges, the grooves of the signs, the flags of the floor, the gate at the end; darker where little light can come
   const P3 = piece(`out vec4 o; float hew(vec2 p, float m) { if (m == 0.) return fb(p*5.)*.05; vec2 q = mat2(.82, .57, -.57, .82)*p; return no(vec2(q.x*46., q.y*7.))*.01 + no(vec2(q.x*21. + 5., q.y*4.))*.016 + fb(p*3.)*.06 + no(p*90.)*.003; }
@@ -61,18 +63,18 @@ void main() { ${START} vec2 c = place(p, n, h), i = vec2(.004, 0.); vec3 N = n; 
       if (h.y == 1. && k < 5) { vec2 q; int s = seat(p, k, q); vec2 v = sign_(q, k, s); float l = length(v), w = max(dim.x*.024, pt*.75), g = ss(w*1.25, w*.7, l); al *= (1. - .8*g)*(1. - .6*ss(.012, .004, abs(abs(q.x) - dim.x*.44))); n = normalize(n - vec3(v/max(l, 1e-4), 0.)*ss(w*2., w, l)*(1. - g)*.6); } }
     if (h.y < 3.) al *= (1. - .5*exp(-p.y*6.))*(1. - .55*exp(-max(dim.y - p.y, 0.)*5.)); }
   o = vec4(n, al); }`);
-  // 4. how much of 16 lamps arrives there: straight (with the shadows of the plan), from the walls, and through the haze. Kept as roots: more steps in the dark
-  const P4 = piece(`${OUT(4)}uniform highp sampler2DArray plan; uniform int first, count; uniform vec4 at[16]; uniform vec3 big[16];
-void main() { ${SKIN} vec4 sum[4]; for (int i = 0; i < 4; i++) sum[i] = vec4(0); vec3 off = vec3(SUB[sub].x*2., float(sub)*.5 - .75, SUB[sub].y*2.);
-  for (int l = 0; l < 16; l++) { if (l >= count) break; vec4 L = at[l]; float T;
+  // 4. how much of 4 lamps arrives there: straight (with the shadows of the plan), from the walls, and through the haze. Kept as roots: more steps in the dark
+  const P4 = piece(`out vec4 o; uniform highp sampler2DArray plan; uniform int first; uniform vec4 at[4]; uniform vec3 big[4];
+void main() { ${SKIN} vec4 sum = vec4(0); vec3 off = vec3(SUB[sub].x*2., float(sub)*.5 - .75, SUB[sub].y*2.);
+  for (int l = 0; l < 4; l++) { vec4 L = at[l]; float T;
     if (L.w > 8.) T = al*(.35 + .65*clamp(dot(s.xyz, normalize(vec3(-p.x*1.3, 1.1, -.45))), 0., 1.))*exp(-h.x*.2)*(h.y == 3. ? .5 : 1.)*.5;
     else { vec3 v = L.xyz + big[l]*off - p; float r = dot(v, v); v /= sqrt(r); float c = max(dot(s.xyz, v), 0.)*step(-.02, dot(n, v)), m = L.w < 1. ? max(v.z, 0.) : L.w < 2. ? max(-v.y, 0.)*.8 + .2 : L.w < 3. ? max(v.y, 0.)*.8 + .2 : 1.;
-      T = c*m*texture(plan, vec3(p.x/dim.w*.5 + .5, p.z/zend, float(first + (l >> 2))))[l & 3]/(r + .05); vec3 u = (L.w < 1. ? vec3(L.x*.5, L.y*.8 + .1, L.z - .45) : L.xyz) - p; float q = dot(u, u); T = al*(T + (L.w < 1. ? .16 : .05)*(max(dot(s.xyz, u/sqrt(q)), 0.)*.8 + .2)/(q + .25));
+      T = c*m*texture(plan, vec3(p.x/dim.w*.5 + .5, p.z/zend, float(first)))[l]/(r + .05); vec3 u = (L.w < 1. ? vec3(L.x*.5, L.y*.8 + .1, L.z - .45) : L.xyz) - p; float q = dot(u, u); T = al*(T + (L.w < 1. ? .16 : .05)*(max(dot(s.xyz, u/sqrt(q)), 0.)*.8 + .2)/(q + .25));
       vec3 w = L.xyz - e; float b = dot(w, d), y = sqrt(max(dot(w, w) - b*b, 0.) + .02); T += (atan((h.x - b)/y) + atan(b/y))/y*.005; }
-    sum[l >> 2][l & 3] = T; }
-  o0 = sqrt(sum[0]*.25); o1 = sqrt(sum[1]*.25); o2 = sqrt(sum[2]*.25); o3 = sqrt(sum[3]*.25); }`);
+    sum[l] = T; }
+  o = sqrt(sum*.25); }`);
   // 5. the signs, cracks and veins, and their light close around them (own sign, the next, the one before); the channels that fill with fire
-  const P5 = piece(`${OUT(2)}float line(float d, float w) { return ss(w, -w*.2, d); }
+  const P5 = both(`float line(float d, float w) { return ss(w, -w*.2, d); }
 void main() { ${SKIN} vec4 o = vec4(0); float f = 0.;
   if (h.y == 1. && k < 5) { vec2 q; int i = seat(p, k, q); float w = max(dim.x*.024, pt*.75);
     for (int a = 0; a < 3; a++) { vec2 v = sign_(q, k, a == 0 ? i : a == 1 ? i + 1 : i - 1); float l = length(v), t = max(l - w, 0.)/pil[k].w, b = (.8*exp(-t*4.) + .26*exp(-t*1.2))*(.55 + 1.1*clamp(dot(s.xy, v/max(l, 1e-4)), -.4, 1.))*al; if (a == 0) { o.x = line(l - w, pt*.7)*(.62 + .38*ss(w, 0., l)); o.y = b; } else if (a == 1) o.z = b; else o.w = b; }
@@ -82,7 +84,7 @@ void main() { ${SKIN} vec4 o = vec4(0); float f = 0.;
     o.x = line(c - w*.35, w)*(.25 + .75*r) + .4*line(i - w*.1, w)*r*ss(.3, .05, c) + step(.7, b.y)*ss(.13, .02, c)*ss(0., w*1.2, i)*(.15 + 3.*(b.y - .7)); o.y = .22*exp(-c*9.)*(.3 + .7*r)*al; o *= ss(-.1, .04, high(p.z)); }
   o0 = vec4(o.x, sqrt(o.yzw*.5)); o1 = vec4(f); }`);
   // 6. whose note it is, and what the polished floor mirrors there
-  const P6 = piece(`${OUT(2)}void main() { ${SKIN} float x = p.x < 0. ? .25 : .75, y = ss(-.6, .6, p.x/pil[0].x)*.5 + .25; o0 = o1 = vec4(0);
+  const P6 = both(`void main() { ${SKIN} float x = p.x < 0. ? .25 : .75, y = ss(-.6, .6, p.x/pil[0].x)*.5 + .25; o0 = o1 = vec4(0);
   if (h.y == 1. && k < 5) { vec2 q; int i = seat(p, k, q); o0 = vec4(25 + k*12 + i, clamp((q.y - .1)/(pil[k].z + pil[k].w*13. - .1), 0., 1.2), 1. + h.z, x); }
   if (h.y == 3.) o0 = vec4(clamp(85. + high(p.z)*23. + (no(vein(p)*.8) - .5)*1.5, 85., 108.), 0., 11., y);
   if (h.y == 0.) { o0 = vec4(clamp(clamp(low(p.z), 0., 1.05)*24. + (no(p.xz*vec2(2.2, 1.6)) - .5)*2.4, 0., 24.), 0., 10., y); vec3 r = reflect(d, normalize(vec3(s.x*.5, 1., s.z*.5))); r.y = abs(r.y); Hit k = Hit(min(dim.w/max(abs(r.x), 1e-5), zend/r.z), vec3(0), 4., 0.); row(p + vec3(0, .002, 0), r, sign(p.x), k); vec3 q = p + r*k.t;
@@ -133,12 +135,13 @@ void main() { ivec2 q = ivec2(gl_FragCoord.xy); vec3 c = vec3(0); for (int i = 0
     K.done = 0;
   }
   const average = (j) => { if (j) { g.enable(g.BLEND); g.blendFunc(g.CONSTANT_ALPHA, g.ONE_MINUS_CONSTANT_ALPHA); g.blendColor(0, 0, 0, 1/(j + 1)); } else g.disable(g.BLEND); }, paint = () => g.drawArrays(g.TRIANGLES, 0, 3);
+  const two = (u, a, b) => { [a, b].forEach((x, i) => { into([x]); g.uniform1i(u.part, i); paint(); }); };
   function shadow(k, i) { into([K.plan, k]); average(i); g.viewport(0, 0, PX, PZ); const u = P0.use(); g.uniform4fv(u.at, K.at.subarray(k*16, k*16 + 16)); g.uniform3fv(u.big, K.big.subarray(k*12, k*12 + 12)); g.uniform2f(u.off, [-.75, -.25, .25, .75][i], [.25, -.75, .75, -.25][i]); paint(); }
   function tile(x, y, j) {
     const w = min(TILE, W - x), h = min(TILE, H - y), use = (p, own) => { const u = p.use(); g.uniform1i(u.sub, j); g.uniform4f(u.org, own ? x : 0, own ? y : 0, own ? 0 : x, own ? 0 : y); return u; };
-    g.disable(g.BLEND); g.viewport(0, 0, w, h); into([K.vault]); use(P1, 1); paint(); into([K.hit], [K.face]); use(P2, 1); paint(); into([K.skin]); use(P3, 1); paint();
-    g.viewport(0, 0, W, H); g.enable(g.SCISSOR_TEST); g.scissor(x, y, w, h); if (!j) { into([K.who], [K.glass]); use(P6); paint(); } average(j); into([K.near], [K.more]); use(P5); paint();
-    for (let i = 0; i < LAYERS; i += 4) { const n = min(4, LAYERS - i), l = []; for (let q = 0; q < n; q++) l.push([K.lamps, i + q]); into(...l); const u = use(P4); g.uniform1i(u.first, i); g.uniform1i(u.count, n*4); g.uniform4fv(u.at, K.at.subarray(i*16, (i + n)*16)); g.uniform3fv(u.big, K.big.subarray(i*12, (i + n)*12)); paint(); }
+    g.disable(g.BLEND); g.viewport(0, 0, w, h); into([K.vault]); use(P1, 1); paint(); two(use(P2, 1), K.hit, K.face); into([K.skin]); use(P3, 1); paint();
+    g.viewport(0, 0, W, H); g.enable(g.SCISSOR_TEST); g.scissor(x, y, w, h); if (!j) { two(use(P6), K.who, K.glass); } average(j); two(use(P5), K.near, K.more);
+    const u = use(P4); for (let i = 0; i < LAYERS; i++) { into([K.lamps, i]); g.uniform1i(u.first, i); g.uniform4fv(u.at, K.at.subarray(i*16, i*16 + 16)); g.uniform3fv(u.big, K.big.subarray(i*12, i*12 + 12)); paint(); }
     g.disable(g.SCISSOR_TEST);
   }
 
