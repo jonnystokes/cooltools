@@ -10,8 +10,9 @@ The reader and its voices run on your device. Books and voice files are stored i
 voice models are downloaded once from public CDNs. Nothing you read is sent anywhere, with these
 exceptions. Signed in, your place in each book (the book's name, the chapter's number and title and the
 paragraph) is kept on Jon's PC, so it follows you from device to device; every setting stays with the
-device. A file opened from the Cloud File Manager comes from that PC. And the PC's own voice, for those
-allowed to use it, is made on that PC from the text being read.
+device. A file opened from the Cloud File Manager comes from that PC. And for those
+allowed to use it, that PC makes its own voices from the text being read, its AI reads ahead who speaks
+and how, and it keeps a copy of each book in the Library.
 
 The source lives in Jon's `Projects\Walker of Worlds` folder (built with `python build.py "what changed"
 --publish`, which also writes this page and its `version.json`); this folder holds only the finished page.
