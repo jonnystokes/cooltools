@@ -28,6 +28,7 @@ the other programs and to the account.
 | Plan Cutter | https://jonnystokes.github.io/cooltools/plan-cutter/ | Draw a crooked room, lay sheet material on a ceiling or wall, cut it along the walls and get the numbers to mark on the real board. |
 | Feel-o-Meter | https://jonnystokes.github.io/cooltools/feel-o-meter/ | One slider from bad to good, and a face that fills the screen: from a skull, through every kind of sick, up to star-struck. |
 | Simple Bench | https://jonnystokes.github.io/cooltools/simple-bench/ | A 10-second device test: processor and graphics card scores, and which voice and settings the Book reader would suggest on this device. |
+| Who Broke 2026? | https://jonnystokes.github.io/cooltools/who-broke-2026/ | An investigator's desk with two case files, 2026 (closed) and 2027 (open): 197 facts, each one plain line, with story, numbers and sources behind one press. Cork board, calendar, line-up, lie detector, music, and a cat. |
 | Motherboard Map | https://jonnystokes.github.io/cooltools/motherboard-map/ | A zoomable map of a motherboard: every PCIe lane from the processor to each slot, with a planner that calculates what new cards, splitters and risers would do. |
 | Mayhem Lab | https://jonnystokes.github.io/cooltools/mayhem-lab/ | The test bench for Mirror, Signal, Mayhem: horns made in code next to recordings, voices through every kind of speaker, engines, sounds, music, signs and car physics. |
 | Mayhem Key Tester | https://jonnystokes.github.io/cooltools/mayhem-keytest/ | Logs every key press and focus change through the driving game's own key handling, on a drawn keyboard, so you can see which keys a web page can catch and keep. |
@@ -73,6 +74,7 @@ the other programs and to the account.
 | `plan-cutter/` | `Projects\plan-cutter` |
 | `feel-o-meter/` | `Projects\feel-o-meter` |
 | `simple-bench/` | `Projects\simple-bench` |
+| `who-broke-2026/` | `Projects\who-broke-2026` |
 | `motherboard-map/` | `Projects\motherboard-map` |
 | `mayhem-lab/` | `Projects\mayhem` |
 | `mayhem-keytest/` | `Projects\mayhem` |
