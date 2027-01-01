@@ -1,4 +1,4 @@
-/* apps.js 1.154 (built 2026-12-31 3:39 AM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
+/* apps.js 1.159 (built 2026-12-31 4:07 PM): the Apps button and the window kit it needs, built by Projects\app-kit\build.py from
    app-kit\apps-button.js and file-manager\kit\window-kit.js (one source each; never edit this file). The window kit
    runs only when the page has none of its own. */
 if (!window.WindowKit) {
@@ -339,7 +339,7 @@ if (!window.WindowKit) {
   root.WindowKit = { VERSION, open, pick, child, get windows() { return wins.slice(); } };
 })(typeof window !== "undefined" ? window : globalThis);
 }
-/* apps-button.js 1.154, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
+/* apps-button.js 1.159, the loader (Jon, 2026-11-13: "never touch the other apps again"). ONE source:
    Projects\app-kit\apps-loader.js; app-kit\build.py wraps the button (app-kit\apps-button.js) in it. Never edit a copy.
 
    A page carries this loader (in app-kit\dist\apps.js or dist\apps-button.js, copied in by its build), but on the live
@@ -1673,12 +1673,14 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
   }
 
   // Where a version stands on a page: the line in the bar (the page's own or the Apps button's), a word ".ver", and on the start page
-  // the line of each program. A click there opens the log, and does nothing else.
+  // the line of each program (there only while the change log is switched on, since 2026-12-31). A click there opens the log, and does nothing else.
   const VER = ".verbar, .apps-verbar, .ver, [data-log]";
+  const tileLogs = () => { try { return root.localStorage.getItem("ct:log") === "1"; } catch (e) { return false; } };
   function verOf(e) {
     const t = e.target && e.target.closest && e.target.closest(VER);
     if (!t || (!t.hasAttribute("data-log") && !/\d+\.\d+/.test(t.textContent)) || t.closest("[data-log='off']")) return null;
     const tile = t.closest("a.app[data-id]");
+    if (tile && !t.hasAttribute("data-log") && !tileLogs()) return null;      // (a program's tile opens the program, unless he switched the change log on: front.html)
     return { el: t, id: t.getAttribute("data-log") || (tile ? tile.dataset.id : "") };
   }
   function logStart() {
@@ -1775,7 +1777,7 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
   if (!root.customElements.get("shell-end")) root.customElements.define("shell-end", End);
   for (const [name, args] of waiting) try { api[name](...args); } catch (e) { console.error(e); }
 })(typeof window !== "undefined" ? window : globalThis);
-/* apps-button.js 1.154: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
+/* apps-button.js 1.159: the Apps button of Jon's web programs. ONE source: Projects\app-kit\apps-button.js.
    Pages never copy this file: they take app-kit\dist\apps.js (this button plus the window kit it needs) or, when the
    page already carries window-kit.js, app-kit\dist\apps-button.js; or they load the published
    https://jonnystokes.github.io/cooltools/apps/apps.js. The rules: Projects\WEB-APP-CONVENTIONS.md.
@@ -1812,7 +1814,7 @@ mark{background:#ffd23d;color:#05060c;border-radius:3px}.no{padding:26px 0;color
 (function (root) {
   "use strict";
   if (root.AppsKit) return; // two copies on one page (a built-in one and the published one): the first serves
-  const VERSION = "1.154";
+  const VERSION = "1.159";
   // The menu comes from the site the page itself is on, so the menu's account strip reads the same browser memory
   // (one origin) and the same relay.json as the program: the live site. Any other page (a file on this device, a
   // test page) gets the live site's menu too; launcher="..." overrides.
